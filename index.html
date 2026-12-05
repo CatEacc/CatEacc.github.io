@@ -147,7 +147,7 @@
     <section class="grid">
       <article class="card">
         <div>
-          <div class="card-top"><h3>vps-xray-runbook</h3><span class="ver">v1.3.4</span></div>
+          <div class="card-top"><h3>vps-xray-runbook</h3><span class="ver" data-repo="vps-xray-runbook">v1.3.4</span></div>
           <p>Xray 生产级一键脚本（3x-ui 面板版 &amp; 25MB 纯 JSON 无面板版），支持 VLESS Encryption 后量子加密、REALITY、47 站 SNI 巡检与住宅分流。</p>
         </div>
         <div>
@@ -158,7 +158,7 @@
 
       <article class="card">
         <div>
-          <div class="card-top"><h3>vps-singbox-runbook</h3><span class="ver">v1.2.4</span></div>
+          <div class="card-top"><h3>vps-singbox-runbook</h3><span class="ver" data-repo="vps-singbox-runbook">v1.2.4</span></div>
           <p>sing-box v1.14.7 零弃用语法极简一键脚本（~20MB 内存），支持 REALITY Vision、Hy2 火蜥蜴混淆、Argo 救活与自有域名 HTTPS 订阅。</p>
         </div>
         <div>
@@ -169,7 +169,7 @@
 
       <article class="card">
         <div>
-          <div class="card-top"><h3>vps-ip-check</h3><span class="ver">v1.1.0</span></div>
+          <div class="card-top"><h3>vps-ip-check</h3><span class="ver" data-repo="vps-ip-check">v1.1.0</span></div>
           <p>多库客观出口体检（IPinfo / IP2Location / RDAP / DoH PTR）、中转漏流审计、Claude 遥测审计与多端防漏规则生成。</p>
         </div>
         <div>
@@ -180,7 +180,7 @@
 
       <article class="card">
         <div>
-          <div class="card-top"><h3>vps-clash-runbook</h3><span class="ver">v1.0.4</span></div>
+          <div class="card-top"><h3>vps-clash-runbook</h3><span class="ver" data-repo="vps-clash-runbook">v1.0.4</span></div>
           <p>Mihomo / Clash Verge Rev 零泄露 Fake-IP DNS 配置、官方 mrs 规则集与 override.js 链式家宽分流覆写模板。</p>
         </div>
         <div>
@@ -191,7 +191,7 @@
 
       <article class="card">
         <div>
-          <div class="card-top"><h3>vps-linux-tuning</h3><span class="ver">v1.1.2</span></div>
+          <div class="card-top"><h3>vps-linux-tuning</h3><span class="ver" data-repo="vps-linux-tuning">v1.1.2</span></div>
           <p>纯 Linux 底层内核与内存调优：BBR + fq 自动开启、512M 防 OOM 分档缓冲、封出站 TCP 25、独立 SNI 体检与一键回滚。</p>
         </div>
         <div>
@@ -211,6 +211,37 @@ function cp(btn){
     setTimeout(()=>btn.textContent='复制',1500);
   });
 }
+
+(function syncVersions(){
+  const CACHE_KEY = 'cateacc_rel_v1';
+  const TTL = 30 * 60 * 1000;
+  const nodes = Array.from(document.querySelectorAll('.ver[data-repo]'));
+  const apply = (map) => nodes.forEach(el => {
+    const v = map[el.dataset.repo];
+    if (v) el.textContent = v;
+  });
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
+    if (cached && (Date.now() - cached.ts) < TTL && cached.data) {
+      apply(cached.data);
+      return;
+    }
+  } catch {}
+  Promise.all(nodes.map(el => {
+    const repo = el.dataset.repo;
+    return fetch('https://api.github.com/repos/CatEacc/' + repo + '/releases/latest')
+      .then(r => r.ok ? r.json() : null)
+      .then(d => [repo, d && d.tag_name ? d.tag_name : null])
+      .catch(() => [repo, null]);
+  })).then(pairs => {
+    const data = {};
+    pairs.forEach(([k, v]) => { if (v) data[k] = v; });
+    if (Object.keys(data).length) {
+      apply(data);
+      try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data })); } catch {}
+    }
+  });
+})();
 </script>
 </body>
 </html>
