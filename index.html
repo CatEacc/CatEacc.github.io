@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CatEacc · 猫e/acc — 网络性能与开源脚本门户</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --glass:rgba(10,12,18,0.74);
+    --border:rgba(255,255,255,0.10);
+    --cyan:#00f5d4;
+    --pink:#f15bb5;
+  }
+  body{
+    min-height:100vh;background:#050608;color:#f1f5f9;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;
+    line-height:1.6;overflow-x:hidden;position:relative;
+  }
+  .bg-layer{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:#050608 url("./bg.webp") right center / auto 100vh no-repeat;
+    opacity:.30;filter:contrast(1.05) saturate(1.12);
+    -webkit-mask-image:linear-gradient(90deg, rgba(0,0,0,.15) 0%, #000 65%);
+    mask-image:linear-gradient(90deg, rgba(0,0,0,.15) 0%, #000 65%);
+  }
+  @media (max-width:900px){
+    .bg-layer{background-size:cover;background-position:center center;opacity:.22;-webkit-mask-image:none;mask-image:none}
+  }
+  .bg-scrim{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(900px circle at 15% 10%, rgba(241,91,181,.18), transparent 55%),
+      radial-gradient(800px circle at 85% 90%, rgba(0,245,212,.12), transparent 55%),
+      linear-gradient(180deg, rgba(5,6,8,.35) 0%, rgba(5,6,8,.78) 72%, rgba(5,6,8,.94) 100%);
+  }
+  .wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:48px 20px 64px}
+  .hero{
+    display:grid;grid-template-columns:1.15fr 0.85fr;gap:24px;align-items:center;
+    background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border:1px solid rgba(241,91,181,.32);border-radius:20px;padding:30px;
+    box-shadow:0 24px 64px rgba(0,0,0,.65);margin-bottom:26px;
+  }
+  @media (max-width:860px){.hero{grid-template-columns:1fr;padding:22px}}
+  .hero-head{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+  .avatar{
+    width:64px;height:64px;border-radius:50%;object-fit:cover;flex-shrink:0;
+    border:2px solid #f15bb5;box-shadow:0 0 20px rgba(241,91,181,.45);
+  }
+  .tag{
+    display:inline-flex;align-items:center;gap:7px;padding:3px 11px;border-radius:999px;
+    font-size:11.5px;font-family:ui-monospace,Consolas,monospace;color:#f9a8d4;
+    background:rgba(241,91,181,.14);border:1px solid rgba(241,91,181,.40);margin-bottom:6px;
+  }
+  .tag i{width:6px;height:6px;border-radius:50%;background:#f15bb5;display:inline-block}
+  h1{
+    font-size:clamp(26px,3.6vw,38px);font-weight:900;letter-spacing:.5px;line-height:1.15;
+    background:linear-gradient(90deg,#00f5d4 0%,#00bbf9 30%,#f15bb5 68%,#ff6ea8 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .sub{color:#cbd5e1;font-size:14.5px;margin-bottom:18px}
+  .btns{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;
+    font-size:13.5px;font-weight:600;text-decoration:none;transition:transform .15s,border-color .15s;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn.primary{background:linear-gradient(90deg,#9b5de5,#f15bb5);color:#fff;border:none}
+  .btn.ghost{background:rgba(255,255,255,.06);color:#e2e8f0;border:1px solid rgba(255,255,255,.14)}
+  .btn.ghost:hover{border-color:rgba(0,245,212,.5)}
+  .stats-box img{width:100%;height:auto;border-radius:12px;display:block}
+  .sec-title{
+    font-size:15px;font-weight:700;color:#e2e8f0;margin:0 0 14px 4px;
+    display:flex;align-items:center;gap:10px;letter-spacing:.4px;
+  }
+  .sec-title span{height:2px;width:28px;background:linear-gradient(90deg,#00f5d4,#f15bb5);border-radius:2px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+  .card{
+    background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border:1px solid var(--border);border-radius:16px;padding:20px;
+    display:flex;flex-direction:column;justify-content:space-between;transition:border-color .2s,transform .2s;
+  }
+  .card:hover{border-color:rgba(241,91,181,.48);transform:translateY(-2px)}
+  .card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .card h3{font-size:16px;font-weight:700;color:#f8fafc}
+  .ver{
+    font-size:11px;font-family:ui-monospace,Consolas,monospace;padding:2px 8px;border-radius:6px;
+    background:rgba(0,245,212,.12);color:#5eead4;border:1px solid rgba(0,245,212,.28);
+  }
+  .card p{font-size:13px;color:#94a3b8;margin-bottom:14px;flex:1}
+  .cmd{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.08);border-radius:8px;
+    padding:8px 10px;font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:#cbd5e1;
+    margin-bottom:12px;overflow:hidden;
+  }
+  .cmd code{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .copy-btn{
+    flex-shrink:0;background:rgba(255,255,255,.08);color:#f8fafc;border:none;border-radius:6px;
+    padding:4px 9px;font-size:11px;cursor:pointer;
+  }
+  .copy-btn:hover{background:rgba(241,91,181,.35)}
+  .card-link{font-size:12.5px;color:#7dd3fc;text-decoration:none;font-weight:600}
+  .card-link:hover{text-decoration:underline}
+  footer{text-align:center;margin-top:34px;font-size:12px;color:#64748b}
+</style>
+</head>
+<body>
+  <div class="bg-layer"></div>
+  <div class="bg-scrim"></div>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="hero-head">
+          <img class="avatar" src="./bg.webp" alt="CatEacc Avatar" />
+          <div>
+            <div class="tag"><i></i>CatEacc · LooriHost Portal</div>
+            <h1>CatEacc · 猫e/acc</h1>
+          </div>
+        </div>
+        <p class="sub">深耕底层网络与极致性能：VPS、软路由与纯正双 ISP 住宅静态画像。<br>只相信延迟与吞吐量的数据，拒绝机房风控与 IP 漂移。</p>
+        <div class="btns">
+          <a class="btn primary" href="https://github.com/CatEacc" target="_blank" rel="noopener">GitHub 主页</a>
+          <a class="btn ghost" href="https://t.me/CatCryptoMaster" target="_blank" rel="noopener">Telegram 频道</a>
+          <a class="btn ghost" href="https://t.me/loorigroup" target="_blank" rel="noopener">Telegram 交流群</a>
+        </div>
+      </div>
+      <div class="stats-box">
+        <img src="https://raw.githubusercontent.com/CatEacc/CatEacc/main/stats_card.svg" alt="CatEacc GitHub Stats" />
+      </div>
+    </section>
+
+    <div class="sec-title"><span></span>开源项目与一键脚本</div>
+    <section class="grid">
+      <article class="card">
+        <div>
+          <div class="card-top"><h3>vps-xray-runbook</h3><span class="ver">v1.3.4</span></div>
+          <p>Xray 生产级一键脚本（3x-ui 面板版 &amp; 25MB 纯 JSON 无面板版），支持 VLESS Encryption 后量子加密、REALITY、47 站 SNI 巡检与住宅分流。</p>
+        </div>
+        <div>
+          <div class="cmd"><code>bash &lt;(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/pure.sh)</code><button class="copy-btn" onclick="cp(this)">复制</button></div>
+          <a class="card-link" href="https://github.com/CatEacc/vps-xray-runbook" target="_blank" rel="noopener">查看仓库与文档 &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-top"><h3>vps-singbox-runbook</h3><span class="ver">v1.2.4</span></div>
+          <p>sing-box v1.14.7 零弃用语法极简一键脚本（~20MB 内存），支持 REALITY Vision、Hy2 火蜥蜴混淆、Argo 救活与自有域名 HTTPS 订阅。</p>
+        </div>
+        <div>
+          <div class="cmd"><code>bash &lt;(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-singbox-runbook/main/singbox.sh)</code><button class="copy-btn" onclick="cp(this)">复制</button></div>
+          <a class="card-link" href="https://github.com/CatEacc/vps-singbox-runbook" target="_blank" rel="noopener">查看仓库与文档 &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-top"><h3>vps-ip-check</h3><span class="ver">v1.1.0</span></div>
+          <p>多库客观出口体检（IPinfo / IP2Location / RDAP / DoH PTR）、中转漏流审计、Claude 遥测审计与多端防漏规则生成。</p>
+        </div>
+        <div>
+          <div class="cmd"><code>bash &lt;(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/check.sh)</code><button class="copy-btn" onclick="cp(this)">复制</button></div>
+          <a class="card-link" href="https://github.com/CatEacc/vps-ip-check" target="_blank" rel="noopener">查看仓库与文档 &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-top"><h3>vps-clash-runbook</h3><span class="ver">v1.0.4</span></div>
+          <p>Mihomo / Clash Verge Rev 零泄露 Fake-IP DNS 配置、官方 mrs 规则集与 override.js 链式家宽分流覆写模板。</p>
+        </div>
+        <div>
+          <div class="cmd"><code>bash &lt;(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-clash-runbook/main/clash.sh)</code><button class="copy-btn" onclick="cp(this)">复制</button></div>
+          <a class="card-link" href="https://github.com/CatEacc/vps-clash-runbook" target="_blank" rel="noopener">查看仓库与文档 &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-top"><h3>vps-linux-tuning</h3><span class="ver">v1.1.2</span></div>
+          <p>纯 Linux 底层内核与内存调优：BBR + fq 自动开启、512M 防 OOM 分档缓冲、封出站 TCP 25、独立 SNI 体检与一键回滚。</p>
+        </div>
+        <div>
+          <div class="cmd"><code>bash &lt;(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/tune.sh)</code><button class="copy-btn" onclick="cp(this)">复制</button></div>
+          <a class="card-link" href="https://github.com/CatEacc/vps-linux-tuning" target="_blank" rel="noopener">查看仓库与文档 &rarr;</a>
+        </div>
+      </article>
+    </section>
+
+    <footer>&copy; 2026 CatEacc (猫e/acc) · Hosted on GitHub Pages</footer>
+  </main>
+<script>
+function cp(btn){
+  const txt = btn.previousElementSibling.textContent;
+  navigator.clipboard.writeText(txt).then(()=>{
+    btn.textContent='已复制';
+    setTimeout(()=>btn.textContent='复制',1500);
+  });
+}
+</script>
+</body>
+</html>
