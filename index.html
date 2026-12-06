@@ -445,6 +445,27 @@
   }
   .toast.show{opacity:1;transform:translate(-50%, 0)}
 
+
+  /* ===== Dwell-Hover Auto Preview Popover (triggers after ~650ms steady hover on any repo card) ===== */
+  .dwell-pop{
+    position:fixed;z-index:80;width:340px;max-width:calc(100vw - 24px);
+    padding:12px;border-radius:16px;pointer-events:none;
+    background:rgba(15,15,20,.94);
+    backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);
+    border:1px solid rgba(255,255,255,.18);
+    box-shadow:0 24px 64px rgba(0,0,0,.82), inset 0 1px 0 rgba(255,255,255,.22);
+    opacity:0;transform:translate3d(0,8px,0) scale(.96);
+    transition:opacity .24s cubic-bezier(.22,1,.36,1), transform .24s cubic-bezier(.22,1,.36,1);
+  }
+  .dwell-pop.show{opacity:1;transform:translate3d(0,0,0) scale(1)}
+  .dwell-img{
+    width:100%;height:156px;border-radius:10px;overflow:hidden;margin-bottom:10px;
+    border:1px solid rgba(255,255,255,.10);background:#09090d;
+  }
+  .dwell-img img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+  .dwell-title{font-size:13.5px;font-weight:700;color:#ffffff;margin-bottom:4px;display:flex;justify-content:space-between;align-items:center}
+  .dwell-desc{font-size:12px;color:#a1a1aa;line-height:1.45}
+
   @media (prefers-reduced-motion:reduce){
     .mist,.marquee-track,.reveal-inner,.border-beam{animation:none!important;transform:none!important;opacity:1!important}
     .stagger{opacity:1!important;transform:none!important}
@@ -684,6 +705,7 @@
     </div>
   </div>
   <div class="toast" id="toast">已复制到剪贴板</div>
+  <div class="dwell-pop" id="dwellPop" aria-hidden="true"></div>
 
 
 <script>
@@ -869,7 +891,6 @@ function openDetail(source){
     <div class="modal-actions">
       <a class="btn primary" href="${info.repo}" target="_blank" rel="noopener">打开 GitHub 仓库</a>
       ${info.guide ? `<a class="btn glass-btn" href="${info.guide}" target="_blank" rel="noopener">纯小白图文教程</a>` : ''}
-      <button class="btn glass-btn" onclick="closeDetail()">收起返回</button>
     </div>
   `;
 
@@ -1055,6 +1076,85 @@ window.addEventListener('keydown', e => {
   else if (e.key === 'ArrowUp') { e.preventDefault(); cmdIndex = (cmdIndex - 1 + Math.max(1, cmdFiltered.length)) % Math.max(1, cmdFiltered.length); renderCmdList(); }
   else if (e.key === 'Enter') { e.preventDefault(); runCmdItem(cmdFiltered[cmdIndex]); }
 });
+
+// 7. Dwell-Hover Auto Preview Popover (steady hover ~650ms on any project card)
+const REPO_PREVIEWS = {
+  "vps-xray-runbook": {
+    img: "https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/xray_menu.png",
+    tag: "菜单实机预览",
+    desc: "包含 3x-ui 面板版与 25MB 纯 JSON 无面板版，原生支持 VLESS Encryption (ML-KEM-768)、REALITY 与 47 站 SNI 巡检。"
+  },
+  "vps-singbox-runbook": {
+    img: "https://raw.githubusercontent.com/CatEacc/vps-singbox-runbook/main/singbox_menu.png",
+    tag: "菜单实机预览",
+    desc: "sing-box v1.14.7 极简无面板脚本（~20MB 内存），支持 REALITY Vision、Hy2 火蜥蜴混淆与 256M NAT 机器。"
+  },
+  "vps-ip-check": {
+    img: "https://opengraph.githubassets.com/1/CatEacc/vps-ip-check",
+    tag: "仓库预览",
+    desc: "多库交叉出口体检（IPinfo / IP2Location / RDAP / DoH PTR）、中转漏流审计与 Claude 遥测清理。"
+  },
+  "vps-clash-runbook": {
+    img: "https://opengraph.githubassets.com/1/CatEacc/vps-clash-runbook",
+    tag: "仓库预览",
+    desc: "Mihomo / Clash Verge Rev 零泄露 Fake-IP DNS、官方 mrs 规则集与家宽链式代理覆写。"
+  },
+  "vps-linux-tuning": {
+    img: "https://opengraph.githubassets.com/1/CatEacc/vps-linux-tuning",
+    tag: "仓库预览",
+    desc: "BBR + fq 自动开启、512M 防 OOM 分档缓冲、nftables 默认封出站 TCP 25 与一键无损回滚。"
+  }
+};
+
+const dwellPop = document.getElementById('dwellPop');
+let dwellTimer = null;
+
+function hideDwell(){
+  clearTimeout(dwellTimer);
+  dwellTimer = null;
+  dwellPop.classList.remove('show');
+}
+
+document.querySelectorAll('article.proj[data-project]').forEach(card => {
+  const key = card.dataset.project;
+  const pv = REPO_PREVIEWS[key];
+  if (!pv) return;
+
+  const schedule = (e) => {
+    clearTimeout(dwellTimer);
+    if (modalBackdrop.classList.contains('open') || cmdOverlay.classList.contains('open')) return;
+    if (e.target.closest('.copy-btn')) { hideDwell(); return; }
+    const cx = e.clientX, cy = e.clientY;
+    dwellTimer = setTimeout(() => {
+      if (modalBackdrop.classList.contains('open') || cmdOverlay.classList.contains('open')) return;
+      const ver = card.querySelector('.ver')?.textContent || '';
+      dwellPop.innerHTML = `
+        <div class="dwell-img"><img src="${pv.img}" alt="${key}" loading="lazy" /></div>
+        <div class="dwell-title"><span>${key}</span><span class="ver">${ver || pv.tag}</span></div>
+        <div class="dwell-desc">${pv.desc}</div>
+      `;
+      const pw = 340, ph = 248;
+      let left = cx + 18;
+      let top = cy - ph - 14;
+      if (left + pw > window.innerWidth - 16) left = window.innerWidth - pw - 16;
+      if (left < 16) left = 16;
+      if (top < 16) top = cy + 20;
+      if (top + ph > window.innerHeight - 16) top = Math.max(16, window.innerHeight - ph - 16);
+      dwellPop.style.left = left + 'px';
+      dwellPop.style.top = top + 'px';
+      dwellPop.classList.add('show');
+    }, 650);
+  };
+
+  card.addEventListener('pointerenter', schedule);
+  card.addEventListener('pointermove', e => {
+    if (dwellPop.classList.contains('show')) return;
+    schedule(e);
+  });
+  card.addEventListener('pointerleave', hideDwell);
+  card.addEventListener('click', hideDwell);
+});
+window.addEventListener('scroll', hideDwell, { passive: true });
 </script>
 </body>
 </html>
