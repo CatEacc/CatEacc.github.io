@@ -459,10 +459,20 @@
   }
   .dwell-pop.show{opacity:1;transform:translate3d(0,0,0) scale(1)}
   .dwell-img{
-    width:100%;height:156px;border-radius:10px;overflow:hidden;margin-bottom:10px;
+    width:100%;height:152px;border-radius:10px;overflow:hidden;margin-bottom:10px;
     border:1px solid rgba(255,255,255,.10);background:#09090d;
   }
   .dwell-img img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+  .dwell-term{
+    width:100%;height:132px;border-radius:10px;padding:10px 12px;margin-bottom:10px;
+    background:#07080c;border:1px solid rgba(255,255,255,.10);
+    font-family:ui-monospace,Consolas,monospace;font-size:11px;line-height:1.55;color:#a1a1aa;
+    display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;
+  }
+  .dwell-dots{display:flex;gap:5px;margin-bottom:6px}
+  .dwell-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.18);display:inline-block}
+  .dwell-term .ok{color:#e4e4e7}
+  .dwell-term .dim{color:#71717a}
   .dwell-title{font-size:13.5px;font-weight:700;color:#ffffff;margin-bottom:4px;display:flex;justify-content:space-between;align-items:center}
   .dwell-desc{font-size:12px;color:#a1a1aa;line-height:1.45}
 
@@ -1077,34 +1087,53 @@ window.addEventListener('keydown', e => {
   else if (e.key === 'Enter') { e.preventDefault(); runCmdItem(cmdFiltered[cmdIndex]); }
 });
 
-// 7. Dwell-Hover Auto Preview Popover (steady hover ~650ms on any project card)
+// 7. Dwell-Hover Auto Preview Popover (preloaded menu PNGs + 0ms instant dark terminal previews)
 const REPO_PREVIEWS = {
   "vps-xray-runbook": {
     img: "https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/xray_menu.png",
     tag: "菜单实机预览",
-    desc: "包含 3x-ui 面板版与 25MB 纯 JSON 无面板版，原生支持 VLESS Encryption (ML-KEM-768)、REALITY 与 47 站 SNI 巡检。"
+    desc: "3x-ui 面板版 + 25MB 纯 JSON 无面板版，支持 VLESS Encryption (ML-KEM-768)、REALITY 与 47 站 SNI 巡检。"
   },
   "vps-singbox-runbook": {
     img: "https://raw.githubusercontent.com/CatEacc/vps-singbox-runbook/main/singbox_menu.png",
     tag: "菜单实机预览",
-    desc: "sing-box v1.14.7 极简无面板脚本（~20MB 内存），支持 REALITY Vision、Hy2 火蜥蜴混淆与 256M NAT 机器。"
+    desc: "sing-box v1.14.7 极简无面板脚本（~20MB 内存），支持 REALITY Vision、Hy2 火蜥蜴混淆与 256M NAT。"
   },
   "vps-ip-check": {
-    img: "https://opengraph.githubassets.com/1/CatEacc/vps-ip-check",
-    tag: "仓库预览",
-    desc: "多库交叉出口体检（IPinfo / IP2Location / RDAP / DoH PTR）、中转漏流审计与 Claude 遥测清理。"
+    lines: [
+      "$ bash <(curl -Ls .../check.sh)",
+      "[PASS] IPinfo / IP2Location / RDAP: Dual-ISP Residential",
+      "[PASS] Relay Leak Audit: 0 DNS / 0 UDP 443 leaks",
+      "[PASS] Claude OTLP Telemetry: Clean"
+    ],
+    desc: "多库交叉出口体检、中转漏流审计与 Claude 遥测清理（Linux / macOS / Windows）。"
   },
   "vps-clash-runbook": {
-    img: "https://opengraph.githubassets.com/1/CatEacc/vps-clash-runbook",
-    tag: "仓库预览",
-    desc: "Mihomo / Clash Verge Rev 零泄露 Fake-IP DNS、官方 mrs 规则集与家宽链式代理覆写。"
+    lines: [
+      "$ bash <(curl -Ls .../clash.sh)",
+      "[OK] Fake-IP DNS Zero-Leak Ruleset (official .mrs)",
+      "[OK] Chain Override: Relay -> Residential ISP",
+      "[OK] Block QUIC (UDP 443) & STUN WebRTC"
+    ],
+    desc: "Mihomo / Clash Verge Rev 零泄露配置与家宽链式代理覆写模板。"
   },
   "vps-linux-tuning": {
-    img: "https://opengraph.githubassets.com/1/CatEacc/vps-linux-tuning",
-    tag: "仓库预览",
-    desc: "BBR + fq 自动开启、512M 防 OOM 分档缓冲、nftables 默认封出站 TCP 25 与一键无损回滚。"
+    lines: [
+      "$ bash <(curl -Ls .../tune.sh)",
+      "[OK] TCP Congestion: bbr + fq (RAM-tiered buffers)",
+      "[OK] nftables smtp_guard: Outbound TCP 25 blocked",
+      "[OK] Snapshot saved: 1-click lossless rollback"
+    ],
+    desc: "BBR + fq 自动开启、512M 防 OOM 分档缓冲、默认封 TCP 25 与一键无损回滚。"
   }
 };
+
+// Silently preload the 2 menu screenshots in background after page settles so hover is 0ms instant
+setTimeout(() => {
+  Object.values(REPO_PREVIEWS).forEach(pv => {
+    if (pv.img) { const im = new Image(); im.decoding = 'async'; im.src = pv.img; }
+  });
+}, 800);
 
 const dwellPop = document.getElementById('dwellPop');
 let dwellTimer = null;
@@ -1128,12 +1157,15 @@ document.querySelectorAll('article.proj[data-project]').forEach(card => {
     dwellTimer = setTimeout(() => {
       if (modalBackdrop.classList.contains('open') || cmdOverlay.classList.contains('open')) return;
       const ver = card.querySelector('.ver')?.textContent || '';
+      const visual = pv.img
+        ? `<div class="dwell-img"><img src="${pv.img}" alt="${key}" decoding="async" /></div>`
+        : `<div class="dwell-term"><div class="dwell-dots"><i></i><i></i><i></i></div><div>${pv.lines.map((l, i) => `<div class="${i === 0 ? 'dim' : 'ok'}">${l}</div>`).join('')}</div></div>`;
       dwellPop.innerHTML = `
-        <div class="dwell-img"><img src="${pv.img}" alt="${key}" loading="lazy" /></div>
-        <div class="dwell-title"><span>${key}</span><span class="ver">${ver || pv.tag}</span></div>
+        ${visual}
+        <div class="dwell-title"><span>${key}</span><span class="ver">${ver || pv.tag || ''}</span></div>
         <div class="dwell-desc">${pv.desc}</div>
       `;
-      const pw = 340, ph = 248;
+      const pw = 340, ph = pv.img ? 248 : 228;
       let left = cx + 18;
       let top = cy - ph - 14;
       if (left + pw > window.innerWidth - 16) left = window.innerWidth - pw - 16;
@@ -1143,7 +1175,7 @@ document.querySelectorAll('article.proj[data-project]').forEach(card => {
       dwellPop.style.left = left + 'px';
       dwellPop.style.top = top + 'px';
       dwellPop.classList.add('show');
-    }, 650);
+    }, 600);
   };
 
   card.addEventListener('pointerenter', schedule);
