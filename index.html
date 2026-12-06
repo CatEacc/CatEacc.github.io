@@ -613,7 +613,7 @@
         </div>
       </article>
 
-      <article class="glass stagger proj span-4" data-project="vps-ip-check">
+      <article class="glass stagger proj span-6" data-project="vps-ip-check">
         <div>
           <div class="proj-top"><h3>vps-ip-check</h3><span class="ver" data-repo="vps-ip-check">v1.1.0</span></div>
           <p>多库客观出口体检（IPinfo / IP2Location / RDAP / DoH PTR）、中转漏流审计与 Claude 遥测防漏审计。</p>
@@ -621,13 +621,13 @@
         <div>
           <div class="cmd" onclick="event.stopPropagation()"><code>bash &lt;(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/check.sh)</code><button class="copy-btn" onclick="cp(event,this)">复制</button></div>
           <div class="proj-foot">
-            <a href="https://github.com/CatEacc/vps-ip-check" target="_blank" rel="noopener" onclick="event.stopPropagation()">GitHub &rarr;</a>
+            <a href="https://github.com/CatEacc/vps-ip-check" target="_blank" rel="noopener" onclick="event.stopPropagation()">GitHub 仓库 &rarr;</a>
             <span class="proj-hint">详情 &rarr;</span>
           </div>
         </div>
       </article>
 
-      <article class="glass stagger proj span-4" data-project="vps-clash-runbook">
+      <article class="glass stagger proj span-6" data-project="vps-clash-runbook">
         <div>
           <div class="proj-top"><h3>vps-clash-runbook</h3><span class="ver" data-repo="vps-clash-runbook">v1.0.4</span></div>
           <p>Mihomo / Clash Verge Rev 零泄露 Fake-IP DNS 配置、官方 mrs 规则集与链式家宽分流覆写模板。</p>
@@ -635,13 +635,13 @@
         <div>
           <div class="cmd" onclick="event.stopPropagation()"><code>bash &lt;(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-clash-runbook/main/clash.sh)</code><button class="copy-btn" onclick="cp(event,this)">复制</button></div>
           <div class="proj-foot">
-            <a href="https://github.com/CatEacc/vps-clash-runbook" target="_blank" rel="noopener" onclick="event.stopPropagation()">GitHub &rarr;</a>
+            <a href="https://github.com/CatEacc/vps-clash-runbook" target="_blank" rel="noopener" onclick="event.stopPropagation()">GitHub 仓库 &rarr;</a>
             <span class="proj-hint">详情 &rarr;</span>
           </div>
         </div>
       </article>
 
-      <article class="glass stagger proj span-4" data-project="vps-linux-tuning">
+      <article class="glass stagger proj span-6" data-project="vps-linux-tuning">
         <div>
           <div class="proj-top"><h3>vps-linux-tuning</h3><span class="ver" data-repo="vps-linux-tuning">v1.1.2</span></div>
           <p>纯 Linux 底层内核与内存调优：BBR + fq、512M 防 OOM 分档缓冲、默认封 TCP 25 与一键无损回滚。</p>
@@ -649,16 +649,16 @@
         <div>
           <div class="cmd" onclick="event.stopPropagation()"><code>bash &lt;(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/tune.sh)</code><button class="copy-btn" onclick="cp(event,this)">复制</button></div>
           <div class="proj-foot">
-            <a href="https://github.com/CatEacc/vps-linux-tuning" target="_blank" rel="noopener" onclick="event.stopPropagation()">GitHub &rarr;</a>
+            <a href="https://github.com/CatEacc/vps-linux-tuning" target="_blank" rel="noopener" onclick="event.stopPropagation()">GitHub 仓库 &rarr;</a>
             <span class="proj-hint">详情 &rarr;</span>
           </div>
         </div>
       </article>
 
-      <article class="glass stagger proj span-12" data-project="android-remote">
+      <article class="glass stagger proj span-6" data-project="android-remote">
         <div>
           <div class="proj-top"><h3>android-remote</h3><span class="ver" data-repo="android-remote">v1.0.0</span></div>
-          <p>零第三方依赖的开源 Android 远程操控平台：60 FPS 硬件 H.264 投屏、原生二维码无线配对、48kHz 立体声音频转发、仅息屏防偷窥、真实彩色图标应用抽屉，内置 10 个 AI Phone-Use MCP 工具与自建 VPS 加密中继。</p>
+          <p>零第三方依赖 Android 远程操控平台：60 FPS 硬件 H.264、扫码无线配对、48kHz 音频转发、仅息屏、真实图标抽屉、10 个 AI MCP 工具与 VPS 加密中继。</p>
         </div>
         <div>
           <div class="cmd" onclick="event.stopPropagation()"><code>git clone https://github.com/CatEacc/android-remote.git &amp;&amp; cd android-remote &amp;&amp; npm start</code><button class="copy-btn" onclick="cp(event,this)">复制</button></div>
@@ -992,14 +992,38 @@ window.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeDetail();
 });
 
-// 5. Auto-sync Live GitHub Telemetry (Stars + Releases) with 30m session cache
+// 5. Auto-sync Live GitHub Telemetry (Stars + Releases + Auto-Sort by Stars) with 30m session cache
 (function syncLive(){
-  const CACHE_KEY = 'cateacc_live_v2';
+  const CACHE_KEY = 'cateacc_live_v3';
   const TTL = 30 * 60 * 1000;
   const nodes = Array.from(document.querySelectorAll('.ver[data-repo]'));
+  const cards = Array.from(document.querySelectorAll('article.proj[data-project]'));
+  const initialOrder = new Map(cards.map((el, i) => [el.dataset.project, i]));
+
   const apply = (d) => {
     if (d.versions) nodes.forEach(el => { if (d.versions[el.dataset.repo]) el.textContent = d.versions[el.dataset.repo]; });
     if (d.stars) document.getElementById('st-stars').textContent = d.stars.toLocaleString();
+    if (d.repoStars && cards.length) {
+      const parent = cards[0].parentElement;
+      const sorted = cards.slice().sort((a, b) => {
+        const sa = d.repoStars[a.dataset.project] ?? -1;
+        const sb = d.repoStars[b.dataset.project] ?? -1;
+        if (sb !== sa) return sb - sa;
+        return (initialOrder.get(a.dataset.project) || 0) - (initialOrder.get(b.dataset.project) || 0);
+      });
+      sorted.forEach(card => {
+        const count = d.repoStars[card.dataset.project];
+        if (typeof count === 'number') {
+          const verEl = card.querySelector('.ver[data-repo]');
+          if (verEl) {
+            const baseVer = verEl.dataset.baseVer || verEl.textContent.split(' · ')[0];
+            verEl.dataset.baseVer = baseVer;
+            verEl.textContent = `${baseVer} · ★ ${count}`;
+          }
+        }
+        parent.appendChild(card);
+      });
+    }
   };
   try {
     const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
@@ -1017,12 +1041,23 @@ window.addEventListener('keydown', e => {
   }));
   const repoP = fetch('https://api.github.com/users/CatEacc/repos?per_page=100&type=owner')
     .then(r => r.ok ? r.json() : [])
-    .then(list => Array.isArray(list) ? list.reduce((s, x) => s + (x.fork ? 0 : (x.stargazers_count || 0)), 0) : 0)
-    .catch(() => 0);
-  Promise.all([verP, repoP]).then(([pairs, stars]) => {
+    .then(list => {
+      if (!Array.isArray(list)) return { stars: 0, repoStars: {} };
+      const repoStars = {};
+      let stars = 0;
+      for (const x of list) {
+        if (x.fork) continue;
+        const c = x.stargazers_count || 0;
+        stars += c;
+        repoStars[x.name] = c;
+      }
+      return { stars, repoStars };
+    })
+    .catch(() => ({ stars: 0, repoStars: {} }));
+  Promise.all([verP, repoP]).then(([pairs, repoInfo]) => {
     const versions = {};
     pairs.forEach(([k, v]) => { if (v) versions[k] = v; });
-    const data = { versions, stars };
+    const data = { versions, stars: repoInfo.stars, repoStars: repoInfo.repoStars };
     apply(data);
     try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data })); } catch {}
   });
