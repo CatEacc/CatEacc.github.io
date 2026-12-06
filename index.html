@@ -199,6 +199,16 @@
 
   /* ===== Monochrome Native GitHub Telemetry Card (with Cold-Silver Border Beam, Zero Rainbow Clutter) ===== */
   .stats-card{display:flex;flex-direction:column;justify-content:space-between;padding:24px 26px}
+  .tele-art{
+    position:absolute;right:0;top:0;height:100%;width:48%;object-fit:cover;object-position:center top;
+    pointer-events:none;z-index:0;opacity:.68;
+    -webkit-mask-image:linear-gradient(90deg, transparent 0%, rgba(0,0,0,.45) 36%, #000 74%);
+    mask-image:linear-gradient(90deg, transparent 0%, rgba(0,0,0,.45) 36%, #000 74%);
+    transition:transform .45s cubic-bezier(.22,1,.36,1), opacity .3s ease;
+  }
+  .stats-card:hover .tele-art{transform:scale(1.03);opacity:.78}
+  .tele-body{padding-right:108px}
+  @media (max-width:520px){.tele-body{padding-right:0}.tele-art{opacity:.32}}
   .stats-label{
     font-size:11px;font-family:ui-monospace,Consolas,monospace;color:#71717a;
     letter-spacing:.8px;text-transform:uppercase;margin-bottom:14px;display:flex;justify-content:space-between;
@@ -410,6 +420,7 @@
       <!-- Monochrome Native GitHub Telemetry Card (with Cold-Silver Border Beam) -->
       <section class="glass stagger stats-card span-5">
         <div class="border-beam"></div>
+        <img class="tele-art" src="./stats_art.webp" alt="" aria-hidden="true" />
         <div class="stats-label"><span>LIVE GITHUB TELEMETRY</span><span>AUTO-SYNC</span></div>
         <div class="tele-body">
           <div class="tele-list">
