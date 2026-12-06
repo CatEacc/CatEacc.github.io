@@ -200,28 +200,30 @@
   /* ===== Monochrome Native GitHub Telemetry Card (with Cold-Silver Border Beam, Zero Rainbow Clutter) ===== */
   .stats-card{display:flex;flex-direction:column;justify-content:space-between;padding:24px 26px}
   .tele-art{
-    position:absolute;right:0;top:0;height:100%;width:48%;object-fit:cover;object-position:center top;
-    pointer-events:none;z-index:0;opacity:.68;
-    -webkit-mask-image:linear-gradient(90deg, transparent 0%, rgba(0,0,0,.45) 36%, #000 74%);
-    mask-image:linear-gradient(90deg, transparent 0%, rgba(0,0,0,.45) 36%, #000 74%);
+    position:absolute;right:0;top:0;height:100%;width:40%;object-fit:cover;object-position:70% top;
+    pointer-events:none;z-index:0;opacity:.72;
+    -webkit-mask-image:linear-gradient(90deg, transparent 0%, rgba(0,0,0,.45) 32%, #000 68%);
+    mask-image:linear-gradient(90deg, transparent 0%, rgba(0,0,0,.45) 32%, #000 68%);
     transition:transform .45s cubic-bezier(.22,1,.36,1), opacity .3s ease;
   }
-  .stats-card:hover .tele-art{transform:scale(1.03);opacity:.78}
-  .tele-body{padding-right:108px}
-  @media (max-width:520px){.tele-body{padding-right:0}.tele-art{opacity:.32}}
+  .stats-card:hover .tele-art{transform:scale(1.03);opacity:.82}
   .stats-label{
     font-size:11px;font-family:ui-monospace,Consolas,monospace;color:#71717a;
     letter-spacing:.8px;text-transform:uppercase;margin-bottom:14px;display:flex;justify-content:space-between;
   }
-  .tele-body{display:flex;align-items:center;justify-content:space-between;gap:16px}
-  .tele-list{flex:1;display:grid;gap:10px}
-  .tele-row{display:flex;align-items:center;justify-content:space-between;font-size:13.5px}
-  .tele-key{color:#a1a1aa;display:flex;align-items:center;gap:8px}
-  .tele-key i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.38);display:inline-block}
-  .tele-val{font-family:ui-monospace,Consolas,monospace;font-weight:700;color:#ffffff;font-size:14.5px}
-  .tele-ring{position:relative;width:96px;height:96px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
-  .tele-ring svg{width:96px;height:96px;transform:rotate(-90deg)}
-  .tele-grade{position:absolute;font-size:24px;font-weight:800;color:#ffffff;letter-spacing:-.5px}
+  .tele-body{
+    display:flex;align-items:center;justify-content:flex-start;gap:18px;
+    padding-right:152px;margin:auto 0;
+  }
+  @media (max-width:520px){.tele-body{padding-right:0}.tele-art{opacity:.28}}
+  .tele-list{flex:1;max-width:162px;display:grid;gap:10px}
+  .tele-row{display:flex;align-items:center;justify-content:space-between;font-size:13px}
+  .tele-key{color:#a1a1aa;display:flex;align-items:center;gap:7px;white-space:nowrap}
+  .tele-key i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.38);display:inline-block}
+  .tele-val{font-family:ui-monospace,Consolas,monospace;font-weight:700;color:#ffffff;font-size:13.5px}
+  .tele-ring{position:relative;width:76px;height:76px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+  .tele-ring svg{width:76px;height:76px;transform:rotate(-90deg)}
+  .tele-grade{position:absolute;font-size:20px;font-weight:800;color:#ffffff;letter-spacing:-.5px}
   .tele-foot{
     margin-top:14px;padding-top:10px;border-top:1px solid rgba(255,255,255,.07);
     font-size:11px;font-family:ui-monospace,Consolas,monospace;color:#71717a;
@@ -376,6 +378,73 @@
   .hc-desc{font-size:11.8px;color:#a1a1aa;line-height:1.45}
   .hc-url{margin-top:8px;font-size:11px;font-family:ui-monospace,Consolas,monospace;color:#71717a}
 
+
+  /* ===== Raycast Physical Keycap (<kbd>) + Ctrl+K Command Palette ===== */
+  kbd{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:20px;height:20px;padding:0 5px;border-radius:5px;
+    font-family:ui-monospace,Consolas,monospace;font-size:10.5px;font-weight:600;
+    color:#d4d4d8;background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.16);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 1.5px 0 rgba(0,0,0,.6);
+  }
+  .cmd-trigger{
+    margin-left:auto;display:inline-flex;align-items:center;gap:8px;
+    padding:7px 12px;border-radius:11px;cursor:pointer;
+    background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.12);
+    color:#a1a1aa;font-size:12.5px;transition:all .18s ease;
+  }
+  .cmd-trigger:hover{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.28);color:#ffffff}
+  .cmd-overlay{
+    position:fixed;inset:0;z-index:120;display:flex;align-items:flex-start;justify-content:center;
+    padding:12vh 16px 20px;
+    background:rgba(4,5,8,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    opacity:0;pointer-events:none;transition:opacity .22s ease;
+  }
+  .cmd-overlay.open{opacity:1;pointer-events:auto}
+  .cmd-dialog{
+    width:100%;max-width:580px;border-radius:18px;overflow:hidden;
+    background:rgba(18,18,24,.94);border:1px solid rgba(255,255,255,.18);
+    box-shadow:0 30px 90px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.22);
+    transform:translate3d(0,-12px,0) scale(.97);
+    transition:transform .24s cubic-bezier(.22,1,.36,1);
+  }
+  .cmd-overlay.open .cmd-dialog{transform:translate3d(0,0,0) scale(1)}
+  .cmd-input-row{
+    display:flex;align-items:center;gap:10px;padding:14px 16px;
+    border-bottom:1px solid rgba(255,255,255,.09);
+  }
+  .cmd-input-row input{
+    flex:1;background:transparent;border:none;outline:none;color:#ffffff;
+    font-size:15px;font-family:inherit;
+  }
+  .cmd-input-row input::placeholder{color:#71717a}
+  .cmd-results{max-height:340px;overflow-y:auto;padding:8px}
+  .cmd-item{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:10px 12px;border-radius:10px;cursor:pointer;transition:background .12s;
+  }
+  .cmd-item.active,.cmd-item:hover{background:rgba(255,255,255,.09)}
+  .cmd-item-main{min-width:0}
+  .cmd-item-title{font-size:13.5px;font-weight:600;color:#f4f4f5}
+  .cmd-item-sub{font-size:11.5px;color:#71717a;font-family:ui-monospace,Consolas,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:380px}
+  .cmd-item-tag{
+    flex-shrink:0;font-size:11px;padding:2px 8px;border-radius:6px;
+    color:#a1a1aa;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);
+  }
+  .cmd-footer{
+    display:flex;align-items:center;justify-content:space-between;padding:9px 16px;
+    border-top:1px solid rgba(255,255,255,.08);font-size:11.5px;color:#71717a;
+  }
+  .cmd-footer span{display:inline-flex;align-items:center;gap:5px}
+  .toast{
+    position:fixed;bottom:26px;left:50%;transform:translate(-50%, 16px);z-index:200;
+    padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:600;color:#09090b;
+    background:#ffffff;box-shadow:0 12px 32px rgba(0,0,0,.6);
+    opacity:0;pointer-events:none;transition:all .24s cubic-bezier(.22,1,.36,1);
+  }
+  .toast.show{opacity:1;transform:translate(-50%, 0)}
+
   @media (prefers-reduced-motion:reduce){
     .mist,.marquee-track,.reveal-inner,.border-beam{animation:none!important;transform:none!important;opacity:1!important}
     .stagger{opacity:1!important;transform:none!important}
@@ -414,6 +483,7 @@
           <a class="btn primary" href="https://github.com/CatEacc" target="_blank" rel="noopener">GitHub 主页</a>
           <a class="btn glass-btn" href="https://t.me/CatCryptoMaster" target="_blank" rel="noopener">Telegram 频道</a>
           <a class="btn glass-btn" href="https://t.me/loorigroup" target="_blank" rel="noopener">Telegram 交流群</a>
+          <button type="button" class="cmd-trigger" onclick="openCmdPalette()"><span>搜索命令</span><kbd>Ctrl</kbd><kbd>K</kbd></button>
         </div>
       </section>
 
@@ -600,6 +670,22 @@
   <div class="modal-backdrop" id="detailModal" aria-hidden="true">
     <div class="modal-card" id="detailCard" role="dialog" aria-modal="true"></div>
   </div>
+  <!-- Raycast-Style Ctrl+K Command Palette -->
+  <div class="cmd-overlay" id="cmdOverlay" aria-hidden="true">
+    <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="快速命令搜索">
+      <div class="cmd-input-row">
+        <input id="cmdInput" type="text" placeholder="搜索一键脚本、协议或链接（如 xray / singbox / bbr / ip）..." autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <div class="cmd-results" id="cmdResults"></div>
+      <div class="cmd-footer">
+        <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> 选择</span>
+        <span><kbd>Enter</kbd> 一键复制 / 打开</span>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast">已复制到剪贴板</div>
+
 
 <script>
 const PROJECTS = {
@@ -883,6 +969,93 @@ window.addEventListener('keydown', e => {
     try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data })); } catch {}
   });
 })();
+
+// 6. Raycast-Style Ctrl+K Command Palette
+const CMD_ITEMS = [
+  { title: "复制 Xray 纯 JSON 一键脚本 (pure.sh)", sub: "bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/pure.sh)", kw: "xray pure vless reality ml-kem encryption", type: "copy", value: "bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/pure.sh)" },
+  { title: "复制 Xray 3x-ui 面板一键脚本 (setup.sh)", sub: "bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/setup.sh)", kw: "xray 3x-ui setup panel", type: "copy", value: "bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/setup.sh)" },
+  { title: "复制 sing-box 一键脚本 (singbox.sh)", sub: "bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-singbox-runbook/main/singbox.sh)", kw: "singbox sing-box hy2 hysteria reality 20mb", type: "copy", value: "bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-singbox-runbook/main/singbox.sh)" },
+  { title: "复制多库 IP 体检与防漏审计脚本 (check.sh)", sub: "bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/check.sh)", kw: "ip check isp claude leak audit", type: "copy", value: "bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/check.sh)" },
+  { title: "复制 Mihomo / Clash 零泄露脚本 (clash.sh)", sub: "bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-clash-runbook/main/clash.sh)", kw: "clash mihomo fakeip override", type: "copy", value: "bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-clash-runbook/main/clash.sh)" },
+  { title: "复制 Linux BBR 内核调优脚本 (tune.sh)", sub: "bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/tune.sh)", kw: "linux tuning bbr fq swap tcp25 oom", type: "copy", value: "bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/tune.sh)" },
+  { title: "打开 47 站 REALITY SNI 实时巡检看板", sub: "github.com/CatEacc/vps-xray-runbook/blob/main/SNI_STATUS.md", kw: "sni status monitor reality", type: "link", value: "https://github.com/CatEacc/vps-xray-runbook/blob/main/SNI_STATUS.md" },
+  { title: "打开 GitHub 主页 (@CatEacc)", sub: "https://github.com/CatEacc", kw: "github profile repo", type: "link", value: "https://github.com/CatEacc" },
+  { title: "打开 Telegram 频道 (@CatCryptoMaster)", sub: "https://t.me/CatCryptoMaster", kw: "telegram tg channel", type: "link", value: "https://t.me/CatCryptoMaster" },
+  { title: "加入 LooriHost 官方交流群 (@loorigroup)", sub: "https://t.me/loorigroup", kw: "telegram tg group loorihost", type: "link", value: "https://t.me/loorigroup" }
+];
+
+const cmdOverlay = document.getElementById('cmdOverlay');
+const cmdInput = document.getElementById('cmdInput');
+const cmdResults = document.getElementById('cmdResults');
+const toastEl = document.getElementById('toast');
+let cmdFiltered = CMD_ITEMS.slice();
+let cmdIndex = 0;
+
+function showToast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  setTimeout(() => toastEl.classList.remove('show'), 1800);
+}
+
+function renderCmdList(){
+  const q = cmdInput.value.trim().toLowerCase();
+  cmdFiltered = q ? CMD_ITEMS.filter(x => (x.title + ' ' + x.sub + ' ' + x.kw).toLowerCase().includes(q)) : CMD_ITEMS.slice();
+  if (cmdIndex >= cmdFiltered.length) cmdIndex = 0;
+  cmdResults.innerHTML = cmdFiltered.length ? cmdFiltered.map((x, idx) => `
+    <div class="cmd-item ${idx === cmdIndex ? 'active' : ''}" data-idx="${idx}">
+      <div class="cmd-item-main">
+        <div class="cmd-item-title">${x.title}</div>
+        <div class="cmd-item-sub">${x.sub.replace(/</g,'&lt;')}</div>
+      </div>
+      <span class="cmd-item-tag">${x.type === 'copy' ? '复制命令' : '打开链接'}</span>
+    </div>
+  `).join('') : '<div style="padding:18px;text-align:center;color:#71717a;font-size:13px">没有匹配的脚本或链接</div>';
+}
+
+function runCmdItem(item){
+  if (!item) return;
+  closeCmdPalette();
+  if (item.type === 'copy') {
+    navigator.clipboard.writeText(item.value).then(() => showToast('命令已复制，可直接粘贴到 SSH'));
+  } else {
+    window.open(item.value, '_blank', 'noopener');
+  }
+}
+
+function openCmdPalette(){
+  cmdInput.value = '';
+  cmdIndex = 0;
+  renderCmdList();
+  cmdOverlay.classList.add('open');
+  cmdOverlay.setAttribute('aria-hidden', 'false');
+  setTimeout(() => cmdInput.focus(), 40);
+}
+
+function closeCmdPalette(){
+  cmdOverlay.classList.remove('open');
+  cmdOverlay.setAttribute('aria-hidden', 'true');
+}
+
+cmdInput.addEventListener('input', () => { cmdIndex = 0; renderCmdList(); });
+cmdResults.addEventListener('click', e => {
+  const row = e.target.closest('.cmd-item');
+  if (row) runCmdItem(cmdFiltered[Number(row.dataset.idx)]);
+});
+cmdOverlay.addEventListener('click', e => {
+  if (e.target === cmdOverlay) closeCmdPalette();
+});
+window.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    cmdOverlay.classList.contains('open') ? closeCmdPalette() : openCmdPalette();
+    return;
+  }
+  if (!cmdOverlay.classList.contains('open')) return;
+  if (e.key === 'Escape') { closeCmdPalette(); }
+  else if (e.key === 'ArrowDown') { e.preventDefault(); cmdIndex = (cmdIndex + 1) % Math.max(1, cmdFiltered.length); renderCmdList(); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); cmdIndex = (cmdIndex - 1 + Math.max(1, cmdFiltered.length)) % Math.max(1, cmdFiltered.length); renderCmdList(); }
+  else if (e.key === 'Enter') { e.preventDefault(); runCmdItem(cmdFiltered[cmdIndex]); }
+});
 </script>
 </body>
 </html>
