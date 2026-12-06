@@ -658,10 +658,10 @@
       <article class="glass stagger proj span-6" data-project="android-remote">
         <div>
           <div class="proj-top"><h3>android-remote</h3><span class="ver" data-repo="android-remote">v1.0.0</span></div>
-          <p>零第三方依赖 Android 远程操控平台：60 FPS 硬件 H.264、扫码无线配对、48kHz 音频转发、仅息屏、真实图标抽屉、10 个 AI MCP 工具与 VPS 加密中继。</p>
+          <p>零依赖开源双向 60 FPS 远控与 AI MCP 平台：原生 Windows AR远控.exe、NVENC 手机控电脑（虚拟鼠标/三栏键盘/文件互传）、电脑控安卓与 369 KB 工业双主题 APK。</p>
         </div>
         <div>
-          <div class="cmd" onclick="event.stopPropagation()"><code>git clone https://github.com/CatEacc/android-remote.git &amp;&amp; cd android-remote &amp;&amp; npm start</code><button class="copy-btn" onclick="cp(event,this)">复制</button></div>
+          <div class="cmd" onclick="event.stopPropagation()"><code>https://github.com/CatEacc/android-remote/releases/latest</code><button class="copy-btn" onclick="cp(event,this)">复制</button></div>
           <div class="proj-foot">
             <a href="https://github.com/CatEacc/android-remote" target="_blank" rel="noopener" onclick="event.stopPropagation()">GitHub 仓库 &rarr;</a>
             <span class="proj-hint">详情 &rarr;</span>
@@ -808,15 +808,16 @@ const PROJECTS = {
   "android-remote": {
     title: "android-remote",
     repo: "https://github.com/CatEacc/android-remote",
-    desc: "零第三方依赖的开源 Android 远程操控与 AI MCP 自动化平台（Apache-2.0），浏览器打开即控，支持自建 VPS 加密中继跨网访问。",
+    desc: "零依赖开源双向 60 FPS 远控与 AI Phone-Use MCP 平台（Apache-2.0），内置原生 Windows AR远控.exe 与 369 KB 工业双主题 APK，零中心服务器，支持自有永久隧道与跨网访问。",
     features: [
-      "60 FPS 硬件 H.264 + WebCodecs 解码、48kHz 立体声实时转发与仅熄灭实体屏（不休眠不断连）",
-      "原生 Android 11+ 二维码无线配对 + mDNS 自动发现，左侧 3 列搜索抽屉实时读取真实彩色 App 图标",
-      "电脑物理键盘直连手机原生输入法（兼容中文与防风控）、滚轮翻页、右键返回与长按复制",
-      "内置 10 个标准 AI MCP 工具（含 dump_ui_tree 控件树精准定位与 get_logcat），支持 HTTP/Stdio 双模式与自建 VPS 加密中继"
+      "原生 Windows 64 位 AR远控.exe（135 KB WebView2 壳，单实例、Win11 矢量托盘、开机静默自启），解压即用免装 Node.js",
+      "手机 60 FPS 控 Windows 电脑：NVENC/QSV/AMF 硬件编码、触控板指针 + 悬浮虚拟鼠标、三栏电脑键盘、双向文件互传与静音锁屏",
+      "电脑 60 FPS 控 Android 真机：原画 1080p、48kHz 音频转发、仅熄屏防窥、无线扫码配对，369 KB 双主题 APK 支持应用内一键更新",
+      "内置 10 个标准 AI MCP 工具（Streamable HTTP / Stdio 双模式），支持 BYO Cloudflare 永久隧道、Tailscale 与自建加密中继"
     ],
     cmds: [
-      { label: "克隆并启动本地控制台（Node.js 20+ 零依赖）", code: "git clone https://github.com/CatEacc/android-remote.git && cd android-remote && npm start" }
+      { label: "下载免装 Windows 桌面端与 Android 统一版 APK（Releases）", code: "https://github.com/CatEacc/android-remote/releases/latest" },
+      { label: "开发者源码运行（Node.js 20+ 零依赖）", code: "git clone https://github.com/CatEacc/android-remote.git && cd android-remote && npm start" }
     ]
   }
 };
@@ -1071,7 +1072,7 @@ const CMD_ITEMS = [
   { title: "复制多库 IP 体检与防漏审计脚本 (check.sh)", sub: "bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/check.sh)", kw: "ip check isp claude leak audit", type: "copy", value: "bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/check.sh)" },
   { title: "复制 Mihomo / Clash 零泄露脚本 (clash.sh)", sub: "bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-clash-runbook/main/clash.sh)", kw: "clash mihomo fakeip override", type: "copy", value: "bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-clash-runbook/main/clash.sh)" },
   { title: "复制 Linux BBR 内核调优脚本 (tune.sh)", sub: "bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/tune.sh)", kw: "linux tuning bbr fq swap tcp25 oom", type: "copy", value: "bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/tune.sh)" },
-  { title: "打开 android-remote 仓库 (安卓 60FPS 远控 + AI MCP)", sub: "https://github.com/CatEacc/android-remote", kw: "android remote mcp adb h264 scrcpy relay", type: "link", value: "https://github.com/CatEacc/android-remote" },
+  { title: "打开 android-remote 仓库 (AR远控双向 60FPS + AI MCP)", sub: "https://github.com/CatEacc/android-remote", kw: "android remote ar远控 win desktop mcp adb h264 scrcpy relay", type: "link", value: "https://github.com/CatEacc/android-remote" },
   { title: "打开 47 站 REALITY SNI 实时巡检看板", sub: "github.com/CatEacc/vps-xray-runbook/blob/main/SNI_STATUS.md", kw: "sni status monitor reality", type: "link", value: "https://github.com/CatEacc/vps-xray-runbook/blob/main/SNI_STATUS.md" },
   { title: "打开 GitHub 主页 (@CatEacc)", sub: "https://github.com/CatEacc", kw: "github profile repo", type: "link", value: "https://github.com/CatEacc" },
   { title: "打开 Telegram 频道 (@CatCryptoMaster)", sub: "https://t.me/CatCryptoMaster", kw: "telegram tg channel", type: "link", value: "https://t.me/CatCryptoMaster" },
