@@ -213,10 +213,10 @@
   }
   .tele-body{
     display:flex;align-items:center;justify-content:flex-start;gap:18px;
-    padding-right:152px;margin:auto 0;
+    padding-right:175px;margin:auto 0;
   }
   @media (max-width:520px){.tele-body{padding-right:0}.tele-art{opacity:.28}}
-  .tele-list{flex:1;max-width:162px;display:grid;gap:10px}
+  .tele-list{flex:1;max-width:185px;display:grid;gap:11px}
   .tele-row{display:flex;align-items:center;justify-content:space-between;font-size:13px}
   .tele-key{color:#a1a1aa;display:flex;align-items:center;gap:7px;white-space:nowrap}
   .tele-key i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.38);display:inline-block}
@@ -463,7 +463,7 @@
   <main class="wrap">
     <div class="bento">
       <!-- Hero Glass Card -->
-      <section class="glass stagger hero-card span-7">
+      <section class="glass stagger hero-card span-6">
         <div>
           <div class="hero-head">
             <div class="avatar-ring"><img src="./bg.webp" alt="CatEacc Avatar" /></div>
@@ -483,12 +483,11 @@
           <a class="btn primary" href="https://github.com/CatEacc" target="_blank" rel="noopener">GitHub 主页</a>
           <a class="btn glass-btn" href="https://t.me/CatCryptoMaster" target="_blank" rel="noopener">Telegram 频道</a>
           <a class="btn glass-btn" href="https://t.me/loorigroup" target="_blank" rel="noopener">Telegram 交流群</a>
-          <button type="button" class="cmd-trigger" onclick="openCmdPalette()"><span>搜索命令</span><kbd>Ctrl</kbd><kbd>K</kbd></button>
         </div>
       </section>
 
       <!-- Monochrome Native GitHub Telemetry Card (with Cold-Silver Border Beam) -->
-      <section class="glass stagger stats-card span-5">
+      <section class="glass stagger stats-card span-6">
         <div class="border-beam"></div>
         <img class="tele-art" src="./stats_art.webp" alt="" aria-hidden="true" />
         <div class="stats-label"><span>LIVE GITHUB TELEMETRY</span><span>AUTO-SYNC</span></div>
@@ -549,7 +548,7 @@
 
       <div class="sec-row stagger">
         <div class="sec-title"><span></span>开源项目与一键脚本</div>
-        <div class="sec-hint">点击卡片任意位置即可放大查看全部命令</div>
+        <button type="button" class="cmd-trigger" onclick="openCmdPalette()"><span>搜索脚本 / 命令</span><kbd>Ctrl</kbd><kbd>K</kbd></button>
       </div>
 
       <!-- Full-Card Clickable Project Cards -->
@@ -563,7 +562,7 @@
           <div class="cmd" onclick="event.stopPropagation()"><code>bash &lt;(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/pure.sh)</code><button class="copy-btn" onclick="cp(event,this)">复制</button></div>
           <div class="proj-foot">
             <a href="https://github.com/CatEacc/vps-xray-runbook" target="_blank" rel="noopener" onclick="event.stopPropagation()">GitHub 仓库 &rarr;</a>
-            <span class="proj-hint">点击卡片查看全部命令</span>
+            <span class="proj-hint">详情 &rarr;</span>
           </div>
         </div>
       </article>
@@ -578,7 +577,7 @@
           <div class="cmd" onclick="event.stopPropagation()"><code>bash &lt;(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-singbox-runbook/main/singbox.sh)</code><button class="copy-btn" onclick="cp(event,this)">复制</button></div>
           <div class="proj-foot">
             <a href="https://github.com/CatEacc/vps-singbox-runbook" target="_blank" rel="noopener" onclick="event.stopPropagation()">GitHub 仓库 &rarr;</a>
-            <span class="proj-hint">点击卡片查看全部命令</span>
+            <span class="proj-hint">详情 &rarr;</span>
           </div>
         </div>
       </article>
@@ -592,7 +591,7 @@
           <div class="cmd" onclick="event.stopPropagation()"><code>bash &lt;(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/check.sh)</code><button class="copy-btn" onclick="cp(event,this)">复制</button></div>
           <div class="proj-foot">
             <a href="https://github.com/CatEacc/vps-ip-check" target="_blank" rel="noopener" onclick="event.stopPropagation()">GitHub &rarr;</a>
-            <span class="proj-hint">点击卡片展开</span>
+            <span class="proj-hint">详情 &rarr;</span>
           </div>
         </div>
       </article>
@@ -606,7 +605,7 @@
           <div class="cmd" onclick="event.stopPropagation()"><code>bash &lt;(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-clash-runbook/main/clash.sh)</code><button class="copy-btn" onclick="cp(event,this)">复制</button></div>
           <div class="proj-foot">
             <a href="https://github.com/CatEacc/vps-clash-runbook" target="_blank" rel="noopener" onclick="event.stopPropagation()">GitHub &rarr;</a>
-            <span class="proj-hint">点击卡片展开</span>
+            <span class="proj-hint">详情 &rarr;</span>
           </div>
         </div>
       </article>
@@ -620,7 +619,7 @@
           <div class="cmd" onclick="event.stopPropagation()"><code>bash &lt;(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/tune.sh)</code><button class="copy-btn" onclick="cp(event,this)">复制</button></div>
           <div class="proj-foot">
             <a href="https://github.com/CatEacc/vps-linux-tuning" target="_blank" rel="noopener" onclick="event.stopPropagation()">GitHub &rarr;</a>
-            <span class="proj-hint">点击卡片展开</span>
+            <span class="proj-hint">详情 &rarr;</span>
           </div>
         </div>
       </article>
