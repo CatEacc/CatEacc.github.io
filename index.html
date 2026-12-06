@@ -654,6 +654,20 @@
           </div>
         </div>
       </article>
+
+      <article class="glass stagger proj span-12" data-project="android-remote">
+        <div>
+          <div class="proj-top"><h3>android-remote</h3><span class="ver" data-repo="android-remote">v1.0.0</span></div>
+          <p>零第三方依赖的开源 Android 远程操控平台：60 FPS 硬件 H.264 投屏、原生二维码无线配对、48kHz 立体声音频转发、仅息屏防偷窥、真实彩色图标应用抽屉，内置 10 个 AI Phone-Use MCP 工具与自建 VPS 加密中继。</p>
+        </div>
+        <div>
+          <div class="cmd" onclick="event.stopPropagation()"><code>git clone https://github.com/CatEacc/android-remote.git &amp;&amp; cd android-remote &amp;&amp; npm start</code><button class="copy-btn" onclick="cp(event,this)">复制</button></div>
+          <div class="proj-foot">
+            <a href="https://github.com/CatEacc/android-remote" target="_blank" rel="noopener" onclick="event.stopPropagation()">GitHub 仓库 &rarr;</a>
+            <span class="proj-hint">详情 &rarr;</span>
+          </div>
+        </div>
+      </article>
     </div>
 
     <!-- Footer with Hover Rich Preview Popovers -->
@@ -789,6 +803,20 @@ const PROJECTS = {
     ],
     cmds: [
       { label: "纯系统内核调优一键脚本", code: "bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/tune.sh)" }
+    ]
+  },
+  "android-remote": {
+    title: "android-remote",
+    repo: "https://github.com/CatEacc/android-remote",
+    desc: "零第三方依赖的开源 Android 远程操控与 AI MCP 自动化平台（Apache-2.0），浏览器打开即控，支持自建 VPS 加密中继跨网访问。",
+    features: [
+      "60 FPS 硬件 H.264 + WebCodecs 解码、48kHz 立体声实时转发与仅熄灭实体屏（不休眠不断连）",
+      "原生 Android 11+ 二维码无线配对 + mDNS 自动发现，左侧 3 列搜索抽屉实时读取真实彩色 App 图标",
+      "电脑物理键盘直连手机原生输入法（兼容中文与防风控）、滚轮翻页、右键返回与长按复制",
+      "内置 10 个标准 AI MCP 工具（含 dump_ui_tree 控件树精准定位与 get_logcat），支持 HTTP/Stdio 双模式与自建 VPS 加密中继"
+    ],
+    cmds: [
+      { label: "克隆并启动本地控制台（Node.js 20+ 零依赖）", code: "git clone https://github.com/CatEacc/android-remote.git && cd android-remote && npm start" }
     ]
   }
 };
@@ -1008,6 +1036,7 @@ const CMD_ITEMS = [
   { title: "复制多库 IP 体检与防漏审计脚本 (check.sh)", sub: "bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/check.sh)", kw: "ip check isp claude leak audit", type: "copy", value: "bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/check.sh)" },
   { title: "复制 Mihomo / Clash 零泄露脚本 (clash.sh)", sub: "bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-clash-runbook/main/clash.sh)", kw: "clash mihomo fakeip override", type: "copy", value: "bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-clash-runbook/main/clash.sh)" },
   { title: "复制 Linux BBR 内核调优脚本 (tune.sh)", sub: "bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/tune.sh)", kw: "linux tuning bbr fq swap tcp25 oom", type: "copy", value: "bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/tune.sh)" },
+  { title: "打开 android-remote 仓库 (安卓 60FPS 远控 + AI MCP)", sub: "https://github.com/CatEacc/android-remote", kw: "android remote mcp adb h264 scrcpy relay", type: "link", value: "https://github.com/CatEacc/android-remote" },
   { title: "打开 47 站 REALITY SNI 实时巡检看板", sub: "github.com/CatEacc/vps-xray-runbook/blob/main/SNI_STATUS.md", kw: "sni status monitor reality", type: "link", value: "https://github.com/CatEacc/vps-xray-runbook/blob/main/SNI_STATUS.md" },
   { title: "打开 GitHub 主页 (@CatEacc)", sub: "https://github.com/CatEacc", kw: "github profile repo", type: "link", value: "https://github.com/CatEacc" },
   { title: "打开 Telegram 频道 (@CatCryptoMaster)", sub: "https://t.me/CatCryptoMaster", kw: "telegram tg channel", type: "link", value: "https://t.me/CatCryptoMaster" },
