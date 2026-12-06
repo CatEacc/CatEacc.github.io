@@ -25,7 +25,7 @@
     --muted:#a1a1aa;
     --subtle:#71717a;
     --border:rgba(255,255,255,0.10);
-    --border-hi:rgba(255,255,255,0.26);
+    --border-hi:rgba(255,255,255,0.28);
   }
   html,body{min-height:100%;background:var(--bg);color:var(--text)}
   body{
@@ -34,29 +34,29 @@
     -webkit-font-smoothing:antialiased;
   }
 
-  /* ===== Monochrome Obsidian & Silver-Mist Backdrop (with subtle mouse parallax) ===== */
+  /* ===== 3. Scroll Parallax + Cursor Parallax Backdrop ===== */
   .scene{
-    position:fixed;inset:-40px;z-index:0;overflow:hidden;pointer-events:none;
-    transform:translate3d(var(--px,0px), var(--py,0px), 0);
-    transition:transform .35s cubic-bezier(.2,.8,.2,1);
+    position:fixed;inset:-60px;z-index:0;overflow:hidden;pointer-events:none;
+    transform:translate3d(var(--px,0px), calc(var(--py,0px) + var(--sy-mist,0px)), 0);
+    will-change:transform;
   }
   .mist{
     position:absolute;border-radius:50%;filter:blur(110px);opacity:.38;will-change:transform;
     animation:floatSlow 20s ease-in-out infinite alternate;
   }
-  .mist.m1{width:640px;height:640px;left:-140px;top:-180px;background:radial-gradient(circle,rgba(255,255,255,.22) 0%,rgba(161,161,170,.08) 48%,transparent 72%)}
+  .mist.m1{width:640px;height:640px;left:-140px;top:-160px;background:radial-gradient(circle,rgba(255,255,255,.22) 0%,rgba(161,161,170,.08) 48%,transparent 72%)}
   .mist.m2{width:680px;height:680px;right:-160px;top:6%;background:radial-gradient(circle,rgba(212,212,216,.18) 0%,rgba(113,113,122,.08) 45%,transparent 72%);animation-duration:24s;animation-delay:-7s}
-  .mist.m3{width:560px;height:560px;left:32%;bottom:-220px;background:radial-gradient(circle,rgba(244,244,245,.12) 0%,transparent 70%);animation-duration:28s;animation-delay:-12s}
+  .mist.m3{width:560px;height:560px;left:32%;bottom:-200px;background:radial-gradient(circle,rgba(244,244,245,.12) 0%,transparent 70%);animation-duration:28s;animation-delay:-12s}
   @keyframes floatSlow{
     0%{transform:translate3d(0,0,0) scale(1)}
     100%{transform:translate3d(28px,-22px,0) scale(1.06)}
   }
   .bg-art{
-    position:fixed;inset:-24px;z-index:0;pointer-events:none;
-    background:url("./bg.webp") right center / auto 94vh no-repeat;
+    position:fixed;inset:-40px;z-index:0;pointer-events:none;
+    background:url("./bg.webp") right center / auto 96vh no-repeat;
     opacity:.16;filter:grayscale(35%) contrast(1.1);
-    transform:translate3d(calc(var(--px,0px) * -0.6), calc(var(--py,0px) * -0.6), 0);
-    transition:transform .35s cubic-bezier(.2,.8,.2,1);
+    transform:translate3d(calc(var(--px,0px) * -0.55), calc(var(--py,0px) * -0.55 + var(--sy-art,0px)), 0);
+    will-change:transform;
     -webkit-mask-image:radial-gradient(ellipse 68% 82% at 82% 46%, #000 18%, transparent 90%);
     mask-image:radial-gradient(ellipse 68% 82% at 82% 46%, #000 18%, transparent 90%);
   }
@@ -66,22 +66,38 @@
       linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
       linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
     background-size:44px 44px;
+    transform:translate3d(0, var(--sy-grid,0px), 0);
+    will-change:transform;
     -webkit-mask-image:radial-gradient(ellipse 85% 75% at 50% 35%, #000 15%, transparent 100%);
     mask-image:radial-gradient(ellipse 85% 75% at 50% 35%, #000 15%, transparent 100%);
   }
 
   /* ===== Layout ===== */
-  .wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:44px 20px 64px}
+  .wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:44px 20px 72px}
   .bento{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;perspective:1200px}
   .span-7{grid-column:span 7}
   .span-6{grid-column:span 6}
   .span-5{grid-column:span 5}
   .span-4{grid-column:span 4}
+  .span-12{grid-column:span 12}
   @media (max-width:960px){
     .span-7,.span-5,.span-6,.span-4{grid-column:span 12}
   }
 
-  /* ===== Apple Titanium Liquid Glass Card (3D Tilt + Top-Layer Specular Glare) ===== */
+  /* ===== 4. Staggered Entrance Animation ===== */
+  .stagger{
+    opacity:0;
+    transform:translate3d(0, 26px, 0) scale(.985);
+    transition:
+      opacity .68s cubic-bezier(.22,1,.36,1) var(--delay, 0ms),
+      transform .68s cubic-bezier(.22,1,.36,1) var(--delay, 0ms);
+  }
+  .stagger.in{
+    opacity:1;
+    transform:translate3d(0, 0, 0) scale(1);
+  }
+
+  /* ===== 1. 3D Tilt + 2. Mouse Spotlight Liquid Glass Card ===== */
   .glass{
     position:relative;border-radius:22px;padding:24px;overflow:hidden;
     background:linear-gradient(155deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,.02) 48%, rgba(255,255,255,.035) 100%);
@@ -93,23 +109,41 @@
       inset 0 -1px 0 rgba(255,255,255,.04);
     transform-style:preserve-3d;
     will-change:transform;
-    transition:transform .28s cubic-bezier(.2,.8,.2,1), border-color .22s ease, box-shadow .22s ease;
   }
-  .glass.tilting{transition:border-color .18s ease, box-shadow .18s ease}
-  /* Top-layer liquid glass specular glare (sits ABOVE images & content!) */
+  .glass.ready{
+    transition:transform .48s cubic-bezier(.22,1,.36,1), border-color .22s ease, box-shadow .22s ease;
+  }
+  .glass.tilting{
+    transition:border-color .18s ease, box-shadow .18s ease !important;
+  }
+  /* Soft mouse-follow spotlight floating ABOVE content/images */
   .glass::after{
     content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:5;opacity:0;
-    background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.16), rgba(255,255,255,.04) 38%, transparent 70%);
-    transition:opacity .22s ease;
+    background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.17), rgba(255,255,255,.045) 38%, transparent 72%);
+    transition:opacity .28s ease;
   }
   .glass:hover{
     border-color:var(--border-hi);
     box-shadow:
       0 28px 68px rgba(0,0,0,.68),
-      inset 0 1px 0 rgba(255,255,255,.32);
+      inset 0 1px 0 rgba(255,255,255,.34);
   }
   .glass:hover::after{opacity:1}
   .glass > *{position:relative;z-index:1}
+
+  /* ===== 6. Line-by-Line Masked Text Reveal ===== */
+  .reveal-line{display:block;overflow:hidden}
+  .reveal-inner{
+    display:inline-block;
+    transform:translate3d(0, 115%, 0);
+    opacity:0;
+    animation:lineReveal .75s cubic-bezier(.22,1,.36,1) forwards;
+    animation-delay:var(--rd, 0ms);
+  }
+  @keyframes lineReveal{
+    0%{transform:translate3d(0,115%,0);opacity:0}
+    100%{transform:translate3d(0,0,0);opacity:1}
+  }
 
   /* ===== Hero Card ===== */
   .hero-card{display:flex;flex-direction:column;justify-content:space-between;padding:28px 30px}
@@ -127,7 +161,9 @@
   }
   .pill-live i{width:6px;height:6px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px rgba(74,222,128,.8);display:inline-block}
   h1{
-    font-size:clamp(28px,3.2vw,38px);font-weight:800;letter-spacing:-.5px;line-height:1.12;
+    font-size:clamp(28px,3.2vw,38px);font-weight:800;letter-spacing:-.5px;line-height:1.15;
+  }
+  .grad-text{
     background:linear-gradient(180deg,#ffffff 0%,#a1a1aa 100%);
     -webkit-background-clip:text;background-clip:text;color:transparent;
   }
@@ -155,13 +191,42 @@
     letter-spacing:.8px;text-transform:uppercase;margin-bottom:12px;display:flex;justify-content:space-between;
   }
   .stats-frame{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.10);background:#05070b}
-  .stats-frame img{width:100%;height:auto;display:block;transition:transform .35s ease}
-  .stats-card:hover .stats-frame img{transform:scale(1.02)}
+  .stats-frame img{width:100%;height:auto;display:block;transition:transform .38s cubic-bezier(.22,1,.36,1)}
+  .stats-card:hover .stats-frame img{transform:scale(1.022)}
+
+  /* ===== 5. Seamless Infinite Marquee ===== */
+  .marquee-shell{
+    grid-column:span 12;position:relative;overflow:hidden;
+    border-radius:16px;padding:13px 0;
+    background:rgba(255,255,255,.025);
+    border:1px solid rgba(255,255,255,.08);
+    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    mask-image:linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  }
+  .marquee-track{
+    display:flex;width:max-content;gap:12px;
+    animation:marqueeScroll 32s linear infinite;
+    will-change:transform;
+  }
+  .marquee-shell:hover .marquee-track{animation-play-state:paused}
+  @keyframes marqueeScroll{
+    0%{transform:translate3d(0,0,0)}
+    100%{transform:translate3d(-50%,0,0)}
+  }
+  .mq-group{display:flex;gap:12px;flex-shrink:0}
+  .mq-chip{
+    display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
+    padding:6px 14px;border-radius:999px;font-size:12px;
+    font-family:ui-monospace,Consolas,monospace;color:#d4d4d8;
+    background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.10);
+  }
+  .mq-chip b{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.55);display:inline-block}
 
   /* ===== Section Header ===== */
   .sec-row{
     grid-column:span 12;display:flex;align-items:center;justify-content:space-between;
-    margin:10px 4px -4px;
+    margin:6px 4px -4px;
   }
   .sec-title{display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:650;color:#e4e4e7;letter-spacing:.2px}
   .sec-title span{width:22px;height:2px;border-radius:2px;background:rgba(255,255,255,.45)}
@@ -200,11 +265,16 @@
   .proj-foot .note{color:#71717a;font-size:11.5px}
 
   footer{
-    text-align:center;margin-top:34px;font-size:12px;color:#71717a;
+    text-align:center;margin-top:38px;font-size:12px;color:#71717a;
     display:flex;justify-content:center;gap:14px;flex-wrap:wrap;
   }
   footer a{color:#a1a1aa;text-decoration:none}
   footer a:hover{color:#ffffff}
+
+  @media (prefers-reduced-motion:reduce){
+    .orb,.mist,.marquee-track,.reveal-inner{animation:none!important;transform:none!important;opacity:1!important}
+    .stagger{opacity:1!important;transform:none!important}
+  }
 </style>
 </head>
 <body>
@@ -219,16 +289,21 @@
   <main class="wrap">
     <div class="bento">
       <!-- Hero Glass Card -->
-      <section class="glass hero-card span-7">
+      <section class="glass stagger hero-card span-7">
         <div>
           <div class="hero-head">
             <div class="avatar-ring"><img src="./bg.webp" alt="CatEacc Avatar" /></div>
             <div>
               <div class="pill-live"><i></i>CatEacc · LooriHost Portal</div>
-              <h1>CatEacc · 猫e/acc</h1>
+              <h1>
+                <span class="reveal-line"><span class="reveal-inner grad-text" style="--rd:80ms">CatEacc · 猫e/acc</span></span>
+              </h1>
             </div>
           </div>
-          <p class="bio">深耕底层网络与极致性能：VPS、软路由与纯正双 ISP 住宅静态画像。只相信延迟与吞吐量的数据，拒绝机房风控与 IP 漂移。</p>
+          <p class="bio">
+            <span class="reveal-line"><span class="reveal-inner" style="--rd:240ms">深耕底层网络与极致性能：VPS、软路由与纯正双 ISP 住宅静态画像。</span></span>
+            <span class="reveal-line"><span class="reveal-inner" style="--rd:400ms">只相信延迟与吞吐量的数据，拒绝机房风控与 IP 漂移。</span></span>
+          </p>
         </div>
         <div class="actions">
           <a class="btn primary" href="https://github.com/CatEacc" target="_blank" rel="noopener">GitHub 主页</a>
@@ -238,20 +313,48 @@
       </section>
 
       <!-- Live Stats Glass Card -->
-      <section class="glass stats-card span-5">
+      <section class="glass stagger stats-card span-5">
         <div class="stats-label"><span>LIVE GITHUB TELEMETRY</span><span>6H AUTO-SYNC</span></div>
         <div class="stats-frame">
           <img src="https://raw.githubusercontent.com/CatEacc/CatEacc/main/stats_card.svg" alt="CatEacc GitHub Stats" />
         </div>
       </section>
 
-      <div class="sec-row">
+      <!-- 5. Seamless Infinite Marquee (duplicated track for zero-jump loop) -->
+      <div class="marquee-shell stagger" aria-label="核心技术栈滚动展示">
+        <div class="marquee-track">
+          <div class="mq-group">
+            <span class="mq-chip"><b></b>VLESS Encryption · ML-KEM-768</span>
+            <span class="mq-chip"><b></b>REALITY Vision &amp; XHTTP</span>
+            <span class="mq-chip"><b></b>sing-box v1.14.7 (~20MB)</span>
+            <span class="mq-chip"><b></b>ECDSA P-384 (secp384r1)</span>
+            <span class="mq-chip"><b></b>47-Site SNI Health Monitor</span>
+            <span class="mq-chip"><b></b>Hysteria 2 Salamander</span>
+            <span class="mq-chip"><b></b>Dual-ISP Residential Static</span>
+            <span class="mq-chip"><b></b>BBR + fq · Zero-OOM Tuning</span>
+            <span class="mq-chip"><b></b>Mihomo Fake-IP Zero-Leak</span>
+          </div>
+          <div class="mq-group" aria-hidden="true">
+            <span class="mq-chip"><b></b>VLESS Encryption · ML-KEM-768</span>
+            <span class="mq-chip"><b></b>REALITY Vision &amp; XHTTP</span>
+            <span class="mq-chip"><b></b>sing-box v1.14.7 (~20MB)</span>
+            <span class="mq-chip"><b></b>ECDSA P-384 (secp384r1)</span>
+            <span class="mq-chip"><b></b>47-Site SNI Health Monitor</span>
+            <span class="mq-chip"><b></b>Hysteria 2 Salamander</span>
+            <span class="mq-chip"><b></b>Dual-ISP Residential Static</span>
+            <span class="mq-chip"><b></b>BBR + fq · Zero-OOM Tuning</span>
+            <span class="mq-chip"><b></b>Mihomo Fake-IP Zero-Leak</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-row stagger">
         <div class="sec-title"><span></span>开源项目与一键脚本</div>
         <div class="sec-hint">点击复制直接粘贴到 SSH 运行</div>
       </div>
 
       <!-- Flagship Pair -->
-      <article class="glass proj span-6">
+      <article class="glass stagger proj span-6">
         <div>
           <div class="proj-top"><h3>vps-xray-runbook</h3><span class="ver" data-repo="vps-xray-runbook">v1.3.4</span></div>
           <div class="tags"><span>3x-ui &amp; Pure JSON</span><span>VLESS Encryption ML-KEM-768</span><span>47 站 SNI 巡检</span></div>
@@ -266,7 +369,7 @@
         </div>
       </article>
 
-      <article class="glass proj span-6">
+      <article class="glass stagger proj span-6">
         <div>
           <div class="proj-top"><h3>vps-singbox-runbook</h3><span class="ver" data-repo="vps-singbox-runbook">v1.2.4</span></div>
           <div class="tags"><span>~20MB 内存</span><span>REALITY Vision</span><span>Hy2 火蜥蜴混淆</span></div>
@@ -282,7 +385,7 @@
       </article>
 
       <!-- Bottom 3-Column Bento -->
-      <article class="glass proj span-4">
+      <article class="glass stagger proj span-4">
         <div>
           <div class="proj-top"><h3>vps-ip-check</h3><span class="ver" data-repo="vps-ip-check">v1.1.0</span></div>
           <p>多库客观出口体检（IPinfo / IP2Location / RDAP / DoH PTR）、中转漏流审计与 Claude 遥测防漏审计。</p>
@@ -293,7 +396,7 @@
         </div>
       </article>
 
-      <article class="glass proj span-4">
+      <article class="glass stagger proj span-4">
         <div>
           <div class="proj-top"><h3>vps-clash-runbook</h3><span class="ver" data-repo="vps-clash-runbook">v1.0.4</span></div>
           <p>Mihomo / Clash Verge Rev 零泄露 Fake-IP DNS 配置、官方 mrs 规则集与链式家宽分流覆写模板。</p>
@@ -304,7 +407,7 @@
         </div>
       </article>
 
-      <article class="glass proj span-4">
+      <article class="glass stagger proj span-4">
         <div>
           <div class="proj-top"><h3>vps-linux-tuning</h3><span class="ver" data-repo="vps-linux-tuning">v1.1.2</span></div>
           <p>纯 Linux 底层内核与内存调优：BBR + fq、512M 防 OOM 分档缓冲、默认封 TCP 25 与一键无损回滚。</p>
@@ -333,17 +436,53 @@ function cp(btn){
   });
 }
 
-// 1. Subtle global background parallax following cursor
-window.addEventListener('pointermove', e => {
-  const nx = (e.clientX / window.innerWidth - 0.5) * 24;
-  const ny = (e.clientY / window.innerHeight - 0.5) * 18;
-  document.documentElement.style.setProperty('--px', nx.toFixed(1) + 'px');
-  document.documentElement.style.setProperty('--py', ny.toFixed(1) + 'px');
-}, { passive: true });
+// 1. Staggered Entrance (cards glide up sequentially with 75ms stagger, then hand off transform to 3D Tilt)
+(function initStagger(){
+  const items = Array.from(document.querySelectorAll('.stagger'));
+  items.forEach((el, i) => {
+    el.style.setProperty('--delay', (i * 75) + 'ms');
+  });
+  requestAnimationFrame(() => {
+    items.forEach((el, i) => {
+      el.classList.add('in');
+      setTimeout(() => {
+        el.style.removeProperty('--delay');
+        el.classList.add('ready');
+      }, 720 + i * 75);
+    });
+  });
+})();
 
-// 2. Smooth 3D Tilt + Top-Layer Specular Glare on every card (including Stats card!)
+// 2. Scroll Parallax (background moves slower than foreground) + subtle cursor parallax
+(function initParallax(){
+  let ticking = false;
+  const updateScroll = () => {
+    const y = window.scrollY || 0;
+    document.documentElement.style.setProperty('--sy-mist', (-y * 0.16).toFixed(1) + 'px');
+    document.documentElement.style.setProperty('--sy-art', (-y * 0.24).toFixed(1) + 'px');
+    document.documentElement.style.setProperty('--sy-grid', (-y * 0.10).toFixed(1) + 'px');
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(updateScroll);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  window.addEventListener('pointermove', e => {
+    const nx = (e.clientX / window.innerWidth - 0.5) * 20;
+    const ny = (e.clientY / window.innerHeight - 0.5) * 14;
+    document.documentElement.style.setProperty('--px', nx.toFixed(1) + 'px');
+    document.documentElement.style.setProperty('--py', ny.toFixed(1) + 'px');
+  }, { passive: true });
+})();
+
+// 3. 3D Tilt + Top-Layer Mouse Spotlight (smooth spring reset on mouse leave)
 document.querySelectorAll('.glass').forEach(card => {
-  card.addEventListener('pointerenter', () => card.classList.add('tilting'));
+  card.addEventListener('pointerenter', () => {
+    card.classList.add('ready', 'tilting');
+  });
   card.addEventListener('pointermove', e => {
     const r = card.getBoundingClientRect();
     const x = e.clientX - r.left;
@@ -360,7 +499,7 @@ document.querySelectorAll('.glass').forEach(card => {
   });
 });
 
-// 3. Auto-sync latest GitHub Release version badges (30m cache)
+// 4. Auto-sync latest GitHub Release version badges (30m session cache)
 (function syncVersions(){
   const CACHE_KEY = 'cateacc_rel_v1';
   const TTL = 30 * 60 * 1000;
