@@ -20,189 +20,302 @@
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   :root{
-    --glass:rgba(10,12,18,0.74);
-    --border:rgba(255,255,255,0.10);
-    --cyan:#00f5d4;
+    --bg:#06070d;
+    --text:#f8fafc;
+    --muted:#94a3b8;
     --pink:#f15bb5;
+    --cyan:#00f5d4;
+    --violet:#9b5de5;
+    --blue:#00bbf9;
   }
+  html,body{min-height:100%;background:var(--bg);color:var(--text)}
   body{
-    min-height:100vh;background:#050608;color:#f1f5f9;
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;
-    line-height:1.6;overflow-x:hidden;position:relative;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Microsoft YaHei",sans-serif;
+    line-height:1.58;overflow-x:hidden;position:relative;
+    -webkit-font-smoothing:antialiased;
   }
-  .bg-layer{
+
+  /* ===== Luminous Aurora Backdrop (powers true frosted glass refraction) ===== */
+  .scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+  .orb{
+    position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;will-change:transform;
+    animation:drift 18s ease-in-out infinite alternate;
+  }
+  .orb.o1{width:560px;height:560px;left:-120px;top:-140px;background:radial-gradient(circle,#f15bb5 0%,rgba(155,93,229,.4) 48%,transparent 72%)}
+  .orb.o2{width:620px;height:620px;right:-140px;top:8%;background:radial-gradient(circle,#00bbf9 0%,rgba(0,245,212,.35) 45%,transparent 72%);animation-duration:22s;animation-delay:-6s}
+  .orb.o3{width:540px;height:540px;left:28%;bottom:-200px;background:radial-gradient(circle,#9b5de5 0%,rgba(241,91,181,.38) 50%,transparent 72%);animation-duration:26s;animation-delay:-11s}
+  @keyframes drift{
+    0%{transform:translate3d(0,0,0) scale(1)}
+    50%{transform:translate3d(42px,-28px,0) scale(1.08)}
+    100%{transform:translate3d(-32px,34px,0) scale(.96)}
+  }
+  .bg-art{
     position:fixed;inset:0;z-index:0;pointer-events:none;
-    background:#050608 url("./bg.webp") right center / auto 100vh no-repeat;
-    opacity:.30;filter:contrast(1.05) saturate(1.12);
-    -webkit-mask-image:linear-gradient(90deg, rgba(0,0,0,.15) 0%, #000 65%);
-    mask-image:linear-gradient(90deg, rgba(0,0,0,.15) 0%, #000 65%);
+    background:url("./bg.webp") right center / auto 96vh no-repeat;
+    opacity:.22;mix-blend-mode:lighten;filter:saturate(1.25) contrast(1.08);
+    -webkit-mask-image:radial-gradient(ellipse 70% 85% at 80% 45%, #000 20%, transparent 92%);
+    mask-image:radial-gradient(ellipse 70% 85% at 80% 45%, #000 20%, transparent 92%);
   }
-  @media (max-width:900px){
-    .bg-layer{background-size:cover;background-position:center center;opacity:.22;-webkit-mask-image:none;mask-image:none}
-  }
-  .bg-scrim{
+  .dot-grid{
     position:fixed;inset:0;z-index:0;pointer-events:none;
-    background:
-      radial-gradient(900px circle at 15% 10%, rgba(241,91,181,.18), transparent 55%),
-      radial-gradient(800px circle at 85% 90%, rgba(0,245,212,.12), transparent 55%),
-      linear-gradient(180deg, rgba(5,6,8,.35) 0%, rgba(5,6,8,.78) 72%, rgba(5,6,8,.94) 100%);
+    background-image:radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px);
+    background-size:28px 28px;
+    -webkit-mask-image:radial-gradient(ellipse 80% 75% at 50% 35%, #000 10%, transparent 100%);
+    mask-image:radial-gradient(ellipse 80% 75% at 50% 35%, #000 10%, transparent 100%);
   }
-  .wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:48px 20px 64px}
-  .hero{
-    display:grid;grid-template-columns:1.15fr 0.85fr;gap:24px;align-items:center;
-    background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-    border:1px solid rgba(241,91,181,.32);border-radius:20px;padding:30px;
-    box-shadow:0 24px 64px rgba(0,0,0,.65);margin-bottom:26px;
+
+  /* ===== Layout ===== */
+  .wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:44px 20px 64px}
+  .bento{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+  .span-7{grid-column:span 7}
+  .span-6{grid-column:span 6}
+  .span-5{grid-column:span 5}
+  .span-4{grid-column:span 4}
+  .span-12{grid-column:span 12}
+  @media (max-width:960px){
+    .span-7,.span-5,.span-6,.span-4{grid-column:span 12}
   }
-  @media (max-width:860px){.hero{grid-template-columns:1fr;padding:22px}}
-  .hero-head{display:flex;align-items:center;gap:16px;margin-bottom:14px}
-  .avatar{
-    width:64px;height:64px;border-radius:50%;object-fit:cover;flex-shrink:0;
-    border:2px solid #f15bb5;box-shadow:0 0 20px rgba(241,91,181,.45);
+
+  /* ===== Apple Liquid Glass Card with Mouse-Follow Specular Spotlight ===== */
+  .glass{
+    position:relative;border-radius:22px;padding:24px;overflow:hidden;
+    background:linear-gradient(135deg,rgba(255,255,255,.085) 0%,rgba(255,255,255,.025) 55%,rgba(255,255,255,.045) 100%);
+    backdrop-filter:blur(26px) saturate(185%);-webkit-backdrop-filter:blur(26px) saturate(185%);
+    border:1px solid rgba(255,255,255,.14);
+    box-shadow:
+      0 20px 50px rgba(0,0,0,.45),
+      inset 0 1px 0 rgba(255,255,255,.24),
+      inset 0 -1px 0 rgba(255,255,255,.05);
+    transition:transform .22s cubic-bezier(.2,.8,.2,1), border-color .22s ease, box-shadow .22s ease;
   }
-  .tag{
-    display:inline-flex;align-items:center;gap:7px;padding:3px 11px;border-radius:999px;
+  .glass::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+    background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.14), rgba(241,91,181,.08) 32%, transparent 65%);
+    transition:opacity .25s ease;
+  }
+  .glass:hover{
+    transform:translateY(-2px);
+    border-color:rgba(255,255,255,.28);
+    box-shadow:
+      0 26px 64px rgba(0,0,0,.55),
+      0 0 32px rgba(241,91,181,.12),
+      inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .glass:hover::before{opacity:1}
+  .glass > *{position:relative;z-index:1}
+
+  /* ===== Hero Card ===== */
+  .hero-card{display:flex;flex-direction:column;justify-content:space-between;padding:28px 30px}
+  .hero-head{display:flex;align-items:center;gap:18px;margin-bottom:16px}
+  .avatar-ring{
+    width:72px;height:72px;border-radius:50%;padding:2.5px;flex-shrink:0;
+    background:linear-gradient(135deg,#00f5d4,#9b5de5,#f15bb5);
+    box-shadow:0 0 28px rgba(241,91,181,.45);
+  }
+  .avatar-ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:2px solid #090b12}
+  .pill-live{
+    display:inline-flex;align-items:center;gap:7px;padding:4px 12px;border-radius:999px;
     font-size:11.5px;font-family:ui-monospace,Consolas,monospace;color:#f9a8d4;
-    background:rgba(241,91,181,.14);border:1px solid rgba(241,91,181,.40);margin-bottom:6px;
+    background:rgba(241,91,181,.15);border:1px solid rgba(241,91,181,.38);margin-bottom:7px;
   }
-  .tag i{width:6px;height:6px;border-radius:50%;background:#f15bb5;display:inline-block}
+  .pill-live i{width:6px;height:6px;border-radius:50%;background:#00f5d4;box-shadow:0 0 8px #00f5d4;display:inline-block}
   h1{
-    font-size:clamp(26px,3.6vw,38px);font-weight:900;letter-spacing:.5px;line-height:1.15;
-    background:linear-gradient(90deg,#00f5d4 0%,#00bbf9 30%,#f15bb5 68%,#ff6ea8 100%);
+    font-size:clamp(28px,3.2vw,38px);font-weight:800;letter-spacing:-.4px;line-height:1.12;
+    background:linear-gradient(90deg,#ffffff 0%,#e0f2fe 35%,#f9a8d4 75%,#f15bb5 100%);
     -webkit-background-clip:text;background-clip:text;color:transparent;
   }
-  .sub{color:#cbd5e1;font-size:14.5px;margin-bottom:18px}
-  .btns{display:flex;flex-wrap:wrap;gap:10px}
+  .bio{color:#cbd5e1;font-size:14.5px;margin-bottom:20px;max-width:54ch}
+  .actions{display:flex;flex-wrap:wrap;gap:10px}
   .btn{
-    display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;
-    font-size:13.5px;font-weight:600;text-decoration:none;transition:transform .15s,border-color .15s;
+    display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;
+    font-size:13.5px;font-weight:600;text-decoration:none;transition:all .18s ease;
   }
-  .btn:hover{transform:translateY(-1px)}
-  .btn.primary{background:linear-gradient(90deg,#9b5de5,#f15bb5);color:#fff;border:none}
-  .btn.ghost{background:rgba(255,255,255,.06);color:#e2e8f0;border:1px solid rgba(255,255,255,.14)}
-  .btn.ghost:hover{border-color:rgba(0,245,212,.5)}
-  .stats-box img{width:100%;height:auto;border-radius:12px;display:block}
-  .sec-title{
-    font-size:15px;font-weight:700;color:#e2e8f0;margin:0 0 14px 4px;
-    display:flex;align-items:center;gap:10px;letter-spacing:.4px;
+  .btn.primary{
+    background:linear-gradient(135deg,#9b5de5 0%,#f15bb5 100%);color:#fff;
+    box-shadow:0 8px 24px rgba(241,91,181,.32),inset 0 1px 0 rgba(255,255,255,.35);
   }
-  .sec-title span{height:2px;width:28px;background:linear-gradient(90deg,#00f5d4,#f15bb5);border-radius:2px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
-  .card{
-    background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    border:1px solid var(--border);border-radius:16px;padding:20px;
-    display:flex;flex-direction:column;justify-content:space-between;transition:border-color .2s,transform .2s;
+  .btn.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  .btn.glass-btn{
+    background:rgba(255,255,255,.07);color:#f1f5f9;
+    border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(12px);
   }
-  .card:hover{border-color:rgba(241,91,181,.48);transform:translateY(-2px)}
-  .card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-  .card h3{font-size:16px;font-weight:700;color:#f8fafc}
+  .btn.glass-btn:hover{background:rgba(255,255,255,.13);border-color:rgba(0,245,212,.5)}
+
+  /* ===== Stats Card ===== */
+  .stats-card{display:flex;flex-direction:column;justify-content:center;padding:20px}
+  .stats-label{
+    font-size:11.5px;font-family:ui-monospace,Consolas,monospace;color:#94a3b8;
+    letter-spacing:.6px;text-transform:uppercase;margin-bottom:12px;display:flex;justify-content:space-between;
+  }
+  .stats-frame{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.35)}
+  .stats-frame img{width:100%;height:auto;display:block}
+
+  /* ===== Section Header ===== */
+  .sec-row{
+    grid-column:span 12;display:flex;align-items:center;justify-content:space-between;
+    margin:10px 4px -4px;
+  }
+  .sec-title{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:#e2e8f0}
+  .sec-title span{width:26px;height:2.5px;border-radius:2px;background:linear-gradient(90deg,#00f5d4,#f15bb5)}
+  .sec-hint{font-size:12px;color:#64748b;font-family:ui-monospace,Consolas,monospace}
+
+  /* ===== Project Bento Cards ===== */
+  .proj{display:flex;flex-direction:column;justify-content:space-between;min-height:218px}
+  .proj-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .proj h3{font-size:17px;font-weight:750;color:#ffffff;letter-spacing:-.2px}
   .ver{
-    font-size:11px;font-family:ui-monospace,Consolas,monospace;padding:2px 8px;border-radius:6px;
-    background:rgba(0,245,212,.12);color:#5eead4;border:1px solid rgba(0,245,212,.28);
+    font-size:11.5px;font-family:ui-monospace,Consolas,monospace;font-weight:600;
+    padding:3px 10px;border-radius:999px;color:#5eead4;
+    background:rgba(0,245,212,.12);border:1px solid rgba(0,245,212,.32);
   }
-  .card p{font-size:13px;color:#94a3b8;margin-bottom:14px;flex:1}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .tags span{
+    font-size:11px;padding:2px 8px;border-radius:6px;color:#cbd5e1;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);
+  }
+  .proj p{font-size:13.2px;color:#b6c2d4;margin-bottom:14px;flex:1}
   .cmd{
     display:flex;align-items:center;justify-content:space-between;gap:8px;
-    background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.08);border-radius:8px;
-    padding:8px 10px;font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:#cbd5e1;
-    margin-bottom:12px;overflow:hidden;
+    background:rgba(5,7,13,.62);border:1px solid rgba(255,255,255,.10);border-radius:11px;
+    padding:9px 11px;font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:#e2e8f0;
+    margin-bottom:12px;
   }
   .cmd code{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .copy-btn{
-    flex-shrink:0;background:rgba(255,255,255,.08);color:#f8fafc;border:none;border-radius:6px;
-    padding:4px 9px;font-size:11px;cursor:pointer;
+    flex-shrink:0;background:rgba(255,255,255,.10);color:#ffffff;border:1px solid rgba(255,255,255,.14);
+    border-radius:7px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer;transition:all .15s;
   }
-  .copy-btn:hover{background:rgba(241,91,181,.35)}
-  .card-link{font-size:12.5px;color:#7dd3fc;text-decoration:none;font-weight:600}
-  .card-link:hover{text-decoration:underline}
-  footer{text-align:center;margin-top:34px;font-size:12px;color:#64748b}
+  .copy-btn:hover{background:rgba(241,91,181,.45);border-color:rgba(241,91,181,.7)}
+  .proj-foot{display:flex;align-items:center;justify-content:space-between;font-size:12.5px}
+  .proj-foot a{color:#7dd3fc;text-decoration:none;font-weight:600}
+  .proj-foot a:hover{text-decoration:underline}
+  .proj-foot .note{color:#64748b;font-size:11.5px}
+
+  footer{
+    text-align:center;margin-top:34px;font-size:12px;color:#64748b;
+    display:flex;justify-content:center;gap:14px;flex-wrap:wrap;
+  }
+  footer a{color:#94a3b8;text-decoration:none}
+  footer a:hover{color:#f8fafc}
 </style>
 </head>
 <body>
-  <div class="bg-layer"></div>
-  <div class="bg-scrim"></div>
-  <main class="wrap">
-    <section class="hero">
-      <div>
-        <div class="hero-head">
-          <img class="avatar" src="./bg.webp" alt="CatEacc Avatar" />
-          <div>
-            <div class="tag"><i></i>CatEacc · LooriHost Portal</div>
-            <h1>CatEacc · 猫e/acc</h1>
-          </div>
-        </div>
-        <p class="sub">深耕底层网络与极致性能：VPS、软路由与纯正双 ISP 住宅静态画像。<br>只相信延迟与吞吐量的数据，拒绝机房风控与 IP 漂移。</p>
-        <div class="btns">
-          <a class="btn primary" href="https://github.com/CatEacc" target="_blank" rel="noopener">GitHub 主页</a>
-          <a class="btn ghost" href="https://t.me/CatCryptoMaster" target="_blank" rel="noopener">Telegram 频道</a>
-          <a class="btn ghost" href="https://t.me/loorigroup" target="_blank" rel="noopener">Telegram 交流群</a>
-        </div>
-      </div>
-      <div class="stats-box">
-        <img src="https://raw.githubusercontent.com/CatEacc/CatEacc/main/stats_card.svg" alt="CatEacc GitHub Stats" />
-      </div>
-    </section>
+  <div class="scene">
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="orb o3"></div>
+  </div>
+  <div class="bg-art"></div>
+  <div class="dot-grid"></div>
 
-    <div class="sec-title"><span></span>开源项目与一键脚本</div>
-    <section class="grid">
-      <article class="card">
+  <main class="wrap">
+    <div class="bento">
+      <!-- Hero Glass Card -->
+      <section class="glass hero-card span-7">
         <div>
-          <div class="card-top"><h3>vps-xray-runbook</h3><span class="ver" data-repo="vps-xray-runbook">v1.3.4</span></div>
-          <p>Xray 生产级一键脚本（3x-ui 面板版 &amp; 25MB 纯 JSON 无面板版），支持 VLESS Encryption 后量子加密、REALITY、47 站 SNI 巡检与住宅分流。</p>
+          <div class="hero-head">
+            <div class="avatar-ring"><img src="./bg.webp" alt="CatEacc Avatar" /></div>
+            <div>
+              <div class="pill-live"><i></i>CatEacc · LooriHost Portal</div>
+              <h1>CatEacc · 猫e/acc</h1>
+            </div>
+          </div>
+          <p class="bio">深耕底层网络与极致性能：VPS、软路由与纯正双 ISP 住宅静态画像。只相信延迟与吞吐量的数据，拒绝机房风控与 IP 漂移。</p>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/CatEacc" target="_blank" rel="noopener">GitHub 主页</a>
+          <a class="btn glass-btn" href="https://t.me/CatCryptoMaster" target="_blank" rel="noopener">Telegram 频道</a>
+          <a class="btn glass-btn" href="https://t.me/loorigroup" target="_blank" rel="noopener">Telegram 交流群</a>
+        </div>
+      </section>
+
+      <!-- Live Stats Glass Card -->
+      <section class="glass stats-card span-5">
+        <div class="stats-label"><span>LIVE GITHUB TELEMETRY</span><span>6H AUTO-SYNC</span></div>
+        <div class="stats-frame">
+          <img src="https://raw.githubusercontent.com/CatEacc/CatEacc/main/stats_card.svg" alt="CatEacc GitHub Stats" />
+        </div>
+      </section>
+
+      <div class="sec-row">
+        <div class="sec-title"><span></span>开源项目与一键脚本</div>
+        <div class="sec-hint">点击复制直接粘贴到 SSH 运行</div>
+      </div>
+
+      <!-- Flagship Pair: Xray & sing-box -->
+      <article class="glass proj span-6">
+        <div>
+          <div class="proj-top"><h3>vps-xray-runbook</h3><span class="ver" data-repo="vps-xray-runbook">v1.3.4</span></div>
+          <div class="tags"><span>3x-ui &amp; Pure JSON</span><span>VLESS Encryption ML-KEM-768</span><span>47 站 SNI 巡检</span></div>
+          <p>Xray 生产级一键脚本（面板版 &amp; ~25MB 无面板纯 JSON 版），原生支持后量子加密、REALITY、住宅代理分流、Argo 救活与自有域名 HTTPS 订阅。</p>
         </div>
         <div>
           <div class="cmd"><code>bash &lt;(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/pure.sh)</code><button class="copy-btn" onclick="cp(this)">复制</button></div>
-          <a class="card-link" href="https://github.com/CatEacc/vps-xray-runbook" target="_blank" rel="noopener">查看仓库与文档 &rarr;</a>
+          <div class="proj-foot">
+            <a href="https://github.com/CatEacc/vps-xray-runbook" target="_blank" rel="noopener">查看仓库与文档 &rarr;</a>
+            <span class="note">Xray-core v26.11.9+</span>
+          </div>
         </div>
       </article>
 
-      <article class="card">
+      <article class="glass proj span-6">
         <div>
-          <div class="card-top"><h3>vps-singbox-runbook</h3><span class="ver" data-repo="vps-singbox-runbook">v1.2.4</span></div>
-          <p>sing-box v1.14.7 零弃用语法极简一键脚本（~20MB 内存），支持 REALITY Vision、Hy2 火蜥蜴混淆、Argo 救活与自有域名 HTTPS 订阅。</p>
+          <div class="proj-top"><h3>vps-singbox-runbook</h3><span class="ver" data-repo="vps-singbox-runbook">v1.2.4</span></div>
+          <div class="tags"><span>~20MB 内存</span><span>REALITY Vision</span><span>Hy2 火蜥蜴混淆</span></div>
+          <p>sing-box v1.14.7 零弃用语法极简一键脚本（支持 256M LXC/NAT 与无交互一行模式），集成 CF 优选、Argo 救活、WARP 解锁与 Clash/Loon 导出。</p>
         </div>
         <div>
           <div class="cmd"><code>bash &lt;(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-singbox-runbook/main/singbox.sh)</code><button class="copy-btn" onclick="cp(this)">复制</button></div>
-          <a class="card-link" href="https://github.com/CatEacc/vps-singbox-runbook" target="_blank" rel="noopener">查看仓库与文档 &rarr;</a>
+          <div class="proj-foot">
+            <a href="https://github.com/CatEacc/vps-singbox-runbook" target="_blank" rel="noopener">查看仓库与文档 &rarr;</a>
+            <span class="note">sing-box v1.14.7</span>
+          </div>
         </div>
       </article>
 
-      <article class="card">
+      <!-- Bottom 3-Column Bento -->
+      <article class="glass proj span-4">
         <div>
-          <div class="card-top"><h3>vps-ip-check</h3><span class="ver" data-repo="vps-ip-check">v1.1.0</span></div>
-          <p>多库客观出口体检（IPinfo / IP2Location / RDAP / DoH PTR）、中转漏流审计、Claude 遥测审计与多端防漏规则生成。</p>
+          <div class="proj-top"><h3>vps-ip-check</h3><span class="ver" data-repo="vps-ip-check">v1.1.0</span></div>
+          <p>多库客观出口体检（IPinfo / IP2Location / RDAP / DoH PTR）、中转漏流审计与 Claude 遥测防漏审计。</p>
         </div>
         <div>
           <div class="cmd"><code>bash &lt;(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/check.sh)</code><button class="copy-btn" onclick="cp(this)">复制</button></div>
-          <a class="card-link" href="https://github.com/CatEacc/vps-ip-check" target="_blank" rel="noopener">查看仓库与文档 &rarr;</a>
+          <div class="proj-foot"><a href="https://github.com/CatEacc/vps-ip-check" target="_blank" rel="noopener">查看仓库 &rarr;</a><span class="note">全平台</span></div>
         </div>
       </article>
 
-      <article class="card">
+      <article class="glass proj span-4">
         <div>
-          <div class="card-top"><h3>vps-clash-runbook</h3><span class="ver" data-repo="vps-clash-runbook">v1.0.4</span></div>
-          <p>Mihomo / Clash Verge Rev 零泄露 Fake-IP DNS 配置、官方 mrs 规则集与 override.js 链式家宽分流覆写模板。</p>
+          <div class="proj-top"><h3>vps-clash-runbook</h3><span class="ver" data-repo="vps-clash-runbook">v1.0.4</span></div>
+          <p>Mihomo / Clash Verge Rev 零泄露 Fake-IP DNS 配置、官方 mrs 规则集与链式家宽分流覆写模板。</p>
         </div>
         <div>
           <div class="cmd"><code>bash &lt;(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-clash-runbook/main/clash.sh)</code><button class="copy-btn" onclick="cp(this)">复制</button></div>
-          <a class="card-link" href="https://github.com/CatEacc/vps-clash-runbook" target="_blank" rel="noopener">查看仓库与文档 &rarr;</a>
+          <div class="proj-foot"><a href="https://github.com/CatEacc/vps-clash-runbook" target="_blank" rel="noopener">查看仓库 &rarr;</a><span class="note">Mihomo</span></div>
         </div>
       </article>
 
-      <article class="card">
+      <article class="glass proj span-4">
         <div>
-          <div class="card-top"><h3>vps-linux-tuning</h3><span class="ver" data-repo="vps-linux-tuning">v1.1.2</span></div>
-          <p>纯 Linux 底层内核与内存调优：BBR + fq 自动开启、512M 防 OOM 分档缓冲、封出站 TCP 25、独立 SNI 体检与一键回滚。</p>
+          <div class="proj-top"><h3>vps-linux-tuning</h3><span class="ver" data-repo="vps-linux-tuning">v1.1.2</span></div>
+          <p>纯 Linux 底层内核与内存调优：BBR + fq、512M 防 OOM 分档缓冲、默认封 TCP 25 与一键无损回滚。</p>
         </div>
         <div>
           <div class="cmd"><code>bash &lt;(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/tune.sh)</code><button class="copy-btn" onclick="cp(this)">复制</button></div>
-          <a class="card-link" href="https://github.com/CatEacc/vps-linux-tuning" target="_blank" rel="noopener">查看仓库与文档 &rarr;</a>
+          <div class="proj-foot"><a href="https://github.com/CatEacc/vps-linux-tuning" target="_blank" rel="noopener">查看仓库 &rarr;</a><span class="note">Debian/Ubuntu</span></div>
         </div>
       </article>
-    </section>
+    </div>
 
-    <footer>&copy; 2026 CatEacc (猫e/acc) · Hosted on GitHub Pages</footer>
+    <footer>
+      <span>&copy; 2026 CatEacc (猫e/acc)</span>
+      <a href="https://github.com/CatEacc" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://t.me/CatCryptoMaster" target="_blank" rel="noopener">Telegram 频道</a>
+      <a href="https://t.me/loorigroup" target="_blank" rel="noopener">交流群</a>
+    </footer>
   </main>
+
 <script>
 function cp(btn){
   const txt = btn.previousElementSibling.textContent;
@@ -212,6 +325,16 @@ function cp(btn){
   });
 }
 
+// Mouse-follow liquid glass specular spotlight
+document.querySelectorAll('.glass').forEach(card => {
+  card.addEventListener('pointermove', e => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+});
+
+// Auto-sync latest GitHub Release version badges (30m session cache)
 (function syncVersions(){
   const CACHE_KEY = 'cateacc_rel_v1';
   const TTL = 30 * 60 * 1000;
