@@ -78,7 +78,7 @@
   }
 
   /* ===== Layout ===== */
-  .wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:44px 20px 72px}
+  .wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:44px 20px 84px}
   .bento{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;perspective:1200px}
   .span-7{grid-column:span 7}
   .span-6{grid-column:span 6}
@@ -117,7 +117,6 @@
   .glass.tilting{
     transition:box-shadow .18s ease !important;
   }
-  /* Localized cursor-tracking 1px border highlight (only lights up the edge near the mouse) */
   .glass::before{
     content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;pointer-events:none;z-index:6;opacity:0;
     background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.78), rgba(255,255,255,.18) 45%, transparent 72%);
@@ -127,7 +126,6 @@
     mask-composite:exclude;
     transition:opacity .26s ease;
   }
-  /* Soft interior radial spotlight floating above content/images */
   .glass::after{
     content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:5;opacity:0;
     background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.13), rgba(255,255,255,.035) 40%, transparent 72%);
@@ -139,16 +137,16 @@
   .glass:hover::before,.glass:hover::after{opacity:1}
   .glass > *{position:relative;z-index:1}
 
-  /* ===== Border Beam (restrained cold-silver orbital light on featured cards) ===== */
+  /* ===== Cold-Silver Border Beam ===== */
   .border-beam{
-    position:absolute;inset:0;border-radius:inherit;padding:1.4px;pointer-events:none;z-index:4;
-    background:conic-gradient(from var(--beam-angle), transparent 0deg, transparent 285deg, rgba(255,255,255,.15) 315deg, rgba(255,255,255,.88) 345deg, transparent 360deg);
+    position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:4;
+    background:conic-gradient(from var(--beam-angle), transparent 0deg, transparent 280deg, rgba(255,255,255,.16) 312deg, rgba(255,255,255,.92) 344deg, transparent 360deg);
     -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite:xor;
     mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask-composite:exclude;
-    animation:beamOrbit 6.5s linear infinite;
-    opacity:.78;
+    animation:beamOrbit 6s linear infinite;
+    opacity:.86;
   }
   @keyframes beamOrbit{
     to{--beam-angle:360deg}
@@ -199,15 +197,26 @@
   .btn.glass-btn{background:rgba(255,255,255,.06);color:#f4f4f5;border:1px solid rgba(255,255,255,.14)}
   .btn.glass-btn:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.32)}
 
-  /* ===== Stats Card ===== */
-  .stats-card{display:flex;flex-direction:column;justify-content:center;padding:20px}
+  /* ===== Monochrome Native GitHub Telemetry Card (with Cold-Silver Border Beam, Zero Rainbow Clutter) ===== */
+  .stats-card{display:flex;flex-direction:column;justify-content:space-between;padding:24px 26px}
   .stats-label{
     font-size:11px;font-family:ui-monospace,Consolas,monospace;color:#71717a;
-    letter-spacing:.8px;text-transform:uppercase;margin-bottom:12px;display:flex;justify-content:space-between;
+    letter-spacing:.8px;text-transform:uppercase;margin-bottom:14px;display:flex;justify-content:space-between;
   }
-  .stats-frame{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.10);background:#05070b}
-  .stats-frame img{width:100%;height:auto;display:block;transition:transform .38s cubic-bezier(.22,1,.36,1)}
-  .stats-card:hover .stats-frame img{transform:scale(1.018)}
+  .tele-body{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .tele-list{flex:1;display:grid;gap:10px}
+  .tele-row{display:flex;align-items:center;justify-content:space-between;font-size:13.5px}
+  .tele-key{color:#a1a1aa;display:flex;align-items:center;gap:8px}
+  .tele-key i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.38);display:inline-block}
+  .tele-val{font-family:ui-monospace,Consolas,monospace;font-weight:700;color:#ffffff;font-size:14.5px}
+  .tele-ring{position:relative;width:96px;height:96px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+  .tele-ring svg{width:96px;height:96px;transform:rotate(-90deg)}
+  .tele-grade{position:absolute;font-size:24px;font-weight:800;color:#ffffff;letter-spacing:-.5px}
+  .tele-foot{
+    margin-top:14px;padding-top:10px;border-top:1px solid rgba(255,255,255,.07);
+    font-size:11px;font-family:ui-monospace,Consolas,monospace;color:#71717a;
+    display:flex;justify-content:space-between;
+  }
 
   /* ===== Seamless Infinite Marquee ===== */
   .marquee-shell{
@@ -247,8 +256,8 @@
   .sec-title span{width:22px;height:2px;border-radius:2px;background:rgba(255,255,255,.45)}
   .sec-hint{font-size:12px;color:#71717a;font-family:ui-monospace,Consolas,monospace}
 
-  /* ===== Project Bento Cards ===== */
-  .proj{display:flex;flex-direction:column;justify-content:space-between;min-height:220px}
+  /* ===== Full-Card Clickable Project Bento Cards ===== */
+  .proj{display:flex;flex-direction:column;justify-content:space-between;min-height:216px;cursor:pointer}
   .proj-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
   .proj h3{font-size:16.5px;font-weight:700;color:#fafafa;letter-spacing:-.2px}
   .ver{
@@ -266,7 +275,7 @@
     display:flex;align-items:center;justify-content:space-between;gap:8px;
     background:rgba(0,0,0,.52);border:1px solid rgba(255,255,255,.09);border-radius:11px;
     padding:9px 11px;font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:#d4d4d8;
-    margin-bottom:12px;
+    margin-bottom:12px;cursor:default;
   }
   .cmd code{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .copy-btn{
@@ -274,27 +283,23 @@
     border-radius:7px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer;transition:all .15s;
   }
   .copy-btn:hover{background:#ffffff;color:#09090b;border-color:#ffffff}
-  .proj-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px}
+  .proj-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px}
   .proj-foot a{color:#a1a1aa;text-decoration:none;font-weight:500}
   .proj-foot a:hover{color:#ffffff;text-decoration:underline}
-  .expand-btn{
-    background:rgba(255,255,255,.08);color:#f4f4f5;border:1px solid rgba(255,255,255,.16);
-    border-radius:8px;padding:5px 12px;font-size:12px;font-weight:600;cursor:pointer;
-    transition:all .18s ease;
-  }
-  .expand-btn:hover{background:#ffffff;color:#09090b;border-color:#ffffff}
+  .proj-hint{color:#71717a;font-size:11.5px;transition:color .2s}
+  .proj:hover .proj-hint{color:#e4e4e7}
 
   /* ===== FLIP Shared-Element Detail Modal ===== */
   .modal-backdrop{
     position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;
-    background:rgba(4,5,8,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    background:rgba(4,5,8,.74);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     opacity:0;pointer-events:none;transition:opacity .32s cubic-bezier(.22,1,.36,1);
   }
   .modal-backdrop.open{opacity:1;pointer-events:auto}
   .modal-card{
     position:relative;width:100%;max-width:680px;max-height:88vh;overflow-y:auto;
     border-radius:24px;padding:28px 30px;
-    background:linear-gradient(155deg, rgba(24,24,30,.92) 0%, rgba(11,11,15,.95) 100%);
+    background:linear-gradient(155deg, rgba(24,24,30,.94) 0%, rgba(11,11,15,.96) 100%);
     border:1px solid rgba(255,255,255,.18);
     box-shadow:0 36px 96px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.26);
     transform-origin:center center;will-change:transform,opacity;
@@ -316,12 +321,50 @@
   .modal-cmd-label{font-size:12px;color:#a1a1aa;margin:10px 0 5px;font-weight:600}
   .modal-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08)}
 
+  /* ===== Footer with Hover Link Preview Popovers ===== */
   footer{
-    text-align:center;margin-top:38px;font-size:12px;color:#71717a;
-    display:flex;justify-content:center;gap:14px;flex-wrap:wrap;
+    margin-top:42px;display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;
+    font-size:12.5px;color:#71717a;
   }
-  footer a{color:#a1a1aa;text-decoration:none}
-  footer a:hover{color:#ffffff}
+  .preview-link{position:relative;display:inline-flex;align-items:center}
+  .preview-link > a{
+    color:#a1a1aa;text-decoration:none;padding:6px 12px;border-radius:9px;
+    border:1px solid transparent;transition:all .18s ease;
+  }
+  .preview-link:hover > a{
+    color:#ffffff;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);
+  }
+  .hover-card{
+    position:absolute;bottom:calc(100% + 12px);left:50%;
+    width:270px;padding:14px;border-radius:16px;pointer-events:none;z-index:40;
+    background:rgba(16,16,22,.92);
+    backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);
+    border:1px solid rgba(255,255,255,.18);
+    box-shadow:0 22px 54px rgba(0,0,0,.78), inset 0 1px 0 rgba(255,255,255,.22);
+    opacity:0;transform:translate(-50%, 10px) scale(.96);
+    transition:opacity .24s cubic-bezier(.22,1,.36,1), transform .24s cubic-bezier(.22,1,.36,1);
+    text-align:left;
+  }
+  .preview-link:hover .hover-card{
+    opacity:1;transform:translate(-50%, 0) scale(1);
+  }
+  .hc-thumb{
+    width:100%;height:112px;border-radius:10px;overflow:hidden;margin-bottom:10px;
+    border:1px solid rgba(255,255,255,.10);background:#09090d;position:relative;
+  }
+  .hc-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .hc-thumb.tg-mock{
+    display:flex;flex-direction:column;justify-content:center;padding:12px 14px;
+    background:radial-gradient(circle at 85% 20%, rgba(255,255,255,.12), transparent 60%), #0c0d12;
+  }
+  .hc-badge{
+    display:inline-flex;align-items:center;gap:6px;font-size:10.5px;
+    font-family:ui-monospace,Consolas,monospace;color:#d4d4d8;margin-bottom:6px;
+  }
+  .hc-badge i{width:6px;height:6px;border-radius:50%;background:#4ade80;display:inline-block}
+  .hc-title{font-size:14px;font-weight:700;color:#ffffff;margin-bottom:3px}
+  .hc-desc{font-size:11.8px;color:#a1a1aa;line-height:1.45}
+  .hc-url{margin-top:8px;font-size:11px;font-family:ui-monospace,Consolas,monospace;color:#71717a}
 
   @media (prefers-reduced-motion:reduce){
     .mist,.marquee-track,.reveal-inner,.border-beam{animation:none!important;transform:none!important;opacity:1!important}
@@ -340,9 +383,8 @@
 
   <main class="wrap">
     <div class="bento">
-      <!-- Hero Glass Card (with subtle silver Border Beam) -->
+      <!-- Hero Glass Card -->
       <section class="glass stagger hero-card span-7">
-        <div class="border-beam"></div>
         <div>
           <div class="hero-head">
             <div class="avatar-ring"><img src="./bg.webp" alt="CatEacc Avatar" /></div>
@@ -365,11 +407,34 @@
         </div>
       </section>
 
-      <!-- Live Stats Glass Card -->
+      <!-- Monochrome Native GitHub Telemetry Card (with Cold-Silver Border Beam) -->
       <section class="glass stagger stats-card span-5">
-        <div class="stats-label"><span>LIVE GITHUB TELEMETRY</span><span>6H AUTO-SYNC</span></div>
-        <div class="stats-frame">
-          <img src="https://raw.githubusercontent.com/CatEacc/CatEacc/main/stats_card.svg" alt="CatEacc GitHub Stats" />
+        <div class="border-beam"></div>
+        <div class="stats-label"><span>LIVE GITHUB TELEMETRY</span><span>AUTO-SYNC</span></div>
+        <div class="tele-body">
+          <div class="tele-list">
+            <div class="tele-row"><span class="tele-key"><i></i>Total Stars</span><span class="tele-val" id="st-stars">205</span></div>
+            <div class="tele-row"><span class="tele-key"><i></i>Total Commits</span><span class="tele-val" id="st-commits">392</span></div>
+            <div class="tele-row"><span class="tele-key"><i></i>Total PRs</span><span class="tele-val" id="st-prs">110</span></div>
+            <div class="tele-row"><span class="tele-key"><i></i>Total Issues</span><span class="tele-val" id="st-issues">5</span></div>
+          </div>
+          <div class="tele-ring">
+            <svg viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="6" />
+              <circle id="st-arc" cx="50" cy="50" r="42" fill="none" stroke="url(#monoRing)" stroke-width="6" stroke-linecap="round" stroke-dasharray="196 264" />
+              <defs>
+                <linearGradient id="monoRing" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="100%" stop-color="#71717a" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <span class="tele-grade" id="st-grade">A-</span>
+          </div>
+        </div>
+        <div class="tele-foot">
+          <span>@CatEacc · Public Repos</span>
+          <span>github.com/CatEacc</span>
         </div>
       </section>
 
@@ -403,27 +468,25 @@
 
       <div class="sec-row stagger">
         <div class="sec-title"><span></span>开源项目与一键脚本</div>
-        <div class="sec-hint">点击「展开详情」查看全部命令与教程</div>
+        <div class="sec-hint">点击卡片任意位置即可放大查看全部命令</div>
       </div>
 
-      <!-- Flagship Card 1 (with subtle silver Border Beam) -->
+      <!-- Full-Card Clickable Project Cards -->
       <article class="glass stagger proj span-6" data-project="vps-xray-runbook">
-        <div class="border-beam" style="animation-delay:-3s"></div>
         <div>
           <div class="proj-top"><h3>vps-xray-runbook</h3><span class="ver" data-repo="vps-xray-runbook">v1.3.4</span></div>
           <div class="tags"><span>3x-ui &amp; Pure JSON</span><span>VLESS Encryption ML-KEM-768</span><span>47 站 SNI 巡检</span></div>
           <p>Xray 生产级一键脚本（面板版 &amp; ~25MB 无面板纯 JSON 版），原生支持后量子加密、REALITY、住宅代理分流、Argo 救活与自有域名 HTTPS 订阅。</p>
         </div>
         <div>
-          <div class="cmd"><code>bash &lt;(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/pure.sh)</code><button class="copy-btn" onclick="cp(this)">复制</button></div>
+          <div class="cmd" onclick="event.stopPropagation()"><code>bash &lt;(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/pure.sh)</code><button class="copy-btn" onclick="cp(event,this)">复制</button></div>
           <div class="proj-foot">
-            <a href="https://github.com/CatEacc/vps-xray-runbook" target="_blank" rel="noopener">GitHub 仓库 &rarr;</a>
-            <button class="expand-btn" onclick="openDetail(this)">展开详情</button>
+            <a href="https://github.com/CatEacc/vps-xray-runbook" target="_blank" rel="noopener" onclick="event.stopPropagation()">GitHub 仓库 &rarr;</a>
+            <span class="proj-hint">点击卡片查看全部命令</span>
           </div>
         </div>
       </article>
 
-      <!-- Flagship Card 2 -->
       <article class="glass stagger proj span-6" data-project="vps-singbox-runbook">
         <div>
           <div class="proj-top"><h3>vps-singbox-runbook</h3><span class="ver" data-repo="vps-singbox-runbook">v1.2.4</span></div>
@@ -431,25 +494,24 @@
           <p>sing-box v1.14.7 零弃用语法极简一键脚本（支持 256M LXC/NAT 与无交互一行模式），集成 CF 优选、Argo 救活、WARP 解锁与 Clash/Loon 导出。</p>
         </div>
         <div>
-          <div class="cmd"><code>bash &lt;(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-singbox-runbook/main/singbox.sh)</code><button class="copy-btn" onclick="cp(this)">复制</button></div>
+          <div class="cmd" onclick="event.stopPropagation()"><code>bash &lt;(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-singbox-runbook/main/singbox.sh)</code><button class="copy-btn" onclick="cp(event,this)">复制</button></div>
           <div class="proj-foot">
-            <a href="https://github.com/CatEacc/vps-singbox-runbook" target="_blank" rel="noopener">GitHub 仓库 &rarr;</a>
-            <button class="expand-btn" onclick="openDetail(this)">展开详情</button>
+            <a href="https://github.com/CatEacc/vps-singbox-runbook" target="_blank" rel="noopener" onclick="event.stopPropagation()">GitHub 仓库 &rarr;</a>
+            <span class="proj-hint">点击卡片查看全部命令</span>
           </div>
         </div>
       </article>
 
-      <!-- Bottom 3-Column Bento -->
       <article class="glass stagger proj span-4" data-project="vps-ip-check">
         <div>
           <div class="proj-top"><h3>vps-ip-check</h3><span class="ver" data-repo="vps-ip-check">v1.1.0</span></div>
           <p>多库客观出口体检（IPinfo / IP2Location / RDAP / DoH PTR）、中转漏流审计与 Claude 遥测防漏审计。</p>
         </div>
         <div>
-          <div class="cmd"><code>bash &lt;(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/check.sh)</code><button class="copy-btn" onclick="cp(this)">复制</button></div>
+          <div class="cmd" onclick="event.stopPropagation()"><code>bash &lt;(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/check.sh)</code><button class="copy-btn" onclick="cp(event,this)">复制</button></div>
           <div class="proj-foot">
-            <a href="https://github.com/CatEacc/vps-ip-check" target="_blank" rel="noopener">GitHub &rarr;</a>
-            <button class="expand-btn" onclick="openDetail(this)">展开详情</button>
+            <a href="https://github.com/CatEacc/vps-ip-check" target="_blank" rel="noopener" onclick="event.stopPropagation()">GitHub &rarr;</a>
+            <span class="proj-hint">点击卡片展开</span>
           </div>
         </div>
       </article>
@@ -460,10 +522,10 @@
           <p>Mihomo / Clash Verge Rev 零泄露 Fake-IP DNS 配置、官方 mrs 规则集与链式家宽分流覆写模板。</p>
         </div>
         <div>
-          <div class="cmd"><code>bash &lt;(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-clash-runbook/main/clash.sh)</code><button class="copy-btn" onclick="cp(this)">复制</button></div>
+          <div class="cmd" onclick="event.stopPropagation()"><code>bash &lt;(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-clash-runbook/main/clash.sh)</code><button class="copy-btn" onclick="cp(event,this)">复制</button></div>
           <div class="proj-foot">
-            <a href="https://github.com/CatEacc/vps-clash-runbook" target="_blank" rel="noopener">GitHub &rarr;</a>
-            <button class="expand-btn" onclick="openDetail(this)">展开详情</button>
+            <a href="https://github.com/CatEacc/vps-clash-runbook" target="_blank" rel="noopener" onclick="event.stopPropagation()">GitHub &rarr;</a>
+            <span class="proj-hint">点击卡片展开</span>
           </div>
         </div>
       </article>
@@ -474,20 +536,52 @@
           <p>纯 Linux 底层内核与内存调优：BBR + fq、512M 防 OOM 分档缓冲、默认封 TCP 25 与一键无损回滚。</p>
         </div>
         <div>
-          <div class="cmd"><code>bash &lt;(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/tune.sh)</code><button class="copy-btn" onclick="cp(this)">复制</button></div>
+          <div class="cmd" onclick="event.stopPropagation()"><code>bash &lt;(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/tune.sh)</code><button class="copy-btn" onclick="cp(event,this)">复制</button></div>
           <div class="proj-foot">
-            <a href="https://github.com/CatEacc/vps-linux-tuning" target="_blank" rel="noopener">GitHub &rarr;</a>
-            <button class="expand-btn" onclick="openDetail(this)">展开详情</button>
+            <a href="https://github.com/CatEacc/vps-linux-tuning" target="_blank" rel="noopener" onclick="event.stopPropagation()">GitHub &rarr;</a>
+            <span class="proj-hint">点击卡片展开</span>
           </div>
         </div>
       </article>
     </div>
 
+    <!-- Footer with Hover Rich Preview Popovers -->
     <footer>
       <span>&copy; 2026 CatEacc (猫e/acc)</span>
-      <a href="https://github.com/CatEacc" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://t.me/CatCryptoMaster" target="_blank" rel="noopener">Telegram 频道</a>
-      <a href="https://t.me/loorigroup" target="_blank" rel="noopener">交流群</a>
+
+      <span class="preview-link">
+        <a href="https://github.com/CatEacc" target="_blank" rel="noopener">GitHub</a>
+        <span class="hover-card">
+          <span class="hc-thumb"><img src="./og-cover.jpg" alt="GitHub Preview" /></span>
+          <span class="hc-title">CatEacc · GitHub 主页</span>
+          <span class="hc-desc">查看全部 5 个开源一键脚本、实时提交记录与每日 SNI 巡检看板。</span>
+          <span class="hc-url">github.com/CatEacc</span>
+        </span>
+      </span>
+
+      <span class="preview-link">
+        <a href="https://t.me/CatCryptoMaster" target="_blank" rel="noopener">Telegram 频道</a>
+        <span class="hover-card">
+          <span class="hc-thumb tg-mock">
+            <span class="hc-badge"><i></i>TELEGRAM CHANNEL</span>
+            <span class="hc-title">LooriHost · 猫e's Log</span>
+            <span class="hc-desc">底层网络、住宅 VPS 测评、协议更新与密码学前沿速报。</span>
+          </span>
+          <span class="hc-url">t.me/CatCryptoMaster</span>
+        </span>
+      </span>
+
+      <span class="preview-link">
+        <a href="https://t.me/loorigroup" target="_blank" rel="noopener">交流群</a>
+        <span class="hover-card">
+          <span class="hc-thumb tg-mock">
+            <span class="hc-badge"><i></i>OFFICIAL GROUP · 96+</span>
+            <span class="hc-title">LooriHost 官方交流群</span>
+            <span class="hc-desc">脚本答疑、家宽线路交流，每日 12:00 / 00:00 自动播报 47 站 SNI 巡检。</span>
+          </span>
+          <span class="hc-url">t.me/loorigroup</span>
+        </span>
+      </span>
     </footer>
   </main>
 
@@ -571,7 +665,8 @@ const PROJECTS = {
   }
 };
 
-function cp(btn){
+function cp(e, btn){
+  if (e) e.stopPropagation();
   const txt = btn.previousElementSibling.textContent;
   navigator.clipboard.writeText(txt).then(()=>{
     btn.textContent='已复制';
@@ -625,7 +720,7 @@ document.querySelectorAll('.glass').forEach(card => {
     const y = e.clientY - r.top;
     card.style.setProperty('--mx', x + 'px');
     card.style.setProperty('--my', y + 'px');
-    const rx = ((y / r.height) - 0.5) * -7.0; // max +/- 3.5 deg (strictly <= 4 deg)
+    const rx = ((y / r.height) - 0.5) * -7.0;
     const ry = ((x / r.width) - 0.5) * 7.0;
     card.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-1px) scale(1.008)`;
   });
@@ -635,14 +730,19 @@ document.querySelectorAll('.glass').forEach(card => {
   });
 });
 
-// 4. FLIP Shared-Element Expand-in-Place Detail View (and reverse shrink back to source card)
+// 4. Full-Card Click FLIP Expand-in-Place Detail View
 let activeSourceCard = null;
 const modalBackdrop = document.getElementById('detailModal');
 const detailCard = document.getElementById('detailCard');
 
-function openDetail(btn){
-  const source = btn.closest('article[data-project]');
-  if (!source) return;
+document.querySelectorAll('article.proj[data-project]').forEach(card => {
+  card.addEventListener('click', e => {
+    if (e.target.closest('a, button, .cmd')) return;
+    openDetail(card);
+  });
+});
+
+function openDetail(source){
   const key = source.dataset.project;
   const info = PROJECTS[key];
   if (!info) return;
@@ -654,7 +754,7 @@ function openDetail(btn){
   const liveVer = source.querySelector('.ver')?.textContent || '';
   const cmdsHtml = info.cmds.map(c => `
     <div class="modal-cmd-label">${c.label}</div>
-    <div class="cmd"><code>${c.code.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</code><button class="copy-btn" onclick="cp(this)">复制</button></div>
+    <div class="cmd"><code>${c.code.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</code><button class="copy-btn" onclick="cp(event,this)">复制</button></div>
   `).join('');
 
   detailCard.innerHTML = `
@@ -677,7 +777,6 @@ function openDetail(btn){
     </div>
   `;
 
-  // FLIP: Measure source rect -> show modal -> measure target rect -> invert -> play
   const first = source.getBoundingClientRect();
   detailCard.style.transition = 'none';
   detailCard.style.transform = 'none';
@@ -738,15 +837,15 @@ window.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeDetail();
 });
 
-// 5. Auto-sync latest GitHub Release version badges (30m session cache)
-(function syncVersions(){
-  const CACHE_KEY = 'cateacc_rel_v1';
+// 5. Auto-sync Live GitHub Telemetry (Stars + Releases) with 30m session cache
+(function syncLive(){
+  const CACHE_KEY = 'cateacc_live_v2';
   const TTL = 30 * 60 * 1000;
   const nodes = Array.from(document.querySelectorAll('.ver[data-repo]'));
-  const apply = (map) => nodes.forEach(el => {
-    const v = map[el.dataset.repo];
-    if (v) el.textContent = v;
-  });
+  const apply = (d) => {
+    if (d.versions) nodes.forEach(el => { if (d.versions[el.dataset.repo]) el.textContent = d.versions[el.dataset.repo]; });
+    if (d.stars) document.getElementById('st-stars').textContent = d.stars.toLocaleString();
+  };
   try {
     const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
     if (cached && (Date.now() - cached.ts) < TTL && cached.data) {
@@ -754,19 +853,23 @@ window.addEventListener('keydown', e => {
       return;
     }
   } catch {}
-  Promise.all(nodes.map(el => {
+  const verP = Promise.all(nodes.map(el => {
     const repo = el.dataset.repo;
     return fetch('https://api.github.com/repos/CatEacc/' + repo + '/releases/latest')
       .then(r => r.ok ? r.json() : null)
       .then(d => [repo, d && d.tag_name ? d.tag_name : null])
       .catch(() => [repo, null]);
-  })).then(pairs => {
-    const data = {};
-    pairs.forEach(([k, v]) => { if (v) data[k] = v; });
-    if (Object.keys(data).length) {
-      apply(data);
-      try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data })); } catch {}
-    }
+  }));
+  const repoP = fetch('https://api.github.com/users/CatEacc/repos?per_page=100&type=owner')
+    .then(r => r.ok ? r.json() : [])
+    .then(list => Array.isArray(list) ? list.reduce((s, x) => s + (x.fork ? 0 : (x.stargazers_count || 0)), 0) : 0)
+    .catch(() => 0);
+  Promise.all([verP, repoP]).then(([pairs, stars]) => {
+    const versions = {};
+    pairs.forEach(([k, v]) => { if (v) versions[k] = v; });
+    const data = { versions, stars };
+    apply(data);
+    try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data })); } catch {}
   });
 })();
 </script>
