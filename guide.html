@@ -579,7 +579,7 @@ footer.foot {
       <h1>VPS 小白扫盲、原理拆解与从零部署实战</h1>
       <p>拒绝玄学评分与营销话术。这里把 VPS 行业黑话、真假家宽打假、线路与测速原理、3x-ui 面板与纯原生 Xray JSON 手把手部署，以及最常用的生产级一键脚本全部浓缩在一页里，看完直接超越 90% 的玩家。</p>
       <div class="hero-stats">
-        <div class="stat-chip"><strong id="termCount">34</strong>个高频术语词条</div>
+        <div class="stat-chip"><strong id="termCount">65</strong>个高频术语词条</div>
         <div class="stat-chip"><strong>8</strong>大常见营销话术打假</div>
         <div class="stat-chip"><strong>3</strong>条零基础部署路线</div>
         <div class="stat-chip"><strong>10</strong>套精选一键脚本</div>
@@ -594,7 +594,7 @@ footer.foot {
         <div class="sec-tag">01 / GLOSSARY</div>
         <h2>VPS 与网络行业术语大词典</h2>
       </div>
-      <div style="font-family:var(--mono);font-size:12px;color:var(--muted)" id="glossCount">共 34 条</div>
+      <div style="font-family:var(--mono);font-size:12px;color:var(--muted)" id="glossCount">共 65 条</div>
     </div>
 
     <div class="gloss-bar">
@@ -956,8 +956,37 @@ footer.foot {
     { term: "LXC / NAT 小鸡", cat: "host", label: "主机架构", def: "LXC 是共享宿主机内核的轻量容器；NAT 鸡没有独立 IPv4，只分给你几十个共享转发端口。", ex: "“256M 内存的 NAT 小鸡用 sing-box 跑起来只要 20MB。”", note: "极致省钱玩具，注意 NAT 机器不能直接监听 443，必须用商家分配的端口段。" },
     { term: "DD 重装", cat: "host", label: "主机架构", def: "绕过商家后台镜像，直接向 VPS 硬盘写入纯净官方 Linux（如 Debian 12）系统的底层重装方式。", ex: "“新买的小鸡先 DD 个纯净 Debian 12，干掉厂商自带的监控探针。”", note: "DD 会清空全盘数据，适合新机到手第一步执行。" },
     { term: "灵车 / 传家宝", cat: "host", label: "主机架构", def: "灵车指低价高配但随时可能跑路或断网的小商家；传家宝指绝版高性价比且长期稳如老狗的套餐。", ex: "“月付 1 刀还标称无限流量的多半是灵车，别放重要数据。”", note: "主力机选口碑老厂，灵车只适合当备用玩具。" },
+    { term: "建站鸡 / 落地鸡", cat: "host", label: "主机架构", def: "建站鸡偏重稳定在线、大内存与磁盘性能，用来搭网站或数据库；落地鸡则专职在代理链路末端做出口，看重 IP 归属地与解锁能力。", ex: "“前置一台线路鸡，后端接一台纯净落地鸡，分工最清楚。”", note: "别拿 512M 小内存线路鸡硬扛 WordPress，也别拿昂贵落地鸡去裸跑直连。" },
+    { term: "高防鸡 (DDoS 防护)", cat: "host", label: "主机架构", def: "机房入口带大流量清洗能力（如 Cloudflare Magic Transit / Voxility / Cera 高防）的服务器，专门用来抗恶意流量攻击。", ex: "“公开业务老被人打，切到高防鸡后面才算消停。”", note: "高防清洗往往会带来额外延迟波动，个人自用不公开暴露就完全没必要多花冤枉钱。" },
+    { term: "拼好鸡 / 玩具机", cat: "host", label: "主机架构", def: "玩具机指极低价、买来练手折腾的小配置 VPS；拼好鸡指多人合租拼车分摊一台高价线路机或家宽机。", ex: "“几个人拼好鸡合摊一台美西 GIA，人均每月十来块。”", note: "拼车务必找熟人或靠谱群友，避免同机有人发垃圾邮件把整个 IP 连坐封掉。" },
+    { term: "咖喱鸡 / 土鸡", cat: "host", label: "主机架构", def: "圈内按地域起的绰号：咖喱鸡指印度机房 VPS，土鸡指土耳其机房 VPS，常被用来蹭当地低价区订阅或特定业务。", ex: "“买台土鸡给流媒体账号切低价区，一年省回好几台机子钱。”", note: "这类地区国内直连大多绕路严重，适合挂中转当落地，别指望直连快。" },
+    { term: "送中机 (宋仲基)", cat: "host", label: "主机架构", def: "由于同段 IP 长期被大量开定位的中国大陆设备使用，导致 Google 等大厂把这台海外 VPS 的 IP 地理定位错误识别为中国内地。", ex: "“这台香港小鸡 IP 已经送中了，YouTube 直接不弹广告也用不了 Gemini。”", note: "遇到送中只能换 IP、套 WARP 分流，或后端再挂一台干净落地机救场。" },
+    { term: "吃灰 / 挂探针", cat: "host", label: "主机架构", def: "吃灰指买了一堆特价 VPS 却什么业务都没跑，纯放着浪费；挂探针指装上哪吒/Komari 等监控面板，看着满屏绿色在线条图一乐。", ex: "“黑五冲动买了五台小鸡，现在全在吃灰挂探针当电子盆景。”", note: "理性消费，手里留 1 台主力机 + 1 台备用机就够用了。" },
+    { term: "月抛 / 年抛", cat: "host", label: "主机架构", def: "按月或按年薅一次首期特价优惠，到期绝不原价续费、直接放生换下一家的玩法。", ex: "“首月 1 刀的机器当月抛测测线路就行，到期记得把自动扣费关了。”", note: "买月抛机前先看清楚商家取消政策，避免被 PayPal 自动续费反薅。" },
+    { term: "玉米 / 小姨子 (.xyz)", cat: "host", label: "主机架构", def: "玉米是“域名”的谐音；小姨子专指 .xyz 后缀域名（尤其是 6~9 位纯数字 .xyz），因续费长期不到 1 美元/年而备受玩家欢迎。", ex: "“十块钱续十年小姨子玉米，套 Cloudflare CDN 建节点最省心。”", note: "买廉价后缀域名记得看清第二年续费价，优先选 Cloudflare Registrar 或 Spaceship 透明定价。" },
+    { term: "套 WARP", cat: "host", label: "主机架构", def: "在 VPS 上接入 Cloudflare WARP 虚拟网卡作为出口，借用 CF 的公网 IP 替原机访问特定网站（如 ChatGPT / Netflix）或给纯 IPv6 小鸡补上 IPv4 出口。", ex: "“原机 IP 被流媒体封了，给它套个 WARP 分流出口立复活。”", note: "WARP 仅建议做特定域名的精细分流出口，全局套 WARP 反而容易触发人机验证。" },
+    { term: "邻居 (宿主机争抢)", cat: "host", label: "主机架构", def: "和你的小鸡住在同一台物理母鸡上的其他租户。如果邻居长期 100% 跑满 CPU、狂刷磁盘 IO 或滥用带宽，整台母鸡都会跟着卡顿。", ex: "“半夜突然 CPU 偷取率飙到 30%，明显是好邻居在跑满载挖矿或转码。”", note: "用 top 看 st（Steal Time）数值，长期大于 5% 就说明母鸡超售或邻居极不友好。" },
+    { term: "PT (Private Tracker)", cat: "host", label: "主机架构", def: "需要邀请码、严格考核上传/下载分享率的私有 BT 影视资源站，常配合大盘鸡做 24 小时高速刷流保种。", ex: "“新站考核要求上传 1TB，租台欧洲大盘鸡刷两晚就毕业了。”", note: "玩 PT 必须选明确允许 BT/PT 的欧洲抗投诉机房，严禁拿美国机房或家宽跑 BT。" },
 
     // route
+    { term: "三网 (电信/联通/移动)", cat: "route", label: "线路网络", def: "指中国大陆三大基础宽带运营商：中国电信、中国联通、中国移动。同一台海外 VPS 在不同运营商下的体验可能天差地别。", ex: "“这台机子电信走 GIA 飞快，但移动绕欧洲慢成蜗牛，不是三网优化。”", note: "买直连机前一定看清楚自己家里宽带是哪家，别盲目跟风买只优化单网的套餐。" },
+    { term: "去程 / 回程", cat: "route", label: "线路网络", def: "去程是请求从你电脑发往海外 VPS 的路径；回程是 VPS 把网页和视频数据传回你电脑的路径。两者可以完全不同。", ex: "“去程走普通 163 没关系，只要回程走 CN2 GIA，看 4K 照样满速。”", note: "日常上网下载流量占 90% 以上，挑机器时回程线路的重要性远高于去程。" },
+    { term: "绕路 (绕美/绕欧)", cat: "route", label: "线路网络", def: "数据包不走地理最短路径，比如连一台新加坡或日本小鸡，流量却先跨太平洋绕去美国西海岸再折返，导致延迟暴涨。", ex: "“香港机居然给我绕到美国圣何塞一圈，延迟直接从 40ms 飙到 260ms。”", note: "便宜的亚太机最爱玩绕美戏法，买前一定要跑 NextTrace 看真实路由跳数。" },
+    { term: "163 骨干网 (AS4134) / 163PP", cat: "route", label: "线路网络", def: "AS4134 是中国电信最普通的民用国际出口，晚高峰丢包严重；163PP（高优先级 163）是机房花钱采购的加权版本，拥堵时丢包明显好于普通 163。", ex: "“普通 163 晚高峰直接断流，同机房 163PP 还能勉强流畅看 1080P。”", note: "看到路由走 202.97 开头就是 163；预算够直接上 CN2 GIA，别在普通 163 上死磕。" },
+    { term: "CN2 GT vs CN2 GIA (AS4809)", cat: "route", label: "线路网络", def: "同属电信下一代承载网（59.43 路由节点）：CN2 GT 只在出国段走 59.43、国内段仍挤 202.97；CN2 GIA 全程走高端 59.43，晚高峰几乎零拥堵。", ex: "“真 GIA 全程都是 59.43，那种前半段 202.97 的只是半程 GT。”", note: "买电信高端机认准双程或回程真 CN2 GIA，GT 性价比已不如联通 9929。" },
+    { term: "CTGNet / CTGGIA (AS23764)", cat: "route", label: "线路网络", def: "中国电信国际公司（CTG）面向海外政企推出的精品专线网络，路由表现和稳定性与 CN2 GIA 处于同一顶级梯队。", ex: "“不少高端香港与美西线路机现在直接接入 CTGNet 走精品回程。”", note: "看到路由跳出 AS23764 / CTGNet，基本可以放心归为第一梯队电信优化线路。" },
+    { term: "169 骨干网 (AS4837)", cat: "route", label: "线路网络", def: "中国联通的普通国际骨干网。虽然定位类似电信 163，但因为联通国际出口负载远低于电信，很多优化回程的 4837 性价比极高。", ex: "“预算有限又想稳看 4K，美西三网回程 4837 是性价比之王。”", note: "联通用户用 4837 体验极佳；如果三网回程都切 4837，电信和移动也能吃上顺风车。" },
+    { term: "CMI (AS58453)", cat: "route", label: "线路网络", def: "中国移动国际公司（China Mobile International）的国际出口网络。香港与亚太方向直连延迟极低，但部分热门节点晚高峰也会出现轻度波动。", ex: "“移动宽带连香港 CMI 延迟才 30ms，性价比吊打不少高价机。”", note: "移动用户买亚太机优先挑 CMI 直连；追求极致晚高峰零丢包再升级 CMIN2。" },
+    { term: "日本三巨头 (软银 / IIJ / NTT)", cat: "route", label: "线路网络", def: "日本机房最常见的三家上游线路：软银（SoftBank）对联通极友好、IIJ 对三网较均衡但晚高峰偶有抖动、NTT 国际互联极强但国内直连晚高峰丢包严重。", ex: "“联通买日本软银快乐起飞，电信直连 NTT 晚高峰直接怀疑人生。”", note: "买日本机必须按自家宽带对号入座，切忌只看机房在东京就盲买。" },
+    { term: "台湾宽带 (HiNet / Seednet)", cat: "route", label: "线路网络", def: "台湾中华电信（HiNet）与远传（Seednet）提供的动态或静态住宅/商宽线路，几乎通杀全部台区流媒体与巴哈姆特动画疯。", ex: "“台湾 HiNet 动态家宽换个 IP 只要拨一下号，追番解锁无敌。”", note: "台湾家宽直连大陆普遍一般，通常是前置香港/深港入口中转过去用。" },
+    { term: "国际大网 (Cogent / HE / Lumen / PCCW / Telia)", cat: "route", label: "线路网络", def: "全球互联网底层骨干传输商（如 Cogent、Hurricane Electric、Lumen、PCCW、Arelion/Telia、GTT、RETN 等），负责洲际海量数据中转。", ex: "“这台欧美落地机接了 Lumen + Telia + PCCW，国际互联拉满。”", note: "它们主要决定海外机房之间的互联速度，并不等同于中国大陆直连优化，更不是住宅家宽。" },
+    { term: "IX / IXP 交换中心 (Equinix / HKIX)", cat: "route", label: "线路网络", def: "Internet Exchange Point，各大运营商、云厂商和内容网站在同一个机楼里拉网线直接互联交换流量的“立交桥”，免去绕道第三方带宽的费用与延迟。", ex: "“接入了 HKIX 和 Equinix 的香港机，拉取 GitHub 和流媒体源站快到飞起。”", note: "中转落地组合选机器时，优先选接入同一大型 IX（如 HKIX / Equinix / DE-CIX）的机房，内网互联延迟极低。" },
+    { term: "偷线路 / 大小包", cat: "route", label: "线路网络", def: "部分不良商家耍的小聪明：只把 ICMP Ping 包或 500 字节以下的小包放进精品网让你测速好看，真正传视频的大数据包却偷偷塞回廉价绕路普通网。", ex: "“Ping 延迟只有 40ms，结果一开 YouTube 速度不到 2Mbps，明显被商家玩了大小包。”", note: "测线路别只看 Ping，晚高峰拉真实单线程大文件测速 + NextTrace TCP 模式才能照出原形。" },
+    { term: "ASN (自治系统号)", cat: "route", label: "线路网络", def: "Autonomous System Number，全球互联网给每个独立网络运营商或大厂分配的唯一数字身份证（如电信 AS4134、Cloudflare AS13335）。", ex: "“查 IP 归属别听商家吹，直接看它的 ASN 编号就知道是谁家网了。”", note: "记熟几个高频 ASN（4134/4809/4837/9929/58453/58807），看路由追踪图瞬间秒懂。" },
+    { term: "Tier 1 (一级运营商)", cat: "route", label: "线路网络", def: "全球互联网最顶层的少数几家超级骨干网（如 NTT、Lumen、Arelion、GTT、Cogent 等），彼此免费对等互联即可通达全网，无需向任何人买带宽。", ex: "“欧美大机房动辄接入三四家 Tier 1 上游，全球任何角落访问都通畅。”", note: "Tier 1 代表全球覆盖广，但不代表对中国大陆方向不堵车。" },
+    { term: "Peering vs Transit", cat: "route", label: "线路网络", def: "Peering 是两家网络商在交换中心直接免费/低价互通流量；Transit 是小机房花钱向上游大运营商买“通往全世界”的带宽出口。", ex: "“和 Cloudflare 做了直接 Peering 后，拉取 CDN 资源少绕三大跳。”", note: "看一家机房线路硬不硬，本质上就是看它买了哪些高端 Transit 以及接了多少优质 Peering。" },
+    { term: "国际互联", cat: "route", label: "线路网络", def: "指这台海外 VPS 去访问全球其他海外网站或另一台海外服务器时的速度与延迟，不包含回中国大陆这段。", ex: "“新加坡这台落地机国际互联极佳，拖美西和东京的源站全都能跑满千兆。”", note: "当落地机或中转后端时，国际互联好不好直接决定了开网页、刷 AI 和拉流媒体的秒开感。" },
+    { term: "TCP / UDP / ICMP", cat: "route", label: "线路网络", def: "互联网最核心的三种传输协议：TCP 可靠重传（网页/REALITY 主力）、UDP 无连接低延迟（Hy2/语音/游戏主力）、ICMP 专门用于 Ping 和路由探测。", ex: "“本地宽带限死了 UDP，所以 Hy2 连不上，但走 TCP 的 REALITY 稳如老狗。”", note: "排查连不上先分清是 TCP 还是 UDP 问题；很多机房会禁 Ping（ICMP），但并不影响正常代理。" },
     { term: "直连 (Direct)", cat: "route", label: "线路网络", def: "你的设备通过国内三大运营商公网直接连接海外 VPS，中间不经过任何中转服务器。", ex: "“电信买美西 CN2 GIA 直连，晚高峰照样丝滑看 4K。”", note: "结构最简单、成本最低，但体验高度依赖线路是否优化。" },
     { term: "中转 (Relay)", cat: "route", label: "线路网络", def: "流量先连到一台国内或近岸高质量入口机，再由入口机加密转发到最终海外落地机。", ex: "“前置一台优质机房中转，后端连美国真家宽落地，兼顾速度与纯净度。”", note: "中转机既能拉低延迟丢包，也能把普通线路的真家宽救活成旗舰体验。" },
     { term: "IPLC / IEPL 专线", cat: "route", label: "线路网络", def: "点对点跨境内网专线（IPLC 偏物理层，IEPL 偏以太网虚拟专线），流量不经过公网国际出口审核。", ex: "“深港 IEPL 延迟不到 15ms，晚高峰稳如直线。”", note: "真专线带宽成本极高，月付二三十块标榜专线的几乎都是普通中转套壳。" },
@@ -988,7 +1017,8 @@ footer.foot {
     { term: "TCPing / RTT", cat: "ops", label: "测速运维", def: "测量本地与目标服务器完成一次 TCP 握手的时间，只看网络距离不含加密协商开销。", ex: "“直连节点用 TCPing 测出 130ms，说明线路非常健康。”", note: "直连看 TCPing，中转看 URL Connect，别拿错尺子量。" },
     { term: "URL Connect / 统一延迟", cat: "ops", label: "测速运维", def: "通过代理完整请求一次目标网址（如 gstatic generate_204）测出的真实端到端延迟。", ex: "“测中转机场必须用 URL Connect，才能把国内入口到海外落地全算进去。”", note: "Clash Meta 内核记得在设置里打开「统一延迟」开关。" },
     { term: "BBR + fq", cat: "ops", label: "测速运维", def: "Google 开源的 TCP 拥塞控制算法（BBR）配合公平队列（fq），显著提升高延迟/轻微丢包链路的吞吐速度。", ex: "“开完 BBR 后单线程下载从 15Mbps 直接飙到 180Mbps。”", note: "Linux 4.9+ 内核均已原生内置，一行 sysctl 即可无损开启。" },
-    { term: "SSH 隧道 (LocalForward)", cat: "ops", label: "测速运维", def: "通过加密的 SSH 连接把远程服务器仅监听 127.0.0.1 的管理面板端口安全映射到本地电脑浏览器访问。", ex: "“3x-ui 面板锁死 127.0.0.1，全网扫描器根本扫不到你的后台。”", note: "生产级安全必选项，比把后台暴露在公网安全 100 倍。" }
+    { term: "SSH 隧道 (LocalForward)", cat: "ops", label: "测速运维", def: "通过加密的 SSH 连接把远程服务器仅监听 127.0.0.1 的管理面板端口安全映射到本地电脑浏览器访问。", ex: "“3x-ui 面板锁死 127.0.0.1，全网扫描器根本扫不到你的后台。”", note: "生产级安全必选项，比把后台暴露在公网安全 100 倍。" },
+    { term: "竞技场 (晚高峰压测)", cat: "ops", label: "测速运维", def: "每晚 20:00–23:30 国内国际出口最拥堵时，大家集中拿各家 VPS 跑单线程测速、看丢包率和延迟抖动的“修罗场”。", ex: "“白天谁都能跑满千兆，晚上九点拉进竞技场遛一圈，真假优化立现原形。”", note: "买新机有退款期的，务必在晚高峰九点亲自进竞技场实测一次再决定留不留。" }
   ];
 
   const $ = id => document.getElementById(id);
