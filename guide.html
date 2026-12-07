@@ -44,44 +44,17 @@ body {
 a { color: inherit; }
 button, input { font: inherit; color: inherit; }
 
-/* ===== Scroll + Cursor Parallax Backdrop (Synced with cateacc.github.io) ===== */
-.scene {
-  position: fixed;
-  inset: -60px;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-  transform: translate3d(var(--px, 0px), calc(var(--py, 0px) + var(--sy-mist, 0px)), 0);
-  will-change: transform;
-}
-.mist {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(110px);
-  opacity: 0.36;
-  will-change: transform;
-  animation: floatSlow 20s ease-in-out infinite alternate;
-}
-.mist.m1 { width: 640px; height: 640px; left: -140px; top: -160px; background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, rgba(161, 161, 170, 0.08) 48%, transparent 72%); }
-.mist.m2 { width: 680px; height: 680px; right: -160px; top: 6%; background: radial-gradient(circle, rgba(212, 212, 216, 0.18) 0%, rgba(113, 113, 122, 0.08) 45%, transparent 72%); animation-duration: 24s; animation-delay: -7s; }
-.mist.m3 { width: 560px; height: 560px; left: 32%; bottom: -200px; background: radial-gradient(circle, rgba(244, 244, 245, 0.12) 0%, transparent 70%); animation-duration: 28s; animation-delay: -12s; }
-@keyframes floatSlow {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(28px, -22px, 0) scale(1.06); }
-}
-
+/* ===== Calm Static Backdrop (Matches index.html Palette, Zero Dizzy Motion) ===== */
 .bg-art {
   position: fixed;
-  inset: -40px;
+  inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: url("./bg.webp") right center / auto 96vh no-repeat;
-  opacity: 0.15;
-  filter: grayscale(35%) contrast(1.1);
-  transform: translate3d(calc(var(--px, 0px) * -0.55), calc(var(--py, 0px) * -0.55 + var(--sy-art, 0px)), 0);
-  will-change: transform;
-  -webkit-mask-image: radial-gradient(ellipse 68% 82% at 82% 46%, #000 18%, transparent 90%);
-  mask-image: radial-gradient(ellipse 68% 82% at 82% 46%, #000 18%, transparent 90%);
+  background: url("./bg.webp") right center / auto 92vh no-repeat;
+  opacity: 0.07;
+  filter: grayscale(45%) contrast(1.05);
+  -webkit-mask-image: radial-gradient(ellipse 65% 80% at 85% 45%, #000 10%, transparent 88%);
+  mask-image: radial-gradient(ellipse 65% 80% at 85% 45%, #000 10%, transparent 88%);
 }
 
 .grid-lines {
@@ -90,13 +63,11 @@ button, input { font: inherit; color: inherit; }
   z-index: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
-  background-size: 44px 44px;
-  transform: translate3d(0, var(--sy-grid, 0px), 0);
-  will-change: transform;
-  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 15%, transparent 100%);
-  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 15%, transparent 100%);
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 10%, transparent 95%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 10%, transparent 95%);
 }
 
 /* ===== Sticky Frosted Glass Topbar ===== */
@@ -194,76 +165,32 @@ button, input { font: inherit; color: inherit; }
 .wrap {
   position: relative;
   z-index: 1;
-  max-width: 1120px;
+  max-width: 1020px;
   margin: 0 auto;
-  padding: 34px 20px 84px;
+  padding: 28px 20px 84px;
 }
 
-/* ===== Liquid Frosted Glass Surface + Localized Cursor Border Highlight ===== */
+code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #f4f4f5;
+}
+
+/* ===== Calm Frosted Glass Surface (Zero Tilt / Zero Glare) ===== */
 .glass {
   position: relative;
-  border-radius: 22px;
+  border-radius: 20px;
   overflow: hidden;
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 48%, rgba(255, 255, 255, 0.035) 100%);
-  backdrop-filter: blur(28px) saturate(140%);
-  -webkit-backdrop-filter: blur(28px) saturate(140%);
-  border: 1px solid var(--border);
-  box-shadow:
-    0 20px 50px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.15);
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+  background: rgba(16, 17, 22, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.10);
 }
-.glass.tilting { transition: box-shadow 0.18s ease !important; }
-.glass::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1.2px;
-  pointer-events: none;
-  z-index: 6;
-  opacity: 0;
-  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.16) 45%, transparent 72%);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-  transition: opacity 0.26s ease;
-}
-.glass::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 5;
-  opacity: 0;
-  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.025) 42%, transparent 72%);
-  transition: opacity 0.26s ease;
-}
-.glass:hover {
-  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.66), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-}
-.glass:hover::before, .glass:hover::after { opacity: 1; }
 .glass > * { position: relative; z-index: 1; }
-
-/* ===== Cold-Silver Border Beam ===== */
-.border-beam {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1.5px;
-  pointer-events: none;
-  z-index: 4;
-  background: conic-gradient(from var(--beam-angle), transparent 0deg, transparent 280deg, rgba(255, 255, 255, 0.16) 312deg, rgba(255, 255, 255, 0.92) 344deg, transparent 360deg);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-  animation: beamOrbit 6s linear infinite;
-  opacity: 0.86;
-}
-@keyframes beamOrbit { to { --beam-angle: 360deg; } }
 
 /* ===== Hero Glass Card ===== */
 .hero {
@@ -435,30 +362,46 @@ button, input { font: inherit; color: inherit; }
 
 .gloss-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
 }
-@media (max-width: 980px) { .gloss-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .gloss-grid { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .gloss-grid { grid-template-columns: 1fr; } }
+
+.gloss-more-wrap {
+  margin-top: 16px;
+  text-align: center;
+}
+.gloss-more-btn {
+  height: 38px;
+  padding: 0 22px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f4f4f5;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.gloss-more-btn:hover {
+  background: #ffffff;
+  color: #09090b;
+  border-color: #ffffff;
+}
 
 .g-card {
   position: relative;
-  border-radius: 18px;
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.018) 50%, rgba(255, 255, 255, 0.03) 100%);
-  backdrop-filter: blur(24px) saturate(140%);
-  -webkit-backdrop-filter: blur(24px) saturate(140%);
-  border: 1px solid var(--border);
-  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  padding: 18px;
+  border-radius: 16px;
+  background: rgba(16, 17, 22, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 16px 18px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  transition: border-color 0.2s, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s;
+  gap: 8px;
+  transition: border-color 0.16s ease;
 }
 .g-card:hover {
-  border-color: rgba(255, 255, 255, 0.24);
-  transform: translateY(-2px);
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.20);
 }
 
 .g-top {
@@ -716,11 +659,6 @@ footer.foot a:hover { color: #ffffff; text-decoration: underline; }
 </head>
 <body>
 
-<div class="scene" aria-hidden="true">
-  <div class="mist m1"></div>
-  <div class="mist m2"></div>
-  <div class="mist m3"></div>
-</div>
 <div class="bg-art" aria-hidden="true"></div>
 <div class="grid-lines" aria-hidden="true"></div>
 
@@ -743,7 +681,6 @@ footer.foot a:hover { color: #ffffff; text-decoration: underline; }
 
 <main class="wrap">
   <section class="glass hero">
-    <div class="border-beam"></div>
     <img class="hero-art" src="./stats_art.webp" alt="" aria-hidden="true" />
     <div class="kicker"><span class="dot"></span>CATEACC KNOWLEDGE BASE · FROM ZERO TO PRODUCTION</div>
     <h1>VPS 小白扫盲、原理拆解与从零部署实战</h1>
@@ -779,6 +716,9 @@ footer.foot a:hover { color: #ffffff; text-decoration: underline; }
     </div>
 
     <div class="gloss-grid" id="glossGrid"></div>
+    <div class="gloss-more-wrap" id="glossMoreWrap">
+      <button class="gloss-more-btn" id="glossMoreBtn">展开全部 65 条术语</button>
+    </div>
   </section>
 
   <!-- 2. Debunking IP, Routes & Speedtest -->
@@ -861,8 +801,8 @@ footer.foot a:hover { color: #ffffff; text-decoration: underline; }
           <li><b>直连自建主力</b>：首选 <b>VLESS + REALITY（XHTTP 或 Vision）</b>，免域名证书、抗检测能力最强。</li>
           <li><b>晚高峰丢包/烂网救星</b>：搭配 <b>Hysteria 2（UDP + Salamander 混淆 + 端口跳跃）</b>；若移动宽带限 UDP，切回 REALITY。</li>
           <li><b>专线 / 内网中转落地</b>：隧道内不过公网审核，用 <b>Shadowsocks 2022（SS-2022）</b> 加解密开销最低、延迟最稳。</li>
-          <li><b>倍率不是速度</b>：节点标注 `×3` 代表消耗 10G 流量扣 30G 额度，日常刷网页用 `×1` 或 `×0.5` 足够。</li>
-          <li><b>防 DNS 泄露自检</b>：打开 `browserleaks.com/dns` 或 `ipleak.net`，确保没有出现国内运营商 DNS。</li>
+          <li><b>倍率不是速度</b>：节点标注 <code>×3</code> 代表消耗 10G 流量扣 30G 额度，日常刷网页用 <code>×1</code> 或 <code>×0.5</code> 足够。</li>
+          <li><b>防 DNS 泄露自检</b>：打开 <code>browserleaks.com/dns</code> 或 <code>ipleak.net</code>，确保没有出现国内运营商 DNS。</li>
         </ul>
       </div>
     </div>
@@ -884,14 +824,14 @@ footer.foot a:hover { color: #ffffff; text-decoration: underline; }
         <ul>
           <li>合法客户端带着预共享公钥与 ShortId 握手，服务器识别后直接建立加密隧道；</li>
           <li>外部探针来探测时，服务器直接把流量原样转发给目标大站（Target SNI），对方拿到的是 100% 真实的官方证书与网页。</li>
-          <li><b>选 SNI 铁律</b>：必须选纯海外、非 Cloudflare、支持 TLS 1.3 + X25519 + H2、且同地区低延迟的大站（例如 `www.gentoo.org`、`addons.mozilla.org`、`www.ebay.com`），绝不偷有国内 CDN 的微软/苹果。</li>
+          <li><b>选 SNI 铁律</b>：必须选纯海外、非 Cloudflare、支持 TLS 1.3 + X25519 + H2、且同地区低延迟的大站（例如 <code>www.gentoo.org</code>、<code>addons.mozilla.org</code>、<code>www.ebay.com</code>），绝不偷有国内 CDN 的微软/苹果。</li>
         </ul>
       </div>
 
       <div class="panel">
         <h3>2. 3x-ui 面板版 vs 纯 JSON 无面板版</h3>
         <ul>
-          <li><b>3x-ui 面板版（setup.sh，~75MB 内存）</b>：带可视化 Web 后台，支持多客户独立流量统计、到期时间、一键启停；面板默认强制锁死 `127.0.0.1`，绝不暴露公网，仅通过 SSH 隧道本地访问。</li>
+          <li><b>3x-ui 面板版（setup.sh，~75MB 内存）</b>：带可视化 Web 后台，支持多客户独立流量统计、到期时间、一键启停；面板默认强制锁死 <code>127.0.0.1</code>，绝不暴露公网，仅通过 SSH 隧道本地访问。</li>
           <li><b>纯原生 JSON 版（pure.sh，~25MB 内存）</b>：零面板零数据库，单进程直跑官方 Xray-core，支持 Debian/Ubuntu/Alpine，适合 256M/512M 极小内存或追求极致稳定的生产机。</li>
           <li><b>sing-box 极简版（singbox.sh，~20MB 内存）</b>：原生单进程支持 REALITY + Hy2 + 家宽直通，零弃用语法。</li>
         </ul>
@@ -901,8 +841,8 @@ footer.foot a:hover { color: #ffffff; text-decoration: underline; }
         <h3>3. 生产级安全与防封底线</h3>
         <ul>
           <li><b>默认封禁出站 TCP 25（SMTP）</b>：防止机器被利用发垃圾邮件导致整段 IP 进入黑名单（不影响 465/587 加密发信）。</li>
-          <li><b>内核禁用 MPTCP + 屏蔽 BT 嗅探</b>：关闭 `net.mptcp.enabled=0` 消除高危提权面；开启入站 `Sniffing` 拦截 BT 流量，保护欧美家宽/机房不吃 DMCA 版权投诉。</li>
-          <li><b>自签证书 ECDSA P-384 + SHA256 验包</b>：避免裸 IP 申请公网证书把 IP 暴露在 CT 透明日志里；下载内核自动校验官方 `.dgst` SHA256 与超时重试。</li>
+          <li><b>内核禁用 MPTCP + 屏蔽 BT 嗅探</b>：关闭 <code>net.mptcp.enabled=0</code> 消除高危提权面；开启入站 <code>Sniffing</code> 拦截 BT 流量，保护欧美家宽/机房不吃 DMCA 版权投诉。</li>
+          <li><b>自签证书 ECDSA P-384 + SHA256 验包</b>：避免裸 IP 申请公网证书把 IP 暴露在 CT 透明日志里；下载内核自动校验官方 <code>.dgst</code> SHA256 与超时重试。</li>
         </ul>
       </div>
 
@@ -911,7 +851,7 @@ footer.foot a:hover { color: #ffffff; text-decoration: underline; }
         <ul>
           <li><b>BBR + fq 队列调度</b>：BBR 通过实时估算瓶颈带宽与往返延迟发包，不再像传统 Cubic 那样一丢包就腰斩速度，跨洋提速效果立竿见影。</li>
           <li><b>1GB Swap 防 OOM 气囊</b>：512MB/1GB 小鸡在系统自动更新或突发连接时极易内存溢出被内核强杀代理进程，加上 1GB Swap 并限制 Journald 日志 50MB 上限可稳跑数年。</li>
-          <li><b>客户端兼容性守恒</b>：Xray `v26.7.11+` 服务端 `minClientVer` 需保持 `"1.0.0"`，避免误拒 Mihomo / sing-box / Shadowrocket。</li>
+          <li><b>客户端兼容性守恒</b>：Xray <code>v26.7.11+</code> 服务端 <code>minClientVer</code> 需保持 <code>"1.0.0"</code>，避免误拒 Mihomo / sing-box / Shadowrocket。</li>
         </ul>
       </div>
     </div>
@@ -944,7 +884,7 @@ footer.foot a:hover { color: #ffffff; text-decoration: underline; }
         <div class="step-item">
           <span class="step-num">STEP 2</span>
           <h4>运行 CatEacc 3x-ui 一键部署脚本（自动调优 + 测速选 SNI + 装面板）</h4>
-          <p>脚本会自动开启 BBR+fq、配置 1GB Swap、默认封禁出站 TCP 25、从 47 站非 CF 池实测选出本机最低延迟的 REALITY SNI，并把 3x-ui 面板安全锁死在本地 `127.0.0.1`：</p>
+          <p>脚本会自动开启 BBR+fq、配置 1GB Swap、默认封禁出站 TCP 25、从 47 站非 CF 池实测选出本机最低延迟的 REALITY SNI，并把 3x-ui 面板安全锁死在本地 <code>127.0.0.1</code>：</p>
           <div class="code-box"><button class="copy-btn">复制</button>bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/setup.sh)</div>
           <p style="margin-top:8px;margin-bottom:0">进入菜单后按提示选择 <b>模式 1（VLESS + REALITY）</b>，端口直接回车默认 <b>443</b>，约 1–2 分钟即可自动输出节点链接与二维码。</p>
         </div>
@@ -952,14 +892,14 @@ footer.foot a:hover { color: #ffffff; text-decoration: underline; }
         <div class="step-item">
           <span class="step-num">STEP 3</span>
           <h4>通过 SSH 隧道安全打开 3x-ui 管理后台（绝不暴露公网）</h4>
-          <p>脚本结束时会打印一条专属 SSH 隧道命令（例如面板端口 `30983`）。在自己电脑另开一个终端运行该命令并保持窗口不关，然后浏览器打开 `https://127.0.0.1:30983/路径` 即可登录管理多用户与流量：</p>
+          <p>脚本结束时会打印一条专属 SSH 隧道命令（例如面板端口 <code>30983</code>）。在自己电脑另开一个终端运行该命令并保持窗口不关，然后浏览器打开 <code>https://127.0.0.1:30983/路径</code> 即可登录管理多用户与流量：</p>
           <div class="code-box"><button class="copy-btn">复制</button>ssh -N -L 30983:127.0.0.1:30983 root@你的服务器IP</div>
         </div>
 
         <div class="step-item">
           <span class="step-num">STEP 4</span>
           <h4>导入客户端并开启规则分流</h4>
-          <p>复制脚本输出的 `vless://...` 链接导入客户端，将代理模式切为<b>规则分流（Rule）</b>，并访问 `browserleaks.com/dns` 确认无 DNS 泄露即大功告成。</p>
+          <p>复制脚本输出的 <code>vless://...</code> 链接导入客户端，将代理模式切为<b>规则分流（Rule）</b>，并访问 <code>browserleaks.com/dns</code> 确认无 DNS 泄露即大功告成。</p>
         </div>
       </div>
     </div>
@@ -969,7 +909,7 @@ footer.foot a:hover { color: #ffffff; text-decoration: underline; }
         <div class="step-item">
           <span class="step-num">STEP 1</span>
           <h4>何时选纯原生 JSON 无面板版？</h4>
-          <p>如果你的机器只有 256MB–512MB 内存、运行 Alpine Linux，或者只需自己稳定使用、不想多跑一个 Web 面板进程，纯 JSON 版（`pure.sh`）常驻仅 ~25MB 内存，直接写入标准 `/usr/local/etc/xray/config.json`。</p>
+          <p>如果你的机器只有 256MB–512MB 内存、运行 Alpine Linux，或者只需自己稳定使用、不想多跑一个 Web 面板进程，纯 JSON 版（<code>pure.sh</code>）常驻仅 ~25MB 内存，直接写入标准 <code>/usr/local/etc/xray/config.json</code>。</p>
         </div>
 
         <div class="step-item">
@@ -984,7 +924,7 @@ footer.foot a:hover { color: #ffffff; text-decoration: underline; }
         <div class="step-item">
           <span class="step-num">STEP 3</span>
           <h4>日常查看配置、重新导出链接与排错命令</h4>
-          <p>随时重新运行 `pure.sh` 选导出模式可只读查看所有节点链接；手动检查 Xray 运行状态与日志用：</p>
+          <p>随时重新运行 <code>pure.sh</code> 选导出模式可只读查看所有节点链接；手动检查 Xray 运行状态与日志用：</p>
           <div class="code-box"><button class="copy-btn">复制</button>systemctl status xray --no-pager &amp;&amp; xray run -test -config /usr/local/etc/xray/config.json</div>
         </div>
       </div>
@@ -1009,15 +949,15 @@ footer.foot a:hover { color: #ffffff; text-decoration: underline; }
     </div>
 
     <div class="panel" style="margin-top:16px">
-      <h3>全平台主流客户端官方下载入口（严禁百度搜盗版）</h3>
+      <h3>全平台推荐客户端</h3>
       <div class="two-col" style="margin-top:8px">
         <ul>
-          <li><b>Windows 电脑</b>：<a href="https://github.com/2dust/v2rayN/releases" target="_blank" rel="noopener">v2rayN（GitHub 官方）</a> / <a href="https://github.com/clash-verge-rev/clash-verge-rev/releases" target="_blank" rel="noopener">Clash Verge Rev</a></li>
-          <li><b>Android 手机</b>：<a href="https://github.com/2dust/v2rayNG/releases" target="_blank" rel="noopener">v2rayNG（GitHub 官方）</a> / <a href="https://github.com/chen08209/FlClash/releases" target="_blank" rel="noopener">FlClash</a></li>
+          <li><b>Windows / macOS 电脑</b>：<a href="https://github.com/2dust/v2rayN/releases" target="_blank" rel="noopener">v2rayN（GitHub 官方）</a></li>
+          <li><b>Android 安卓手机</b>：<a href="https://github.com/2dust/v2rayNG/releases" target="_blank" rel="noopener">v2rayNG（GitHub 官方）</a></li>
         </ul>
         <ul>
-          <li><b>iOS / iPadOS</b>：美区 App Store 搜 <b>Shadowrocket（小火箭）</b> / <b>Loon</b> / <b>sing-box (SFI)</b></li>
-          <li><b>零泄露分流模板</b>：<a href="https://github.com/CatEacc/vps-clash-runbook" target="_blank" rel="noopener">CatEacc/vps-clash-runbook（Mihomo Fake-IP 防漏配置）</a></li>
+          <li><b>iOS / iPadOS 苹果</b>：美区 App Store 下载 <b>Shadowrocket（小火箭）</b> 或 <b>V2Box</b></li>
+          <li><b>Clash / Mihomo 进阶分流模板</b>：<a href="https://github.com/CatEacc/vps-clash-runbook" target="_blank" rel="noopener">CatEacc/vps-clash-runbook</a></li>
         </ul>
       </div>
     </div>
@@ -1192,49 +1132,10 @@ footer.foot a:hover { color: #ffffff; text-decoration: underline; }
 
   const $ = id => document.getElementById(id);
 
-  // Scroll + Cursor Parallax (Synced with index.html)
-  (function initParallax() {
-    let ticking = false;
-    const updateScroll = () => {
-      const y = window.scrollY || 0;
-      document.documentElement.style.setProperty('--sy-mist', (-y * 0.14).toFixed(1) + 'px');
-      document.documentElement.style.setProperty('--sy-art', (-y * 0.20).toFixed(1) + 'px');
-      document.documentElement.style.setProperty('--sy-grid', (-y * 0.08).toFixed(1) + 'px');
-      ticking = false;
-    };
-    window.addEventListener('scroll', () => {
-      if (!ticking) { requestAnimationFrame(updateScroll); ticking = true; }
-    }, { passive: true });
-
-    window.addEventListener('pointermove', e => {
-      const nx = (e.clientX / window.innerWidth - 0.5) * 20;
-      const ny = (e.clientY / window.innerHeight - 0.5) * 14;
-      document.documentElement.style.setProperty('--px', nx.toFixed(1) + 'px');
-      document.documentElement.style.setProperty('--py', ny.toFixed(1) + 'px');
-    }, { passive: true });
-  })();
-
-  // Localized Cursor Border Highlight + Restrained 3D Tilt on Hero Glass
-  document.querySelectorAll('.glass').forEach(card => {
-    card.addEventListener('pointerenter', () => card.classList.add('tilting'));
-    card.addEventListener('pointermove', e => {
-      const r = card.getBoundingClientRect();
-      const x = e.clientX - r.left;
-      const y = e.clientY - r.top;
-      card.style.setProperty('--mx', x + 'px');
-      card.style.setProperty('--my', y + 'px');
-      const rx = ((y / r.height) - 0.5) * -3.2;
-      const ry = ((x / r.width) - 0.5) * 3.2;
-      card.style.transform = `perspective(1100px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-    });
-    card.addEventListener('pointerleave', () => {
-      card.classList.remove('tilting');
-      card.style.transform = '';
-    });
-  });
-
-  // Glossary rendering & filtering
+  // Glossary rendering, filtering & clean default collapse (8 items by default so page isn't dizzying)
   let curCat = 'all';
+  let glossExpanded = false;
+  const DEFAULT_SHOW = 8;
   $('termCount').textContent = GLOSSARY.length;
 
   function esc(s) {
@@ -1248,16 +1149,37 @@ footer.foot a:hover { color: #ffffff; text-decoration: underline; }
       if (!q) return true;
       return (it.term + ' ' + it.def + ' ' + it.ex + ' ' + it.note + ' ' + it.label).toLowerCase().includes(q);
     });
-    $('glossCount').textContent = `显示 ${list.length} / ${GLOSSARY.length} 条`;
-    $('glossGrid').innerHTML = list.length
-      ? list.map(it => `<article class="g-card">
+    const shouldCollapse = !q && curCat === 'all' && !glossExpanded && list.length > DEFAULT_SHOW;
+    const shown = shouldCollapse ? list.slice(0, DEFAULT_SHOW) : list;
+    $('glossCount').textContent = shouldCollapse
+      ? `精选 ${shown.length} / 共 ${list.length} 条`
+      : `显示 ${shown.length} / ${GLOSSARY.length} 条`;
+
+    $('glossGrid').innerHTML = shown.length
+      ? shown.map(it => `<article class="g-card">
           <div class="g-top"><span class="g-term">${esc(it.term)}</span><span class="g-cat">${esc(it.label)}</span></div>
           <p class="g-def">${esc(it.def)}</p>
           <p class="g-ex">${esc(it.ex)}</p>
           <div class="g-note"><b>猫e简评</b>${esc(it.note)}</div>
         </article>`).join('')
       : `<div class="panel" style="grid-column:1/-1;text-align:center;color:var(--muted)">没有找到匹配“${esc(q)}”的词条，试试换个关键词。</div>`;
+
+    const moreWrap = $('glossMoreWrap');
+    const moreBtn = $('glossMoreBtn');
+    if (!q && curCat === 'all' && list.length > DEFAULT_SHOW) {
+      moreWrap.style.display = 'block';
+      moreBtn.textContent = glossExpanded
+        ? '收起词典（仅显示精选 8 条）'
+        : `展开其余 ${list.length - DEFAULT_SHOW} 条术语（共 ${list.length} 条）`;
+    } else {
+      moreWrap.style.display = 'none';
+    }
   }
+
+  $('glossMoreBtn').addEventListener('click', () => {
+    glossExpanded = !glossExpanded;
+    renderGlossary();
+  });
 
   $('glossSearch').addEventListener('input', renderGlossary);
   $('catRow').addEventListener('click', e => {
