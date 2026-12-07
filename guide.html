@@ -172,8 +172,35 @@
   }
   @keyframes beamOrbit { to { --beam-angle: 360deg; } }
 
-  /* ===== Hero Bento Row ===== */
-  .hero-main { display: flex; flex-direction: column; justify-content: space-between; padding: 26px 28px; }
+  /* ===== Hero Single Wide Glass Card (Clean Art Right-Side Protection) ===== */
+  .hero-main {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 28px 32px;
+    padding-right: min(38%, 340px);
+    min-height: 204px;
+  }
+  .hero-art {
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+    width: 36%;
+    object-fit: cover;
+    object-position: 68% top;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.72;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.45) 34%, #000 72%);
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.45) 34%, #000 72%);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+  }
+  .hero-main:hover .hero-art { transform: scale(1.03); opacity: 0.82; }
+  @media (max-width: 720px) {
+    .hero-main { padding-right: 24px; }
+    .hero-art { opacity: 0.24; width: 52%; }
+  }
   .hero-head { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
   .avatar-ring {
     width: 58px; height: 58px; border-radius: 50%; padding: 2px; flex-shrink: 0;
@@ -192,7 +219,7 @@
     background: linear-gradient(180deg, #ffffff 0%, #a1a1aa 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  .bio { color: var(--muted); font-size: 13.8px; margin-bottom: 18px; }
+  .bio { color: var(--muted); font-size: 13.8px; margin-bottom: 18px; max-width: 580px; }
   .actions { display: flex; flex-wrap: wrap; gap: 9px; }
   .btn {
     display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 12px;
@@ -202,25 +229,6 @@
   .btn.primary:hover { background: #e4e4e7; transform: translateY(-1px); }
   .btn.glass-btn { background: rgba(255, 255, 255, 0.06); color: #f4f4f5; border: 1px solid rgba(255, 255, 255, 0.14); }
   .btn.glass-btn:hover { background: rgba(255, 255, 255, 0.13); border-color: rgba(255, 255, 255, 0.30); }
-
-  /* Right Index Card with Anime Art */
-  .index-card { display: flex; flex-direction: column; justify-content: space-between; padding: 22px 24px; }
-  .index-art {
-    position: absolute; right: 0; top: 0; height: 100%; width: 46%; object-fit: cover; object-position: 70% top;
-    pointer-events: none; z-index: 0; opacity: 0.56;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.45) 35%, #000 75%);
-    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.45) 35%, #000 75%);
-  }
-  .idx-label { font-size: 11px; font-family: var(--mono); color: var(--subtle); letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 12px; }
-  .idx-list { display: grid; gap: 8px; }
-  .idx-row {
-    display: flex; align-items: center; justify-content: space-between; padding: 7px 11px; border-radius: 10px;
-    background: rgba(0, 0, 0, 0.36); border: 1px solid rgba(255, 255, 255, 0.08);
-    font-size: 12.8px; cursor: pointer; transition: all 0.16s ease;
-  }
-  .idx-row:hover { background: rgba(255, 255, 255, 0.10); border-color: rgba(255, 255, 255, 0.24); }
-  .idx-row span { color: #e4e4e7; font-weight: 600; }
-  .idx-row b { font-family: var(--mono); color: #ffffff; font-size: 12px; }
 
   /* ===== Sticky Floating Module Dock (Framer / React Bits Segmented Control) ===== */
   .dock-wrap {
@@ -452,9 +460,11 @@
 <div class="grid-lines" aria-hidden="true"></div>
 
 <main class="wrap">
-  <!-- Compact 12-Col Hero Bento -->
+  <!-- Clean Single-Row Hero Bento (Zero Overlap over Right Art) -->
   <div class="bento">
-    <section class="glass hero-main span-8">
+    <section class="glass hero-main span-12">
+      <div class="border-beam"></div>
+      <img class="hero-art" src="./stats_art.webp" alt="" aria-hidden="true" />
       <div>
         <div class="hero-head">
           <div class="avatar-ring"><img src="./bg.webp" alt="CatEacc" /></div>
@@ -463,25 +473,12 @@
             <h1>VPS 小白百科与从零部署实战</h1>
           </div>
         </div>
-        <p class="bio">拒绝长篇文字墙。按需切换下方 5 个栅格模块，点开任意卡片看白话拆解与一键命令。</p>
+        <p class="bio">按需切换下方 5 个栅格模块，点开任意卡片看白话拆解与一键命令。</p>
       </div>
       <div class="actions">
         <a class="btn primary" href="./">返回主门户</a>
         <a class="btn glass-btn" href="https://github.com/CatEacc" target="_blank" rel="noopener">GitHub 主页</a>
         <a class="btn glass-btn" href="https://t.me/loorigroup" target="_blank" rel="noopener">Telegram 交流群</a>
-      </div>
-    </section>
-
-    <section class="glass index-card span-4">
-      <div class="border-beam"></div>
-      <img class="index-art" src="./stats_art.webp" alt="" aria-hidden="true" />
-      <div class="idx-label">QUICK INDEX · BENTO MODULES</div>
-      <div class="idx-list">
-        <div class="idx-row" data-jump="glossary"><span>术语大词典</span><b>65 词条</b></div>
-        <div class="idx-row" data-jump="debunk"><span>IP / 线路打假</span><b>8 大坑</b></div>
-        <div class="idx-row" data-jump="principles"><span>底层核心原理</span><b>4 模块</b></div>
-        <div class="idx-row" data-jump="deploy"><span>零基础部署 + 客户端</span><b>3 路线</b></div>
-        <div class="idx-row" data-jump="scripts"><span>精选一键脚本库</span><b>10 脚本</b></div>
       </div>
     </section>
   </div>
