@@ -480,6 +480,21 @@
     .mist,.marquee-track,.reveal-inner,.border-beam{animation:none!important;transform:none!important;opacity:1!important}
     .stagger{opacity:1!important;transform:none!important}
   }
+
+  /* ===== Subtle Monochrome CSS Mask Flashlight + Cold-Silver Fluid Trail ===== */
+  .mask-reveal{
+    position:fixed;inset:-30px;z-index:0;pointer-events:none;
+    background:
+      linear-gradient(rgba(255,255,255,.10) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.10) 1px, transparent 1px),
+      url("./bg.webp") right center / auto 96vh no-repeat;
+    background-size:44px 44px, 44px 44px, auto 96vh;
+    opacity:.48;filter:grayscale(35%) contrast(1.18);
+    -webkit-mask-image:radial-gradient(240px circle at var(--cx,50vw) var(--cy,35vh), #000 0%, rgba(0,0,0,.45) 42%, transparent 72%);
+    mask-image:radial-gradient(240px circle at var(--cx,50vw) var(--cy,35vh), #000 0%, rgba(0,0,0,.45) 42%, transparent 72%);
+  }
+  #monoTrail{position:fixed;inset:0;z-index:60;pointer-events:none}
+
 </style>
 </head>
 <body>
@@ -490,6 +505,8 @@
   </div>
   <div class="bg-art"></div>
   <div class="grid-lines"></div>
+  <div class="mask-reveal" aria-hidden="true"></div>
+  <canvas id="monoTrail" aria-hidden="true"></canvas>
 
   <main class="wrap">
     <div class="bento">
@@ -511,8 +528,7 @@
           </p>
         </div>
         <div class="actions">
-          <a class="btn primary" href="./guide.html">VPS 小白百科与教程</a>
-          <a class="btn glass-btn" href="https://github.com/CatEacc" target="_blank" rel="noopener">GitHub 主页</a>
+          <a class="btn primary" href="https://github.com/CatEacc" target="_blank" rel="noopener">GitHub 主页</a>
           <a class="btn glass-btn" href="https://t.me/CatCryptoMaster" target="_blank" rel="noopener">Telegram 频道</a>
           <a class="btn glass-btn" href="https://t.me/loorigroup" target="_blank" rel="noopener">Telegram 交流群</a>
         </div>
@@ -1014,15 +1030,6 @@ window.addEventListener('keydown', e => {
         return (initialOrder.get(a.dataset.project) || 0) - (initialOrder.get(b.dataset.project) || 0);
       });
       sorted.forEach(card => {
-        const count = d.repoStars[card.dataset.project];
-        if (typeof count === 'number') {
-          const verEl = card.querySelector('.ver[data-repo]');
-          if (verEl) {
-            const baseVer = verEl.dataset.baseVer || verEl.textContent.split(' · ')[0];
-            verEl.dataset.baseVer = baseVer;
-            verEl.textContent = `${baseVer} · ★ ${count}`;
-          }
-        }
         parent.appendChild(card);
       });
     }
@@ -1253,6 +1260,55 @@ document.querySelectorAll('article.proj[data-project]').forEach(card => {
   card.addEventListener('click', hideDwell);
 });
 window.addEventListener('scroll', hideDwell, { passive: true });
+
+// 8. Pure Monochrome CSS Mask Flashlight + Cold-Silver Fluid Mouse Trail
+(function initMonoFx(){
+  const c = document.getElementById('monoTrail');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  let w = 0, h = 0;
+  const resize = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth; h = window.innerHeight;
+    c.width = w * dpr; c.height = h * dpr;
+    c.style.width = w + 'px'; c.style.height = h + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  resize();
+  window.addEventListener('resize', resize);
+
+  const pts = [];
+  window.addEventListener('pointermove', e => {
+    document.documentElement.style.setProperty('--cx', e.clientX + 'px');
+    document.documentElement.style.setProperty('--cy', e.clientY + 'px');
+    pts.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+    if (pts.length > 22) pts.shift();
+  }, { passive: true });
+
+  const draw = now => {
+    ctx.clearRect(0, 0, w, h);
+    while (pts.length && now - pts[0].t > 300) pts.shift();
+    if (pts.length > 2) {
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      for (let i = 1; i < pts.length; i++) {
+        const p0 = pts[i - 1], p1 = pts[i];
+        const life = Math.max(0, 1 - (now - p1.t) / 300);
+        const r = i / pts.length;
+        ctx.beginPath();
+        ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y);
+        ctx.strokeStyle = `rgba(244,244,245,${(life * r * 0.62).toFixed(3)})`;
+        ctx.lineWidth = Math.max(0.5, r * 2.6 * life);
+        ctx.shadowColor = 'rgba(255,255,255,0.45)';
+        ctx.shadowBlur = 8 * life;
+        ctx.stroke();
+      }
+      ctx.shadowBlur = 0;
+    }
+    requestAnimationFrame(draw);
+  };
+  requestAnimationFrame(draw);
+})();
+
 </script>
 </body>
 </html>
