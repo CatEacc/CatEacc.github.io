@@ -1,0 +1,1088 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>VPS 小白百科与从零部署实战教程 · CatEacc</title>
+<meta name="description" content="CatEacc 出品：VPS 行业术语词典、IP 与线路防坑打假、REALITY/Hy2 底层原理解析、3x-ui 与纯原生 Xray JSON 零基础部署教程、精选常用一键脚本大全。">
+<style>
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+:root {
+  --bg: #f3f2ec;
+  --dot: rgba(17, 18, 20, 0.11);
+  --card: rgba(255, 255, 255, 0.80);
+  --card-strong: rgba(255, 255, 255, 0.94);
+  --surface: rgba(17, 18, 20, 0.045);
+  --surface-hover: rgba(17, 18, 20, 0.09);
+  --code-bg: #181a1f;
+  --code-ink: #f4f3ee;
+  --border: rgba(17, 18, 20, 0.14);
+  --border-strong: rgba(17, 18, 20, 0.28);
+  --text: #111214;
+  --muted: #57534e;
+  --accent: #ffd600;
+  --accent-ink: #111214;
+  --danger: #ff3b1d;
+  --ok: #16a34a;
+  --beam-b: rgba(255, 214, 0, 0.88);
+  --beam-c: rgba(17, 18, 20, 0.40);
+  --shadow: 0 10px 28px rgba(17, 18, 20, 0.08);
+  --mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+html[data-theme="dark"] {
+  --bg: #111214;
+  --dot: rgba(255, 255, 255, 0.065);
+  --card: rgba(24, 26, 31, 0.80);
+  --card-strong: rgba(28, 31, 38, 0.94);
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface-hover: rgba(255, 255, 255, 0.11);
+  --code-bg: #0b0c0f;
+  --code-ink: #f4f3ee;
+  --border: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.24);
+  --text: #f4f3ee;
+  --muted: #9ca3af;
+  --accent: #ffd600;
+  --accent-ink: #111214;
+  --danger: #ff3b1d;
+  --ok: #22c55e;
+  --beam-b: rgba(255, 214, 0, 0.85);
+  --beam-c: rgba(255, 255, 255, 0.35);
+  --shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: var(--text);
+  font: 14.5px/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+svg { display: block; flex-shrink: 0; }
+
+/* Sticky Top Navigation */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--card);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid var(--border);
+}
+
+.top-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 11px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--text);
+  color: var(--bg);
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 13px;
+  position: relative;
+}
+.brand-mark i {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nav-pill {
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background 0.16s, border-color 0.16s;
+}
+.nav-pill:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+.nav-pill.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+/* Layout */
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px 20px 84px;
+}
+
+/* Hero with Flowing Beam */
+.hero-shell {
+  border-radius: 22px;
+  padding: 1.5px;
+  background: conic-gradient(from var(--beam-angle), var(--border) 0deg, var(--border) 290deg, var(--beam-b) 325deg, var(--beam-c) 348deg, var(--border) 360deg);
+  animation: beamSpin 9s linear infinite;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow);
+}
+@keyframes beamSpin { to { --beam-angle: 360deg; } }
+
+.hero {
+  border-radius: 20.5px;
+  background: var(--card-strong);
+  backdrop-filter: blur(18px);
+  padding: 28px 28px 24px;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.kicker .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+
+.hero h1 {
+  margin: 0 0 10px;
+  font-size: clamp(26px, 3.6vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+.hero p {
+  margin: 0 0 18px;
+  color: var(--muted);
+  max-width: 820px;
+  font-size: 15px;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.stat-chip {
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.stat-chip strong {
+  color: var(--text);
+  font-family: var(--mono);
+  margin-right: 4px;
+}
+
+/* Section Headers */
+.sec {
+  margin-top: 40px;
+  scroll-margin-top: 76px;
+}
+
+.sec-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sec-tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sec-head h2 {
+  margin: 2px 0 0;
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Glossary Search & Category Pills */
+.gloss-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+.search-in {
+  flex: 1;
+  min-width: 220px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0 16px;
+  outline: none;
+}
+.search-in:focus { border-color: var(--text); background: var(--card-strong); }
+
+.cat-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cat-btn {
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cat-btn:hover { background: var(--surface-hover); }
+.cat-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+.gloss-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (max-width: 980px) { .gloss-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .gloss-grid { grid-template-columns: 1fr; } }
+
+.g-card {
+  border-radius: 16px;
+  background: var(--card);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  transition: border-color 0.18s, transform 0.18s;
+}
+.g-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+
+.g-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.g-term { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+.g-cat {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.g-def { margin: 0; font-size: 13.5px; color: var(--text); }
+.g-ex {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  padding-left: 10px;
+  border-left: 2px solid var(--border-strong);
+}
+.g-note {
+  margin-top: auto;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 12.5px;
+  color: var(--text);
+}
+.g-note b {
+  display: inline-block;
+  margin-right: 5px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 11px;
+}
+
+/* Info Cards & Tables */
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
+
+.panel {
+  border-radius: 18px;
+  background: var(--card);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  padding: 20px;
+}
+.panel h3 {
+  margin: 0 0 12px;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.panel p { margin: 0 0 10px; font-size: 13.8px; color: var(--muted); }
+.panel ul { margin: 0; padding-left: 18px; font-size: 13.8px; }
+.panel li { margin-bottom: 6px; }
+
+.tbl-wrap {
+  overflow-x: auto;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+th, td {
+  text-align: left;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  background: var(--surface);
+  font-weight: 700;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+tr:last-child td { border-bottom: none; }
+
+.bad { color: var(--danger); font-weight: 600; }
+.good { color: var(--ok); font-weight: 600; }
+
+/* Code Blocks with One-Click Copy */
+.cmd-card {
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+.cmd-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.cmd-title { font-weight: 700; font-size: 14px; }
+.cmd-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 8px; }
+
+.code-box {
+  position: relative;
+  border-radius: 10px;
+  background: var(--code-bg);
+  color: var(--code-ink);
+  padding: 11px 86px 11px 13px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.10);
+  color: #f4f3ee;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.copy-btn:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+/* Tutorial Tabs */
+.tab-bar {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.tab-btn {
+  height: 34px;
+  padding: 0 15px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+}
+.tab-btn.active { background: var(--accent); color: var(--accent-ink); }
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+
+.step-list {
+  display: grid;
+  gap: 12px;
+}
+.step-item {
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  padding: 16px 18px;
+}
+.step-num {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  margin-bottom: 7px;
+}
+.step-item h4 { margin: 0 0 6px; font-size: 15.5px; font-weight: 800; }
+.step-item p { margin: 0 0 10px; font-size: 13.5px; color: var(--muted); }
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 14px);
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 80;
+  transition: opacity 0.18s, transform 0.18s;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+footer.foot {
+  margin-top: 48px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12.5px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="top-inner">
+    <a class="brand" href="./">
+      <span class="brand-mark">CE<i></i></span>
+      <span>CatEacc · VPS 百科与实战教程</span>
+    </a>
+    <nav class="nav-links">
+      <a class="nav-pill" href="#glossary">术语词典</a>
+      <a class="nav-pill" href="#debunk">IP 与线路避坑</a>
+      <a class="nav-pill" href="#principles">协议原理</a>
+      <a class="nav-pill" href="#deploy">零基础部署</a>
+      <a class="nav-pill" href="#scripts">常用脚本库</a>
+      <a class="nav-pill primary" href="./">返回门户</a>
+      <button class="nav-pill" id="themeBtn" title="切换日间 / 暗黑主题 (T)">主题</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero-shell">
+    <section class="hero">
+      <div class="kicker"><span class="dot"></span>CATEACC KNOWLEDGE BASE · FROM ZERO TO PRODUCTION</div>
+      <h1>VPS 小白扫盲、原理拆解与从零部署实战</h1>
+      <p>拒绝玄学评分与营销话术。这里把 VPS 行业黑话、真假家宽打假、线路与测速原理、3x-ui 面板与纯原生 Xray JSON 手把手部署，以及最常用的生产级一键脚本全部浓缩在一页里，看完直接超越 90% 的玩家。</p>
+      <div class="hero-stats">
+        <div class="stat-chip"><strong id="termCount">34</strong>个高频术语词条</div>
+        <div class="stat-chip"><strong>8</strong>大常见营销话术打假</div>
+        <div class="stat-chip"><strong>3</strong>条零基础部署路线</div>
+        <div class="stat-chip"><strong>10</strong>套精选一键脚本</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 1. Glossary -->
+  <section class="sec" id="glossary">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">01 / GLOSSARY</div>
+        <h2>VPS 与网络行业术语大词典</h2>
+      </div>
+      <div style="font-family:var(--mono);font-size:12px;color:var(--muted)" id="glossCount">共 34 条</div>
+    </div>
+
+    <div class="gloss-bar">
+      <input class="search-in" id="glossSearch" type="search" placeholder="搜索术语、英文缩写或关键词（如 MJJ / 家宽 / REALITY / 专线 / TCPing）…" autocomplete="off">
+      <div class="cat-row" id="catRow">
+        <button class="cat-btn active" data-cat="all">全部</button>
+        <button class="cat-btn" data-cat="host">主机架构</button>
+        <button class="cat-btn" data-cat="route">线路网络</button>
+        <button class="cat-btn" data-cat="ip">IP 与风控</button>
+        <button class="cat-btn" data-cat="proto">协议加密</button>
+        <button class="cat-btn" data-cat="ops">测速运维</button>
+      </div>
+    </div>
+
+    <div class="gloss-grid" id="glossGrid"></div>
+  </section>
+
+  <!-- 2. Debunking IP, Routes & Speedtest -->
+  <section class="sec" id="debunk">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">02 / ANTI-SCAM &amp; BENCHMARKING</div>
+        <h2>IP 扫盲打假、线路真相与测速避坑</h2>
+      </div>
+    </div>
+
+    <div class="tbl-wrap" style="margin-bottom:18px">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:24%">常见营销忽悠话术</th>
+            <th style="width:38%">真实底层真相</th>
+            <th style="width:38%">正确判断与自检姿势</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="bad">“我们是 NTT / Cogent / GTT 家宽！”</td>
+            <td>NTT、Cogent、GTT 都是修高速公路的<strong>骨干网批发商</strong>，根本不给普通家庭拉宽带。</td>
+            <td class="good">查 WHOIS / RDAP 与 IP2Location：美国真家宽归属 Comcast / AT&amp;T / Verizon / Spectrum 等民用 ISP。</td>
+          </tr>
+          <tr>
+            <td class="bad">“ping0 显示 Residential / 双 ISP！”</td>
+            <td>ping0 支持付费更正标签，且其“风控值”很大程度按查询人数计算——用的人越多分越高，纯属伪逻辑。</td>
+            <td class="good">交叉看 <b>IP2Location</b>（Usage Type: DCH=机房 / ISP / Residential）+ <b>Scamalytics</b> + 实际目标站体验。</td>
+          </tr>
+          <tr>
+            <td class="bad">“IP 纯净度 98% / 风险值 2”</td>
+            <td>没有任何国际标准定义过“IP 纯净度”，全是第三方自编分数；同一 IP 可能 Netflix 放行但 ChatGPT 拦截。</td>
+            <td class="good">以你要用的目标业务为准，能正常无验证码使用就是好 IP，不迷信单一网站打分。</td>
+          </tr>
+          <tr>
+            <td class="bad">“月付 20 元 IPLC 专线 200G”</td>
+            <td>深港真 IPLC 物理专线批发价按 Mbps 算动辄数百上千元，低价标“专线”大概率是普通公网中转套壳。</td>
+            <td class="good">真专线成本高、价格透明；日用选靠谱公网中转或优质直连（CN2 GIA / 9929 / CMIN2）即可。</td>
+          </tr>
+          <tr>
+            <td class="bad">“小火箭测出美国节点 20ms，超快！”</td>
+            <td>光速到美国单程都不止 60ms。20ms 只是 TCPing 测到了<strong>国内中转入口</strong>，根本没算后半段跨洋链路。</td>
+            <td class="good"><b>中转节点用 URL Connect</b> 测全程延迟；<b>直连节点用 TCPing / RTT</b>（避免 Connect 把 TLS 握手算进去显高）。</td>
+          </tr>
+          <tr>
+            <td class="bad">“200ms 好慢 / 延迟低 = 速度快”</td>
+            <td>延迟是“去一趟多久”（200ms = 0.2 秒），速度是“每秒能传多少”。30ms 拥堵线路远不如 200ms 宽路快。</td>
+            <td class="good">看视频/下载看吞吐带宽与丢包率；只有打 FPS/MOBA 游戏、语音会议才对 50ms vs 200ms 敏感。</td>
+          </tr>
+          <tr>
+            <td class="bad">“开全局代理最安全”</td>
+            <td>全局会让微信/淘宝绕海外变慢、白扣倍率流量，还容易触发国内 App 异地风控人脸验证。</td>
+            <td class="good">一律使用<b>规则分流（Rule 模式）</b>：国内直连、海外走代理、广告拦截，并开启加密 DNS（DoH/DoT）防 DNS 泄露。</td>
+          </tr>
+          <tr>
+            <td class="bad">“用家宽 IP 做 TikTok 就能爆流量”</td>
+            <td>IP 只是初始信任入场券（防新号被 DCH 机房标签降权），真正决定播放量的是完播率、互动率与停留时长。</td>
+            <td class="good">真住宅 IP 解决起号风控门槛，把精力放在内容与合规环境（防 DNS/时区/语言泄露）。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <h3>五大测速方式一表分清</h3>
+        <ul>
+          <li><b>TCPing / RTT</b>：只测与代理服务器建立 TCP 连接的往返时间，适合测<b>直连节点</b>真实网络距离。</li>
+          <li><b>URL Connect / URL Test</b>：经由节点实际请求测试网址，包含 TLS 握手与中转落地全程，适合测<b>中转/专线节点</b>。</li>
+          <li><b>ICMP Ping</b>：最原始网络探测，很多服务器出于安全禁 Ping，超时不代表节点挂了。</li>
+          <li><b>Clash Meta / Mihomo HTTPS</b>：务必在设置里打开<b>「统一延迟」</b>，否则会把握手耗时叠加显得虚高。</li>
+          <li><b>终极检验标准</b>：延迟数字只是参考，打开 YouTube 直接拉 4K 进度条看统计信息里的真实速度最准。</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>线路与协议选型速查</h3>
+        <ul>
+          <li><b>直连自建主力</b>：首选 <b>VLESS + REALITY（XHTTP 或 Vision）</b>，免域名证书、抗检测能力最强。</li>
+          <li><b>晚高峰丢包/烂网救星</b>：搭配 <b>Hysteria 2（UDP + Salamander 混淆 + 端口跳跃）</b>；若移动宽带限 UDP，切回 REALITY。</li>
+          <li><b>专线 / 内网中转落地</b>：隧道内不过公网审核，用 <b>Shadowsocks 2022（SS-2022）</b> 加解密开销最低、延迟最稳。</li>
+          <li><b>倍率不是速度</b>：节点标注 `×3` 代表消耗 10G 流量扣 30G 额度，日常刷网页用 `×1` 或 `×0.5` 足够。</li>
+          <li><b>防 DNS 泄露自检</b>：打开 `browserleaks.com/dns` 或 `ipleak.net`，确保没有出现国内运营商 DNS。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Core Principles -->
+  <section class="sec" id="principles">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">03 / ARCHITECTURE &amp; PRINCIPLES</div>
+        <h2>核心底层原理解析（为什么这样配才最稳）</h2>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <h3>1. VLESS + REALITY 借壳原理</h3>
+        <p>传统 TLS 代理需要自己买域名、申请证书，依然容易被主动探测识别。REALITY 的做法是<strong>把目标大站的真实 TLS 1.3 指纹“借过来”</strong>：</p>
+        <ul>
+          <li>合法客户端带着预共享公钥与 ShortId 握手，服务器识别后直接建立加密隧道；</li>
+          <li>外部探针来探测时，服务器直接把流量原样转发给目标大站（Target SNI），对方拿到的是 100% 真实的官方证书与网页。</li>
+          <li><b>选 SNI 铁律</b>：必须选纯海外、非 Cloudflare、支持 TLS 1.3 + X25519 + H2、且同地区低延迟的大站（例如 `www.gentoo.org`、`addons.mozilla.org`、`www.ebay.com`），绝不偷有国内 CDN 的微软/苹果。</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h3>2. 3x-ui 面板版 vs 纯 JSON 无面板版</h3>
+        <ul>
+          <li><b>3x-ui 面板版（setup.sh，~75MB 内存）</b>：带可视化 Web 后台，支持多客户独立流量统计、到期时间、一键启停；面板默认强制锁死 `127.0.0.1`，绝不暴露公网，仅通过 SSH 隧道本地访问。</li>
+          <li><b>纯原生 JSON 版（pure.sh，~25MB 内存）</b>：零面板零数据库，单进程直跑官方 Xray-core，支持 Debian/Ubuntu/Alpine，适合 256M/512M 极小内存或追求极致稳定的生产机。</li>
+          <li><b>sing-box 极简版（singbox.sh，~20MB 内存）</b>：原生单进程支持 REALITY + Hy2 + 家宽直通，零弃用语法。</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h3>3. 生产级安全与防封底线</h3>
+        <ul>
+          <li><b>默认封禁出站 TCP 25（SMTP）</b>：防止机器被利用发垃圾邮件导致整段 IP 进入黑名单（不影响 465/587 加密发信）。</li>
+          <li><b>内核禁用 MPTCP + 屏蔽 BT 嗅探</b>：关闭 `net.mptcp.enabled=0` 消除高危提权面；开启入站 `Sniffing` 拦截 BT 流量，保护欧美家宽/机房不吃 DMCA 版权投诉。</li>
+          <li><b>自签证书 ECDSA P-384 + SHA256 验包</b>：避免裸 IP 申请公网证书把 IP 暴露在 CT 透明日志里；下载内核自动校验官方 `.dgst` SHA256 与超时重试。</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h3>4. 底层内核提速与小内存保命</h3>
+        <ul>
+          <li><b>BBR + fq 队列调度</b>：BBR 通过实时估算瓶颈带宽与往返延迟发包，不再像传统 Cubic 那样一丢包就腰斩速度，跨洋提速效果立竿见影。</li>
+          <li><b>1GB Swap 防 OOM 气囊</b>：512MB/1GB 小鸡在系统自动更新或突发连接时极易内存溢出被内核强杀代理进程，加上 1GB Swap 并限制 Journald 日志 50MB 上限可稳跑数年。</li>
+          <li><b>客户端兼容性守恒</b>：Xray `v26.7.11+` 服务端 `minClientVer` 需保持 `"1.0.0"`，避免误拒 Mihomo / sing-box / Shadowrocket。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Step-by-Step Deployment -->
+  <section class="sec" id="deploy">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">04 / HANDS-ON DEPLOYMENT</div>
+        <h2>零基础手把手部署教程（3x-ui 面板 / 纯 Xray JSON / sing-box）</h2>
+      </div>
+    </div>
+
+    <div class="tab-bar" role="tablist">
+      <button class="tab-btn active" data-pane="pane-xui">路线 A：3x-ui 面板版 (setup.sh)</button>
+      <button class="tab-btn" data-pane="pane-pure">路线 B：纯原生 Xray JSON (pure.sh)</button>
+      <button class="tab-btn" data-pane="pane-sb">路线 C：sing-box 极简版 (singbox.sh)</button>
+    </div>
+
+    <div class="tab-pane active" id="pane-xui">
+      <div class="step-list">
+        <div class="step-item">
+          <span class="step-num">STEP 1</span>
+          <h4>选购 VPS 并使用 SSH 登录（推荐 Debian 12 / 13）</h4>
+          <p>在服务商后台重装为干净的 Debian 12（64 位）。打开电脑终端（Windows PowerShell 或 macOS 终端），输入以下连接命令后键入密码即可进入 root 命令行：</p>
+          <div class="code-box"><button class="copy-btn">复制</button>ssh root@你的服务器IP</div>
+        </div>
+
+        <div class="step-item">
+          <span class="step-num">STEP 2</span>
+          <h4>运行 CatEacc 3x-ui 一键部署脚本（自动调优 + 测速选 SNI + 装面板）</h4>
+          <p>脚本会自动开启 BBR+fq、配置 1GB Swap、默认封禁出站 TCP 25、从 47 站非 CF 池实测选出本机最低延迟的 REALITY SNI，并把 3x-ui 面板安全锁死在本地 `127.0.0.1`：</p>
+          <div class="code-box"><button class="copy-btn">复制</button>bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/setup.sh)</div>
+          <p style="margin-top:8px;margin-bottom:0">进入菜单后按提示选择 <b>模式 1（VLESS + REALITY）</b>，端口直接回车默认 <b>443</b>，约 1–2 分钟即可自动输出节点链接与二维码。</p>
+        </div>
+
+        <div class="step-item">
+          <span class="step-num">STEP 3</span>
+          <h4>通过 SSH 隧道安全打开 3x-ui 管理后台（绝不暴露公网）</h4>
+          <p>脚本结束时会打印一条专属 SSH 隧道命令（例如面板端口 `30983`）。在自己电脑另开一个终端运行该命令并保持窗口不关，然后浏览器打开 `https://127.0.0.1:30983/路径` 即可登录管理多用户与流量：</p>
+          <div class="code-box"><button class="copy-btn">复制</button>ssh -N -L 30983:127.0.0.1:30983 root@你的服务器IP</div>
+        </div>
+
+        <div class="step-item">
+          <span class="step-num">STEP 4</span>
+          <h4>导入客户端并开启规则分流</h4>
+          <p>复制脚本输出的 `vless://...` 链接导入客户端，将代理模式切为<b>规则分流（Rule）</b>，并访问 `browserleaks.com/dns` 确认无 DNS 泄露即大功告成。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-pane" id="pane-pure">
+      <div class="step-list">
+        <div class="step-item">
+          <span class="step-num">STEP 1</span>
+          <h4>何时选纯原生 JSON 无面板版？</h4>
+          <p>如果你的机器只有 256MB–512MB 内存、运行 Alpine Linux，或者只需自己稳定使用、不想多跑一个 Web 面板进程，纯 JSON 版（`pure.sh`）常驻仅 ~25MB 内存，直接写入标准 `/usr/local/etc/xray/config.json`。</p>
+        </div>
+
+        <div class="step-item">
+          <span class="step-num">STEP 2</span>
+          <h4>一键部署纯原生 Xray-core（交互菜单 / 一行无交互均支持）</h4>
+          <p>交互式安装（推荐新手，全程中文引导，自动完成内核 SHA256 校验与 SNI 优选）：</p>
+          <div class="code-box"><button class="copy-btn">复制</button>bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/pure.sh)</div>
+          <p style="margin-top:10px">一行无交互全自动部署（例如直接搭 443 端口 REALITY Vision）：</p>
+          <div class="code-box"><button class="copy-btn">复制</button>MODE=1 PORT=443 bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/pure.sh)</div>
+        </div>
+
+        <div class="step-item">
+          <span class="step-num">STEP 3</span>
+          <h4>日常查看配置、重新导出链接与排错命令</h4>
+          <p>随时重新运行 `pure.sh` 选导出模式可只读查看所有节点链接；手动检查 Xray 运行状态与日志用：</p>
+          <div class="code-box"><button class="copy-btn">复制</button>systemctl status xray --no-pager &amp;&amp; xray run -test -config /usr/local/etc/xray/config.json</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-pane" id="pane-sb">
+      <div class="step-list">
+        <div class="step-item">
+          <span class="step-num">STEP 1</span>
+          <h4>极致轻量单内核 sing-box v1.14.8（~20MB 内存）</h4>
+          <p>支持 VLESS REALITY Vision、Cloudflare CDN 优选、Hysteria 2 火蜥蜴混淆与端口跳跃，且自动生成可直接导入 Clash Meta / Shadowrocket / Loon 的配置：</p>
+          <div class="code-box"><button class="copy-btn">复制</button>bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-singbox-runbook/main/singbox.sh)</div>
+        </div>
+
+        <div class="step-item">
+          <span class="step-num">STEP 2</span>
+          <h4>验证配置零弃用警告并检查服务</h4>
+          <p>运行官方校验命令，确保配置文件严格符合 sing-box v1.14.8 规范：</p>
+          <div class="code-box"><button class="copy-btn">复制</button>sing-box check -c /etc/sing-box/config.json &amp;&amp; systemctl status sing-box --no-pager</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:16px">
+      <h3>全平台主流客户端官方下载入口（严禁百度搜盗版）</h3>
+      <div class="two-col" style="margin-top:8px">
+        <ul>
+          <li><b>Windows 电脑</b>：<a href="https://github.com/2dust/v2rayN/releases" target="_blank" rel="noopener">v2rayN（GitHub 官方）</a> / <a href="https://github.com/clash-verge-rev/clash-verge-rev/releases" target="_blank" rel="noopener">Clash Verge Rev</a></li>
+          <li><b>Android 手机</b>：<a href="https://github.com/2dust/v2rayNG/releases" target="_blank" rel="noopener">v2rayNG（GitHub 官方）</a> / <a href="https://github.com/chen08209/FlClash/releases" target="_blank" rel="noopener">FlClash</a></li>
+        </ul>
+        <ul>
+          <li><b>iOS / iPadOS</b>：美区 App Store 搜 <b>Shadowrocket（小火箭）</b> / <b>Loon</b> / <b>sing-box (SFI)</b></li>
+          <li><b>零泄露分流模板</b>：<a href="https://github.com/CatEacc/vps-clash-runbook" target="_blank" rel="noopener">CatEacc/vps-clash-runbook（Mihomo Fake-IP 防漏配置）</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Common Scripts Library -->
+  <section class="sec" id="scripts">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">05 / ESSENTIAL SCRIPTS</div>
+        <h2>常用精选一键脚本速查库</h2>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h3 style="margin:0 0 12px;font-size:16px">CatEacc 自研生产级五件套</h3>
+
+        <div class="cmd-card">
+          <div class="cmd-top"><span class="cmd-title">1. Xray + 3x-ui v3.12 面板版</span><a class="nav-pill" href="https://github.com/CatEacc/vps-xray-runbook" target="_blank" rel="noopener" style="height:26px;font-size:11.5px">GitHub</a></div>
+          <p class="cmd-sub">支持 REALITY / XHTTP / VLESS Encryption / CF 优选 / Hy2 / 家宽中转 / 面板锁 127.0.0.1。</p>
+          <div class="code-box"><button class="copy-btn">复制</button>bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/setup.sh)</div>
+        </div>
+
+        <div class="cmd-card">
+          <div class="cmd-top"><span class="cmd-title">2. Xray 纯原生 JSON 无面板版</span><a class="nav-pill" href="https://github.com/CatEacc/vps-xray-runbook" target="_blank" rel="noopener" style="height:26px;font-size:11.5px">GitHub</a></div>
+          <p class="cmd-sub">极简 ~25MB 内存，支持 Debian / Ubuntu / Alpine，支持无交互一行部署。</p>
+          <div class="code-box"><button class="copy-btn">复制</button>bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/pure.sh)</div>
+        </div>
+
+        <div class="cmd-card">
+          <div class="cmd-top"><span class="cmd-title">3. sing-box v1.14.8 极简全栈版</span><a class="nav-pill" href="https://github.com/CatEacc/vps-singbox-runbook" target="_blank" rel="noopener" style="height:26px;font-size:11.5px">GitHub</a></div>
+          <p class="cmd-sub">~20MB 内存，零弃用语法，专为 LXC / NAT 小鸡与多端导出优化。</p>
+          <div class="code-box"><button class="copy-btn">复制</button>bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-singbox-runbook/main/singbox.sh)</div>
+        </div>
+
+        <div class="cmd-card">
+          <div class="cmd-top"><span class="cmd-title">4. Linux VPS 底层调优与安全加固</span><a class="nav-pill" href="https://github.com/CatEacc/vps-linux-tuning" target="_blank" rel="noopener" style="height:26px;font-size:11.5px">GitHub</a></div>
+          <p class="cmd-sub">BBR+fq、512M 防 OOM 分档缓冲、默认封 TCP 25、Journald 限容与一键无损回滚。</p>
+          <div class="code-box"><button class="copy-btn">复制</button>bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/tune.sh)</div>
+        </div>
+
+        <div class="cmd-card">
+          <div class="cmd-top"><span class="cmd-title">5. 多库 IP 体检与防漏审计</span><a class="nav-pill" href="https://github.com/CatEacc/vps-ip-check" target="_blank" rel="noopener" style="height:26px;font-size:11.5px">GitHub</a></div>
+          <p class="cmd-sub">交叉查 IPinfo / IP2Location / RDAP / DoH PTR，识别真假家宽与中转漏流。</p>
+          <div class="code-box"><button class="copy-btn">复制</button>bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/check.sh)</div>
+        </div>
+      </div>
+
+      <div>
+        <h3 style="margin:0 0 12px;font-size:16px">社区高频测评 / 体检 / 重装脚本</h3>
+
+        <div class="cmd-card">
+          <div class="cmd-top"><span class="cmd-title">1. 融合怪 ECS（综合性能 + 流媒体 + 三网回程）</span></div>
+          <p class="cmd-sub">新机到手跑一遍，硬件 CPU/磁盘、解锁状态、三网回程路由全看清。</p>
+          <div class="code-box"><button class="copy-btn">复制</button>curl -L https://gitlab.com/spiritysdx/za/-/raw/main/ecs.sh -o ecs.sh &amp;&amp; chmod +x ecs.sh &amp;&amp; bash ecs.sh</div>
+        </div>
+
+        <div class="cmd-card">
+          <div class="cmd-top"><span class="cmd-title">2. IPQuality（多数据库 IP 质量体检）</span></div>
+          <p class="cmd-sub">直观展示原生/广播 IP、各风控库评分与流媒体/AI 解锁情况。</p>
+          <div class="code-box"><button class="copy-btn">复制</button>bash <(curl -sL https://IP.Check.Place)</div>
+        </div>
+
+        <div class="cmd-card">
+          <div class="cmd-top"><span class="cmd-title">3. NetQuality（网络质量与三网延迟/回程检测）</span></div>
+          <p class="cmd-sub">检测 BGP 信息、国内三网去程回程线路类型及国际互联速度。</p>
+          <div class="code-box"><button class="copy-btn">复制</button>bash <(curl -sL https://Net.Check.Place)</div>
+        </div>
+
+        <div class="cmd-card">
+          <div class="cmd-top"><span class="cmd-title">4. NextTrace（实时可视化路由追踪）</span></div>
+          <p class="cmd-sub">排查是否走 CN2 GIA / 9929 / CMIN2 或是否绕路最直观的开源工具。</p>
+          <div class="code-box"><button class="copy-btn">复制</button>curl nxtrace.org/nt | bash</div>
+        </div>
+
+        <div class="cmd-card">
+          <div class="cmd-top"><span class="cmd-title">5. 一键 DD 重装纯净 Debian 12（bin456789/reinstall）</span></div>
+          <p class="cmd-sub">清理厂商自带监控/臃肿镜像，重装纯净 Debian 12（执行前请务必备份数据）。</p>
+          <div class="code-box"><button class="copy-btn">复制</button>curl -O https://raw.githubusercontent.com/bin456789/reinstall/main/reinstall.sh &amp;&amp; bash reinstall.sh debian 12</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>CatEacc · 猫e/acc 开源知识库（<a href="https://cateacc.github.io/">cateacc.github.io</a>）</span>
+    <span>快捷键：T 切换日间/暗黑主题 · 交流群：<a href="https://t.me/loorigroup" target="_blank" rel="noopener">t.me/loorigroup</a></span>
+  </footer>
+</main>
+
+<div class="toast" id="toast">已复制到剪贴板</div>
+
+<script>
+(() => {
+  const GLOSSARY = [
+    // host
+    { term: "MJJ", cat: "host", label: "主机架构", def: "中文主机圈（HostLoc / NodeSeek 等）对热衷折腾 VPS、薅低价机和测线路玩家的戏称。", ex: "“这台 10 刀年付美西三网优化，MJJ 们三分钟就抢空了。”", note: "圈内自嘲高频词，听懂就能无缝融入各大 VPS 论坛。" },
+    { term: "VPS (虚拟专用服务器)", cat: "host", label: "主机架构", def: "把一台物理服务器用 KVM 等虚拟化技术切分成多个独立系统，各自拥有独立 IP 和 root 权限。", ex: "“自建节点买台 1 核 1G 内存的 KVM VPS 就绰绰有余。”", note: "新手认准 KVM 架构；极便宜的 OpenVZ/LXC 无法自行开启内核 BBR。" },
+    { term: "VDS (虚拟独立服务器)", cat: "host", label: "主机架构", def: "资源（尤其是 CPU 核心）独享的高配虚拟服务器，不与邻居争抢算力，稳定性介于 VPS 与独服之间。", ex: "“中转流量大怕邻居抢 CPU 导致延迟抖动，直接上 VDS。”", note: "价格比普通 VPS 贵一截，适合高并发中转或长期稳定业务。" },
+    { term: "杜甫 / 独服 (Dedicated)", cat: "host", label: "主机架构", def: "“独立服务器”的谐音，整台物理机器的 CPU、内存、硬盘和网卡全部归你一人独享。", ex: "“大流量机场主一般直接租香港或美国杜甫当母鸡。”", note: "个人自用完全没必要上杜甫，性能严重过剩且月付昂贵。" },
+    { term: "母鸡 / 小鸡", cat: "host", label: "主机架构", def: "物理宿主机叫“母鸡”，从母鸡上切出来的每一台 VPS 叫“小鸡”。", ex: "“这台小鸡最近磁盘 IO 掉成狗，估计母鸡超售严重。”", note: "如果商家在一台母鸡上塞了太多小鸡（超售），晚高峰就会集体卡顿。" },
+    { term: "大盘鸡", cat: "host", label: "主机架构", def: "主打超大硬盘容量（几百 GB 到数 TB）、但 CPU 和线路相对普通的 VPS。", ex: "“拿大盘鸡挂网盘备份和 PT 离线下载最划算。”", note: "大盘鸡通常给的机械硬盘（HDD），不适合拿来跑高并发代理。" },
+    { term: "线路鸡", cat: "host", label: "主机架构", def: "硬件配置一般，但专门花重金接入优质回国线路（CN2 GIA / 9929 / CMIN2）的 VPS。", ex: "“DMIT 和搬瓦工的洛杉矶 GIA 就是典型的线路鸡。”", note: "直连体验好不好，90% 看线路质量，硬件 1 核 512M 都能跑满千兆。" },
+    { term: "LXC / NAT 小鸡", cat: "host", label: "主机架构", def: "LXC 是共享宿主机内核的轻量容器；NAT 鸡没有独立 IPv4，只分给你几十个共享转发端口。", ex: "“256M 内存的 NAT 小鸡用 sing-box 跑起来只要 20MB。”", note: "极致省钱玩具，注意 NAT 机器不能直接监听 443，必须用商家分配的端口段。" },
+    { term: "DD 重装", cat: "host", label: "主机架构", def: "绕过商家后台镜像，直接向 VPS 硬盘写入纯净官方 Linux（如 Debian 12）系统的底层重装方式。", ex: "“新买的小鸡先 DD 个纯净 Debian 12，干掉厂商自带的监控探针。”", note: "DD 会清空全盘数据，适合新机到手第一步执行。" },
+    { term: "灵车 / 传家宝", cat: "host", label: "主机架构", def: "灵车指低价高配但随时可能跑路或断网的小商家；传家宝指绝版高性价比且长期稳如老狗的套餐。", ex: "“月付 1 刀还标称无限流量的多半是灵车，别放重要数据。”", note: "主力机选口碑老厂，灵车只适合当备用玩具。" },
+
+    // route
+    { term: "直连 (Direct)", cat: "route", label: "线路网络", def: "你的设备通过国内三大运营商公网直接连接海外 VPS，中间不经过任何中转服务器。", ex: "“电信买美西 CN2 GIA 直连，晚高峰照样丝滑看 4K。”", note: "结构最简单、成本最低，但体验高度依赖线路是否优化。" },
+    { term: "中转 (Relay)", cat: "route", label: "线路网络", def: "流量先连到一台国内或近岸高质量入口机，再由入口机加密转发到最终海外落地机。", ex: "“前置一台优质机房中转，后端连美国真家宽落地，兼顾速度与纯净度。”", note: "中转机既能拉低延迟丢包，也能把普通线路的真家宽救活成旗舰体验。" },
+    { term: "IPLC / IEPL 专线", cat: "route", label: "线路网络", def: "点对点跨境内网专线（IPLC 偏物理层，IEPL 偏以太网虚拟专线），流量不经过公网国际出口审核。", ex: "“深港 IEPL 延迟不到 15ms，晚高峰稳如直线。”", note: "真专线带宽成本极高，月付二三十块标榜专线的几乎都是普通中转套壳。" },
+    { term: "CN2 GIA / 9929 / CMIN2", cat: "route", label: "线路网络", def: "国内三大运营商各自最高等级的精品出国线路：电信 CN2 GIA、联通 AS9929、移动 CMIN2。", ex: "“三网各自走 GIA/9929/CMIN2 回程，晚高峰几乎零丢包。”", note: "普通 163 骨干网晚高峰像早高峰二环，精品网则是专属高速通道。" },
+    { term: "BGP 多线", cat: "route", label: "线路网络", def: "机房同时接入多家运营商骨干网，通过 BGP 路由协议自动为不同地区的访客挑选最优路径。", ex: "“香港 BGP 入口对电信、联通、移动都能就近接入。”", note: "BGP 只是路由协议，不代表一定不堵——核心要看接入了哪些上游线路。" },
+    { term: "QoS 限速与晚高峰", cat: "route", label: "线路网络", def: "每晚 20:00–23:30 国际出口拥堵时，运营商对普通公网流量或 UDP 流量进行限速丢包。", ex: "“白天跑 500Mbps，晚上九点被 QoS 压到 5Mbps。”", note: "晚高峰表现才是检验一台 VPS 线路成色的唯一试金石。" },
+    { term: "流量倍率 (x0.5 / x3)", cat: "route", label: "线路网络", def: "机场按节点成本设定的计费系数，x3 表示你用 1GB 实际扣除 3GB 套餐流量，并非提速 3 倍。", ex: "“刷短视频切 x1 普通节点，别挂着 x3 专线把流量烧光了。”", note: "倍率是价格系数，不是速度倍数。" },
+
+    // ip
+    { term: "真家宽 (Residential)", cat: "ip", label: "IP 与风控", def: "由当地民用宽带运营商（如美国 AT&T、Verizon、Spectrum、Comcast）分配给普通家庭的真实住宅 IP。", ex: "“做高风控业务或解锁严格流媒体，真家宽 IP 过审率远高于机房。”", note: "查 IP2Location Usage Type 必须是 Residential/ISP，骨干网不是家宽。" },
+    { term: "机房 IP (DCH / Hosting)", cat: "ip", label: "IP 与风控", def: "分配给数据中心服务器的商用 IP，容易被流媒体、银行、AI 平台识别为服务器流量而弹出验证码。", ex: "“普通机房 IP 直接登某些网站会疯狂弹人机验证。”", note: "日常科学上网机房 IP 完全够用；只有在遇到风控/解锁需求时才考虑住宅落地。" },
+    { term: "双 ISP / 原生 IP", cat: "ip", label: "IP 与风控", def: "原生 IP 指 IP 注册地与当前机房物理所在地一致；双 ISP 指部分库把 ASN 与路由归属均标为 ISP。", ex: "“别只看商家喊双 ISP，先查 RDAP 和 IP2Location 归属公司是不是民用宽带商。”", note: "很多商业机房也能被某些网站标成双 ISP，核心要看背后真实的 ASN 运营商。" },
+    { term: "IP 纯净度 / 风险值", cat: "ip", label: "IP 与风控", def: "各类第三方检测网站自编的打分体系（如 ping0、Scamalytics），行业内并无统一国际标准。", ex: "“别盯着某个网站的 99% 纯净度焦虑，直接打开你要用的平台实测。”", note: "不同平台风控库完全独立，实测无验证、能稳定使用就是好 IP。" },
+    { term: "DNS 泄露", cat: "ip", label: "IP 与风控", def: "虽然网页流量走了代理，但域名解析请求却直接发给了国内运营商 DNS，暴露了你访问过的域名。", ex: "“访问 browserleaks.com/dns 看到电信 DNS 说明正在裸奔。”", note: "在客户端开启远程 DNS / DoH（如 1.1.1.1）并使用成熟分流配置即可彻底杜绝。" },
+    { term: "TCP 25 (SMTP 封禁)", cat: "ip", label: "IP 与风控", def: "明文邮件发送端口，几乎所有正规机房与家宽都严禁滥用，一旦发垃圾邮件会导致 IP 进全局黑名单。", ex: "“新 VPS 第一步就用 nftables 封死出站 TCP 25，不影响 465/587 正常发邮件。”", note: "CatEacc 所有脚本已默认在防火墙与代理路由层双保险封禁 TCP 25。" },
+
+    // proto
+    { term: "VLESS + REALITY", cat: "proto", label: "协议加密", def: "新一代抗审查主力协议：无需自备域名和证书，借用真实海外大站的 TLS 1.3 指纹进行伪装。", ex: "“直连自建闭眼选 VLESS + REALITY，稳且省事。”", note: "目前综合抗检测与性能最均衡的首选方案。" },
+    { term: "Vision 流控", cat: "proto", label: "协议加密", def: "全称 xtls-rprx-vision，专门消除代理流量中的 TLS-in-TLS（套娃加密）特征并提升转发效率。", ex: "“TCP + REALITY 务必开启 Vision 流控；XHTTP 模式则流控留空。”", note: "开启后既抗特征识别，又能减少一次加解密拷贝开销。" },
+    { term: "XHTTP (SplitHTTP)", cat: "proto", label: "协议加密", def: "Xray 新一代 HTTP 传输层，可将上下行拆分成独立请求并原生兼容 CDN 与多路复用。", ex: "“既能搭配 REALITY 直连，也能轻松套 Cloudflare CDN 优选救活被封 IP。”", note: "未来趋势传输层，已全面内置在 CatEacc setup.sh 与 pure.sh 中。" },
+    { term: "VLESS Encryption", cat: "proto", label: "协议加密", def: "Xray-core v26+ 引入的后量子原生零 TLS 加密（X25519 + ML-KEM-768），不依赖外层 TLS 即可端到端加密。", ex: "“无需证书即可实现后量子级别抗窃听。”", note: "需客户端同步更新至支持 VLESS Encryption 的最新版内核。" },
+    { term: "Hysteria 2 (Hy2)", cat: "proto", label: "协议加密", def: "基于 UDP/QUIC 的高速抗丢包协议，内置 Brutal 拥塞控制与 Salamander 混淆，专治晚高峰丢包烂网。", ex: "“跨洋丢包 10% 时 TCP 已经卡死，切 Hy2 还能拉满 4K。”", note: "部分地区移动宽带会限制 UDP，建议与 REALITY 双协议互补并存。" },
+    { term: "SS-2022", cat: "proto", label: "协议加密", def: "现代版 Shadowsocks（2022-blake3-aes-128-gcm），抗重放攻击且极度轻量，专用于内网/专线落地段。", ex: "“中转机到美国家宽落地机之间跑 SS-2022，延迟最低、CPU 占用几乎为零。”", note: "不建议直接暴露给公网直连翻墙，但作为中转后端落地是性能之王。" },
+    { term: "CF CDN 优选", cat: "proto", label: "协议加密", def: "把代理流量套上 Cloudflare CDN 域名，客户端连接国内访问最快的优选节点 IP，再由 CF 回源到你的 VPS。", ex: "“小鸡 IP 被墙了别扔，套上 CF 优选立刻原地复活。”", note: "支持 443/2053/2083/2087/2096/8443 等 CF HTTPS 标准端口。" },
+    { term: "规则分流与 Fake-IP", cat: "proto", label: "协议加密", def: "按域名/IP 规则让国内直连、国外走代理；Fake-IP 先秒返虚拟 IP 再由代理端直接按域名解析，彻底零 DNS 泄露。", ex: "“Mihomo / Clash Verge Rev 开 Fake-IP 后网页秒开且不漏 DNS。”", note: "永远优先用规则分流，绝不要长期挂全局代理。" },
+
+    // ops
+    { term: "TCPing / RTT", cat: "ops", label: "测速运维", def: "测量本地与目标服务器完成一次 TCP 握手的时间，只看网络距离不含加密协商开销。", ex: "“直连节点用 TCPing 测出 130ms，说明线路非常健康。”", note: "直连看 TCPing，中转看 URL Connect，别拿错尺子量。" },
+    { term: "URL Connect / 统一延迟", cat: "ops", label: "测速运维", def: "通过代理完整请求一次目标网址（如 gstatic generate_204）测出的真实端到端延迟。", ex: "“测中转机场必须用 URL Connect，才能把国内入口到海外落地全算进去。”", note: "Clash Meta 内核记得在设置里打开「统一延迟」开关。" },
+    { term: "BBR + fq", cat: "ops", label: "测速运维", def: "Google 开源的 TCP 拥塞控制算法（BBR）配合公平队列（fq），显著提升高延迟/轻微丢包链路的吞吐速度。", ex: "“开完 BBR 后单线程下载从 15Mbps 直接飙到 180Mbps。”", note: "Linux 4.9+ 内核均已原生内置，一行 sysctl 即可无损开启。" },
+    { term: "SSH 隧道 (LocalForward)", cat: "ops", label: "测速运维", def: "通过加密的 SSH 连接把远程服务器仅监听 127.0.0.1 的管理面板端口安全映射到本地电脑浏览器访问。", ex: "“3x-ui 面板锁死 127.0.0.1，全网扫描器根本扫不到你的后台。”", note: "生产级安全必选项，比把后台暴露在公网安全 100 倍。" }
+  ];
+
+  const $ = id => document.getElementById(id);
+  const STORAGE_THEME = 'cateacc_guide_theme_v1';
+
+  function setTheme(t) {
+    const mode = t === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', mode);
+    try { localStorage.setItem(STORAGE_THEME, mode); } catch {}
+    $('themeBtn').textContent = mode === 'dark' ? '切日间' : '切暗黑';
+  }
+  try {
+    setTheme(localStorage.getItem(STORAGE_THEME) || 'dark');
+  } catch {
+    setTheme('dark');
+  }
+  $('themeBtn').addEventListener('click', () => {
+    setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  // Glossary rendering & filtering
+  let curCat = 'all';
+  $('termCount').textContent = GLOSSARY.length;
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  function renderGlossary() {
+    const q = $('glossSearch').value.trim().toLowerCase();
+    const list = GLOSSARY.filter(it => {
+      if (curCat !== 'all' && it.cat !== curCat) return false;
+      if (!q) return true;
+      return (it.term + ' ' + it.def + ' ' + it.ex + ' ' + it.note + ' ' + it.label).toLowerCase().includes(q);
+    });
+    $('glossCount').textContent = `显示 ${list.length} / ${GLOSSARY.length} 条`;
+    $('glossGrid').innerHTML = list.length
+      ? list.map(it => `<article class="g-card">
+          <div class="g-top"><span class="g-term">${esc(it.term)}</span><span class="g-cat">${esc(it.label)}</span></div>
+          <p class="g-def">${esc(it.def)}</p>
+          <p class="g-ex">${esc(it.ex)}</p>
+          <div class="g-note"><b>猫e简评</b>${esc(it.note)}</div>
+        </article>`).join('')
+      : `<div class="panel" style="grid-column:1/-1;text-align:center;color:var(--muted)">没有找到匹配“${esc(q)}”的词条，试试换个关键词。</div>`;
+  }
+
+  $('glossSearch').addEventListener('input', renderGlossary);
+  $('catRow').addEventListener('click', e => {
+    const btn = e.target.closest('.cat-btn');
+    if (!btn) return;
+    curCat = btn.dataset.cat;
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.toggle('active', b === btn));
+    renderGlossary();
+  });
+  renderGlossary();
+
+  // Deployment tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === btn.dataset.pane));
+    });
+  });
+
+  // One-click copy for all code boxes
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+  }
+
+  document.addEventListener('click', async e => {
+    const btn = e.target.closest('.copy-btn');
+    if (!btn) return;
+    const box = btn.parentElement;
+    const code = box.textContent.replace(/^复制|^已复制/, '').trim();
+    try {
+      await navigator.clipboard.writeText(code);
+      btn.textContent = '已复制';
+      showToast('命令已复制到剪贴板');
+      setTimeout(() => { btn.textContent = '复制'; }, 1400);
+    } catch {
+      prompt('请手动复制命令：', code);
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+    if (e.key === 't' || e.key === 'T') $('themeBtn').click();
+  });
+})();
+</script>
+</body>
+</html>
