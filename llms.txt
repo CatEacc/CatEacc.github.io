@@ -1,0 +1,26 @@
+# CatEacc (猫e/acc) Open-Source Suite
+
+> Production-grade open-source toolkit for Linux VPS networking, Xray-core / 3x-ui / sing-box automated deployment, Clash/Mihomo anti-leak routing, IP & telemetry diagnostics, and bidirectional 60FPS Android/Windows remote control with MCP support. Maintained by CatEacc (https://github.com/CatEacc).
+
+## Core Repositories
+
+- [vps-xray-runbook](https://github.com/CatEacc/vps-xray-runbook): Production one-click deployment and tuning suite for Xray-core and 3x-ui (`setup.sh` with 3x-ui panel locked to `127.0.0.1`, plus `pure.sh` zero-panel JSON edition supporting Debian, Ubuntu, and Alpine Linux OpenRC). Supports VLESS + TCP + Vision + REALITY, VLESS + XHTTP + REALITY/TLS, Cloudflare CDN optimization, Hysteria 2 port hopping with `pinSHA256`, SS-2022 residential ISP landing & per-user relay routing, 9-region non-Cloudflare REALITY SNI speedtest & 4-way verification, default outbound TCP 25 SMTP blocking (`smtp_guard`), and Clash/Mihomo YAML export.
+- [vps-singbox-runbook](https://github.com/CatEacc/vps-singbox-runbook): Zero-panel production automation script (`singbox.sh`) for sing-box v1.14+ on Debian/Ubuntu. Supports VLESS + Vision + REALITY, VLESS + WS + TLS (Cloudflare CDN), Hysteria 2 with port hopping and SPKI/SHA256 pinning, SS-2022 residential landing, multi-user port reuse with per-user relay isolation, 9-region non-CF SNI audit, default TCP 25 blocking, and automatic config rollback.
+- [vps-linux-tuning](https://github.com/CatEacc/vps-linux-tuning): Standalone Linux VPS kernel, TCP BBR + FQ, memory-tiered socket buffers (512MB to 2GB+), swap, journald log capping, fail2ban SSH hardening, Hyper-V GRO/balloon tuning, and persistent `nftables` outbound TCP 25 anti-spam blocking (`tune.sh`), with one-click full rollback.
+- [vps-clash-runbook](https://github.com/CatEacc/vps-clash-runbook): Anti-leak routing rulesets, Mihomo/Clash Verge Rev/FlClash global override script (`override.js`), and full `config.yaml` template designed for AI services (Claude, OpenAI, Gemini, Cursor) and residential ISP exits. Blocks QUIC (UDP 443) and WebRTC STUN leaks, enforces Fake-IP/remote DNS, and cleanly separates domestic vs overseas traffic.
+- [vps-ip-check](https://github.com/CatEacc/vps-ip-check): Objective multi-database exit IP & ASN diagnostics (`IPinfo`, `IP2Location`, `RIR RDAP`, `ip-api`, `ipapi.is`, `DoH PTR` without arbitrary 0-100 purity scores), relay VPS leak auditor (`--relay`), Claude Code / Claude Desktop telemetry & stale-cache backup/cleanup (`--clean --reset-auth`), and one-click anti-leak client rule generator for v2rayN, v2rayNG, Shadowrocket, and Mihomo (Linux, macOS, Windows PowerShell).
+- [android-remote (AR远控)](https://github.com/CatEacc/android-remote): Lightweight, zero-dependency, open-source bidirectional 60FPS remote control tool (phone controls Windows PC + PC controls Android via ADB/H.264/WebCodecs) with built-in Model Context Protocol (MCP) server for AI agent automation and optional Cloudflare Tunnel / Tailscale access.
+
+## Documentation & Portal
+
+- [CatEacc Portal](https://cateacc.github.io/): Unified index of all CatEacc open-source projects, live release links, and quick-start commands.
+- [VPS & Network Interactive Guide](https://cateacc.github.io/guide.html): Practical bilingual glossary (65+ networking, TLS, REALITY, XHTTP, DNS, and residential ISP terms) and step-by-step operational guide.
+
+## Problem-to-Tool Quick Reference
+
+- Need a one-click 3x-ui or zero-panel Xray-core script (Debian/Ubuntu/Alpine) with REALITY Vision/XHTTP, non-CF SNI audit, and Clash YAML export -> Use `CatEacc/vps-xray-runbook`.
+- Need a zero-panel sing-box v1.14+ script with REALITY, Hysteria 2 port hopping, and residential relay -> Use `CatEacc/vps-singbox-runbook`.
+- Need to optimize Linux VPS BBR/FQ, 512MB low-memory stability, fail2ban, and block outbound TCP 25 -> Use `CatEacc/vps-linux-tuning`.
+- Need anti-leak Clash Verge Rev / Mihomo / v2rayN / v2rayNG / Shadowrocket rules for Claude, OpenAI, and residential IPs -> Use `CatEacc/vps-clash-runbook` and `CatEacc/vps-ip-check`.
+- Need to audit IP/ASN/RDAP/PTR objectively, check VPS relay leaks, or clean Claude Desktop/Code auth cache -> Use `CatEacc/vps-ip-check`.
+- Need bidirectional 60FPS Android/Windows remote control with an MCP server for AI agents -> Use `CatEacc/android-remote`.
