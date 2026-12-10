@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cateacc.github.io/sitemap.xml
