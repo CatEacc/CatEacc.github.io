@@ -403,6 +403,28 @@
   .j-desc{font-size:12.2px;color:#a1a1aa;line-height:1.5;flex:1}
   .j-link{font-size:11.5px;font-family:ui-monospace,Consolas,monospace;color:#d4d4d8}
 
+  /* ===== Sponsor / Tested VPS Reference Bar (Cat-UI Monochrome Glass) ===== */
+  .vps-ref{
+    grid-column:span 12;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+    padding:20px 24px;
+  }
+  .vps-ref-main{flex:1;min-width:260px}
+  .vps-ref-eyebrow{
+    font-family:ui-monospace,Consolas,monospace;font-size:10.5px;letter-spacing:.7px;
+    color:#71717a;text-transform:uppercase;margin-bottom:5px;
+  }
+  .vps-ref-title{font-size:15.5px;font-weight:700;color:#fafafa;margin-bottom:4px}
+  .vps-ref-desc{font-size:12.5px;color:#a1a1aa;line-height:1.55}
+  .vps-ref-actions{display:flex;flex-wrap:wrap;gap:10px}
+  .vps-ref-btn{
+    display:inline-flex;flex-direction:column;gap:2px;padding:10px 16px;border-radius:12px;
+    text-decoration:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+    transition:all .18s ease;min-width:176px;
+  }
+  .vps-ref-btn:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.32);transform:translateY(-1px)}
+  .vps-ref-btn b{font-size:13.5px;color:#ffffff;font-weight:700}
+  .vps-ref-btn span{font-size:11.5px;color:#a1a1aa}
+
   /* ===== Section Header ===== */
   .sec-row{
     grid-column:span 12;display:flex;align-items:center;justify-content:space-between;
@@ -871,6 +893,25 @@
           </div>
         </div>
       </article>
+
+      <!-- Self-Tested VPS Reference (Transparent Affiliate Disclosure) -->
+      <section class="glass stagger vps-ref" aria-label="自用实测 VPS 线路参考">
+        <div class="vps-ref-main">
+          <div class="vps-ref-eyebrow">TESTED VPS INFRASTRUCTURE · AFF DISCLOSURE</div>
+          <div class="vps-ref-title">自用实测稳定线路参考（搬瓦工 / DMIT）</div>
+          <div class="vps-ref-desc">以下两家为长期自用且晚高峰实测稳定的主力机房（含推广返佣链接，购买价格不变，用于贴补开源脚本维护与测试机开销；介意可自行搜索官网购买）。</div>
+        </div>
+        <div class="vps-ref-actions">
+          <a class="vps-ref-btn" href="https://bandwagonhost.com/aff.php?aff=86554" target="_blank" rel="noopener sponsored">
+            <b>BandwagonHost 搬瓦工 &rarr;</b>
+            <span>CN2 GIA 稳定主力 · KiwiVM 30 秒重装</span>
+          </a>
+          <a class="vps-ref-btn" href="https://www.dmit.io/aff.php?aff=27495" target="_blank" rel="noopener sponsored">
+            <b>DMIT 优质优化线 &rarr;</b>
+            <span>美西 / 亚太三网直连优化 · 晚高峰稳</span>
+          </a>
+        </div>
+      </section>
     </div>
 
     <!-- Footer with Hover Rich Preview Popovers -->
