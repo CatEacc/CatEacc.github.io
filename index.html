@@ -949,7 +949,7 @@ const PROJECTS = {
     desc: "Xray-core v26.11.9+ 生产级一键脚本与底层内核调优，提供 3x-ui 面板版与 25MB 极简纯 JSON 无面板版双路线。",
     features: [
       "原生支持 VLESS Encryption 后量子零 TLS 加密（X25519 + ML-KEM-768）",
-      "REALITY XHTTP / Vision 同端口多客户 + 47 站非 CF SNI 每日巡检池",
+      "REALITY XHTTP / Vision 同端口多客户 + 优选非 CF SNI 每日巡检池",
       "自签 TLS 证书已全量升级 ECDSA P-384（secp384r1），默认封出站 TCP 25",
       "支持住宅代理链式分流、Argo 救活、WARP 解锁与自有域名 HTTPS 订阅"
     ],
@@ -965,7 +965,7 @@ const PROJECTS = {
     desc: "基于 sing-box v1.14.8 零弃用语法的极简无面板一键脚本，常驻内存仅 ~20MB，专为 256M LXC/NAT 与极致轻量化设计。",
     features: [
       "直连节点 / 家宽落地、CF 优选、Hysteria 2 火蜥蜴混淆一键部署",
-      "自签证书已升级 ECDSA P-384（secp384r1），内置 47 站非 CF SNI 测速选优",
+      "自签证书已升级 ECDSA P-384（secp384r1），内置优选非 CF SNI 测速选优",
       "自动生成 v2rayN / Shadowrocket / Clash Meta / Loon 客户端导入链接与配置",
       "支持 Argo 临时隧道救活、WARP 双栈解锁与无交互环境变量一键部署"
     ],
@@ -1301,7 +1301,8 @@ const CMD_ITEMS = [
   { title: "复制 Mihomo / Clash 零泄露脚本 (clash.sh)", sub: "bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-clash-runbook/main/clash.sh)", kw: "clash mihomo fakeip override", type: "copy", value: "bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-clash-runbook/main/clash.sh)" },
   { title: "复制 Linux BBR 内核调优脚本 (tune.sh)", sub: "bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/tune.sh)", kw: "linux tuning bbr fq swap tcp25 oom", type: "copy", value: "bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/tune.sh)" },
   { title: "打开 android-remote 仓库 (AR远控双向 60FPS + AI MCP)", sub: "https://github.com/CatEacc/android-remote", kw: "android remote ar远控 win desktop mcp adb h264 scrcpy relay", type: "link", value: "https://github.com/CatEacc/android-remote" },
-  { title: "打开 47 站 REALITY SNI 实时巡检看板", sub: "github.com/CatEacc/vps-xray-runbook/blob/main/SNI_STATUS.md", kw: "sni status monitor reality", type: "link", value: "https://github.com/CatEacc/vps-xray-runbook/blob/main/SNI_STATUS.md" },
+  { title: "打开网络防泄漏在线自检 (check.html)", sub: "cateacc.github.io/check.html · IP / WebRTC / DNS / Claude 地区", kw: "check leak webrtc dns ip claude audit", type: "link", value: "https://cateacc.github.io/check.html" },
+  { title: "打开 REALITY SNI 实时巡检看板", sub: "github.com/CatEacc/vps-xray-runbook/blob/main/SNI_STATUS.md", kw: "sni status monitor reality", type: "link", value: "https://github.com/CatEacc/vps-xray-runbook/blob/main/SNI_STATUS.md" },
   { title: "打开 GitHub 主页 (@CatEacc)", sub: "https://github.com/CatEacc", kw: "github profile repo", type: "link", value: "https://github.com/CatEacc" },
   { title: "打开 Telegram 频道 (@CatCryptoMaster)", sub: "https://t.me/CatCryptoMaster", kw: "telegram tg channel", type: "link", value: "https://t.me/CatCryptoMaster" },
   { title: "加入 LooriHost 官方交流群 (@loorigroup)", sub: "https://t.me/loorigroup", kw: "telegram tg group loorihost", type: "link", value: "https://t.me/loorigroup" }
@@ -1385,12 +1386,12 @@ const REPO_PREVIEWS = {
   "vps-xray-runbook": {
     img: "https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/xray_menu.png",
     tag: "菜单实机预览",
-    desc: "3x-ui 面板版 + 25MB 纯 JSON 无面板版，支持 VLESS Encryption (ML-KEM-768)、REALITY 与 47 站 SNI 巡检。"
+    desc: "3x-ui 面板版 + 25MB 纯 JSON 无面板版，支持 VLESS Encryption (ML-KEM-768)、REALITY、AI Agent Skill 与每日 SNI 巡检。"
   },
   "vps-singbox-runbook": {
     img: "https://raw.githubusercontent.com/CatEacc/vps-singbox-runbook/main/singbox_menu.png",
     tag: "菜单实机预览",
-    desc: "sing-box v1.14.7 极简无面板脚本（~20MB 内存），支持 REALITY Vision、Hy2 火蜥蜴混淆与 256M NAT。"
+    desc: "sing-box v1.14.8 极简无面板脚本（~20MB 内存），支持 REALITY Vision、Hy2 火蜥蜴混淆、AI Agent Skill 与 256M NAT。"
   },
   "vps-ip-check": {
     lines: [

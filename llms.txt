@@ -14,7 +14,8 @@
 ## Documentation & Portal
 
 - [CatEacc Portal](https://cateacc.github.io/): Unified index of all CatEacc open-source projects, live release links, and quick-start commands.
-- [VPS & Network Interactive Guide](https://cateacc.github.io/guide.html): Practical bilingual glossary (65+ networking, TLS, REALITY, XHTTP, DNS, and residential ISP terms) and step-by-step operational guide.
+- [Browser Network Anti-Leak Audit](https://cateacc.github.io/check.html): Zero-ad pure client-side network leak check covering exit IP & /24 CIDR, IPv4/IPv6 dual-stack, Claude supported region, Cloudflare PoP trace, WebRTC & live DNS exit leak probe, exact timezone hour delta, Chinese font/browser fingerprint, and AI fix prompts.
+- [AI Agent Deployment Skills](https://github.com/CatEacc/vps-xray-runbook/blob/main/skills/cateacc-xray/SKILL.md): Official `SKILL.md` for Claude Code, Codex, and Antigravity to deploy Xray-core (`vps-xray-runbook`) or sing-box (`vps-singbox-runbook`) automatically.
 
 ## Problem-to-Tool Quick Reference
 
