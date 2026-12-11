@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>100 分网络防泄漏在线自检 V2 · CatEacc</title>
-<meta name="description" content="CatEacc 零广告纯前端 100 分网络防泄漏与 Claude 环境自检：实测出口 IP 与 /24 网段、Claude 支持地区、Cloudflare PoP、WebRTC 泄露、精确时区小时差、中文字体与浏览器指纹。" />
+<title>网络防泄漏在线自检 · CatEacc</title>
+<meta name="description" content="CatEacc 零广告纯前端网络防泄漏在线自检：实测出口 IP 与 /24 网段、Claude 支持地区、Cloudflare PoP、WebRTC 与 DNS 泄露、精确时区小时差、中文字体与浏览器指纹。" />
 <link rel="canonical" href="https://cateacc.github.io/check.html" />
 <link rel="icon" href="./favicon.ico" />
 <style>
@@ -182,7 +182,7 @@
 
   <main class="wrap">
     <header class="topbar">
-      <a class="brand" href="./"><i></i>CatEacc · 100 分网络防泄漏自检 V2</a>
+      <a class="brand" href="./"><i></i>CatEacc · 网络防泄漏在线自检</a>
       <nav class="nav-links">
         <button type="button" class="nav-btn" id="maskBtn">隐藏 IP：关</button>
         <a class="nav-btn" href="./">返回主门户</a>
@@ -198,7 +198,7 @@
         <div class="border-beam"></div>
         <div class="hero-left">
           <div class="eyebrow"><i></i>ZERO-AD · ZERO-TELEMETRY · CLIENT-SIDE AUDIT</div>
-          <h1>测到 100 分再用 · 浏览器端防泄漏与 AI 环境体检</h1>
+          <h1>网络防泄漏在线自检 · 浏览器端 AI 与出口环境体检</h1>
           <p class="sub">零广告、纯浏览器本地运行，不上传任何隐私数据。10 秒核验出口 IP 与 /24 网段、Claude 支持地区、Cloudflare PoP、WebRTC 泄露、精确时区小时差与中文字体指纹。</p>
           <div class="actions">
             <button type="button" class="btn primary" id="recheckBtn">重新体检</button>
@@ -837,7 +837,7 @@
     const ipShow = maskMode ? maskIpText(s.effectiveIp) : s.effectiveIp;
     const cidrShow = maskMode ? maskIpText(s.cidr) : s.cidr;
     return [
-      'CatEacc 100 分网络防泄漏自检报告 V2 (https://cateacc.github.io/check.html)',
+      'CatEacc 网络防泄漏在线自检报告 (https://cateacc.github.io/check.html)',
       '总分: ' + s.total + ' / 100',
       '出口 IP: ' + ipShow + ' (网段 ' + cidrShow + ' | ' + (s.exit.geo || '--') + ' | ' + (s.exit.asn || '--') + ')',
       'Claude 支持地区: ' + $('vClaudeReg').textContent + ' | CF: ' + $('vCfTrace').textContent,
@@ -871,7 +871,7 @@
   $('copyAiBtn').addEventListener('click', async () => {
     const txt = buildReportText();
     if (!txt) return;
-    const prompt = '以下是我刚在 CatEacc 100 分自检页跑出的结果：\n\n' + txt + '\n\n请参考 https://github.com/CatEacc/vps-clash-runbook 帮我按优先级列出需要修改的客户端/系统设置清单，等我同意后再执行。';
+    const prompt = '以下是我刚在 CatEacc 网络防泄漏在线自检页跑出的结果：\n\n' + txt + '\n\n请参考 https://github.com/CatEacc/vps-clash-runbook 帮我按优先级列出需要修改的客户端/系统设置清单，等我同意后再执行。';
     try { await navigator.clipboard.writeText(prompt); showToast('AI 修复提示词已复制'); } catch (_) { showToast('复制失败'); }
   });
 
