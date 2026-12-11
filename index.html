@@ -373,35 +373,23 @@
   }
   .mq-chip b{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.55);display:inline-block}
 
-  /* ===== 4-Step Quickstart Journey (Cat-UI Monochrome Glass) ===== */
-  .journey-grid{
-    grid-column:span 12;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;
+  /* ===== 100-Point Leak Check Promo Card (Cat-UI Monochrome Glass) ===== */
+  .check-promo{
+    grid-column:span 12;display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;
+    padding:24px 28px;text-decoration:none;color:inherit;
   }
-  @media (max-width:960px){.journey-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media (max-width:560px){.journey-grid{grid-template-columns:1fr}}
-  .j-step{
-    position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:10px;
-    padding:18px 18px 16px;border-radius:18px;text-decoration:none;color:inherit;
-    background:linear-gradient(155deg,rgba(255,255,255,.055) 0%,rgba(255,255,255,.018) 55%,rgba(255,255,255,.03) 100%);
-    border:1px solid rgba(255,255,255,.09);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
-    backdrop-filter:blur(22px) saturate(135%);-webkit-backdrop-filter:blur(22px) saturate(135%);
-    transition:transform .2s cubic-bezier(.22,1,.36,1), border-color .2s ease, background .2s ease;
+  .check-promo-main{flex:1;min-width:260px}
+  .check-promo-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .check-promo-pills span{
+    font-family:ui-monospace,Consolas,monospace;font-size:11px;color:#d4d4d8;
+    padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.11);
   }
-  .j-step:hover{
-    transform:translateY(-2px);border-color:rgba(255,255,255,.26);
-    background:linear-gradient(155deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,.03) 60%,rgba(255,255,255,.05) 100%);
+  .check-promo-cta{
+    display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:13px;
+    background:#ffffff;color:#09090b;font-size:14px;font-weight:800;white-space:nowrap;
+    box-shadow:0 8px 24px rgba(255,255,255,.16);transition:transform .18s ease,background .18s ease;
   }
-  .j-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-  .j-num{
-    font-family:ui-monospace,Consolas,monospace;font-size:11px;font-weight:700;letter-spacing:.6px;
-    padding:2px 9px;border-radius:999px;color:#fafafa;
-    background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);
-  }
-  .j-tag{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:#71717a}
-  .j-title{font-size:14.5px;font-weight:700;color:#fafafa;letter-spacing:-.15px;margin-top:2px}
-  .j-desc{font-size:12.2px;color:#a1a1aa;line-height:1.5;flex:1}
-  .j-link{font-size:11.5px;font-family:ui-monospace,Consolas,monospace;color:#d4d4d8}
+  .check-promo:hover .check-promo-cta{background:#e4e4e7;transform:translateY(-1px)}
 
   /* ===== Sponsor / Tested VPS Reference Bar (Cat-UI Monochrome Glass) ===== */
   .vps-ref{
@@ -762,45 +750,21 @@
         </div>
       </div>
 
-      <div class="sec-row stagger">
-        <div class="sec-title"><span></span>四步通关路线（支持 AI Agent 一句话代部署）</div>
-        <span class="sec-hint">VPS &rarr; CLIENT &rarr; AUDIT &rarr; SNI</span>
-      </div>
-
-      <section class="journey-grid stagger" aria-label="四步通关路线">
-        <a class="j-step" href="https://github.com/CatEacc/vps-xray-runbook" target="_blank" rel="noopener">
-          <div>
-            <div class="j-head"><span class="j-num">STEP 01</span><span class="j-tag">Xray / sing-box</span></div>
-            <div class="j-title">服务端一键部署</div>
-            <div class="j-desc">常规机选 Xray（面板 / 纯 JSON），256M 小鸡选 sing-box；不会 SSH 可直接丢给 Claude Code / Codex 按内置 SKILL.md 代配。</div>
+      <a class="glass stagger check-promo" href="./check.html" aria-label="100 分网络防泄漏在线自检">
+        <div class="border-beam"></div>
+        <div class="check-promo-main">
+          <div class="pill-live"><i></i>LIVE BROWSER AUDIT · ZERO TELEMETRY</div>
+          <h3 style="font-size:20px;font-weight:800;color:#ffffff;letter-spacing:-.3px;margin-bottom:4px">100 分网络防泄漏在线自检 · 测到 100 分再用</h3>
+          <p style="font-size:13px;color:#a1a1aa">纯浏览器本地 10 秒实测出口 IP 归属、WebRTC 泄露、系统时区/语言一致性与海外连通性，支持一键复制报告与 AI 修复提示词。</p>
+          <div class="check-promo-pills">
+            <span>出口 IP / ASN</span>
+            <span>WebRTC 防漏实测</span>
+            <span>时区 &amp; 语言指纹</span>
+            <span>CF / GitHub / OpenAI 连通</span>
           </div>
-          <div class="j-link">vps-xray-runbook &rarr;</div>
-        </a>
-        <a class="j-step" href="https://github.com/CatEacc/vps-clash-runbook" target="_blank" rel="noopener">
-          <div>
-            <div class="j-head"><span class="j-num">STEP 02</span><span class="j-tag">Mihomo / Fake-IP</span></div>
-            <div class="j-title">客户端零泄露分流</div>
-            <div class="j-desc">导入 Clash Verge Rev / Mihomo / Shadowrocket 模板，开启官方 mrs 规则集、国内直连与家宽链式出口覆写。</div>
-          </div>
-          <div class="j-link">vps-clash-runbook &rarr;</div>
-        </a>
-        <a class="j-step" href="https://github.com/CatEacc/vps-ip-check" target="_blank" rel="noopener">
-          <div>
-            <div class="j-head"><span class="j-num">STEP 03</span><span class="j-tag">IP &amp; Leak Audit</span></div>
-            <div class="j-title">出口纯净度体检</div>
-            <div class="j-desc">一键交叉核验 IPinfo / IP2Location / RDAP / DoH PTR、中转漏流状态与 TCP 25 出站封禁。</div>
-          </div>
-          <div class="j-link">vps-ip-check &rarr;</div>
-        </a>
-        <a class="j-step" href="https://github.com/CatEacc/vps-xray-runbook/blob/main/SNI_STATUS.md" target="_blank" rel="noopener">
-          <div>
-            <div class="j-head"><span class="j-num">STEP 04</span><span class="j-tag">35 Direct SNI</span></div>
-            <div class="j-title">纯源站 SNI 与内核调优</div>
-            <div class="j-desc">查看每日巡检 35 站 100% 纯源站（零公共 CDN）存活看板，或单跑 sni-check.sh / tune.sh 测速调优。</div>
-          </div>
-          <div class="j-link">SNI_STATUS.md &rarr;</div>
-        </a>
-      </section>
+        </div>
+        <span class="check-promo-cta">立即自检 (0-100 分) &rarr;</span>
+      </a>
 
       <div class="sec-row stagger">
         <div class="sec-title"><span></span>开源项目与一键脚本</div>
