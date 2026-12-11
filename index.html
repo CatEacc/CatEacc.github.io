@@ -695,15 +695,15 @@
         <div class="stats-label"><span>LIVE GITHUB TELEMETRY</span><span>AUTO-SYNC</span></div>
         <div class="tele-body">
           <div class="tele-list">
-            <div class="tele-row"><span class="tele-key"><i></i>Total Stars</span><span class="tele-val" id="st-stars">205</span></div>
-            <div class="tele-row"><span class="tele-key"><i></i>Total Commits</span><span class="tele-val" id="st-commits">392</span></div>
-            <div class="tele-row"><span class="tele-key"><i></i>Total PRs</span><span class="tele-val" id="st-prs">110</span></div>
-            <div class="tele-row"><span class="tele-key"><i></i>Total Issues</span><span class="tele-val" id="st-issues">5</span></div>
+            <div class="tele-row"><span class="tele-key"><i></i>Total Stars</span><span class="tele-val" id="st-stars">276</span></div>
+            <div class="tele-row"><span class="tele-key"><i></i>Total Commits</span><span class="tele-val" id="st-commits">666</span></div>
+            <div class="tele-row"><span class="tele-key"><i></i>Total PRs</span><span class="tele-val" id="st-prs">142</span></div>
+            <div class="tele-row"><span class="tele-key"><i></i>Total Issues</span><span class="tele-val" id="st-issues">7</span></div>
           </div>
           <div class="tele-ring">
             <svg viewBox="0 0 100 100">
               <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="6" />
-              <circle id="st-arc" cx="50" cy="50" r="42" fill="none" stroke="url(#monoRing)" stroke-width="6" stroke-linecap="round" stroke-dasharray="196 264" />
+              <circle id="st-arc" cx="50" cy="50" r="42" fill="none" stroke="url(#monoRing)" stroke-width="6" stroke-linecap="round" stroke-dasharray="206 264" />
               <defs>
                 <linearGradient id="monoRing" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#ffffff" />
@@ -711,7 +711,7 @@
                 </linearGradient>
               </defs>
             </svg>
-            <span class="tele-grade" id="st-grade">A-</span>
+            <span class="tele-grade" id="st-grade">A</span>
           </div>
         </div>
         <div class="tele-foot">
@@ -1203,7 +1203,7 @@ window.addEventListener('keydown', e => {
 
 // 5. Auto-sync Live GitHub Telemetry (Stars + Releases + Auto-Sort by Stars) with 30m session cache
 (function syncLive(){
-  const CACHE_KEY = 'cateacc_live_v3';
+  const CACHE_KEY = 'cateacc_live_v4';
   const TTL = 30 * 60 * 1000;
   const nodes = Array.from(document.querySelectorAll('.ver[data-repo]'));
   const cards = Array.from(document.querySelectorAll('article.proj[data-project]'));
@@ -1211,9 +1211,19 @@ window.addEventListener('keydown', e => {
 
   const apply = (d) => {
     if (d.versions) nodes.forEach(el => { if (d.versions[el.dataset.repo]) el.textContent = d.versions[el.dataset.repo]; });
-    if (d.stars) document.getElementById('st-stars').textContent = d.stars.toLocaleString();
+    const bestStars = Math.max(d.stars || 0, d.svgStars || 0);
+    if (bestStars) document.getElementById('st-stars').textContent = bestStars.toLocaleString();
+    if (d.commits) document.getElementById('st-commits').textContent = Number(d.commits).toLocaleString();
+    if (d.prs) document.getElementById('st-prs').textContent = Number(d.prs).toLocaleString();
+    if (d.issues) document.getElementById('st-issues').textContent = Number(d.issues).toLocaleString();
+    if (d.grade) document.getElementById('st-grade').textContent = d.grade;
+    if (d.arcRatio) {
+      const len = (d.arcRatio * 264).toFixed(1);
+      document.getElementById('st-arc').setAttribute('stroke-dasharray', len + ' 264');
+    }
     if (d.repoStars && cards.length) {
       const parent = cards[0].parentElement;
+      const anchor = parent.querySelector('.vps-ref') || null;
       const sorted = cards.slice().sort((a, b) => {
         const sa = d.repoStars[a.dataset.project] ?? -1;
         const sb = d.repoStars[b.dataset.project] ?? -1;
@@ -1221,7 +1231,8 @@ window.addEventListener('keydown', e => {
         return (initialOrder.get(a.dataset.project) || 0) - (initialOrder.get(b.dataset.project) || 0);
       });
       sorted.forEach(card => {
-        parent.appendChild(card);
+        if (anchor) parent.insertBefore(card, anchor);
+        else parent.appendChild(card);
       });
     }
   };
@@ -1254,10 +1265,30 @@ window.addEventListener('keydown', e => {
       return { stars, repoStars };
     })
     .catch(() => ({ stars: 0, repoStars: {} }));
-  Promise.all([verP, repoP]).then(([pairs, repoInfo]) => {
+  const svgP = fetch('https://raw.githubusercontent.com/CatEacc/CatEacc/main/stats_card.svg', { cache: 'no-store' })
+    .then(r => r.ok ? r.text() : '')
+    .then(svg => {
+      if (!svg) return {};
+      const pick = (label) => {
+        const m = svg.match(new RegExp(label + ':<\\/text>\\s*<text[^>]*>([\\d,]+)<\\/text>'));
+        return m ? parseInt(m[1].replace(/,/g, ''), 10) : 0;
+      };
+      const gm = svg.match(/font-size="22"[^>]*>([^<]+)<\/text>/);
+      const am = svg.match(/stroke-dasharray="([\d.]+)\s+([\d.]+)"/);
+      return {
+        svgStars: pick('Total Stars Earned'),
+        commits: pick('Total Commits'),
+        prs: pick('Total PRs'),
+        issues: pick('Total Issues'),
+        grade: gm ? gm[1].trim() : '',
+        arcRatio: am ? Math.min(1, parseFloat(am[1]) / parseFloat(am[2])) : 0
+      };
+    })
+    .catch(() => ({}));
+  Promise.all([verP, repoP, svgP]).then(([pairs, repoInfo, svgInfo]) => {
     const versions = {};
     pairs.forEach(([k, v]) => { if (v) versions[k] = v; });
-    const data = { versions, stars: repoInfo.stars, repoStars: repoInfo.repoStars };
+    const data = { versions, stars: repoInfo.stars, repoStars: repoInfo.repoStars, ...svgInfo };
     apply(data);
     try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data })); } catch {}
   });
