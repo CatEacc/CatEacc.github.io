@@ -311,8 +311,8 @@
         <div class="kv-list">
           <div class="kv"><span>浏览器首选语言</span><code id="vLang">--</code></div>
           <div class="kv"><span>claude.ai</span><code id="vClaude">探测中...</code></div>
-          <div class="kv"><span>api.anthropic.com</span><code id="vAnth">探测中...</code></div>
-          <div class="kv"><span>openai.com / GitHub</span><code id="vOaiGh">探测中...</code></div>
+          <div class="kv"><span>anthropic.com</span><code id="vAnth">探测中...</code></div>
+          <div class="kv"><span>chatgpt.com / GitHub</span><code id="vOaiGh">探测中...</code></div>
         </div>
         <div class="tip" id="tNet">实测常用 AI 与基础设施握手可达性（语言占比 10 分 + 连通占比 15 分）。</div>
       </article>
@@ -612,7 +612,7 @@
   async function probeEndpoint(url) {
     const t0 = performance.now();
     const ctrl = new AbortController();
-    const tm = setTimeout(() => ctrl.abort(), 4500);
+    const tm = setTimeout(() => ctrl.abort(), 7000);
     try {
       await fetch(url, { mode: 'no-cors', cache: 'no-store', signal: ctrl.signal });
       clearTimeout(tm);
@@ -681,9 +681,9 @@
       probeDnsExit(),
       probeWebRTC(),
       probeEndpoint('https://claude.ai/favicon.ico'),
-      probeEndpoint('https://api.anthropic.com/'),
-      probeEndpoint('https://openai.com/favicon.ico'),
-      probeEndpoint('https://github.com/favicon.ico')
+      probeEndpoint('https://www.anthropic.com/cdn-cgi/trace'),
+      probeEndpoint('https://chatgpt.com/cdn-cgi/trace'),
+      probeEndpoint('https://github.githubassets.com/favicons/favicon.svg')
     ]);
 
     // 1. Exit IP & Claude Region (25)
@@ -785,8 +785,14 @@
     $('vAnth').textContent = pAnth.ok ? ('正常 · ' + pAnth.ms + ' ms') : '超时 / 不可达';
     $('vOaiGh').textContent = (pOai.ok ? (pOai.ms + 'ms') : '断') + ' / ' + (pGh.ok ? (pGh.ms + 'ms') : '断');
     const netOnly = (pClaude.ok ? 5 : 0) + (pAnth.ok ? 4 : 0) + (pOai.ok ? 3 : 0) + (pGh.ok ? 3 : 0);
-    if (netOnly < 12) {
-      fixes.push({ w: 85, lv: 'HIGH', text: '部分海外 AI 端点不可达，请检查分流规则是否已将 anthropic.com / claude.ai / openai.com 加入代理组。' });
+    const failedHosts = [
+      !pClaude.ok ? 'claude.ai' : '',
+      !pAnth.ok ? 'anthropic.com' : '',
+      !pOai.ok ? 'chatgpt.com' : '',
+      !pGh.ok ? 'github.com' : ''
+    ].filter(Boolean);
+    if (failedHosts.length) {
+      fixes.push({ w: 85, lv: 'HIGH', text: '以下海外端点握手超时或受阻：' + failedHosts.join(' / ') + '，请检查代理分流规则或点击“重新体检”复测。' });
     }
     setPill('sNet', langScore + netOnly, 25);
     setPipe('pNet', 'dNet', netOnly === 15 ? '全通' : (netOnly >= 9 ? '部分通' : '受限'), netOnly === 15 ? 'pass' : (netOnly >= 9 ? 'warn' : 'fail'));
