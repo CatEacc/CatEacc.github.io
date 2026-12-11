@@ -246,6 +246,7 @@
         </div>
         <div class="kv-list">
           <div class="kv"><span>当前出口 IP</span><code id="vIp" data-raw="">探测中...</code></div>
+          <div class="kv"><span>IPv4 / IPv6 双栈</span><code id="vStack" data-raw="">探测中...</code></div>
           <div class="kv"><span>所属 /24 网段</span><code id="vCidr" data-raw="">--</code></div>
           <div class="kv"><span>国家 / 城市</span><code id="vGeo">--</code></div>
           <div class="kv"><span>ASN / 运营商</span><code id="vAsn">--</code></div>
@@ -266,6 +267,7 @@
           <div class="kv"><span>暴露公网 IP</span><code id="vRtcPub" data-raw="">--</code></div>
           <div class="kv"><span>暴露内网 IP</span><code id="vRtcPriv" data-raw="">--</code></div>
           <div class="kv"><span>mDNS 保护</span><code id="vRtcMdns">--</code></div>
+          <div class="kv"><span>DNS 出口 IP 实测</span><code id="vDnsExit" data-raw="">探测中...</code></div>
           <div class="kv"><span>DNS 深度防漏</span><code><a href="https://browserleaks.com/dns" target="_blank" rel="noopener" style="text-decoration:underline">打开 browserleaks.com/dns &rarr;</a></code></div>
         </div>
         <div class="tip" id="tRtc">仅开系统代理时浏览器 WebRTC 容易暴露本机真实 IP；建议在 Clash Verge Rev 开启虚拟网卡模式（TUN）。</div>
@@ -381,7 +383,7 @@
   }
 
   function refreshMasks() {
-    ['vIp', 'vCidr', 'vRtcPub', 'vRtcPriv'].forEach((id) => {
+    ['vIp', 'vStack', 'vCidr', 'vRtcPub', 'vRtcPriv', 'vDnsExit'].forEach((id) => {
       const el = $(id);
       if (el && el.dataset.raw) el.textContent = maskMode ? maskIpText(el.dataset.raw) : el.dataset.raw;
     });
@@ -532,6 +534,45 @@
     }
   }
 
+  async function probeIpv6() {
+    const ctrl = new AbortController();
+    const tm = setTimeout(() => ctrl.abort(), 3200);
+    try {
+      const r = await fetch('https://ipv6.icanhazip.com/', { cache: 'no-store', signal: ctrl.signal });
+      clearTimeout(tm);
+      if (!r.ok) return '';
+      const t = (await r.text()).trim();
+      return t.includes(':') ? t : '';
+    } catch (_) {
+      clearTimeout(tm);
+      return '';
+    }
+  }
+
+  async function probeDnsExit() {
+    const rand = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+    try {
+      const r = await fetch('https://' + rand + '.ipv4.surfsharkdns.com/', { cache: 'no-store' });
+      if (r.ok) {
+        const d = await r.json();
+        const ips = Object.keys(d || {}).filter((k) => /^\d+\.\d+\.\d+\.\d+$/.test(k));
+        if (ips.length) {
+          const info = d[ips[0]];
+          const meta = info && (info.Country || info.ISP) ? (' (' + [info.Country, info.ISP].filter(Boolean).join(' · ') + ')') : '';
+          return ips[0] + meta;
+        }
+      }
+    } catch (_) {}
+    try {
+      const r2 = await fetch('https://' + rand + '.u.fastly-analytics.com/debug_resolver', { cache: 'no-store' });
+      if (r2.ok) {
+        const d2 = await r2.json();
+        if (d2 && d2.resolver_ip) return d2.resolver_ip + (d2.resolver_as_name ? (' (' + d2.resolver_as_name + ')') : '');
+      }
+    } catch (_) {}
+    return '浏览器受限（点下方深检）';
+  }
+
   function isPrivateIp(ip) {
     return /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|127\.|169\.254\.|fc|fd|fe80)/i.test(ip);
   }
@@ -633,9 +674,11 @@
     $('vWebgl').textContent = fp.renderer;
     $('vCanvasHash').textContent = fp.hash;
 
-    const [exit, trace, rtc, pClaude, pAnth, pOai, pGh] = await Promise.all([
+    const [exit, trace, ipv6, dnsExit, rtc, pClaude, pAnth, pOai, pGh] = await Promise.all([
       fetchExitInfo(),
       fetchCfTrace(),
+      probeIpv6(),
+      probeDnsExit(),
       probeWebRTC(),
       probeEndpoint('https://claude.ai/favicon.ico'),
       probeEndpoint('https://api.anthropic.com/'),
@@ -646,6 +689,8 @@
     // 1. Exit IP & Claude Region (25)
     const effectiveIp = (exit.ip && exit.ip !== '获取失败') ? exit.ip : (trace && trace.ip ? trace.ip : '获取失败');
     setMaskedCode('vIp', effectiveIp);
+    setMaskedCode('vStack', ipv6 ? ('双栈 · ' + ipv6) : 'IPv4 Only（干净）');
+    setMaskedCode('vDnsExit', dnsExit);
     setMaskedCode('vCidr', ipToCidr24(effectiveIp));
     $('vGeo').textContent = exit.geo || '--';
     $('vAsn').textContent = exit.asn || '--';
