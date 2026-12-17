@@ -774,12 +774,12 @@
         <div class="check-promo-main">
           <div class="pill-live"><i></i>LIVE BROWSER AUDIT · ZERO TELEMETRY</div>
           <h3 style="font-size:20px;font-weight:800;color:#ffffff;letter-spacing:-.3px;margin-bottom:4px">网络防泄漏在线自检</h3>
-          <p style="font-size:13px;color:#a1a1aa">纯浏览器本地 10 秒实测出口 IP 归属、WebRTC 泄露、系统时区/语言一致性与海外连通性，支持一键复制报告与 AI 修复提示词。</p>
+          <p style="font-size:13px;color:#a1a1aa">纯浏览器本地 10 秒实测海外/国内双路出口对比、240e/2408/2409 国内 IPv6 泄露、WebRTC 与时区指纹，支持一键复制报告与 AI 修复提示词。</p>
           <div class="check-promo-pills">
-            <span>出口 IP / ASN</span>
+            <span>多出口并排对比</span>
+            <span>IPv6 前缀防漏</span>
             <span>WebRTC 防漏实测</span>
-            <span>时区 &amp; 语言指纹</span>
-            <span>CF / GitHub / OpenAI 连通</span>
+            <span>CF / GitHub / Claude 连通</span>
           </div>
         </div>
         <span class="check-promo-cta">立即自检 &rarr;</span>
@@ -823,8 +823,9 @@
 
       <article class="glass stagger proj span-6" data-project="vps-ip-check">
         <div>
-          <div class="proj-top"><h3>vps-ip-check</h3><span class="ver" data-repo="vps-ip-check">v1.1.0</span></div>
-          <p>多库客观出口体检（IPinfo / IP2Location / RDAP / DoH PTR）、中转漏流审计与 Claude 遥测防漏审计。</p>
+          <div class="proj-top"><h3>vps-ip-check</h3><span class="ver" data-repo="vps-ip-check">v1.2.0</span></div>
+          <div class="tags"><span>Claude 6 步深检</span><span>双容器零泄露沙箱</span><span>Win / Linux / macOS</span></div>
+          <p>多库客观出口体检（IPinfo / IP2Location / RDAP）、国内 IPv6 前缀与镜像源深检、中转漏流审计，内置 Docker 双容器物理断网锁沙箱。</p>
         </div>
         <div>
           <div class="cmd" onclick="event.stopPropagation()"><code>bash &lt;(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/check.sh)</code><button class="copy-btn" onclick="cp(event,this)">复制</button></div>
@@ -976,14 +977,15 @@ const PROJECTS = {
   "vps-ip-check": {
     title: "vps-ip-check",
     repo: "https://github.com/CatEacc/vps-ip-check",
-    desc: "多库客观出口体检与防漏审计工具，帮你一眼识别真假住宅 ISP、中转漏流与 AI 客户端遥测。",
+    desc: "多库客观出口体检、Claude 6 步深度防漏审计与 Docker 双容器零泄露隔离沙箱套件。",
     features: [
       "同时交叉核验 IPinfo / IP2Location / RDAP / DoH PTR，拒绝单一库误判",
-      "一键审计 3x-ui / Xray / sing-box 中转机是否漏出站流量或明文 DNS",
-      "内置 Claude OTLP / Datadog 遥测审计与旧账号缓存安全清理",
-      "自动生成多端零泄露分流规则（支持 Linux / macOS / Windows PowerShell）"
+      "6 步深度排查 240e/2408/2409 国内 IPv6 前缀、npm/pip 国内镜像源与系统时区偏差",
+      "内置 Docker 双容器零泄露沙箱（内置 Xray 纯全局 + iptables 物理断网锁，断代理秒断网零泄露）",
+      "一键审计 3x-ui / Xray / sing-box 中转漏流与 Claude OTLP 遥测，生成多端防漏规则"
     ],
     cmds: [
+      { label: "Windows PowerShell 一键深度体检", code: "irm https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/check.ps1 | iex" },
       { label: "Linux / macOS 一键体检脚本", code: "bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/check.sh)" }
     ]
   },
@@ -1395,12 +1397,12 @@ const REPO_PREVIEWS = {
   },
   "vps-ip-check": {
     lines: [
-      "$ bash <(curl -Ls .../check.sh)",
+      "$ irm .../CatEacc/vps-ip-check/main/check.ps1 | iex",
       "[PASS] IPinfo / IP2Location / RDAP: Dual-ISP Residential",
-      "[PASS] Relay Leak Audit: 0 DNS / 0 UDP 443 leaks",
-      "[PASS] Claude OTLP Telemetry: Clean"
+      "[PASS] IPv6 240e/2408/2409 & Mirror Audit: Clean",
+      "[PASS] Docker Zero-Leak Sandbox: Kill Switch Active"
     ],
-    desc: "多库交叉出口体检、中转漏流审计与 Claude 遥测清理（Linux / macOS / Windows）。"
+    desc: "多库出口体检、Claude 6 步深度防漏审计与 Docker 双容器零泄露沙箱（Win / Linux / macOS）。"
   },
   "vps-clash-runbook": {
     lines: [
