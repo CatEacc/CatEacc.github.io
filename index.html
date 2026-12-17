@@ -1203,13 +1203,11 @@ window.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeDetail();
 });
 
-// 5. Auto-sync Live GitHub Telemetry (Stars + Releases + Auto-Sort by Stars) with 30m session cache
+// 5. Auto-sync Live GitHub Telemetry (Stars + Releases) with 30m session cache
 (function syncLive(){
   const CACHE_KEY = 'cateacc_live_v4';
   const TTL = 30 * 60 * 1000;
   const nodes = Array.from(document.querySelectorAll('.ver[data-repo]'));
-  const cards = Array.from(document.querySelectorAll('article.proj[data-project]'));
-  const initialOrder = new Map(cards.map((el, i) => [el.dataset.project, i]));
 
   const apply = (d) => {
     if (d.versions) nodes.forEach(el => { if (d.versions[el.dataset.repo]) el.textContent = d.versions[el.dataset.repo]; });
@@ -1222,18 +1220,6 @@ window.addEventListener('keydown', e => {
     if (d.arcRatio) {
       const len = (d.arcRatio * 264).toFixed(1);
       document.getElementById('st-arc').setAttribute('stroke-dasharray', len + ' 264');
-    }
-    if (d.repoStars && cards.length) {
-      const parent = cards[0].parentElement;
-      const sorted = cards.slice().sort((a, b) => {
-        const sa = d.repoStars[a.dataset.project] ?? -1;
-        const sb = d.repoStars[b.dataset.project] ?? -1;
-        if (sb !== sa) return sb - sa;
-        return (initialOrder.get(a.dataset.project) || 0) - (initialOrder.get(b.dataset.project) || 0);
-      });
-      sorted.forEach(card => {
-        parent.appendChild(card);
-      });
     }
   };
   try {
