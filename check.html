@@ -127,6 +127,25 @@
   .pipe-dot.fail{background:#f87171;box-shadow:0 0 8px rgba(248,113,113,.75)}
   .pipe-st{font-family:var(--mono);font-size:11px;color:var(--muted)}
 
+  /* Multi-Exit Comparison (Overseas IPv4 / CN Probe / IPv6 Leak) */
+  .exit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:10px}
+  @media (max-width:860px){.exit-grid{grid-template-columns:1fr}}
+  .exit-box{
+    padding:14px 16px;border-radius:16px;
+    background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);
+    display:flex;flex-direction:column;gap:6px;
+  }
+  .exit-box-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
+  .exit-tag{
+    font-family:var(--mono);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#d4d4d8;
+  }
+  .exit-tag.pass{color:#4ade80;border-color:rgba(74,222,128,.32);background:rgba(74,222,128,.08)}
+  .exit-tag.warn{color:#f4f4f5;border-color:rgba(255,255,255,.28)}
+  .exit-tag.fail{color:#f87171;border-color:rgba(248,113,113,.35);background:rgba(248,113,113,.09)}
+  .exit-ip{font-family:var(--mono);font-size:16px;font-weight:700;color:#ffffff;letter-spacing:-.2px;word-break:break-all;font-variant-numeric:tabular-nums}
+  .exit-meta{font-size:12px;color:var(--subtle);line-height:1.45;word-break:break-word}
+
   .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
   .card-title{font-size:14.8px;font-weight:700;color:#fafafa}
   .score-pill{
@@ -189,6 +208,7 @@
         <a class="nav-btn" href="https://github.com/CatEacc/vps-xray-runbook" target="_blank" rel="noopener">Xray 脚本</a>
         <a class="nav-btn" href="https://github.com/CatEacc/vps-singbox-runbook" target="_blank" rel="noopener">sing-box 脚本</a>
         <a class="nav-btn" href="https://github.com/CatEacc/vps-clash-runbook" target="_blank" rel="noopener">防漏分流</a>
+        <a class="nav-btn" href="https://github.com/CatEacc/vps-ip-check/blob/main/docker/claude-sandbox/README.md" target="_blank" rel="noopener">Claude 零泄露沙箱</a>
       </nav>
     </header>
 
@@ -237,6 +257,32 @@
         <div class="pipe-item"><span>语言设置</span><span class="pipe-st" id="pLang">--</span><i class="pipe-dot" id="dLang"></i></div>
         <div class="pipe-item"><span>AI 连通性</span><span class="pipe-st" id="pNet">--</span><i class="pipe-dot" id="dNet"></i></div>
       </section>
+
+      <!-- 0. Multi-Exit Side-by-Side Comparison -->
+      <article class="glass span-12">
+        <div class="card-head">
+          <div class="card-title">网络出口 · 多路并排对比（海外 / 国内探针 / IPv6 前缀防漏）</div>
+          <span class="score-pill" id="sMultiExit">探测中</span>
+        </div>
+        <div class="exit-grid">
+          <div class="exit-box">
+            <div class="exit-box-head"><span>海外出口 IPv4</span><span class="exit-tag" id="tagOver">探测中</span></div>
+            <div class="exit-ip" id="vExitOver" data-raw="">探测中...</div>
+            <div class="exit-meta" id="mExitOver">等待海外节点响应...</div>
+          </div>
+          <div class="exit-box">
+            <div class="exit-box-head"><span>国内探针 IPv4（myip.ipip.net）</span><span class="exit-tag" id="tagCn">探测中</span></div>
+            <div class="exit-ip" id="vExitCn" data-raw="">探测中...</div>
+            <div class="exit-meta" id="mExitCn">检测是否存在分流直连国内宽带出口...</div>
+          </div>
+          <div class="exit-box">
+            <div class="exit-box-head"><span>IPv6 出口与国内前缀</span><span class="exit-tag" id="tagV6">探测中</span></div>
+            <div class="exit-ip" id="vExitV6" data-raw="">探测中...</div>
+            <div class="exit-meta" id="mExitV6">重点排查 240e / 2408 / 2409 国内运营商前缀...</div>
+          </div>
+        </div>
+        <div class="tip" id="tMultiExit">说明：日常开分流时「国内探针」显示宽带 IP 属正常现象；但高风控 Claude Max 账号若需要 100% 纯海外单出口与物理断网锁，推荐使用 <a href="https://github.com/CatEacc/vps-ip-check/blob/main/docker/claude-sandbox/README.md" target="_blank" rel="noopener">Claude 双容器零泄露隔离沙箱</a>。</div>
+      </article>
 
       <!-- 1. Exit IP + /24 + Claude Support + CF Trace -->
       <article class="glass span-6">
@@ -383,7 +429,7 @@
   }
 
   function refreshMasks() {
-    ['vIp', 'vStack', 'vCidr', 'vRtcPub', 'vRtcPriv', 'vDnsExit'].forEach((id) => {
+    ['vIp', 'vStack', 'vCidr', 'vRtcPub', 'vRtcPriv', 'vDnsExit', 'vExitOver', 'vExitCn', 'vExitV6'].forEach((id) => {
       const el = $(id);
       if (el && el.dataset.raw) el.textContent = maskMode ? maskIpText(el.dataset.raw) : el.dataset.raw;
     });
@@ -534,6 +580,34 @@
     }
   }
 
+  async function probeCnExit() {
+    const ctrl = new AbortController();
+    const tm = setTimeout(() => ctrl.abort(), 5000);
+    try {
+      const r = await fetch('https://myip.ipip.net/json', { cache: 'no-store', signal: ctrl.signal });
+      clearTimeout(tm);
+      if (!r.ok) return null;
+      const d = await r.json();
+      if (d && d.ret === 'ok' && d.data && d.data.ip) {
+        const loc = Array.isArray(d.data.location) ? d.data.location.filter(Boolean).join(' · ') : '';
+        return { ip: d.data.ip, loc };
+      }
+      return null;
+    } catch (_) {
+      clearTimeout(tm);
+      return null;
+    }
+  }
+
+  function detectCnIpv6Isp(v6) {
+    if (!v6) return '';
+    const low = v6.toLowerCase();
+    if (low.startsWith('240e:')) return '中国电信 (240e:)';
+    if (low.startsWith('2408:')) return '中国联通 (2408:)';
+    if (low.startsWith('2409:')) return '中国移动 (2409:)';
+    return '';
+  }
+
   async function probeIpv6() {
     const ctrl = new AbortController();
     const tm = setTimeout(() => ctrl.abort(), 3200);
@@ -674,10 +748,11 @@
     $('vWebgl').textContent = fp.renderer;
     $('vCanvasHash').textContent = fp.hash;
 
-    const [exit, trace, ipv6, dnsExit, rtc, pClaude, pAnth, pOai, pGh] = await Promise.all([
+    const [exit, trace, ipv6, cnExit, dnsExit, rtc, pClaude, pAnth, pOai, pGh] = await Promise.all([
       fetchExitInfo(),
       fetchCfTrace(),
       probeIpv6(),
+      probeCnExit(),
       probeDnsExit(),
       probeWebRTC(),
       probeEndpoint('https://claude.ai/favicon.ico'),
@@ -686,8 +761,68 @@
       probeEndpoint('https://github.githubassets.com/favicons/favicon.svg')
     ]);
 
-    // 1. Exit IP & Claude Region (25)
+    // 0. Multi-Exit Side-by-Side Comparison
     const effectiveIp = (exit.ip && exit.ip !== '获取失败') ? exit.ip : (trace && trace.ip ? trace.ip : '获取失败');
+    setMaskedCode('vExitOver', effectiveIp);
+    $('mExitOver').textContent = [exit.geo || '未知地区', exit.asn || ''].filter(Boolean).join(' | ');
+    const ccPreview = exit.countryCode || (trace && trace.loc ? trace.loc.toUpperCase() : '');
+    const overOk = effectiveIp !== '获取失败' && ccPreview && !UNSUPPORTED_CLAUDE.has(ccPreview);
+    $('tagOver').textContent = overOk ? ('海外 · ' + ccPreview) : (ccPreview || '异常');
+    $('tagOver').className = 'exit-tag ' + (overOk ? 'pass' : 'fail');
+
+    let cnSplitDetected = false;
+    if (cnExit && cnExit.ip) {
+      setMaskedCode('vExitCn', cnExit.ip);
+      $('mExitCn').textContent = cnExit.loc || '已响应';
+      if (effectiveIp !== '获取失败' && cnExit.ip === effectiveIp) {
+        $('tagCn').textContent = '纯净单出口';
+        $('tagCn').className = 'exit-tag pass';
+      } else {
+        cnSplitDetected = true;
+        $('tagCn').textContent = '分流双出口';
+        $('tagCn').className = 'exit-tag warn';
+      }
+    } else {
+      setMaskedCode('vExitCn', '未响应 / 已屏蔽');
+      $('mExitCn').textContent = '国内探针不可达（通常处于纯海外全局或防火墙隔离状态）';
+      $('tagCn').textContent = '无国内泄露';
+      $('tagCn').className = 'exit-tag pass';
+    }
+
+    const cnV6Isp = detectCnIpv6Isp(ipv6);
+    if (!ipv6) {
+      setMaskedCode('vExitV6', '无 IPv6 出口');
+      $('mExitV6').textContent = '纯 IPv4 出口，不存在运营商 IPv6 真实地址泄露风险。';
+      $('tagV6').textContent = '零 IPv6 泄露';
+      $('tagV6').className = 'exit-tag pass';
+    } else if (cnV6Isp) {
+      setMaskedCode('vExitV6', ipv6);
+      $('mExitV6').textContent = '检出国内宽带运营商公网 IPv6：' + cnV6Isp + '，建议立即在网卡或代理客户端禁用 IPv6。';
+      $('tagV6').textContent = '高危国内 IPv6';
+      $('tagV6').className = 'exit-tag fail';
+      fixes.push({ w: 98, lv: 'HIGH', text: '最高优先级：检出国内运营商公网 IPv6（' + cnV6Isp + '），请立即关闭系统 IPv6 或改用双容器零泄露沙箱隔离。' });
+    } else {
+      setMaskedCode('vExitV6', ipv6);
+      $('mExitV6').textContent = '检出非国内前缀 IPv6 出口（建议确认其归属地与 IPv4 一致）。';
+      $('tagV6').textContent = '双栈 IPv6';
+      $('tagV6').className = 'exit-tag warn';
+    }
+
+    if (cnV6Isp) {
+      $('sMultiExit').textContent = '检出国内 IPv6 泄露';
+      $('sMultiExit').className = 'score-pill fail';
+    } else if (overOk && !cnSplitDetected) {
+      $('sMultiExit').textContent = '纯净单出口 · 零国内泄露';
+      $('sMultiExit').className = 'score-pill pass';
+    } else if (overOk && cnSplitDetected) {
+      $('sMultiExit').textContent = '分流模式 · 双出口并存';
+      $('sMultiExit').className = 'score-pill warn';
+    } else {
+      $('sMultiExit').textContent = '出口受限';
+      $('sMultiExit').className = 'score-pill fail';
+    }
+
+    // 1. Exit IP & Claude Region (25)
     setMaskedCode('vIp', effectiveIp);
     setMaskedCode('vStack', ipv6 ? ('双栈 · ' + ipv6) : 'IPv4 Only（干净）');
     setMaskedCode('vDnsExit', dnsExit);
@@ -827,7 +962,7 @@
       saveHistory({ ip: effectiveIp, cc: cc || '--', score: total, time: nowStr });
     }
 
-    lastSummary = { total, effectiveIp, cidr: ipToCidr24(effectiveIp), cc, claudeOk, exit, trace, rtc, sysTz, deltaLabel, lang, fonts, fp, pClaude, pAnth, pOai, pGh, fixes };
+    lastSummary = { total, effectiveIp, cidr: ipToCidr24(effectiveIp), cc, claudeOk, exit, trace, cnExit, ipv6, cnV6Isp, rtc, sysTz, deltaLabel, lang, fonts, fp, pClaude, pAnth, pOai, pGh, fixes };
     $('recheckBtn').disabled = false;
   }
 
@@ -840,6 +975,7 @@
       'CatEacc 网络防泄漏在线自检报告 (https://cateacc.github.io/check.html)',
       '总分: ' + s.total + ' / 100',
       '出口 IP: ' + ipShow + ' (网段 ' + cidrShow + ' | ' + (s.exit.geo || '--') + ' | ' + (s.exit.asn || '--') + ')',
+      '国内探针: ' + (s.cnExit && s.cnExit.ip ? ((maskMode ? maskIpText(s.cnExit.ip) : s.cnExit.ip) + ' (' + (s.cnExit.loc || '--') + ')') : '无国内泄露') + ' | IPv6: ' + (s.ipv6 ? ((maskMode ? maskIpText(s.ipv6) : s.ipv6) + (s.cnV6Isp ? (' [' + s.cnV6Isp + ']') : '')) : '无 IPv6 泄露'),
       'Claude 支持地区: ' + $('vClaudeReg').textContent + ' | CF: ' + $('vCfTrace').textContent,
       'WebRTC: ' + $('vRtcStatus').textContent,
       '时区: 本机 ' + s.sysTz + ' vs 出口 ' + (s.exit.tz || '--') + ' (' + s.deltaLabel + ')',
