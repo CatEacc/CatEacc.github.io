@@ -455,6 +455,24 @@
   .proj-hint{color:#71717a;font-size:11.5px;transition:color .2s}
   .proj:hover .proj-hint{color:#e4e4e7}
 
+  /* ===== Minimalist Post List (233boy-inspired clean rows in Cat-UI glass) ===== */
+  .post-list{display:flex;flex-direction:column;padding:10px 22px}
+  .post-row{
+    display:flex;align-items:center;gap:14px;padding:13px 6px;
+    border-bottom:1px solid rgba(255,255,255,.07);
+    text-decoration:none;color:#e4e4e7;transition:all .18s ease;
+  }
+  .post-row:last-child{border-bottom:none}
+  .post-row:hover{color:#ffffff;transform:translateX(4px)}
+  .post-date{font-family:var(--mono);font-size:12px;color:#71717a;flex-shrink:0;width:86px}
+  .post-title{font-size:14px;font-weight:600;color:inherit;flex:1;min-width:0}
+  .post-tag{
+    font-family:var(--mono);font-size:11px;color:#a1a1aa;flex-shrink:0;
+    padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);
+  }
+  .post-row:hover .post-tag{color:#ffffff;border-color:rgba(255,255,255,.26)}
+  @media(max-width:640px){.post-date{display:none}}
+
   /* ===== FLIP Shared-Element Detail Modal ===== */
   .modal-backdrop{
     position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;
@@ -899,7 +917,7 @@
         </div>
       </article>
 
-      <article class="glass stagger proj span-6">
+      <article class="glass stagger proj span-12">
         <div>
           <div class="proj-top"><h3>ZeroLeak</h3><span class="ver" data-repo="ZeroLeak">v0.1.0</span></div>
           <div class="tags"><span>70KB 单文件</span><span>双库 6 项体检</span><span>原生浏览器 &amp; CLI 隔离</span></div>
@@ -914,43 +932,34 @@
         </div>
       </article>
 
-      <!-- Practical Guides & Route Notes (SEO + Trust Funnel) -->
+      <!-- Practical Guides & Route Notes (Clean 233boy-style Row List) -->
       <div class="sec-row stagger">
-        <div class="sec-title"><span></span>实战笔记与避坑指南</div>
-        <a href="./residential.html" style="font-size:12.5px;color:#a1a1aa">原生双 ISP 家宽方案 &rarr;</a>
+        <div class="sec-title"><span></span>最新文章与避坑指南</div>
+        <a href="./residential.html" style="font-size:12.5px;color:#a1a1aa;text-decoration:none">原生双 ISP 家宽方案 &rarr;</a>
       </div>
 
-      <a class="glass stagger proj span-6" href="./guide-routes.html">
-        <div>
-          <div class="proj-top"><h3>三网线路怎么选：CN2 GIA / 9929 / CMIN2 / 4837</h3><span class="ver">避坑</span></div>
-          <p>电信 / 联通 / 移动三网梯队评价，为什么 10G 口 4837 可能比限速超售 CN2 更爽，以及跨网 QoS 实话。</p>
-        </div>
-        <div class="proj-foot"><span>阅读全文 &rarr;</span><span class="proj-hint">2026-12</span></div>
-      </a>
-
-      <a class="glass stagger proj span-6" href="./guide-claude-ban.html">
-        <div>
-          <div class="proj-top"><h3>买了美国节点用 Claude 还是封号？6 个隐形漏流坑</h3><span class="ver">防封</span></div>
-          <p>拆解光猫国内 IPv6 泄露、代理重启瞬间回退直连、时区语言冲突、WebRTC 与机房广播段 6 大雷区。</p>
-        </div>
-        <div class="proj-foot"><span>阅读全文 &rarr;</span><span class="proj-hint">2026-12</span></div>
-      </a>
-
-      <a class="glass stagger proj span-6" href="./guide-isp-check.html">
-        <div>
-          <div class="proj-top"><h3>怎么分辨真双 ISP 住宅家宽和机房广播假家宽？</h3><span class="ver">验真</span></div>
-          <p>拒绝 0-100 玄学假打分，用 asn.type / company.type、RDAP 注册归属与 DoH PTR 一眼辨真假。</p>
-        </div>
-        <div class="proj-foot"><span>阅读全文 &rarr;</span><span class="proj-hint">2026-12</span></div>
-      </a>
-
-      <a class="glass stagger proj span-6" href="./guide-relay-residential.html">
-        <div>
-          <div class="proj-top"><h3>中转机 + 家宽落地 0 IP 漂移搭建思路</h3><span class="ver">架构</span></div>
-          <p>为什么原生家宽直连晚高峰易丢包，以及 DMIT 双线主备中转 + 静态住宅落地的 0 漂移容灾方案。</p>
-        </div>
-        <div class="proj-foot"><span>阅读全文 &rarr;</span><span class="proj-hint">2026-12</span></div>
-      </a>
+      <section class="glass stagger span-12 post-list" aria-label="最新文章">
+        <a class="post-row" href="./guide-routes.html">
+          <span class="post-date">2026-12-20</span>
+          <span class="post-title">三网线路怎么选：CN2 GIA / 9929 / CMIN2 / 4837 避坑与反超售实话</span>
+          <span class="post-tag">线路避坑</span>
+        </a>
+        <a class="post-row" href="./guide-claude-ban.html">
+          <span class="post-date">2026-12-20</span>
+          <span class="post-title">为什么买了美国节点用 Claude / ChatGPT 还是封号？6 个隐形漏流坑</span>
+          <span class="post-tag">AI 防封</span>
+        </a>
+        <a class="post-row" href="./guide-isp-check.html">
+          <span class="post-date">2026-12-20</span>
+          <span class="post-title">怎么分辨真双 ISP 住宅家宽和机房广播假家宽？</span>
+          <span class="post-tag">家宽验真</span>
+        </a>
+        <a class="post-row" href="./guide-relay-residential.html">
+          <span class="post-date">2026-12-20</span>
+          <span class="post-title">中转机 + 家宽落地 0 IP 漂移搭建思路（为什么建议双线主备）</span>
+          <span class="post-tag">中转架构</span>
+        </a>
+      </section>
     </div>
 
     <!-- Footer with Hover Rich Preview Popovers -->
