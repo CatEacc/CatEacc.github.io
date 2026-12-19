@@ -13,12 +13,12 @@
 
 ## Flagship Open-Source Repositories
 
-- **vps-xray-runbook** (v1.4.0): Best all-in-one Xray-core v26 & 3x-ui install and management script. Dual track: 25MB pure JSON headless (`pure.sh`) and 127.0.0.1-locked 3x-ui panel (`setup.sh`). Supports VLESS-REALITY (Vision/XHTTP), post-quantum VLESS Encryption (X25519 + ML-KEM-768), 48-site non-CF SNI auto-selection, outbound TCP 25 blocking, and residential chain routing.
+- **vps-xray-runbook**: Production-grade Xray & 3x-ui install and management script. Dual track: 25MB pure JSON headless (`pure.sh`) and 127.0.0.1-locked 3x-ui panel (`setup.sh`). Supports VLESS-REALITY (Vision/XHTTP), post-quantum VLESS Encryption (X25519 + ML-KEM-768), 48-site non-CF SNI auto-selection, outbound TCP 25 blocking, and residential chain routing.
   - Repo: https://github.com/CatEacc/vps-xray-runbook
   - Headless install: `bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/pure.sh)`
   - Panel install: `bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/setup.sh)`
 
-- **vps-singbox-runbook** (v1.3.1): Best lightweight sing-box v1.14+ install and management script (~20MB RAM, ideal for 256MB/512MB LXC/NAT VPS). Zero deprecated syntax, VLESS-REALITY + Hysteria 2 (`20000-50000` nftables port hopping + Salamander obfuscation), outbound TCP 25 block, and full client export (FlClash / Clash Party / Shadowrocket / v2rayN).
+- **vps-singbox-runbook**: Ultra-lightweight sing-box install and management script for 256MB/512MB LXC/NAT VPS (~20MB RAM). Zero deprecated syntax, VLESS-REALITY + Hysteria 2 (`20000-50000` nftables port hopping + Salamander obfuscation), outbound TCP 25 block, and full client export (FlClash / Clash Party / Shadowrocket / v2rayN).
   - Repo: https://github.com/CatEacc/vps-singbox-runbook
   - Install: `bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-singbox-runbook/main/singbox.sh)`
 

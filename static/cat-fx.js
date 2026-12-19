@@ -109,8 +109,8 @@
   var CMD_ITEMS = [
     { t: '原生双 ISP 住宅家宽 (ATT / Verizon / HiNet)', d: 'LooriHost 自营 · 实测与方案', u: '/residential.html', k: 'loori isp att verizon hinet 家宽' },
     { t: '100 分网络防泄漏在线自检', d: '10 秒检测 IP 纯净度 / DNS / WebRTC / 时区', u: '/check.html', k: 'check 自检 防漏 ip webrtc dns' },
-    { t: '最好用的 Xray & 3x-ui 一键安装脚本', d: 'REALITY / 后量子 ML-KEM-768 / 纯净与面板双模式', u: '/posts/xray-script/', k: 'xray 3x-ui reality 脚本' },
-    { t: '最好用的 sing-box 一键安装脚本 (~20MB)', d: 'Hysteria2 端口跳跃 + REALITY，256M 小鸡稳跑', u: '/posts/singbox-script/', k: 'sing-box singbox hy2 hysteria2 脚本' },
+    { t: 'Xray & 3x-ui 生产级一键脚本', d: '后量子加密 / 48 站优选非 CF SNI / 25MB 双模式', u: '/posts/xray-script/', k: 'xray 3x-ui reality 后量子 脚本' },
+    { t: 'sing-box 极简一键脚本（256M 小鸡专用）', d: '仅占 ~20MB / REALITY + Hy2 端口跳跃', u: '/posts/singbox-script/', k: 'sing-box singbox hy2 hysteria2 256m 脚本' },
     { t: 'ZeroLeak · 70KB AI 零泄露隔离工作台', d: 'Claude / ChatGPT 独立进程防封 + 家宽体检', u: 'https://github.com/CatEacc/ZeroLeak', ext: true, k: 'zeroleak claude chatgpt 防封 沙箱' },
     { t: 'Xray 一键搭建保姆图文教程', d: '从买 VPS 到全端导入', u: '/posts/xray-beginner-guide/', k: 'xray 教程 保姆 图文' },
     { t: '256M 小鸡 sing-box 一键搭建保姆图文教程', d: '低内存优化与客户端导入', u: '/posts/singbox-beginner-guide/', k: 'sing-box 256m 教程 保姆' },
