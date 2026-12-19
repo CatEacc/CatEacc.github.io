@@ -3,99 +3,110 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>原生双 ISP 住宅家宽 · LooriHost - CatEacc</title>
+<title>原生双 ISP 住宅家宽 · LooriHost · CatEacc</title>
 <meta name="description" content="LooriHost 原生双 ISP 住宅家宽说明与三网线路选型避坑：美国 ATT / Verizon、台湾 HiNet 静态住宅落地 + DMIT CN2 GIA 双线主备中转，专治 Claude / ChatGPT / TikTok 风控。" />
 <link rel="canonical" href="https://cateacc.github.io/residential.html" />
 <link rel="icon" href="/favicon.ico" />
 <style>
+  @property --beam-angle { syntax:'<angle>'; initial-value:0deg; inherits:false; }
   *{box-sizing:border-box;margin:0;padding:0}
   :root{
-    --primary:#2563eb;
-    --primary-hover:#1d4ed8;
-    --primary-soft:#eff6ff;
-    --bg:#f7f8fa;
-    --card:#ffffff;
-    --ink:#111827;
-    --text:#374151;
-    --muted:#6b7280;
-    --border:#e5e7eb;
-    --border-soft:#f1f5f9;
+    --bg:#050507;
+    --ink:#ffffff;
+    --text:#d4d4d8;
+    --muted:#a1a1aa;
+    --subtle:#71717a;
+    --border:rgba(255,255,255,.10);
+    --border-soft:rgba(255,255,255,.06);
     --mono:ui-monospace,"Cascadia Mono","SFMono-Regular",Consolas,monospace;
     --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
   }
-  html,body{min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:15.5px/1.75 var(--sans);-webkit-font-smoothing:antialiased}
-  a{color:var(--primary);text-decoration:none;transition:all .15s ease}
-  a:hover{color:var(--primary-hover)}
+  html,body{min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:15px/1.75 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:#e4e4e7;text-decoration:none;transition:all .16s ease}
+  a:hover{color:#ffffff}
 
-  .topbar{
-    position:sticky;top:0;z-index:40;height:60px;
-    background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    border-bottom:1px solid var(--border);
-  }
-  .topbar-inner{max-width:1280px;margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
-  .brand{display:inline-flex;align-items:center;gap:9px;color:var(--ink) !important;font-size:17px;font-weight:700;letter-spacing:-.3px}
-  .brand i{width:8px;height:8px;border-radius:50%;background:var(--primary);display:inline-block}
+  .bg-art{position:fixed;inset:0;z-index:0;pointer-events:none;background:url('/bg.webp') center/cover no-repeat;opacity:.16;filter:grayscale(30%) contrast(1.06)}
+  .bg-vignette{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 80% 60% at 50% 10%,rgba(255,255,255,.04),rgba(5,5,7,.88) 70%,#050507 100%)}
+  .grid-lines{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse 85% 70% at 50% 25%,#000 10%,transparent 100%);mask-image:radial-gradient(ellipse 85% 70% at 50% 25%,#000 10%,transparent 100%)}
+
+  .topbar{position:sticky;top:0;z-index:40;height:60px;background:rgba(5,5,7,.78);backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);border-bottom:1px solid var(--border)}
+  .topbar-inner{max-width:1120px;margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .brand{display:inline-flex;align-items:center;gap:9px;color:#ffffff !important;font-size:16px;font-weight:800;letter-spacing:-.3px}
+  .brand i{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px rgba(74,222,128,.8);display:inline-block}
   .nav-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-  .nav-links a{padding:6px 12px;border-radius:8px;font-size:14px;font-weight:500;color:var(--text)}
-  .nav-links a:hover,.nav-links a.active{color:var(--primary);background:var(--primary-soft)}
-  .nav-links a.cta-pill{background:var(--ink);color:#ffffff !important;font-weight:600;border-radius:999px;padding:6px 15px;margin-left:6px}
-  .nav-links a.cta-pill:hover{background:#374151}
+  .nav-links a{padding:6px 12px;border-radius:9px;font-size:13.5px;font-weight:600;color:var(--muted)}
+  .nav-links a:hover,.nav-links a.active{color:#ffffff;background:rgba(255,255,255,.08)}
+  .nav-links a.cta-pill{background:#ffffff;color:#050507 !important;border-radius:999px;padding:6px 15px;margin-left:6px}
+  .nav-links a.cta-pill:hover{background:#e4e4e7}
 
-  .wrap{flex:1;width:100%;max-width:1040px;margin:28px auto 48px;padding:0 24px}
+  .wrap{position:relative;z-index:1;flex:1;width:100%;max-width:1080px;margin:28px auto 52px;padding:0 22px}
   .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
   .span-12{grid-column:span 12}
   .span-6{grid-column:span 6}
   .span-4{grid-column:span 4}
   @media(max-width:860px){.span-6,.span-4{grid-column:span 12}}
 
-  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px 26px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
-  .eyebrow{display:inline-flex;align-items:center;gap:7px;padding:3px 11px;border-radius:999px;margin-bottom:10px;font-family:var(--mono);font-size:11.5px;color:var(--primary);background:var(--primary-soft);font-weight:600}
-  h1{font-size:clamp(22px,3vw,30px);font-weight:700;color:var(--ink);letter-spacing:-.4px;line-height:1.28;margin-bottom:10px}
-  h2{font-size:17.5px;font-weight:600;color:var(--ink);margin-bottom:12px}
-  h3{font-size:15.5px;font-weight:600;color:var(--ink);margin-bottom:6px}
-  .sub{color:var(--muted);font-size:14.5px;max-width:760px;margin-bottom:18px}
+  .card{
+    position:relative;border-radius:20px;padding:24px 26px;overflow:hidden;
+    background:linear-gradient(155deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,.02) 48%,rgba(255,255,255,.035) 100%);
+    backdrop-filter:blur(26px) saturate(140%);-webkit-backdrop-filter:blur(26px) saturate(140%);
+    border:1px solid var(--border);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 20px 50px rgba(0,0,0,.55);
+  }
+  .card::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity .25s ease;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.11),transparent 65%)}
+  .card:hover::before{opacity:1}
+  .border-beam{position:absolute;inset:0;border-radius:inherit;padding:1.3px;pointer-events:none;z-index:2;background:conic-gradient(from var(--beam-angle),transparent 0deg,transparent 285deg,rgba(255,255,255,.16) 315deg,rgba(255,255,255,.9) 345deg,transparent 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;animation:beamOrbit 6s linear infinite;opacity:.8}
+  @keyframes beamOrbit{to{--beam-angle:360deg}}
+
+  .eyebrow{display:inline-flex;align-items:center;gap:7px;padding:3px 11px;border-radius:999px;margin-bottom:10px;font-family:var(--mono);font-size:11px;color:#d4d4d8;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+  .eyebrow i{width:6px;height:6px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px rgba(74,222,128,.8);display:inline-block}
+  h1{font-size:clamp(22px,3vw,32px);font-weight:800;letter-spacing:-.5px;line-height:1.25;margin-bottom:10px;background:linear-gradient(180deg,#ffffff 0%,#a1a1aa 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  h2{font-size:17.5px;font-weight:700;color:#ffffff;margin-bottom:12px}
+  h3{font-size:15.5px;font-weight:700;color:#ffffff;margin-bottom:6px}
+  .sub{color:var(--muted);font-size:14px;max-width:760px;margin-bottom:18px}
 
   .actions{display:flex;flex-wrap:wrap;gap:10px}
-  .btn{
-    display:inline-flex;align-items:center;padding:9px 17px;border-radius:9px;
-    font-size:13.5px;font-weight:600;border:1px solid var(--border);background:#ffffff;color:var(--ink);
-  }
-  .btn:hover{border-color:#cbd5e1;background:#f8fafc;color:var(--ink)}
-  .btn.primary{background:var(--ink);color:#ffffff !important;border-color:var(--ink)}
-  .btn.primary:hover{background:#374151;border-color:#374151}
+  .btn{display:inline-flex;align-items:center;padding:9px 17px;border-radius:11px;font-size:13.2px;font-weight:700;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#f4f4f5}
+  .btn:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.32);color:#ffffff}
+  .btn.primary{background:#ffffff;color:#050507 !important;border-color:#ffffff}
+  .btn.primary:hover{background:#e4e4e7}
 
-  .tag{display:inline-block;padding:2px 9px;border-radius:6px;font-family:var(--mono);font-size:11.5px;color:var(--muted);background:#f3f4f6;margin-bottom:10px}
-  .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-family:var(--mono);font-size:11.5px;font-weight:600;white-space:nowrap;flex-shrink:0}
-  .pill.pass{color:#059669;background:#ecfdf5;border:1px solid #a7f3d0}
-  .pill.fail{color:#dc2626;background:#fef2f2;border:1px solid #fecaca}
+  .tag{display:inline-block;padding:2px 9px;border-radius:999px;font-family:var(--mono);font-size:11px;color:#d4d4d8;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);margin-bottom:10px;white-space:nowrap}
+  .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-family:var(--mono);font-size:11.5px;font-weight:700;white-space:nowrap;flex-shrink:0}
+  .pill.pass{color:#4ade80;border:1px solid rgba(74,222,128,.35);background:rgba(74,222,128,.09)}
+  .pill.fail{color:#f87171;border:1px solid rgba(248,113,113,.35);background:rgba(248,113,113,.09)}
 
   .kv{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--border-soft);font-size:13.5px}
   .kv:last-child{border-bottom:none}
   .kv span{color:var(--muted)}
-  .kv code{font-family:var(--mono);font-size:12.5px;color:var(--ink);background:#f3f4f6;padding:2px 6px;border-radius:5px}
+  .kv code{font-family:var(--mono);font-size:12.5px;color:#fafafa;background:rgba(255,255,255,.07);padding:2px 6px;border-radius:5px}
 
-  .tier-box{font-family:var(--mono);font-size:13px;color:var(--ink);padding:14px 16px;border-radius:10px;margin-bottom:14px;background:#f8fafc;border:1px solid var(--border);overflow-x:auto}
-  .prose{color:var(--text);font-size:14.5px;display:flex;flex-direction:column;gap:10px}
-  .prose strong{color:var(--ink)}
-  .quote-note{padding:12px 16px;border-radius:0 8px 8px 0;border-left:3px solid var(--primary);background:var(--primary-soft);color:#1e3a8a;font-size:14px}
+  .tier-box{font-family:var(--mono);font-size:12.8px;color:#fafafa;padding:14px 16px;border-radius:12px;margin-bottom:14px;background:rgba(0,0,0,.45);border:1px solid var(--border);overflow-x:auto}
+  .prose{color:var(--text);font-size:14px;display:flex;flex-direction:column;gap:10px}
+  .prose strong{color:#ffffff}
+  .quote-note{padding:12px 16px;border-radius:0 10px 10px 0;border-left:3px solid rgba(255,255,255,.45);background:rgba(255,255,255,.04);color:#e4e4e7;font-size:13.8px}
 
-  table{width:100%;border-collapse:collapse;font-size:14px}
+  table{width:100%;border-collapse:collapse;font-size:13.8px}
   th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--border-soft);vertical-align:top}
-  th{color:var(--ink);font-weight:600;background:#f8fafc;border-bottom:2px solid var(--border)}
+  th{color:#ffffff;font-weight:600;background:rgba(255,255,255,.05);border-bottom:1px solid var(--border)}
   td{color:var(--text)}
   tr:last-child td{border-bottom:none}
 
-  .site-footer{background:var(--card);border-top:1px solid var(--border);padding:32px 24px;margin-top:auto}
-  .footer-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;font-size:13.5px}
-  .footer-col h4{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:10px}
+  .site-footer{position:relative;z-index:1;background:rgba(5,5,7,.75);backdrop-filter:blur(16px);border-top:1px solid var(--border);padding:32px 24px;margin-top:auto}
+  .footer-inner{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;font-size:13px}
+  .footer-col h4{font-size:13.5px;font-weight:700;color:#ffffff;margin-bottom:10px}
   .footer-col ul{list-style:none}
-  .footer-col li{margin-bottom:6px;color:var(--muted)}
+  .footer-col li{margin-bottom:6px;color:var(--subtle)}
   .footer-col a{color:var(--muted)}
-  .footer-col a:hover{color:var(--primary)}
+  .footer-col a:hover{color:#ffffff}
   @media(max-width:760px){.topbar-inner{padding:0 14px}.wrap{padding:0 14px}.footer-inner{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
+  <div class="bg-art" aria-hidden="true"></div>
+  <div class="bg-vignette" aria-hidden="true"></div>
+  <div class="grid-lines" aria-hidden="true"></div>
+
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="/"><i></i>CatEacc</a>
@@ -112,7 +123,8 @@
   <main class="wrap">
     <div class="grid">
       <section class="card span-12">
-        <div class="eyebrow">LOORIHOST · DUAL-ISP RESIDENTIAL STATIC</div>
+        <div class="border-beam"></div>
+        <div class="eyebrow"><i></i>LOORIHOST · DUAL-ISP RESIDENTIAL STATIC</div>
         <h1>原生双 ISP 住宅家宽 · 实测与线路说明</h1>
         <p class="sub">提供美国 <strong>ATT / Verizon</strong> 与台湾 <strong>HiNet</strong> 纯正双 ISP 住宅落地，搭配 <strong>DMIT CN2 GIA</strong> 双线主备中转。专治 Claude / ChatGPT / Codex / TikTok 机房风控与晚高峰丢包；严控人数拒绝万人骑，支持小火箭 / Clash / v2rayN 一键导入，交付附赠四端 AI 防漏分流规则。</p>
         <div class="actions">
@@ -126,19 +138,19 @@
       <article class="card span-4">
         <span class="tag">US · AS7018 · DUAL-ISP</span>
         <h3>美国 AT&amp;T 原生家宽</h3>
-        <p style="color:var(--muted);font-size:13.8px">纯正美国本土电信运营商静态住宅 IP，双库判定 <code>isp / isp</code>，适合 Claude / ChatGPT / Codex / 美区业务与长期稳定养号。</p>
+        <p style="color:var(--muted);font-size:13.5px">纯正美国本土电信运营商静态住宅 IP，双库判定 <code>isp / isp</code>，适合 Claude / ChatGPT / Codex / 美区业务与长期稳定养号。</p>
       </article>
 
       <article class="card span-4">
         <span class="tag">US · AS701 · DUAL-ISP</span>
         <h3>美国 Verizon 原生家宽</h3>
-        <p style="color:var(--muted);font-size:13.8px">美国一线宽带运营商原生住宅出口，静态本地画像干净不漂移，适合高风控 AI 账号、美区 TikTok 与跨境电商环境。</p>
+        <p style="color:var(--muted);font-size:13.5px">美国一线宽带运营商原生住宅出口，静态本地画像干净不漂移，适合高风控 AI 账号、美区 TikTok 与跨境电商环境。</p>
       </article>
 
       <article class="card span-4">
         <span class="tag">TW · AS3462 · DUAL-ISP</span>
         <h3>台湾 HiNet 原生家宽</h3>
-        <p style="color:var(--muted);font-size:13.8px">台湾中华电信原生住宅宽带，亚太超低延迟，兼顾繁中/港台流媒体、AI 服务与亚太低延迟办公场景。</p>
+        <p style="color:var(--muted);font-size:13.5px">台湾中华电信原生住宅宽带，亚太超低延迟，兼顾繁中/港台流媒体、AI 服务与亚太低延迟办公场景。</p>
       </article>
 
       <article class="card span-6">
@@ -163,7 +175,7 @@
         <div class="kv"><span>交付标准</span><code>全客户端订阅 + AI 防漏规则</code></div>
       </article>
 
-      <section class="card span-12">
+      <section class="card no-tilt span-12">
         <h2>选线路别只看名字：三网梯队、超售与跨网 QoS 实话</h2>
         <div class="tier-box">总体梯队参考：CN2 GIA ≈ CN2 CTG &gt; 9929 ≈ CMIN2 &gt; CN2 GT &gt; 4837 ≈ 163 ≈ CMI<br/>电信：CN2 GIA ≈ CTGNet &gt; CN2 GT &gt; 163 &nbsp;|&nbsp; 联通：9929 &gt; 4837 &nbsp;|&nbsp; 移动：CMIN2 &gt; CMI</div>
         <div class="prose">
@@ -177,7 +189,7 @@
         </div>
       </section>
 
-      <section class="card span-12">
+      <section class="card no-tilt span-12">
         <h2>自己买机器搭 vs 直接用现成成品，怎么选？</h2>
         <div style="overflow-x:auto">
           <table>
@@ -210,9 +222,10 @@
       </section>
 
       <section class="card span-12" style="display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap">
+        <div class="border-beam"></div>
         <div style="flex:1;min-width:260px">
           <h2 style="margin-bottom:6px">合租 / 独享按需定制，先看实测再决定</h2>
-          <p style="color:var(--muted);font-size:13.8px">告诉我你的主要用途（Claude / ChatGPT / TikTok / 跨境业务）和宽带运营商，直接发你对应地区最新 IP 实测与报价。</p>
+          <p style="color:var(--muted);font-size:13.5px">告诉我你的主要用途（Claude / ChatGPT / TikTok / 跨境业务）和宽带运营商，直接发你对应地区最新 IP 实测与报价。</p>
         </div>
         <div class="actions">
           <a class="btn primary" href="https://t.me/yuanshenSHBot" target="_blank" rel="noopener">私信客服 (@yuanshenSHBot) &rarr;</a>
@@ -229,7 +242,7 @@
         <h4>CatEacc</h4>
         <ul>
           <li><a href="https://github.com/CatEacc" target="_blank" rel="noopener">GitHub 主页</a></li>
-          <li><a href="/residential.html" style="color:var(--ink);font-weight:600">LooriHost 原生双 ISP 家宽</a></li>
+          <li><a href="/residential.html" style="color:#ffffff;font-weight:700">LooriHost 原生双 ISP 家宽</a></li>
           <li><a href="https://t.me/yuanshenSHBot" target="_blank" rel="noopener">私信客服 (@yuanshenSHBot)</a></li>
         </ul>
       </div>
@@ -260,5 +273,6 @@
       </div>
     </div>
   </footer>
+  <script src="/cat-fx.js" defer></script>
 </body>
 </html>
