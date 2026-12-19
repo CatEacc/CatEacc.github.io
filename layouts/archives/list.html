@@ -1,28 +1,29 @@
 {{ define "main" }}
-<section class="card">
-  {{ $tags := .Site.Taxonomies.tags }}
-  <div class="sec-head">当前共有 {{ len $tags }} 个标签</div>
-  <div class="tag-cloud">
-    {{ range $name, $taxonomy := $tags }}
-      <a href="{{ "/tags/" | relLangURL }}{{ $name | urlize }}/">{{ $name }} ({{ len $taxonomy }})</a>
-    {{ end }}
-  </div>
+<div class="single-wrap">
+  <section class="card">
+    {{ $tags := .Site.Taxonomies.tags }}
+    <div class="card-title" style="font-size:19px">当前共有 {{ len $tags }} 个标签</div>
+    <div class="card-body">
+      <div class="tag-cloud">
+        {{ range $name, $taxonomy := $tags }}
+          <a href="{{ "/tags/" | relLangURL }}{{ $name | urlize }}/">{{ $name }}</a>
+        {{ end }}
+      </div>
+    </div>
 
-  {{ $posts := where .Site.RegularPages "Section" "posts" }}
-  <div class="sec-head" style="margin-top:28px">当前共有 {{ len $posts }} 篇文章</div>
-  {{ range $posts.GroupByDate "2006" }}
-    <div style="font-size:16px;font-weight:800;color:#ffffff;margin:18px 0 6px;font-family:var(--mono)">{{ .Key }}</div>
-    <div class="post-list">
-      {{ range .Pages }}
-      <a class="post-row" href="{{ .RelPermalink }}">
-        <span class="post-date">{{ .Date.Format "01-02" }}</span>
-        <span class="post-title">{{ .Title }}</span>
-        <span class="post-tags">
-          {{ range first 2 .Params.tags }}<span class="tag-chip">{{ . }}</span>{{ end }}
-        </span>
-      </a>
+    {{ $posts := where .Site.RegularPages "Section" "posts" }}
+    <div class="card-title" style="font-size:19px;border-top:1px solid var(--border)">当前共有 {{ len $posts }} 篇文章</div>
+    <div class="card-body">
+      {{ range $posts.GroupByDate "2006" }}
+        <h3 style="font-size:21px;font-weight:700;color:var(--heading);margin:10px 0 8px">{{ .Key }}</h3>
+        {{ range .Pages }}
+        <div class="post-item">
+          <span class="post-date">{{ .Date.Format "01-02" }}</span>
+          <a class="post-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
+        </div>
+        {{ end }}
       {{ end }}
     </div>
-  {{ end }}
-</section>
+  </section>
+</div>
 {{ end }}
