@@ -1,0 +1,68 @@
+{{ define "main" }}
+<section class="card">
+  <div class="sec-head">欢迎来到 CatEacc (猫e/acc)</div>
+  <p style="color:#d4d4d8;margin-bottom:14px">深耕底层网络与极致性能：只相信延迟与吞吐量的数据，拒绝机房风控与 IP 漂移。这里集中归档我维护的全部开源一键脚本、防漏工具与三网线路实战笔记。</p>
+
+  <div class="sec-head">主力开源一键脚本</div>
+  <div class="post-list">
+    <a class="post-row" href="/posts/xray-script/">
+      <span class="post-date">Xray</span>
+      <span class="post-title">最好用的 Xray &amp; 3x-ui 一键安装脚本 &amp; 管理脚本</span>
+      <span class="post-tags"><span class="tag-chip">推荐</span></span>
+    </a>
+    <a class="post-row" href="/posts/singbox-script/">
+      <span class="post-date">sing-box</span>
+      <span class="post-title">最好用的 sing-box 一键安装脚本 &amp; 管理脚本（~20MB）</span>
+      <span class="post-tags"><span class="tag-chip">轻量</span></span>
+    </a>
+    <a class="post-row" href="https://github.com/CatEacc/vps-ip-check" target="_blank" rel="noopener">
+      <span class="post-date">IP 体检</span>
+      <span class="post-title">最好用的住宅家宽 IP 纯净度检测 &amp; AI 防漏脚本（内置 Docker 沙箱）</span>
+      <span class="post-tags"><span class="tag-chip">GitHub &rarr;</span></span>
+    </a>
+    <a class="post-row" href="https://github.com/CatEacc/ZeroLeak" target="_blank" rel="noopener">
+      <span class="post-date">ZeroLeak</span>
+      <span class="post-title">最好用的 Claude / ChatGPT 零泄露隔离沙箱 &amp; 家宽体检工具（70KB）</span>
+      <span class="post-tags"><span class="tag-chip">下载 &rarr;</span></span>
+    </a>
+    <a class="post-row" href="https://github.com/CatEacc/vps-clash-runbook" target="_blank" rel="noopener">
+      <span class="post-date">Clash</span>
+      <span class="post-title">最好用的 Clash / Mihomo 零泄露配置脚本（链式中转家宽）</span>
+      <span class="post-tags"><span class="tag-chip">GitHub &rarr;</span></span>
+    </a>
+    <a class="post-row" href="https://github.com/CatEacc/vps-linux-tuning" target="_blank" rel="noopener">
+      <span class="post-date">内核调优</span>
+      <span class="post-title">最好用的 Linux VPS 内核调优一键脚本（BBR + fq 防 OOM）</span>
+      <span class="post-tags"><span class="tag-chip">GitHub &rarr;</span></span>
+    </a>
+  </div>
+
+  <div class="cta-box">
+    <div style="flex:1;min-width:240px">
+      <div style="font-weight:700;color:#ffffff;margin-bottom:3px">原生双 ISP 住宅家宽（LooriHost 自营 · 免折腾开箱即用）</div>
+      <div style="font-size:13px;color:#a1a1aa">美国 <strong>ATT / Verizon</strong> &amp; 台湾 <strong>HiNet</strong> 静态住宅落地 + <strong>DMIT CN2 GIA</strong> 双线主备中转，专治 Claude / ChatGPT / TikTok 风控；合租 / 独享按需定制，附赠四端防漏规则。</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn primary" href="/residential.html">查看实测与方案 &rarr;</a>
+      <a class="btn" href="https://t.me/yuanshenSHBot" target="_blank" rel="noopener">@yuanshenSHBot</a>
+    </div>
+  </div>
+
+  <div class="sec-head">最新文章</div>
+  <div class="post-list">
+    {{ range first 10 (where .Site.RegularPages "Section" "posts") }}
+    <a class="post-row" href="{{ .RelPermalink }}">
+      <span class="post-date">{{ .Date.Format "2006-01-02" }}</span>
+      <span class="post-title">{{ .Title }}</span>
+      <span class="post-tags">
+        {{ range first 2 .Params.tags }}<span class="tag-chip">{{ . }}</span>{{ end }}
+      </span>
+    </a>
+    {{ end }}
+  </div>
+  <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:13px">
+    <a href="/archives/" style="color:#ffffff;font-weight:600">查看全部文章与标签归档 &rarr;</a>
+    <a href="/check.html" style="color:#a1a1aa">100 分网络防泄漏在线自检 &rarr;</a>
+  </div>
+</section>
+{{ end }}
