@@ -102,11 +102,11 @@
   .gh-foot a{color:var(--muted)}
   .gh-foot a:hover{color:#ffffff}
 
-  /* 2x2 Tools Grid with Hover Terminal Menu Preview + Modal Trigger */
-  .tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:20px}
+  /* 6-Repo 2-Column Grid with Inline One-Click Copy + Hover Menu Preview + Detail Modal */
+  .tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:20px}
   .tool-card{
-    position:relative;padding:20px 22px;border-radius:20px;overflow:visible !important;cursor:pointer;
-    display:flex;flex-direction:column;justify-content:space-between;min-height:134px;text-align:left;width:100%;
+    position:relative;padding:22px 24px 18px;border-radius:20px;overflow:visible !important;cursor:pointer;
+    display:flex;flex-direction:column;justify-content:space-between;gap:12px;
     background:linear-gradient(155deg,rgba(255,255,255,.065) 0%,rgba(255,255,255,.02) 55%,rgba(255,255,255,.035) 100%);
     backdrop-filter:blur(22px) saturate(135%);-webkit-backdrop-filter:blur(22px) saturate(135%);
     border:1px solid var(--border);
@@ -114,15 +114,40 @@
     margin-bottom:0 !important;
   }
   .tool-card:hover{z-index:20;border-color:rgba(255,255,255,.28)}
-  .tool-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;position:relative;z-index:2;width:100%}
-  .tool-tag{
-    font-family:var(--mono);font-size:11px;padding:2px 9px;border-radius:999px;
-    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#d4d4d8;
+  .tool-head{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:2}
+  .tool-head h3{font-size:17.5px;font-weight:800;color:#ffffff;letter-spacing:-.3px}
+  .ver-pill{
+    font-family:var(--mono);font-size:11.5px;padding:3px 10px;border-radius:999px;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#d4d4d8;flex-shrink:0;
   }
-  .tool-hint{font-family:var(--mono);font-size:11px;color:var(--subtle)}
-  .tool-body{position:relative;z-index:2}
-  .tool-card h3{font-size:16px;font-weight:700;color:#ffffff;margin-bottom:5px}
-  .tool-card p{font-size:13px;color:var(--muted);line-height:1.6}
+  .tool-pills{display:flex;flex-wrap:wrap;gap:6px;position:relative;z-index:2}
+  .tool-pills span{
+    font-size:11.5px;padding:2px 9px;border-radius:7px;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);color:var(--muted);
+  }
+  .tool-desc{font-size:13.2px;color:var(--muted);line-height:1.65;position:relative;z-index:2;flex:1}
+  .inline-cmd{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:8px 8px 8px 13px;border-radius:11px;position:relative;z-index:3;
+    background:rgba(0,0,0,.52);border:1px solid rgba(255,255,255,.10);
+  }
+  .inline-cmd code{
+    font-family:var(--mono);font-size:12px;color:#e4e4e7;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0;
+  }
+  .inline-copy{
+    padding:5px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.16);
+    background:rgba(255,255,255,.09);color:#ffffff;font-size:12px;font-weight:600;cursor:pointer;flex-shrink:0;
+    transition:all .16s ease;
+  }
+  .inline-copy:hover{background:#ffffff;color:#050507;border-color:#ffffff}
+  .tool-foot{
+    display:flex;align-items:center;justify-content:space-between;font-size:12.8px;position:relative;z-index:3;padding-top:2px;
+  }
+  .tool-foot a{color:var(--muted);font-weight:600}
+  .tool-foot a:hover{color:#ffffff}
+  .tool-detail-link{color:var(--subtle);font-weight:600;transition:color .16s ease}
+  .tool-card:hover .tool-detail-link{color:#ffffff}
 
   /* Hover Terminal Menu Preview Popover */
   .menu-preview{
@@ -283,51 +308,127 @@
     </div>
   </section>
 
-  <!-- 2x2 Flagship Tools (Click opens Spring Detail Modal with One-Click Copy) -->
+  <!-- 6 Flagship Repos with Inline One-Click Copy + Hover Menu Preview + Detail Modal -->
   <div class="tools-grid">
-    <button type="button" class="tool-card card stagger" data-delay="190" data-modal="xray">
+    <!-- 1. Xray -->
+    <div class="tool-card card stagger" data-delay="170" data-modal="xray">
       <div class="menu-preview">
         <img src="https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/xray_menu.png" alt="Xray 终端菜单预览" loading="lazy" />
         <span>Xray &amp; 3x-ui 交互菜单实拍</span>
       </div>
-      <div class="tool-top"><span class="tool-tag">XRAY / 3X-UI</span><span class="tool-hint">点击复制命令 &rarr;</span></div>
-      <div class="tool-body">
-        <h3>最好用的 Xray &amp; 3x-ui 一键脚本</h3>
-        <p>REALITY / 后量子 ML-KEM-768 / 纯净 CLI 与面板双模式，一键零折腾</p>
+      <div class="tool-head">
+        <h3>vps-xray-runbook</h3>
+        <span class="ver-pill">v1.4.0</span>
       </div>
-    </button>
+      <div class="tool-pills"><span>3x-ui &amp; Pure JSON</span><span>后量子加密</span><span>48 站非 CF SNI</span></div>
+      <p class="tool-desc">最好用的 Xray &amp; 3x-ui 一键安装脚本 &amp; 管理脚本。提供 25MB 纯 JSON 无面板版与面板版双路线，支持 REALITY、家宽链式分流与 Argo 救活。</p>
+      <div class="inline-cmd">
+        <code>bash &lt;(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/pure.sh)</code>
+        <button type="button" class="inline-copy" data-copy="bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/pure.sh)">复制</button>
+      </div>
+      <div class="tool-foot">
+        <a href="https://github.com/CatEacc/vps-xray-runbook" target="_blank" rel="noopener" data-stop>GitHub 仓库 &rarr;</a>
+        <span class="tool-detail-link">详情 &rarr;</span>
+      </div>
+    </div>
 
-    <button type="button" class="tool-card card stagger" data-delay="240" data-modal="singbox">
+    <!-- 2. sing-box -->
+    <div class="tool-card card stagger" data-delay="210" data-modal="singbox">
       <div class="menu-preview">
         <img src="https://raw.githubusercontent.com/CatEacc/vps-singbox-runbook/main/docs/singbox_menu.png" alt="sing-box 终端菜单预览" loading="lazy" />
         <span>sing-box 交互菜单实拍</span>
       </div>
-      <div class="tool-top"><span class="tool-tag">SING-BOX · 20MB</span><span class="tool-hint">点击复制命令 &rarr;</span></div>
-      <div class="tool-body">
-        <h3>最好用的 sing-box 一键脚本</h3>
-        <p>Hysteria2 端口跳跃 + REALITY，仅占 ~20MB 内存，256M 小鸡稳跑</p>
+      <div class="tool-head">
+        <h3>vps-singbox-runbook</h3>
+        <span class="ver-pill">v1.3.1</span>
       </div>
-    </button>
+      <div class="tool-pills"><span>~20MB 内存</span><span>REALITY Vision</span><span>Hy2 端口跳跃</span></div>
+      <p class="tool-desc">最好用的 sing-box 一键安装脚本 &amp; 管理脚本，支持 REALITY、Hysteria2 端口跳跃与 Salamander 混淆，256M 小鸡稳跑不炸内存。</p>
+      <div class="inline-cmd">
+        <code>bash &lt;(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-singbox-runbook/main/singbox.sh)</code>
+        <button type="button" class="inline-copy" data-copy="bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-singbox-runbook/main/singbox.sh)">复制</button>
+      </div>
+      <div class="tool-foot">
+        <a href="https://github.com/CatEacc/vps-singbox-runbook" target="_blank" rel="noopener" data-stop>GitHub 仓库 &rarr;</a>
+        <span class="tool-detail-link">详情 &rarr;</span>
+      </div>
+    </div>
 
-    <button type="button" class="tool-card card stagger" data-delay="290" data-modal="zeroleak">
-      <div class="tool-top"><span class="tool-tag">ZEROLEAK · 70KB</span><span class="tool-hint">点击查看详情 &rarr;</span></div>
-      <div class="tool-body">
-        <h3>ZeroLeak AI 零泄露隔离工作台</h3>
-        <p>70KB 单文件双击即用，Claude / ChatGPT 独立进程防封 + 家宽双引擎体检</p>
+    <!-- 3. ZeroLeak -->
+    <div class="tool-card card stagger" data-delay="250" data-modal="zeroleak">
+      <div class="tool-head">
+        <h3>ZeroLeak</h3>
+        <span class="ver-pill">v0.1.0</span>
       </div>
-    </button>
+      <div class="tool-pills"><span>70KB 单文件</span><span>Claude 防封隔离</span><span>双引擎家宽体检</span></div>
+      <p class="tool-desc">最好用的 Claude / ChatGPT 零泄露隔离沙箱 &amp; 家宽体检工具。70KB 双击即用，原生 Chrome 独立隔离 + 自动对齐时区语言与 WebRTC 屏蔽。</p>
+      <div class="inline-cmd">
+        <code>irm https://github.com/CatEacc/ZeroLeak/releases/latest/download/ZeroLeak.exe -OutFile "$HOME\Desktop\ZeroLeak.exe"</code>
+        <button type="button" class="inline-copy" data-copy='irm https://github.com/CatEacc/ZeroLeak/releases/latest/download/ZeroLeak.exe -OutFile "$HOME\Desktop\ZeroLeak.exe"'>复制</button>
+      </div>
+      <div class="tool-foot">
+        <a href="https://github.com/CatEacc/ZeroLeak" target="_blank" rel="noopener" data-stop>GitHub 仓库 &rarr;</a>
+        <span class="tool-detail-link">详情 &rarr;</span>
+      </div>
+    </div>
 
-    <button type="button" class="tool-card card stagger" data-delay="340" data-modal="check">
-      <div class="tool-top"><span class="tool-tag">IP CHECK · 100分自检</span><span class="tool-hint">点击查看工具 &rarr;</span></div>
-      <div class="tool-body">
-        <h3>100 分网络防泄漏自检 &amp; 家宽体检</h3>
-        <p>纯前端 10 秒查漏 + 服务器端双 ISP 体检与 Docker 物理断网锁沙箱</p>
+    <!-- 4. vps-ip-check -->
+    <div class="tool-card card stagger" data-delay="290" data-modal="check">
+      <div class="tool-head">
+        <h3>vps-ip-check</h3>
+        <span class="ver-pill">v1.2.0</span>
       </div>
-    </button>
+      <div class="tool-pills"><span>Claude 6 步深检</span><span>双容器断网锁</span><span>Win / Linux / Mac</span></div>
+      <p class="tool-desc">最好用的住宅家宽 IP 纯净度检测 &amp; AI 防漏脚本，支持多库双 ISP 体检、漏流审计，内置 Docker 双容器物理断网锁沙箱与 100 分网页自检。</p>
+      <div class="inline-cmd">
+        <code>bash &lt;(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/check.sh)</code>
+        <button type="button" class="inline-copy" data-copy="bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/check.sh)">复制</button>
+      </div>
+      <div class="tool-foot">
+        <a href="https://github.com/CatEacc/vps-ip-check" target="_blank" rel="noopener" data-stop>GitHub 仓库 &rarr;</a>
+        <span class="tool-detail-link">详情 &rarr;</span>
+      </div>
+    </div>
+
+    <!-- 5. vps-linux-tuning -->
+    <div class="tool-card card stagger" data-delay="330" data-modal="tuning">
+      <div class="tool-head">
+        <h3>vps-linux-tuning</h3>
+        <span class="ver-pill">v1.1.2</span>
+      </div>
+      <div class="tool-pills"><span>BBR + fq</span><span>小内存防 OOM</span><span>默认封 TCP 25</span></div>
+      <p class="tool-desc">最好用的 Linux VPS 内核调优一键脚本，按内存分档自动开启 BBR + fq 队列、防 OOM 缓冲保护与一键无损回滚。</p>
+      <div class="inline-cmd">
+        <code>bash &lt;(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/tune.sh)</code>
+        <button type="button" class="inline-copy" data-copy="bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/tune.sh)">复制</button>
+      </div>
+      <div class="tool-foot">
+        <a href="https://github.com/CatEacc/vps-linux-tuning" target="_blank" rel="noopener" data-stop>GitHub 仓库 &rarr;</a>
+        <span class="tool-detail-link">详情 &rarr;</span>
+      </div>
+    </div>
+
+    <!-- 6. vps-clash-runbook -->
+    <div class="tool-card card stagger" data-delay="370" data-modal="clash">
+      <div class="tool-head">
+        <h3>vps-clash-runbook</h3>
+        <span class="ver-pill">v1.0.4</span>
+      </div>
+      <div class="tool-pills"><span>Mihomo / Verge</span><span>零泄露 Fake-IP</span><span>家宽链式覆写</span></div>
+      <p class="tool-desc">最好用的 Clash / Mihomo 零泄露配置脚本，内置官方 mrs 规则集、零 DNS 泄露配置与中转 + 原生家宽链式代理覆写模板。</p>
+      <div class="inline-cmd">
+        <code>bash &lt;(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-clash-runbook/main/clash.sh)</code>
+        <button type="button" class="inline-copy" data-copy="bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-clash-runbook/main/clash.sh)">复制</button>
+      </div>
+      <div class="tool-foot">
+        <a href="https://github.com/CatEacc/vps-clash-runbook" target="_blank" rel="noopener" data-stop>GitHub 仓库 &rarr;</a>
+        <span class="tool-detail-link">详情 &rarr;</span>
+      </div>
+    </div>
   </div>
 
   <!-- LooriHost Strip with Border Beam -->
-  <section class="card loori-strip stagger" data-delay="390">
+  <section class="card loori-strip stagger" data-delay="410">
     <div class="border-beam"></div>
     <div style="flex:1;min-width:240px;position:relative;z-index:3">
       <h3>LooriHost 原生双 ISP 住宅家宽（免折腾开箱即用）</h3>
@@ -340,7 +441,7 @@
   </section>
 
   <!-- Clean 233boy-Style Single-Column Latest Posts -->
-  <section class="card no-tilt stagger" data-delay="440">
+  <section class="card no-tilt stagger" data-delay="450">
     <div class="card-title">最新文章<span>AUTO-SYNC</span></div>
     <div class="card-body">
       {{ range first 10 (where .Site.RegularPages "Section" "posts") }}
@@ -387,6 +488,26 @@
       var elS = document.getElementById('gh-stars');
       if (elS && stars > 0) elS.textContent = String(stars);
     }).catch(function(){});
+
+  function copyText(txt, btn){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).catch(function(){});
+    }
+    var orig = btn.textContent;
+    btn.textContent = '已复制';
+    setTimeout(function(){ btn.textContent = orig; }, 1600);
+  }
+
+  // Inline Copy Buttons (without opening modal)
+  document.querySelectorAll('.inline-copy').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      copyText(btn.getAttribute('data-copy') || '', btn);
+    });
+  });
+  document.querySelectorAll('[data-stop]').forEach(function(a){
+    a.addEventListener('click', function(e){ e.stopPropagation(); });
+  });
 
   // Spring Detail Modal Data (Updated Unified Copy)
   var MODALS = {
@@ -440,14 +561,14 @@
       secondary: { text: '打开 GitHub 仓库', href: 'https://github.com/CatEacc/ZeroLeak', ext: true }
     },
     check: {
-      title: '100 分网络防泄漏自检 & vps-ip-check',
-      ver: 'ONLINE + CLI',
-      desc: '最好用的住宅家宽 IP 纯净度检测 & AI 防漏工具集。提供纯前端 10 秒浏览器自检，以及服务器端双 ISP 体检与 Docker 物理断网锁沙箱。',
+      title: 'vps-ip-check · 家宽体检与防漏',
+      ver: 'v1.2.0',
+      desc: '最好用的住宅家宽 IP 纯净度检测 & AI 防漏脚本，支持服务器端双 ISP 体检、Docker 双容器物理断网锁沙箱与 100 分网页自检。',
       points: [
-        '纯前端零广告实测出口 IP、/24 网段、Claude 支持地区与 Cloudflare PoP',
-        '10 秒查出 WebRTC / DNS 泄露、精确时区小时差与中文字体指纹冲突',
-        '配套开源 check.sh / check.ps1 脚本，服务器与 Windows 本地一键跑分',
-        '内置 Docker 双容器物理断网锁沙箱方案，节点掉线直接断网零回退'
+        '多库交叉验证出口双 ISP 属性、/24 网段、Claude 支持地区与国内 IPv6 前缀',
+        '内置 Docker 双容器物理断网锁沙箱，节点意外掉线直接断网零回退',
+        '配套 100 分纯前端网页自检，10 秒查出 WebRTC / DNS / 时区语言泄露',
+        '同时提供 Linux (check.sh) 与 Windows PowerShell (check.ps1) 双端脚本'
       ],
       cmds: [
         { label: 'Linux / VPS 端一键家宽纯净度体检', code: 'bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/check.sh)' },
@@ -455,6 +576,38 @@
       ],
       primary: { text: '进入 100 分在线自检', href: '/check.html', ext: false },
       secondary: { text: 'Docker 沙箱图文教程', href: '/posts/claude-docker-sandbox-guide/', ext: false }
+    },
+    tuning: {
+      title: 'vps-linux-tuning',
+      ver: 'v1.1.2',
+      desc: '最好用的 Linux VPS 内核调优一键脚本，按服务器内存自动分档开启 BBR + fq 队列，防止 512M/1G 小鸡高并发 OOM，默认封禁出站 TCP 25。',
+      points: [
+        '按实际物理内存自动分档调优 TCP 读写缓冲与连接队列，小内存稳跑不炸',
+        '一键开启 BBR + fq 拥塞控制，实测晚高峰吞吐更稳、抖动更低',
+        '默认持久化封禁出站 TCP 25 (SMTP)，避免误发垃圾邮件导致机房停机',
+        '修改前自动备份原始 sysctl 参数，随时支持一键无损回滚'
+      ],
+      cmds: [
+        { label: 'Linux 内核一键调优脚本', code: 'bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/tune.sh)' }
+      ],
+      primary: { text: '打开 GitHub 仓库', href: 'https://github.com/CatEacc/vps-linux-tuning', ext: true },
+      secondary: { text: '三网线路选型指南', href: '/posts/cn-routes-guide/', ext: false }
+    },
+    clash: {
+      title: 'vps-clash-runbook',
+      ver: 'v1.0.4',
+      desc: '最好用的 Clash / Mihomo 零泄露配置脚本，支持家宽链式代理（中转机 + 原生双 ISP 落地）与官方 mrs 二进制规则集，专治 AI 与跨境漏流。',
+      points: [
+        '内置零 DNS 泄露 Fake-IP 与 DoH/DoT 加密解析模板，防止国内 DNS 穿帮',
+        '原厂支持 dialer-proxy 链式代理：DMIT 中转 + ATT / Verizon / HiNet 落地',
+        '全量切换官方 MetaCubeX mrs 二进制规则集，内存更低、启动更快',
+        '提供 Clash Verge Rev 全局覆写脚本 (override.js)，一键导入即用'
+      ],
+      cmds: [
+        { label: 'Clash / Mihomo 一键配置脚本', code: 'bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-clash-runbook/main/clash.sh)' }
+      ],
+      primary: { text: '打开 GitHub 仓库', href: 'https://github.com/CatEacc/vps-clash-runbook', ext: true },
+      secondary: { text: '中转 + 家宽架构教程', href: '/posts/relay-architecture/', ext: false }
     }
   };
 
@@ -482,12 +635,7 @@
     mCmds.querySelectorAll('.copy-btn').forEach(function(btn){
       btn.addEventListener('click', function(){
         var idx = parseInt(btn.getAttribute('data-copy-idx'), 10);
-        var txt = d.cmds[idx].code;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(txt).catch(function(){});
-        }
-        btn.textContent = '已复制';
-        setTimeout(function(){ btn.textContent = '复制'; }, 1600);
+        copyText(d.cmds[idx].code, btn);
       });
     });
     mFoot.innerHTML =
