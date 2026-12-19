@@ -2,26 +2,46 @@
 <style>
   .home-grid{
     max-width:1180px;margin:28px auto 52px;padding:0 22px;
-    display:grid;grid-template-columns:180px minmax(0,1fr) 275px;gap:20px;align-items:start;
+    display:grid;grid-template-columns:175px minmax(0,1fr) 265px;gap:20px;align-items:start;
   }
   @media(max-width:1080px){
     .home-grid{grid-template-columns:1fr;max-width:920px}
     .side-col{display:none}
   }
-  .side-card .card-title{font-size:13.5px;padding:14px 18px;color:var(--muted);letter-spacing:.3px}
-  .side-card .card-body{padding:12px 18px 16px}
+  .side-card .card-title{font-size:13px;padding:13px 18px;color:var(--subtle);letter-spacing:.4px;text-transform:uppercase}
+  .side-card .card-body{padding:10px 18px 14px}
   .side-list{list-style:none}
-  .side-list li{padding:6px 0;font-size:13.8px;border-bottom:1px solid var(--border-soft)}
+  .side-list li{padding:6px 0;font-size:13.5px;border-bottom:1px solid var(--border-soft)}
   .side-list li:last-child{border-bottom:none}
-  .side-list a{color:var(--text);display:block}
+  .side-list a{color:var(--muted);display:block;transition:all .16s ease}
   .side-list a:hover{color:#ffffff;transform:translateX(3px)}
-  .side-cta{
-    margin-top:8px;padding:8px 12px;border-radius:10px;text-align:center;
-    background:#ffffff;color:#050507 !important;font-weight:700;font-size:13px;display:block;
+  .side-list a.accent-link{color:#f4f4f5;font-weight:700}
+
+  .hero-mini{display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid var(--border-soft)}
+  .hero-mini img{width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.25);object-fit:cover}
+
+  .quick-group{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+  .quick-item{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:11px 15px;border-radius:12px;
+    background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);
+    text-decoration:none !important;transition:all .18s ease;
   }
-  .side-cta:hover{background:#e4e4e7;transform:none !important}
-  .hero-mini{display:flex;align-items:center;gap:14px;margin-bottom:14px}
-  .hero-mini img{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.22);object-fit:cover}
+  .quick-item:hover{background:rgba(255,255,255,.085);border-color:rgba(255,255,255,.24);transform:translateX(3px)}
+  .quick-item b{font-size:14.2px;color:#ffffff;font-weight:600}
+  .quick-item span{font-size:12px;color:var(--muted);white-space:nowrap}
+
+  .home-cta{
+    padding:15px 18px;border-radius:14px;
+    background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.14);
+    display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  }
+  .home-cta a{text-decoration:none !important}
+  .home-cta-btn{
+    padding:7px 14px;border-radius:9px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);
+    color:#ffffff !important;font-size:12.8px;font-weight:600;white-space:nowrap;
+  }
+  .home-cta-btn:hover{background:#ffffff;color:#050507 !important}
 </style>
 
 <div class="home-grid">
@@ -37,8 +57,8 @@
           <li><a href="/tags/%E5%AE%B6%E5%AE%BD/">原生家宽</a></li>
           <li><a href="/tags/%E4%B8%AD%E8%BD%AC/">中转架构</a></li>
           <li><a href="/tags/%E5%9B%BE%E6%96%87%E6%95%99%E7%A8%8B/">图文教程</a></li>
+          <li><a href="/residential.html" class="accent-link">LooriHost 家宽 &rarr;</a></li>
         </ul>
-        <a href="/residential.html" class="side-cta">LooriHost 家宽</a>
       </div>
     </div>
   </aside>
@@ -47,7 +67,7 @@
   <main>
     <section class="card">
       <div class="border-beam"></div>
-      <div class="card-body prose" style="padding:24px 28px">
+      <div class="card-body" style="padding:24px 26px">
         <div class="hero-mini">
           <img src="https://github.com/CatEacc.png" alt="CatEacc" />
           <div>
@@ -56,18 +76,32 @@
           </div>
         </div>
 
-        <h3 style="margin-top:14px">Xray 脚本（推荐）</h3>
-        <p><a href="/posts/xray-script/">最好用的 Xray &amp; 3x-ui 一键安装脚本 &amp; 管理脚本</a> &nbsp;·&nbsp; <a href="/posts/xray-beginner-guide/">5 分钟保姆图文教程</a></p>
+        <div class="quick-group">
+          <a class="quick-item" href="/posts/xray-script/">
+            <b>最好用的 Xray &amp; 3x-ui 一键安装脚本</b>
+            <span>REALITY / 后量子 &rarr;</span>
+          </a>
+          <a class="quick-item" href="/posts/singbox-script/">
+            <b>最好用的 sing-box 一键安装脚本（~20MB）</b>
+            <span>Hy2 / 256M 小鸡 &rarr;</span>
+          </a>
+          <a class="quick-item" href="https://github.com/CatEacc/ZeroLeak" target="_blank" rel="noopener">
+            <b>ZeroLeak · 70KB AI 零泄露隔离工作台</b>
+            <span>Claude / ChatGPT &rarr;</span>
+          </a>
+          <a class="quick-item" href="/check.html">
+            <b>100 分网络防泄漏在线自检</b>
+            <span>10 秒查漏 &rarr;</span>
+          </a>
+        </div>
 
-        <h3>sing-box 脚本（轻量 ~20MB）</h3>
-        <p><a href="/posts/singbox-script/">最好用的 sing-box 一键安装脚本 &amp; 管理脚本</a> &nbsp;·&nbsp; <a href="/posts/singbox-beginner-guide/">256M 小鸡图文教程</a></p>
-
-        <h3>AI 防封与家宽体检</h3>
-        <p><a href="https://github.com/CatEacc/ZeroLeak" target="_blank" rel="noopener">ZeroLeak 70KB 零泄露工作台</a> &nbsp;·&nbsp; <a href="/posts/claude-docker-sandbox-guide/">Claude 双容器物理断网锁沙箱</a> &nbsp;·&nbsp; <a href="/check.html">100 分在线自检</a></p>
-
-        <blockquote style="margin-top:16px;margin-bottom:0">
-          <p><strong>懒得自己折腾中转 + 家宽落地？</strong> LooriHost 提供美国 <strong>ATT / Verizon</strong> 与台湾 <strong>HiNet</strong> 纯正双 ISP 原生家宽，搭配 <strong>DMIT CN2 GIA</strong> 双线主备中转，合租 / 独享按需定制。<a href="/residential.html">查看实测与方案 &rarr;</a> ｜ 私信 <a href="https://t.me/yuanshenSHBot" target="_blank" rel="noopener">@yuanshenSHBot</a></p>
-        </blockquote>
+        <div class="home-cta">
+          <div style="flex:1;min-width:200px">
+            <div style="font-size:13.8px;font-weight:700;color:#ffffff;margin-bottom:2px">LooriHost 原生双 ISP 住宅家宽</div>
+            <div style="font-size:12.5px;color:var(--muted)">美国 ATT / Verizon &amp; 台湾 HiNet + DMIT CN2 GIA 双线主备，合租 / 独享按需定制。</div>
+          </div>
+          <a class="home-cta-btn" href="/residential.html">实测与方案 &rarr;</a>
+        </div>
       </div>
     </section>
 
@@ -93,8 +127,9 @@
       <div class="card-title">实用入口</div>
       <div class="card-body">
         <ul class="side-list">
-          <li><a href="/check.html">100 分网络防泄漏在线自检</a></li>
+          <li><a href="/check.html">100 分网络防泄漏自检</a></li>
           <li><a href="https://github.com/CatEacc/vps-xray-runbook/blob/main/SNI_STATUS.md" target="_blank" rel="noopener">48 站非 CF 优选 SNI 看板</a></li>
+          <li><a href="https://t.me/yuanshenSHBot" target="_blank" rel="noopener" class="accent-link">私信客服 (@yuanshenSHBot)</a></li>
           <li><a href="https://t.me/CatCryptoMaster" target="_blank" rel="noopener">Telegram 频道</a></li>
           <li><a href="https://t.me/loorigroup" target="_blank" rel="noopener">Telegram 交流群</a></li>
         </ul>
@@ -102,10 +137,8 @@
     </div>
 
     <div class="card side-card">
-      <div class="border-beam"></div>
-      <div class="card-title">热门推荐</div>
+      <div class="card-title">精选教程</div>
       <div class="card-body">
-        <a href="/residential.html" class="side-cta" style="margin-top:0;margin-bottom:10px">原生双 ISP 家宽方案</a>
         <ul class="side-list">
           {{ range first 5 (where .Site.RegularPages "Section" "posts") }}
           <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
