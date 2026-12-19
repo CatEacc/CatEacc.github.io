@@ -116,7 +116,7 @@
     { t: '256M 小鸡 sing-box 一键搭建保姆图文教程', d: '低内存优化与客户端导入', u: '/posts/singbox-beginner-guide/', k: 'sing-box 256m 教程 保姆' },
     { t: 'Claude 双容器零泄露沙箱保姆图文教程', d: 'Docker 物理断网锁防漏方案', u: '/posts/claude-docker-sandbox-guide/', k: 'claude docker 沙箱 断网锁' },
     { t: '三网线路怎么选：CN2 GIA / 9929 / CMIN2 / 4837', d: '国内 VIP 高架与反超售实话', u: '/posts/three-network-routes/', k: 'cn2 gia 9929 cmin2 4837 三网 线路' },
-    { t: '家宽 IP 防割韭菜实话：打假 NTT 与 ping0 玄学', d: 'IP2Location / ipapi.is 验真双 ISP', u: '/posts/residential-ip-anti-scam/', k: '家宽 ntt ping0 ip2location scamalytics 假家宽' },
+    { t: '真双 ISP 住宅家宽怎么验：打假 NTT 与 ping0 玄学', d: 'RDAP / PTR / IP2Location / ipapi.is 验真', u: '/posts/residential-isp-check/', k: '家宽 ntt ping0 ip2location scamalytics rdap ptr 假家宽' },
     { t: '线路与协议扫盲：直连 / 中转 / 专线与协议选型', d: 'REALITY / VLESS Encryption / Hysteria 2', u: '/posts/protocols-and-lines-guide/', k: 'iplc iepl 专线 reality vless encryption xhttp 协议' },
     { t: 'Hysteria 2 深度拆解：Brutal / 0-RTT / 端口跳跃', d: '含 BBRv1 vs BBRv3 跨境实测结论', u: '/posts/hysteria2-deep-dive/', k: 'hysteria2 hy2 brutal quic 端口跳跃 bbrv1 bbrv3' },
     { t: '为什么测速 500M 看视频却转圈？QoS 与排障', d: '路由器单核 CPU、TG 关自动下载与 Downdetector', u: '/posts/qos-router-and-tg-troubleshoot/', k: 'qos 路由器 cpu tg telegram 转圈 downdetector' },
