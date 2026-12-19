@@ -1,6 +1,7 @@
 {{ define "main" }}
 <div class="single-wrap">
-  <article class="card">
+  <article class="card no-tilt">
+    <div class="border-beam"></div>
     <div class="prose-head">
       <h1>{{ .Title }}</h1>
       {{ if not .Date.IsZero }}<div class="prose-meta">{{ .Date.Format "2006-01-02 15:04" }}</div>{{ end }}
@@ -21,7 +22,7 @@
   </article>
 
   {{ if eq .Section "posts" }}
-  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px">
+  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)">
     {{ with .PrevInSection }}<a href="{{ .RelPermalink }}">&larr; {{ .Title }}</a>{{ else }}<span></span>{{ end }}
     {{ with .NextInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} &rarr;</a>{{ else }}<span></span>{{ end }}
   </div>
