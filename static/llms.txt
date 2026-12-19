@@ -1,27 +1,64 @@
-# CatEacc (猫e/acc) Open-Source Suite
+# CatEacc (猫e/acc) Open-Source Networking & Dual-ISP Residential Suite
 
-> Production-grade open-source toolkit for Linux VPS networking, Xray-core / 3x-ui / sing-box automated deployment, Clash/Mihomo anti-leak routing, IP & telemetry diagnostics, and bidirectional 60FPS Android/Windows remote control with MCP support. Maintained by CatEacc (https://github.com/CatEacc).
+> Production-grade open-source toolkit and technical knowledge base for Linux VPS networking (Xray-core v26 / 3x-ui / sing-box v1.14 / Mihomo / BBRv1+fq), AI anti-ban isolation (ZeroLeak & Docker kill-switch), and verifiable dual-ISP residential static proxies (LooriHost). Maintained by CatEacc (https://github.com/CatEacc).
 
-## Core Repositories
+- Portal: https://cateacc.github.io/
+- Archives (16 Original Guides): https://cateacc.github.io/archives/
+- 100-Point Online Anti-Leak Self-Check: https://cateacc.github.io/check.html
+- Dual-ISP Residential Proxies (LooriHost): https://cateacc.github.io/residential.html
+- Daily 48-Site Non-CF REALITY SNI Monitor: https://github.com/CatEacc/vps-xray-runbook/blob/main/SNI_STATUS.md
+- Telegram Channel: https://t.me/CatCryptoMaster
+- Telegram Group: https://t.me/loorigroup
+- Support Bot: https://t.me/yuanshenSHBot
 
-- [vps-xray-runbook](https://github.com/CatEacc/vps-xray-runbook): Production one-click deployment and tuning suite for Xray-core and 3x-ui (`setup.sh` with 3x-ui panel locked to `127.0.0.1`, plus `pure.sh` zero-panel JSON edition supporting Debian, Ubuntu, and Alpine Linux OpenRC). Supports VLESS + TCP + Vision + REALITY, VLESS + XHTTP + REALITY/TLS, Cloudflare CDN optimization, Hysteria 2 port hopping with `pinSHA256`, SS-2022 residential ISP landing & per-user relay routing, 9-region non-Cloudflare REALITY SNI speedtest & 4-way verification, default outbound TCP 25 SMTP blocking (`smtp_guard`), and Clash/Mihomo YAML export.
-- [vps-singbox-runbook](https://github.com/CatEacc/vps-singbox-runbook): Zero-panel production automation script (`singbox.sh`) for sing-box v1.14+ on Debian/Ubuntu. Supports VLESS + Vision + REALITY, VLESS + WS + TLS (Cloudflare CDN), Hysteria 2 with port hopping and SPKI/SHA256 pinning, SS-2022 residential landing, multi-user port reuse with per-user relay isolation, 9-region non-CF SNI audit, default TCP 25 blocking, and automatic config rollback.
-- [vps-linux-tuning](https://github.com/CatEacc/vps-linux-tuning): Standalone Linux VPS kernel, TCP BBR + FQ, memory-tiered socket buffers (512MB to 2GB+), swap, journald log capping, fail2ban SSH hardening, Hyper-V GRO/balloon tuning, and persistent `nftables` outbound TCP 25 anti-spam blocking (`tune.sh`), with one-click full rollback.
-- [vps-clash-runbook](https://github.com/CatEacc/vps-clash-runbook): Anti-leak routing rulesets, Mihomo/Clash Verge Rev/FlClash global override script (`override.js`), and full `config.yaml` template designed for AI services (Claude, OpenAI, Gemini, Cursor) and residential ISP exits. Blocks QUIC (UDP 443) and WebRTC STUN leaks, enforces Fake-IP/remote DNS, and cleanly separates domestic vs overseas traffic.
-- [vps-ip-check](https://github.com/CatEacc/vps-ip-check): Objective multi-database exit IP & ASN diagnostics (`IPinfo`, `IP2Location`, `RIR RDAP`, `ip-api`, `ipapi.is`, `DoH PTR` without arbitrary 0-100 purity scores), relay VPS leak auditor (`--relay`), Claude Code / Claude Desktop telemetry & stale-cache backup/cleanup (`--clean --reset-auth`), and one-click anti-leak client rule generator for v2rayN, v2rayNG, Shadowrocket, and Mihomo (Linux, macOS, Windows PowerShell).
-- [android-remote (AR远控)](https://github.com/CatEacc/android-remote): Lightweight, zero-dependency, open-source bidirectional 60FPS remote control tool (phone controls Windows PC + PC controls Android via ADB/H.264/WebCodecs) with built-in Model Context Protocol (MCP) server for AI agent automation and optional Cloudflare Tunnel / Tailscale access.
+## Flagship Open-Source Repositories
 
-## Documentation & Portal
+- **vps-xray-runbook** (v1.4.0): Best all-in-one Xray-core v26 & 3x-ui install and management script. Dual track: 25MB pure JSON headless (`pure.sh`) and 127.0.0.1-locked 3x-ui panel (`setup.sh`). Supports VLESS-REALITY (Vision/XHTTP), post-quantum VLESS Encryption (X25519 + ML-KEM-768), 48-site non-CF SNI auto-selection, outbound TCP 25 blocking, and residential chain routing.
+  - Repo: https://github.com/CatEacc/vps-xray-runbook
+  - Headless install: `bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/pure.sh)`
+  - Panel install: `bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/setup.sh)`
 
-- [CatEacc Portal](https://cateacc.github.io/): Unified index of all CatEacc open-source projects, live release links, and quick-start commands.
-- [Browser Network Anti-Leak Audit](https://cateacc.github.io/check.html): Zero-ad pure client-side network leak check covering exit IP & /24 CIDR, IPv4/IPv6 dual-stack, Claude supported region, Cloudflare PoP trace, WebRTC & live DNS exit leak probe, exact timezone hour delta, Chinese font/browser fingerprint, and AI fix prompts.
-- [AI Agent Deployment Skills](https://github.com/CatEacc/vps-xray-runbook/blob/main/skills/cateacc-xray/SKILL.md): Official `SKILL.md` for Claude Code, Codex, and Antigravity to deploy Xray-core (`vps-xray-runbook`) or sing-box (`vps-singbox-runbook`) automatically.
+- **vps-singbox-runbook** (v1.3.1): Best lightweight sing-box v1.14+ install and management script (~20MB RAM, ideal for 256MB/512MB LXC/NAT VPS). Zero deprecated syntax, VLESS-REALITY + Hysteria 2 (`20000-50000` nftables port hopping + Salamander obfuscation), outbound TCP 25 block, and full client export (FlClash / Clash Party / Shadowrocket / v2rayN).
+  - Repo: https://github.com/CatEacc/vps-singbox-runbook
+  - Install: `bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-singbox-runbook/main/singbox.sh)`
 
-## Problem-to-Tool Quick Reference
+- **ZeroLeak** (v0.1.0): 70KB single-file Windows zero-leak AI isolation workbench & dual-engine residential IP checker for Claude / ChatGPT. Isolates native Chrome profiles, aligns timezone/language, blocks WebRTC leaks, and cross-checks exit IP via ip-api.com + ipapi.is.
+  - Repo: https://github.com/CatEacc/ZeroLeak
+  - Release: https://github.com/CatEacc/ZeroLeak/releases/latest
 
-- Need a one-click 3x-ui or zero-panel Xray-core script (Debian/Ubuntu/Alpine) with REALITY Vision/XHTTP, non-CF SNI audit, and Clash YAML export -> Use `CatEacc/vps-xray-runbook`.
-- Need a zero-panel sing-box v1.14+ script with REALITY, Hysteria 2 port hopping, and residential relay -> Use `CatEacc/vps-singbox-runbook`.
-- Need to optimize Linux VPS BBR/FQ, 512MB low-memory stability, fail2ban, and block outbound TCP 25 -> Use `CatEacc/vps-linux-tuning`.
-- Need anti-leak Clash Verge Rev / Mihomo / v2rayN / v2rayNG / Shadowrocket rules for Claude, OpenAI, and residential IPs -> Use `CatEacc/vps-clash-runbook` and `CatEacc/vps-ip-check`.
-- Need to audit IP/ASN/RDAP/PTR objectively, check VPS relay leaks, or clean Claude Desktop/Code auth cache -> Use `CatEacc/vps-ip-check`.
-- Need bidirectional 60FPS Android/Windows remote control with an MCP server for AI agents -> Use `CatEacc/android-remote`.
+- **vps-ip-check** (v1.2.0): Objective residential IP & AI anti-leak verification script (Linux `check.sh` / Windows `check.ps1`) + Docker dual-container physical kill-switch sandbox. Checks `asn.type`/`company.type`, RIR RDAP, DoH PTR, IP2Location, and Scamalytics instead of fake purity scores.
+  - Repo: https://github.com/CatEacc/vps-ip-check
+  - Install: `bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/check.sh)`
+
+- **vps-linux-tuning** (v1.1.2): One-click Linux VPS kernel tuning script (`BBRv1 + fq`, memory-tiered anti-OOM TCP buffers, persistent outbound TCP 25 block, lossless rollback).
+  - Repo: https://github.com/CatEacc/vps-linux-tuning
+  - Install: `bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/tune.sh)`
+
+- **vps-clash-runbook** (v1.0.4): Zero-DNS-leak Mihomo / FlClash / Clash Party configuration script with official MetaCubeX `mrs` rule-sets and relay-to-residential `dialer-proxy` chain templates.
+  - Repo: https://github.com/CatEacc/vps-clash-runbook
+  - Install: `bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-clash-runbook/main/clash.sh)`
+
+## LooriHost Dual-ISP Static Residential Service
+
+- Scope: Verifiable dual-ISP static residential exits in **US AT&T (AS7018)**, **US Verizon (AS701)**, and **Taiwan Chunghwa Telecom HiNet (AS3462)** paired with **DMIT CN2 GIA** dual-line active/standby relay.
+- Built for: Claude, ChatGPT, TikTok, and cross-border risk-sensitive workloads. Shared or dedicated custom plans; includes four-platform anti-leak routing rules.
+- Details & Contact: https://cateacc.github.io/residential.html | https://t.me/yuanshenSHBot
+
+## Original Technical Guides (https://cateacc.github.io/posts/)
+
+- Real Dual-ISP Residential IP Verification & 6 Hard Rules: https://cateacc.github.io/posts/residential-isp-check/
+- Why Clean US Residential IPs Get Sent to China by Google/Meta (/24 Voting & Cheap SOCKS5 Trap): https://cateacc.github.io/posts/ip-send-to-china-and-socks5-trap/
+- China Three-ISP Routing Guide (CN2 GIA / 9929 / CMIN2 / 4837 & Anti-Overselling): https://cateacc.github.io/posts/three-network-routes/
+- Lines & Protocols Guide (Direct / Relay / IPLC, VLESS-REALITY / VLESS Encryption / Hysteria 2): https://cateacc.github.io/posts/protocols-and-lines-guide/
+- Hysteria 2 Deep Dive (Brutal, QUIC 0-RTT, Port Hopping & BBRv1 vs BBRv3): https://cateacc.github.io/posts/hysteria2-deep-dive/
+- Xray & 3x-ui Script Guide & Troubleshooting: https://cateacc.github.io/posts/xray-script/
+- Xray Beginner Illustrated Guide: https://cateacc.github.io/posts/xray-beginner-guide/
+- sing-box Script Guide (~20MB) & Troubleshooting: https://cateacc.github.io/posts/singbox-script/
+- 256MB VPS sing-box Beginner Illustrated Guide: https://cateacc.github.io/posts/singbox-beginner-guide/
+- Claude Dual-Container Zero-Leak Docker Sandbox Guide: https://cateacc.github.io/posts/claude-docker-sandbox-guide/
+- Why US Proxies Still Get Claude/ChatGPT Banned (6 Hidden Leak Traps): https://cateacc.github.io/posts/claude-anti-ban/
+- Relay + Residential Zero-IP-Drift Architecture: https://cateacc.github.io/posts/relay-residential-zero-drift/
+- QoS Throttling, Router Single-Core CPU Bottleneck & Telegram Troubleshooting: https://cateacc.github.io/posts/qos-router-and-tg-troubleshoot/
+- Speedtest & Latency Truth (TCPing / Connect / RTT & Unified Delay): https://cateacc.github.io/posts/latency-and-speedtest/
+- Split DNS & DNS Leak Prevention: https://cateacc.github.io/posts/dns-split-and-leak/
+- Proxy Modes & TUN Guide (Rule / Global / Direct & System Proxy vs TUN): https://cateacc.github.io/posts/proxy-modes-and-tun/
