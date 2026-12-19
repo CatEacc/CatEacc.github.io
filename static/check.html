@@ -1,0 +1,1034 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>网络防泄漏在线自检 · CatEacc</title>
+<meta name="description" content="CatEacc 零广告纯前端网络防泄漏在线自检：实测出口 IP 与 /24 网段、Claude 支持地区、Cloudflare PoP、WebRTC 与 DNS 泄露、精确时区小时差、中文字体与浏览器指纹。" />
+<link rel="canonical" href="https://cateacc.github.io/check.html" />
+<link rel="icon" href="./favicon.ico" />
+<style>
+  @property --beam-angle { syntax:'<angle>'; initial-value:0deg; inherits:false; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#050507;
+    --text:#f4f4f5;
+    --muted:#a1a1aa;
+    --subtle:#71717a;
+    --border:rgba(255,255,255,.09);
+    --mono:ui-monospace,"Cascadia Mono","SFMono-Regular",Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  html,body{min-height:100%;background:var(--bg);color:var(--text);font:14px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;cursor:pointer}
+
+  .scene{position:fixed;inset:-60px;z-index:0;pointer-events:none;overflow:hidden}
+  .mist{position:absolute;border-radius:50%;filter:blur(110px);opacity:.34;animation:floatSlow 22s ease-in-out infinite alternate}
+  .mist.m1{width:620px;height:620px;left:-140px;top:-160px;background:radial-gradient(circle,rgba(255,255,255,.20) 0%,rgba(161,161,170,.08) 48%,transparent 72%)}
+  .mist.m2{width:640px;height:640px;right:-160px;top:10%;background:radial-gradient(circle,rgba(212,212,216,.16) 0%,transparent 70%);animation-delay:-8s}
+  @keyframes floatSlow{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(26px,-18px,0)}}
+  .grid-lines{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+    background-size:44px 44px;
+    -webkit-mask-image:radial-gradient(ellipse 85% 75% at 50% 35%,#000 15%,transparent 100%);
+    mask-image:radial-gradient(ellipse 85% 75% at 50% 35%,#000 15%,transparent 100%);
+  }
+
+  .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:30px 20px 72px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+  .brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14.5px;color:#fafafa}
+  .brand i{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px rgba(74,222,128,.8);display:inline-block}
+  .nav-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .nav-btn{
+    padding:7px 13px;border-radius:10px;font-size:12.5px;font-weight:600;color:#d4d4d8;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);transition:all .18s ease;
+  }
+  .nav-btn:hover{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.28);color:#ffffff}
+  .nav-btn.active{background:#ffffff;color:#09090b;border-color:#ffffff}
+
+  .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+  .span-12{grid-column:span 12}
+  .span-6{grid-column:span 6}
+  .span-4{grid-column:span 4}
+  @media (max-width:860px){.span-6,.span-4{grid-column:span 12}}
+
+  .glass{
+    position:relative;border-radius:22px;padding:22px 24px;overflow:hidden;
+    background:linear-gradient(155deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,.02) 48%,rgba(255,255,255,.035) 100%);
+    backdrop-filter:blur(28px) saturate(140%);-webkit-backdrop-filter:blur(28px) saturate(140%);
+    border:1px solid var(--border);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 20px 50px rgba(0,0,0,.55);
+  }
+  .border-beam{
+    position:absolute;inset:0;border-radius:inherit;padding:1.4px;pointer-events:none;z-index:2;
+    background:conic-gradient(from var(--beam-angle),transparent 0deg,transparent 285deg,rgba(255,255,255,.16) 315deg,rgba(255,255,255,.9) 345deg,transparent 360deg);
+    -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;
+    animation:beamOrbit 6s linear infinite;opacity:.85;
+  }
+  @keyframes beamOrbit{to{--beam-angle:360deg}}
+
+  .hero{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .hero-left{flex:1;min-width:260px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:7px;padding:3px 11px;border-radius:999px;margin-bottom:10px;
+    font-family:var(--mono);font-size:11px;color:#d4d4d8;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+  }
+  .eyebrow i{width:6px;height:6px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px rgba(74,222,128,.8);display:inline-block}
+  h1{
+    font-size:clamp(24px,3vw,31px);font-weight:800;letter-spacing:-.5px;line-height:1.2;margin-bottom:8px;
+    background:linear-gradient(180deg,#ffffff 0%,#a1a1aa 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .sub{color:var(--muted);font-size:13.2px;margin-bottom:16px;max-width:580px}
+  .actions{display:flex;flex-wrap:wrap;gap:9px}
+  .btn{
+    display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:11px;
+    font-size:12.8px;font-weight:700;border:none;transition:all .18s ease;
+  }
+  .btn.primary{background:#ffffff;color:#09090b;box-shadow:0 6px 20px rgba(255,255,255,.16)}
+  .btn.primary:hover{background:#e4e4e7;transform:translateY(-1px)}
+  .btn.glass-btn{background:rgba(255,255,255,.06);color:#f4f4f5;border:1px solid rgba(255,255,255,.14)}
+  .btn.glass-btn:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.32)}
+
+  .gauge-wrap{display:flex;align-items:center;gap:18px;flex-shrink:0}
+  .gauge{position:relative;width:124px;height:124px;display:flex;align-items:center;justify-content:center}
+  .gauge svg{width:124px;height:124px;transform:rotate(-90deg)}
+  .gauge-num{
+    position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    font-family:var(--mono);font-variant-numeric:tabular-nums;
+  }
+  .gauge-num b{font-size:34px;line-height:1;font-weight:800;color:#ffffff}
+  .gauge-num span{font-size:11px;color:var(--subtle);margin-top:4px;letter-spacing:.6px}
+  .verdict{max-width:176px}
+  .verdict-badge{
+    display:inline-block;padding:3px 10px;border-radius:999px;font-family:var(--mono);font-size:11px;font-weight:700;
+    background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);color:#fafafa;margin-bottom:6px;
+  }
+  .verdict p{font-size:12.2px;color:var(--muted);line-height:1.5}
+
+  /* 6-Pill Pipeline Strip */
+  .pipe-strip{
+    grid-column:span 12;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;
+  }
+  @media (max-width:900px){.pipe-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (max-width:520px){.pipe-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .pipe-item{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:10px 13px;border-radius:14px;
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);
+    font-size:12px;color:#d4d4d8;
+  }
+  .pipe-dot{width:7px;height:7px;border-radius:50%;background:#71717a;flex-shrink:0}
+  .pipe-dot.pass{background:#4ade80;box-shadow:0 0 8px rgba(74,222,128,.75)}
+  .pipe-dot.warn{background:#e4e4e7}
+  .pipe-dot.fail{background:#f87171;box-shadow:0 0 8px rgba(248,113,113,.75)}
+  .pipe-st{font-family:var(--mono);font-size:11px;color:var(--muted)}
+
+  /* Multi-Exit Comparison (Overseas IPv4 / CN Probe / IPv6 Leak) */
+  .exit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:10px}
+  @media (max-width:860px){.exit-grid{grid-template-columns:1fr}}
+  .exit-box{
+    padding:14px 16px;border-radius:16px;
+    background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);
+    display:flex;flex-direction:column;gap:6px;
+  }
+  .exit-box-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
+  .exit-tag{
+    font-family:var(--mono);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#d4d4d8;
+  }
+  .exit-tag.pass{color:#4ade80;border-color:rgba(74,222,128,.32);background:rgba(74,222,128,.08)}
+  .exit-tag.warn{color:#f4f4f5;border-color:rgba(255,255,255,.28)}
+  .exit-tag.fail{color:#f87171;border-color:rgba(248,113,113,.35);background:rgba(248,113,113,.09)}
+  .exit-ip{font-family:var(--mono);font-size:16px;font-weight:700;color:#ffffff;letter-spacing:-.2px;word-break:break-all;font-variant-numeric:tabular-nums}
+  .exit-meta{font-size:12px;color:var(--subtle);line-height:1.45;word-break:break-word}
+
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .card-title{font-size:14.8px;font-weight:700;color:#fafafa}
+  .score-pill{
+    font-family:var(--mono);font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:#e4e4e7;font-variant-numeric:tabular-nums;
+  }
+  .score-pill.pass{color:#4ade80;border-color:rgba(74,222,128,.32);background:rgba(74,222,128,.08)}
+  .score-pill.warn{color:#f4f4f5;border-color:rgba(255,255,255,.28)}
+  .score-pill.fail{color:#f87171;border-color:rgba(248,113,113,.35);background:rgba(248,113,113,.09)}
+  .kv-list{display:grid;gap:7px;margin-bottom:11px}
+  .kv{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:12.8px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.06)}
+  .kv:last-child{border-bottom:none;padding-bottom:0}
+  .kv span{color:var(--muted);white-space:nowrap}
+  .kv code{font-family:var(--mono);font-size:12.2px;color:#ffffff;text-align:right;word-break:break-all}
+  .tip{font-size:12px;color:var(--subtle);line-height:1.55;padding-top:8px;border-top:1px solid rgba(255,255,255,.07)}
+  .tip a{color:#d4d4d8;text-decoration:underline}
+
+  /* Fix Checklist & History */
+  .fix-list{list-style:none;display:grid;gap:9px}
+  .fix-item{
+    padding:10px 13px;border-radius:12px;font-size:12.8px;color:#e4e4e7;
+    background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);
+    display:flex;align-items:flex-start;gap:10px;
+  }
+  .fix-tag{
+    flex-shrink:0;font-family:var(--mono);font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;
+    background:#ffffff;color:#09090b;margin-top:2px;
+  }
+  .fix-tag.low{background:rgba(255,255,255,.12);color:#e4e4e7}
+  .hist-list{display:grid;gap:7px}
+  .hist-row{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);
+    font-family:var(--mono);font-size:11.8px;color:#d4d4d8;
+  }
+  .hist-row span.muted{color:var(--subtle)}
+
+  footer{margin-top:34px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--subtle)}
+  footer a{color:#a1a1aa}
+  footer a:hover{color:#ffffff;text-decoration:underline}
+  .toast{
+    position:fixed;bottom:24px;left:50%;transform:translate(-50%,14px);z-index:100;
+    padding:9px 18px;border-radius:999px;background:#ffffff;color:#09090b;font-size:12.5px;font-weight:700;
+    box-shadow:0 12px 32px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:all .2s ease;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-reduced-motion:reduce){.mist,.border-beam{animation:none!important}}
+</style>
+</head>
+<body>
+  <div class="scene" aria-hidden="true"><div class="mist m1"></div><div class="mist m2"></div></div>
+  <div class="grid-lines" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <header class="topbar">
+      <a class="brand" href="./"><i></i>CatEacc · 网络防泄漏在线自检</a>
+      <nav class="nav-links">
+        <button type="button" class="nav-btn" id="maskBtn">隐藏 IP：关</button>
+        <a class="nav-btn" href="./">返回主门户</a>
+        <a class="nav-btn active" href="./residential.html">原生双 ISP 家宽</a>
+        <a class="nav-btn" href="https://github.com/CatEacc/vps-xray-runbook" target="_blank" rel="noopener">Xray 脚本</a>
+        <a class="nav-btn" href="https://github.com/CatEacc/vps-singbox-runbook" target="_blank" rel="noopener">sing-box 脚本</a>
+        <a class="nav-btn" href="https://github.com/CatEacc/vps-clash-runbook" target="_blank" rel="noopener">防漏分流</a>
+        <a class="nav-btn" href="https://github.com/CatEacc/vps-ip-check/blob/main/docker/claude-sandbox/README.md" target="_blank" rel="noopener">Claude 零泄露沙箱</a>
+      </nav>
+    </header>
+
+    <div class="bento">
+      <!-- Hero Score -->
+      <section class="glass span-12 hero">
+        <div class="border-beam"></div>
+        <div class="hero-left">
+          <div class="eyebrow"><i></i>ZERO-AD · ZERO-TELEMETRY · CLIENT-SIDE AUDIT</div>
+          <h1>网络防泄漏在线自检 · 浏览器端 AI 与出口环境体检</h1>
+          <p class="sub">零广告、纯浏览器本地运行，不上传任何隐私数据。10 秒核验出口 IP 与 /24 网段、Claude 支持地区、Cloudflare PoP、WebRTC 泄露、精确时区小时差与中文字体指纹。</p>
+          <div class="actions">
+            <button type="button" class="btn primary" id="recheckBtn">重新体检</button>
+            <button type="button" class="btn glass-btn" id="copyReportBtn">复制报告</button>
+            <button type="button" class="btn glass-btn" id="downloadTxtBtn">导出 .txt</button>
+            <button type="button" class="btn glass-btn" id="copyAiBtn">复制 AI 修复提示词</button>
+          </div>
+        </div>
+        <div class="gauge-wrap">
+          <div class="gauge">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="7"/>
+              <circle id="scoreArc" cx="60" cy="60" r="50" fill="none" stroke="url(#ringGrad)" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 314.16"/>
+              <defs>
+                <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="100%" stop-color="#71717a"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="gauge-num"><b id="totalScore">--</b><span>/ 100</span></div>
+          </div>
+          <div class="verdict">
+            <div class="verdict-badge" id="verdictBadge">检测中...</div>
+            <p id="verdictText">正在并行探测出口、CF 节点、WebRTC 与本地指纹...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6-Node Pipeline Strip -->
+      <section class="pipe-strip" aria-label="六路体检快览">
+        <div class="pipe-item"><span>出口与地区</span><span class="pipe-st" id="pIp">--</span><i class="pipe-dot" id="dIp"></i></div>
+        <div class="pipe-item"><span>WebRTC</span><span class="pipe-st" id="pRtc">--</span><i class="pipe-dot" id="dRtc"></i></div>
+        <div class="pipe-item"><span>时区偏差</span><span class="pipe-st" id="pTz">--</span><i class="pipe-dot" id="dTz"></i></div>
+        <div class="pipe-item"><span>字体与指纹</span><span class="pipe-st" id="pFp">--</span><i class="pipe-dot" id="dFp"></i></div>
+        <div class="pipe-item"><span>语言设置</span><span class="pipe-st" id="pLang">--</span><i class="pipe-dot" id="dLang"></i></div>
+        <div class="pipe-item"><span>AI 连通性</span><span class="pipe-st" id="pNet">--</span><i class="pipe-dot" id="dNet"></i></div>
+      </section>
+
+      <!-- 0. Multi-Exit Side-by-Side Comparison -->
+      <article class="glass span-12">
+        <div class="card-head">
+          <div class="card-title">网络出口 · 多路并排对比（海外 / 国内探针 / IPv6 前缀防漏）</div>
+          <span class="score-pill" id="sMultiExit">探测中</span>
+        </div>
+        <div class="exit-grid">
+          <div class="exit-box">
+            <div class="exit-box-head"><span>海外出口 IPv4</span><span class="exit-tag" id="tagOver">探测中</span></div>
+            <div class="exit-ip" id="vExitOver" data-raw="">探测中...</div>
+            <div class="exit-meta" id="mExitOver">等待海外节点响应...</div>
+          </div>
+          <div class="exit-box">
+            <div class="exit-box-head"><span>国内探针 IPv4（myip.ipip.net）</span><span class="exit-tag" id="tagCn">探测中</span></div>
+            <div class="exit-ip" id="vExitCn" data-raw="">探测中...</div>
+            <div class="exit-meta" id="mExitCn">检测是否存在分流直连国内宽带出口...</div>
+          </div>
+          <div class="exit-box">
+            <div class="exit-box-head"><span>IPv6 出口与国内前缀</span><span class="exit-tag" id="tagV6">探测中</span></div>
+            <div class="exit-ip" id="vExitV6" data-raw="">探测中...</div>
+            <div class="exit-meta" id="mExitV6">重点排查 240e / 2408 / 2409 国内运营商前缀...</div>
+          </div>
+        </div>
+        <div class="tip" id="tMultiExit">说明：日常开分流时「国内探针」显示宽带 IP 属正常现象；但高风控 Claude Max 账号若需要 100% 纯海外单出口与物理断网锁，推荐使用 <a href="https://github.com/CatEacc/vps-ip-check/blob/main/docker/claude-sandbox/README.md" target="_blank" rel="noopener">Claude 双容器零泄露隔离沙箱</a>。</div>
+      </article>
+
+      <!-- 1. Exit IP + /24 + Claude Support + CF Trace -->
+      <article class="glass span-6">
+        <div class="card-head">
+          <div class="card-title">01 · 出口 IP、/24 网段与 Claude 地区判定</div>
+          <span class="score-pill" id="sIp">-- / 25</span>
+        </div>
+        <div class="kv-list">
+          <div class="kv"><span>当前出口 IP</span><code id="vIp" data-raw="">探测中...</code></div>
+          <div class="kv"><span>IPv4 / IPv6 双栈</span><code id="vStack" data-raw="">探测中...</code></div>
+          <div class="kv"><span>所属 /24 网段</span><code id="vCidr" data-raw="">--</code></div>
+          <div class="kv"><span>国家 / 城市</span><code id="vGeo">--</code></div>
+          <div class="kv"><span>ASN / 运营商</span><code id="vAsn">--</code></div>
+          <div class="kv"><span>Claude 支持地区</span><code id="vClaudeReg">--</code></div>
+          <div class="kv"><span>CF PoP / 协议</span><code id="vCfTrace">--</code></div>
+        </div>
+        <div class="tip" id="tIp">需要服务器侧多库交叉查双 ISP 住宅属性、中转漏流与 TCP 25 状态？运行 <a href="https://github.com/CatEacc/vps-ip-check" target="_blank" rel="noopener">CatEacc/vps-ip-check</a>。</div>
+      </article>
+
+      <!-- 2. WebRTC Leak -->
+      <article class="glass span-6">
+        <div class="card-head">
+          <div class="card-title">02 · WebRTC 真实 IP 防泄漏实测</div>
+          <span class="score-pill" id="sRtc">-- / 25</span>
+        </div>
+        <div class="kv-list">
+          <div class="kv"><span>STUN 探测结论</span><code id="vRtcStatus">探测中...</code></div>
+          <div class="kv"><span>暴露公网 IP</span><code id="vRtcPub" data-raw="">--</code></div>
+          <div class="kv"><span>暴露内网 IP</span><code id="vRtcPriv" data-raw="">--</code></div>
+          <div class="kv"><span>mDNS 保护</span><code id="vRtcMdns">--</code></div>
+          <div class="kv"><span>DNS 出口 IP 实测</span><code id="vDnsExit" data-raw="">探测中...</code></div>
+          <div class="kv"><span>DNS 深度防漏</span><code><a href="https://browserleaks.com/dns" target="_blank" rel="noopener" style="text-decoration:underline">打开 browserleaks.com/dns &rarr;</a></code></div>
+        </div>
+        <div class="tip" id="tRtc">仅开系统代理时浏览器 WebRTC 容易暴露本机真实 IP；建议在 Clash Verge Rev 开启虚拟网卡模式（TUN）。</div>
+      </article>
+
+      <!-- 3. Timezone Exact Delta -->
+      <article class="glass span-4">
+        <div class="card-head">
+          <div class="card-title">03 · 时区精确小时差</div>
+          <span class="score-pill" id="sTz">-- / 15</span>
+        </div>
+        <div class="kv-list">
+          <div class="kv"><span>本机系统时区</span><code id="vSysTz">--</code></div>
+          <div class="kv"><span>出口 IP 时区</span><code id="vIpTz">--</code></div>
+          <div class="kv"><span>精确时差</span><code id="vTzDelta">计算中...</code></div>
+        </div>
+        <div class="tip" id="tTz">日用浏览无影响；高风控账号注册建议将系统/浏览器时区与出口对齐。</div>
+      </article>
+
+      <!-- 4. Chinese Fonts & Browser FP -->
+      <article class="glass span-4">
+        <div class="card-head">
+          <div class="card-title">04 · 中文字体与浏览器指纹</div>
+          <span class="score-pill" id="sFp">-- / 10</span>
+        </div>
+        <div class="kv-list">
+          <div class="kv"><span>国产/中文字体</span><code id="vFonts">探测中...</code></div>
+          <div class="kv"><span>自动化标记</span><code id="vWebdriver">--</code></div>
+          <div class="kv"><span>WebGL 渲染器</span><code id="vWebgl">--</code></div>
+          <div class="kv"><span>Canvas 短哈希</span><code id="vCanvasHash">--</code></div>
+        </div>
+        <div class="tip" id="tFp">纯 Canvas 像素宽探测微软雅黑、苹方、MiSans、HarmonyOS Sans 等本地字体特征。</div>
+      </article>
+
+      <!-- 5. Language + AI Connectivity -->
+      <article class="glass span-4">
+        <div class="card-head">
+          <div class="card-title">05 · 语言与海外 AI 连通性</div>
+          <span class="score-pill" id="sNet">-- / 25</span>
+        </div>
+        <div class="kv-list">
+          <div class="kv"><span>浏览器首选语言</span><code id="vLang">--</code></div>
+          <div class="kv"><span>claude.ai</span><code id="vClaude">探测中...</code></div>
+          <div class="kv"><span>anthropic.com</span><code id="vAnth">探测中...</code></div>
+          <div class="kv"><span>chatgpt.com / GitHub</span><code id="vOaiGh">探测中...</code></div>
+        </div>
+        <div class="tip" id="tNet">实测常用 AI 与基础设施握手可达性（语言占比 10 分 + 连通占比 15 分）。</div>
+      </article>
+
+      <!-- 6. Priority Fix Checklist -->
+      <article class="glass span-6">
+        <div class="card-head">
+          <div class="card-title">按权重排序的修复清单</div>
+          <span class="score-pill" id="fixCount">分析中</span>
+        </div>
+        <ul class="fix-list" id="fixList">
+          <li class="fix-item"><span class="fix-tag low">WAIT</span><span>等待体检完成后自动生成针对性建议...</span></li>
+        </ul>
+      </article>
+
+      <!-- 7. Local Exit History -->
+      <article class="glass span-6">
+        <div class="card-head">
+          <div class="card-title">本机最近 5 次体检记录（换节点对比）</div>
+          <button type="button" class="nav-btn" id="clearHistBtn" style="padding:4px 10px;font-size:11px">清空记录</button>
+        </div>
+        <div class="hist-list" id="histList">
+          <div class="hist-row"><span class="muted">暂无历史记录</span></div>
+        </div>
+        <div class="tip" style="margin-top:10px">记录仅保存在当前浏览器 localStorage，绝不上传至任何服务器。</div>
+      </article>
+
+      <!-- 8. Managed Dual-ISP Residential Option -->
+      <article class="glass span-12" style="display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap">
+        <div style="flex:1;min-width:260px">
+          <div class="card-title" style="margin-bottom:6px">测出机房 IP 或懒得自己搭中转？原生双 ISP 住宅家宽开箱即用</div>
+          <div class="tip" style="margin-top:0">提供美国 <b>ATT / Verizon</b> 与台湾 <b>HiNet</b> 纯正双 ISP 原生家宽，搭配 <b>DMIT CN2 GIA</b> 双线主备中转，专治 Claude / ChatGPT / TikTok 风控降智；合租 / 独享按需定制，交付即送四端防漏分流规则。</div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="nav-btn" href="./residential.html" style="background:#ffffff;color:#050507;border-color:#ffffff;font-weight:700">查看家宽实测与线路科普 &rarr;</a>
+          <a class="nav-btn" href="https://t.me/yuanshenSHBot" target="_blank" rel="noopener">私信客服 (@yuanshenSHBot)</a>
+          <a class="nav-btn" href="https://t.me/CatCryptoMaster" target="_blank" rel="noopener">TG 频道</a>
+          <a class="nav-btn" href="https://t.me/loorigroup" target="_blank" rel="noopener">交流群</a>
+        </div>
+      </article>
+    </div>
+
+    <footer>
+      <span>&copy; 2026 CatEacc · 零广告纯前端本地检测</span>
+      <span>
+        <a href="./">主门户</a> ·
+        <a href="https://github.com/CatEacc/vps-ip-check" target="_blank" rel="noopener">vps-ip-check (VPS 端深检)</a> ·
+        <a href="https://github.com/CatEacc/vps-xray-runbook/blob/main/SNI_STATUS.md" target="_blank" rel="noopener">48 站非 CF 优选 SNI 看板</a>
+      </span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast">已复制</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const HIST_KEY = 'cateacc_check_hist_v2';
+  const UNSUPPORTED_CLAUDE = new Set(['CN', 'HK', 'MO', 'RU', 'BY', 'KP', 'IR', 'SY', 'CU', 'AF']);
+  let maskMode = false;
+  let lastSummary = {};
+
+  function showToast(msg) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._tm);
+    t._tm = setTimeout(() => t.classList.remove('show'), 2000);
+  }
+
+  function maskIpText(str) {
+    if (!maskMode || !str) return str;
+    return String(str)
+      .replace(/\b(\d{1,3}\.\d{1,3})\.\d{1,3}\.\d{1,3}(\/\d+)?\b/g, '$1.*.*$2')
+      .replace(/\b([0-9a-f]{1,4}:[0-9a-f]{1,4}):[0-9a-f:]+/gi, '$1:*:*');
+  }
+
+  function setMaskedCode(id, raw) {
+    const el = $(id);
+    el.dataset.raw = raw || '';
+    el.textContent = maskMode ? maskIpText(raw || '--') : (raw || '--');
+  }
+
+  function refreshMasks() {
+    ['vIp', 'vStack', 'vCidr', 'vRtcPub', 'vRtcPriv', 'vDnsExit', 'vExitOver', 'vExitCn', 'vExitV6'].forEach((id) => {
+      const el = $(id);
+      if (el && el.dataset.raw) el.textContent = maskMode ? maskIpText(el.dataset.raw) : el.dataset.raw;
+    });
+    renderHistory();
+  }
+
+  $('maskBtn').addEventListener('click', () => {
+    maskMode = !maskMode;
+    $('maskBtn').textContent = '隐藏 IP：' + (maskMode ? '开' : '关');
+    $('maskBtn').classList.toggle('active', maskMode);
+    refreshMasks();
+  });
+
+  function setPill(id, score, max) {
+    const el = $(id);
+    el.textContent = score + ' / ' + max;
+    el.className = 'score-pill ' + (score === max ? 'pass' : (score >= Math.ceil(max * 0.55) ? 'warn' : 'fail'));
+  }
+
+  function setPipe(textId, dotId, label, level) {
+    $(textId).textContent = label;
+    $(dotId).className = 'pipe-dot ' + level;
+  }
+
+  function ipToCidr24(ip) {
+    const m = /^(\d{1,3}\.\d{1,3}\.\d{1,3})\.\d{1,3}$/.exec(ip || '');
+    return m ? (m[1] + '.0/24') : '--';
+  }
+
+  function getTzOffsetHours(tz) {
+    try {
+      const now = new Date();
+      const dtf = new Intl.DateTimeFormat('en-US', {
+        timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+      });
+      const parts = {};
+      dtf.formatToParts(now).forEach((p) => { parts[p.type] = p.value; });
+      const asUtc = Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day), Number(parts.hour) % 24, Number(parts.minute), Number(parts.second));
+      return Math.round((asUtc - now.getTime()) / 1800000) / 2;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function detectChineseFonts() {
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return [];
+    const sample = 'CatEacc测试中文宽度0123';
+    const baseFonts = ['monospace', 'sans-serif'];
+    const baseW = {};
+    baseFonts.forEach((bf) => {
+      ctx.font = '32px ' + bf;
+      baseW[bf] = ctx.measureText(sample).width;
+    });
+    const targets = ['Microsoft YaHei', 'PingFang SC', 'SimHei', 'MiSans', 'HarmonyOS Sans SC'];
+    const hit = [];
+    targets.forEach((font) => {
+      for (let i = 0; i < baseFonts.length; i++) {
+        ctx.font = '32px "' + font + '",' + baseFonts[i];
+        if (Math.abs(ctx.measureText(sample).width - baseW[baseFonts[i]]) > 0.5) {
+          hit.push(font);
+          break;
+        }
+      }
+    });
+    return hit;
+  }
+
+  function getWebglAndCanvasHash() {
+    let renderer = '未知';
+    try {
+      const c = document.createElement('canvas');
+      const gl = c.getContext('webgl') || c.getContext('experimental-webgl');
+      if (gl) {
+        const ext = gl.getExtension('WEBGL_debug_renderer_info');
+        renderer = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+      }
+    } catch (_) {}
+    let hash = '--';
+    try {
+      const c2 = document.createElement('canvas');
+      c2.width = 180; c2.height = 36;
+      const ctx = c2.getContext('2d');
+      ctx.fillStyle = '#09090b'; ctx.fillRect(0, 0, 180, 36);
+      ctx.fillStyle = '#f4f4f5'; ctx.font = '14px sans-serif';
+      ctx.fillText('CatEacc-FP-2026', 8, 22);
+      const data = c2.toDataURL();
+      let h = 2166136261;
+      for (let i = 0; i < data.length; i++) {
+        h ^= data.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      hash = (h >>> 0).toString(16).padStart(8, '0');
+    } catch (_) {}
+    return { renderer: String(renderer).slice(0, 36), hash };
+  }
+
+  async function fetchExitInfo() {
+    try {
+      const r = await fetch('https://ipwho.is/', { cache: 'no-store' });
+      const d = await r.json();
+      if (d && d.success && d.ip) {
+        return {
+          ip: d.ip,
+          countryCode: (d.country_code || '').toUpperCase(),
+          geo: [d.country, d.region, d.city].filter(Boolean).join(' · '),
+          asn: d.connection ? ('AS' + d.connection.asn + ' ' + (d.connection.isp || d.connection.org || '')).trim() : '--',
+          tz: d.timezone ? d.timezone.id : ''
+        };
+      }
+    } catch (_) {}
+    try {
+      const r2 = await fetch('https://ipapi.co/json/', { cache: 'no-store' });
+      const d2 = await r2.json();
+      if (d2 && d2.ip) {
+        return {
+          ip: d2.ip,
+          countryCode: (d2.country_code || '').toUpperCase(),
+          geo: [d2.country_name, d2.region, d2.city].filter(Boolean).join(' · '),
+          asn: [d2.asn, d2.org].filter(Boolean).join(' '),
+          tz: d2.timezone || ''
+        };
+      }
+    } catch (_) {}
+    try {
+      const r3 = await fetch('https://api.ipify.org?format=json', { cache: 'no-store' });
+      const d3 = await r3.json();
+      return { ip: d3.ip || '获取失败', countryCode: '', geo: '未知', asn: '--', tz: '' };
+    } catch (_) {
+      return { ip: '获取失败', countryCode: '', geo: '网络受限', asn: '--', tz: '' };
+    }
+  }
+
+  async function fetchCfTrace() {
+    try {
+      const r = await fetch('https://1.1.1.1/cdn-cgi/trace', { cache: 'no-store' });
+      const txt = await r.text();
+      const map = {};
+      txt.split('\n').forEach((line) => {
+        const idx = line.indexOf('=');
+        if (idx > 0) map[line.slice(0, idx).trim()] = line.slice(idx + 1).trim();
+      });
+      return map;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  async function probeCnExit() {
+    const ctrl = new AbortController();
+    const tm = setTimeout(() => ctrl.abort(), 5000);
+    try {
+      const r = await fetch('https://myip.ipip.net/json', { cache: 'no-store', signal: ctrl.signal });
+      clearTimeout(tm);
+      if (!r.ok) return null;
+      const d = await r.json();
+      if (d && d.ret === 'ok' && d.data && d.data.ip) {
+        const loc = Array.isArray(d.data.location) ? d.data.location.filter(Boolean).join(' · ') : '';
+        return { ip: d.data.ip, loc };
+      }
+      return null;
+    } catch (_) {
+      clearTimeout(tm);
+      return null;
+    }
+  }
+
+  function detectCnIpv6Isp(v6) {
+    if (!v6) return '';
+    const low = v6.toLowerCase();
+    if (low.startsWith('240e:')) return '中国电信 (240e:)';
+    if (low.startsWith('2408:')) return '中国联通 (2408:)';
+    if (low.startsWith('2409:')) return '中国移动 (2409:)';
+    return '';
+  }
+
+  async function probeIpv6() {
+    const ctrl = new AbortController();
+    const tm = setTimeout(() => ctrl.abort(), 3200);
+    try {
+      const r = await fetch('https://ipv6.icanhazip.com/', { cache: 'no-store', signal: ctrl.signal });
+      clearTimeout(tm);
+      if (!r.ok) return '';
+      const t = (await r.text()).trim();
+      return t.includes(':') ? t : '';
+    } catch (_) {
+      clearTimeout(tm);
+      return '';
+    }
+  }
+
+  async function probeDnsExit() {
+    const rand = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+    try {
+      const r = await fetch('https://' + rand + '.ipv4.surfsharkdns.com/', { cache: 'no-store' });
+      if (r.ok) {
+        const d = await r.json();
+        const ips = Object.keys(d || {}).filter((k) => /^\d+\.\d+\.\d+\.\d+$/.test(k));
+        if (ips.length) {
+          const info = d[ips[0]];
+          const meta = info && (info.Country || info.ISP) ? (' (' + [info.Country, info.ISP].filter(Boolean).join(' · ') + ')') : '';
+          return ips[0] + meta;
+        }
+      }
+    } catch (_) {}
+    try {
+      const r2 = await fetch('https://' + rand + '.u.fastly-analytics.com/debug_resolver', { cache: 'no-store' });
+      if (r2.ok) {
+        const d2 = await r2.json();
+        if (d2 && d2.resolver_ip) return d2.resolver_ip + (d2.resolver_as_name ? (' (' + d2.resolver_as_name + ')') : '');
+      }
+    } catch (_) {}
+    return '浏览器受限（点下方深检）';
+  }
+
+  function isPrivateIp(ip) {
+    return /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|127\.|169\.254\.|fc|fd|fe80)/i.test(ip);
+  }
+
+  function probeWebRTC() {
+    return new Promise((resolve) => {
+      const RTCPeer = window.RTCPeerConnection || window.webkitRTCPeerConnection || window.mozRTCPeerConnection;
+      if (!RTCPeer) { resolve({ supported: false, pub: [], priv: [], mdns: false }); return; }
+      const pub = new Set(), priv = new Set();
+      let mdns = false, done = false, pc;
+      try {
+        pc = new RTCPeer({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun.cloudflare.com:3478' }] });
+        pc.createDataChannel('chk');
+        pc.onicecandidate = (e) => {
+          if (!e || !e.candidate || !e.candidate.candidate) return;
+          const c = e.candidate.candidate;
+          if (/\.local\b/i.test(c)) mdns = true;
+          const m = c.match(/\b((?:\d{1,3}\.){3}\d{1,3})\b/);
+          if (m) {
+            if (isPrivateIp(m[1])) priv.add(m[1]);
+            else if (m[1] !== '0.0.0.0') pub.add(m[1]);
+          }
+        };
+        pc.createOffer().then((o) => pc.setLocalDescription(o)).catch(() => {});
+      } catch (_) {
+        resolve({ supported: false, pub: [], priv: [], mdns: false }); return;
+      }
+      setTimeout(() => {
+        if (done) return;
+        done = true;
+        try { pc.close(); } catch (_) {}
+        resolve({ supported: true, pub: Array.from(pub), priv: Array.from(priv), mdns });
+      }, 3000);
+    });
+  }
+
+  async function probeEndpoint(url) {
+    const t0 = performance.now();
+    const ctrl = new AbortController();
+    const tm = setTimeout(() => ctrl.abort(), 7000);
+    try {
+      await fetch(url, { mode: 'no-cors', cache: 'no-store', signal: ctrl.signal });
+      clearTimeout(tm);
+      return { ok: true, ms: Math.round(performance.now() - t0) };
+    } catch (_) {
+      clearTimeout(tm);
+      return { ok: false, ms: 0 };
+    }
+  }
+
+  function loadHistory() {
+    try { return JSON.parse(localStorage.getItem(HIST_KEY) || '[]'); } catch (_) { return []; }
+  }
+
+  function saveHistory(entry) {
+    const arr = loadHistory().filter((x) => x.ip !== entry.ip);
+    arr.unshift(entry);
+    try { localStorage.setItem(HIST_KEY, JSON.stringify(arr.slice(0, 5))); } catch (_) {}
+    renderHistory();
+  }
+
+  function renderHistory() {
+    const box = $('histList');
+    const arr = loadHistory();
+    if (!arr.length) {
+      box.innerHTML = '<div class="hist-row"><span class="muted">暂无历史记录</span></div>';
+      return;
+    }
+    box.innerHTML = arr.map((item) => {
+      const shownIp = maskMode ? maskIpText(item.ip) : item.ip;
+      return '<div class="hist-row"><span>' + shownIp + ' · ' + item.cc + '</span><span>' + item.score + ' / 100</span><span class="muted">' + item.time + '</span></div>';
+    }).join('');
+  }
+
+  $('clearHistBtn').addEventListener('click', () => {
+    try { localStorage.removeItem(HIST_KEY); } catch (_) {}
+    renderHistory();
+    showToast('本地历史记录已清空');
+  });
+
+  async function runAudit() {
+    $('recheckBtn').disabled = true;
+    $('totalScore').textContent = '--';
+    $('verdictBadge').textContent = '检测中...';
+    $('verdictText').textContent = '正在并行探测出口、Claude 地区、WebRTC 与本地指纹...';
+    $('scoreArc').setAttribute('stroke-dasharray', '0 314.16');
+
+    const fixes = [];
+    const sysTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Unknown';
+    $('vSysTz').textContent = sysTz;
+
+    const lang = navigator.language || 'unknown';
+    $('vLang').textContent = lang + (navigator.languages && navigator.languages.length > 1 ? (' (' + navigator.languages.slice(0, 2).join(', ') + ')') : '');
+
+    const fonts = detectChineseFonts();
+    const fp = getWebglAndCanvasHash();
+    $('vFonts').textContent = fonts.length ? fonts.slice(0, 3).join(', ') : '未检出常见中文字体';
+    $('vWebdriver').textContent = navigator.webdriver ? '检出自动化 (true)' : '正常 (false)';
+    $('vWebgl').textContent = fp.renderer;
+    $('vCanvasHash').textContent = fp.hash;
+
+    const [exit, trace, ipv6, cnExit, dnsExit, rtc, pClaude, pAnth, pOai, pGh] = await Promise.all([
+      fetchExitInfo(),
+      fetchCfTrace(),
+      probeIpv6(),
+      probeCnExit(),
+      probeDnsExit(),
+      probeWebRTC(),
+      probeEndpoint('https://claude.ai/favicon.ico'),
+      probeEndpoint('https://www.anthropic.com/cdn-cgi/trace'),
+      probeEndpoint('https://chatgpt.com/cdn-cgi/trace'),
+      probeEndpoint('https://github.githubassets.com/favicons/favicon.svg')
+    ]);
+
+    // 0. Multi-Exit Side-by-Side Comparison
+    const effectiveIp = (exit.ip && exit.ip !== '获取失败') ? exit.ip : (trace && trace.ip ? trace.ip : '获取失败');
+    setMaskedCode('vExitOver', effectiveIp);
+    $('mExitOver').textContent = [exit.geo || '未知地区', exit.asn || ''].filter(Boolean).join(' | ');
+    const ccPreview = exit.countryCode || (trace && trace.loc ? trace.loc.toUpperCase() : '');
+    const overOk = effectiveIp !== '获取失败' && ccPreview && !UNSUPPORTED_CLAUDE.has(ccPreview);
+    $('tagOver').textContent = overOk ? ('海外 · ' + ccPreview) : (ccPreview || '异常');
+    $('tagOver').className = 'exit-tag ' + (overOk ? 'pass' : 'fail');
+
+    let cnSplitDetected = false;
+    if (cnExit && cnExit.ip) {
+      setMaskedCode('vExitCn', cnExit.ip);
+      $('mExitCn').textContent = cnExit.loc || '已响应';
+      if (effectiveIp !== '获取失败' && cnExit.ip === effectiveIp) {
+        $('tagCn').textContent = '纯净单出口';
+        $('tagCn').className = 'exit-tag pass';
+      } else {
+        cnSplitDetected = true;
+        $('tagCn').textContent = '分流双出口';
+        $('tagCn').className = 'exit-tag warn';
+      }
+    } else {
+      setMaskedCode('vExitCn', '未响应 / 已屏蔽');
+      $('mExitCn').textContent = '国内探针不可达（通常处于纯海外全局或防火墙隔离状态）';
+      $('tagCn').textContent = '无国内泄露';
+      $('tagCn').className = 'exit-tag pass';
+    }
+
+    const cnV6Isp = detectCnIpv6Isp(ipv6);
+    if (!ipv6) {
+      setMaskedCode('vExitV6', '无 IPv6 出口');
+      $('mExitV6').textContent = '纯 IPv4 出口，不存在运营商 IPv6 真实地址泄露风险。';
+      $('tagV6').textContent = '零 IPv6 泄露';
+      $('tagV6').className = 'exit-tag pass';
+    } else if (cnV6Isp) {
+      setMaskedCode('vExitV6', ipv6);
+      $('mExitV6').textContent = '检出国内宽带运营商公网 IPv6：' + cnV6Isp + '，建议立即在网卡或代理客户端禁用 IPv6。';
+      $('tagV6').textContent = '高危国内 IPv6';
+      $('tagV6').className = 'exit-tag fail';
+      fixes.push({ w: 98, lv: 'HIGH', text: '最高优先级：检出国内运营商公网 IPv6（' + cnV6Isp + '），请立即关闭系统 IPv6 或改用双容器零泄露沙箱隔离。' });
+    } else {
+      setMaskedCode('vExitV6', ipv6);
+      $('mExitV6').textContent = '检出非国内前缀 IPv6 出口（建议确认其归属地与 IPv4 一致）。';
+      $('tagV6').textContent = '双栈 IPv6';
+      $('tagV6').className = 'exit-tag warn';
+    }
+
+    if (cnV6Isp) {
+      $('sMultiExit').textContent = '检出国内 IPv6 泄露';
+      $('sMultiExit').className = 'score-pill fail';
+    } else if (overOk && !cnSplitDetected) {
+      $('sMultiExit').textContent = '纯净单出口 · 零国内泄露';
+      $('sMultiExit').className = 'score-pill pass';
+    } else if (overOk && cnSplitDetected) {
+      $('sMultiExit').textContent = '分流模式 · 双出口并存';
+      $('sMultiExit').className = 'score-pill warn';
+    } else {
+      $('sMultiExit').textContent = '出口受限';
+      $('sMultiExit').className = 'score-pill fail';
+    }
+
+    // 1. Exit IP & Claude Region (25)
+    setMaskedCode('vIp', effectiveIp);
+    setMaskedCode('vStack', ipv6 ? ('双栈 · ' + ipv6) : 'IPv4 Only（干净）');
+    setMaskedCode('vDnsExit', dnsExit);
+    setMaskedCode('vCidr', ipToCidr24(effectiveIp));
+    $('vGeo').textContent = exit.geo || '--';
+    $('vAsn').textContent = exit.asn || '--';
+    $('vCfTrace').textContent = trace
+      ? [trace.colo ? ('Colo ' + trace.colo) : '', trace.http || '', trace.tls || '', trace.warp ? ('WARP ' + trace.warp) : ''].filter(Boolean).join(' · ')
+      : '探测受限';
+
+    const cc = exit.countryCode || (trace && trace.loc ? trace.loc.toUpperCase() : '');
+    const claudeOk = cc && !UNSUPPORTED_CLAUDE.has(cc);
+    $('vClaudeReg').textContent = cc ? (claudeOk ? ('支持 (' + cc + ')') : ('不支持 / 高危 (' + cc + ')')) : '未知';
+
+    let ipScore = 0;
+    if (effectiveIp !== '获取失败') {
+      if (claudeOk) ipScore = 25;
+      else if (cc === 'HK' || cc === 'MO') { ipScore = 14; fixes.push({ w: 90, lv: 'HIGH', text: '当前出口为 ' + cc + '（Anthropic 不支持地区），请切换美/日/新/英等支持地区节点，或使用 WARP 解锁。' }); }
+      else { ipScore = 8; fixes.push({ w: 95, lv: 'HIGH', text: '当前出口位于 ' + (cc || '未识别地区') + '，请检查代理客户端是否开启并切换至海外节点。' }); }
+    } else {
+      fixes.push({ w: 95, lv: 'HIGH', text: '出口 IP 探测失败，请检查当前网络连通性。' });
+    }
+    setPill('sIp', ipScore, 25);
+    setPipe('pIp', 'dIp', cc ? (claudeOk ? cc + ' 支持' : cc + ' 受限') : '异常', ipScore === 25 ? 'pass' : (ipScore >= 14 ? 'warn' : 'fail'));
+
+    // 2. WebRTC (25)
+    const leakedPub = rtc.pub.filter((ip) => ip !== effectiveIp);
+    setMaskedCode('vRtcPub', rtc.pub.length ? rtc.pub.join(', ') : '未暴露');
+    setMaskedCode('vRtcPriv', rtc.priv.length ? rtc.priv.join(', ') : '未暴露');
+    $('vRtcMdns').textContent = rtc.mdns ? '已启用 (.local)' : '未触发';
+    let rtcScore = 25;
+    if (!rtc.supported) {
+      $('vRtcStatus').textContent = 'WebRTC 已禁用（安全）';
+    } else if (leakedPub.length > 0) {
+      rtcScore = 0;
+      $('vRtcStatus').textContent = '发现异源公网 IP 泄露';
+      fixes.push({ w: 100, lv: 'HIGH', text: '最高优先级：WebRTC 暴露了真实公网 IP，请立即在 Clash Verge Rev 开启虚拟网卡模式（TUN）或禁用浏览器 WebRTC。' });
+    } else if (rtc.priv.length > 0) {
+      rtcScore = 18;
+      $('vRtcStatus').textContent = '暴露内网 IP（建议隐藏）';
+      fixes.push({ w: 50, lv: 'MID', text: 'WebRTC 暴露了局域网内网 IP，可在浏览器开启 mDNS 隐藏或开启客户端 TUN 模式。' });
+    } else {
+      $('vRtcStatus').textContent = '零泄露（通过）';
+    }
+    setPill('sRtc', rtcScore, 25);
+    setPipe('pRtc', 'dRtc', rtcScore === 25 ? '零泄露' : (rtcScore > 0 ? '内网暴露' : '公网泄露'), rtcScore === 25 ? 'pass' : (rtcScore > 0 ? 'warn' : 'fail'));
+
+    // 3. Timezone Exact Delta (15)
+    $('vIpTz').textContent = exit.tz || '--';
+    let tzScore = 10;
+    let deltaLabel = '无法比对';
+    if (exit.tz) {
+      const sysH = getTzOffsetHours(sysTz);
+      const ipH = getTzOffsetHours(exit.tz);
+      if (exit.tz === sysTz || (sysH !== null && ipH !== null && sysH === ipH)) {
+        tzScore = 15;
+        deltaLabel = '0 小时（完全一致）';
+      } else if (sysH !== null && ipH !== null) {
+        const diff = ipH - sysH;
+        const absD = Math.abs(diff);
+        deltaLabel = (diff < 0 ? '出口慢 ' : '出口快 ') + absD + ' 小时';
+        tzScore = absD <= 3 ? 12 : 6;
+        if (absD > 3) {
+          fixes.push({ w: 65, lv: 'MID', text: '时区相差 ' + absD + ' 小时（本机 ' + sysTz + ' vs 出口 ' + exit.tz + '），高风控账号注册建议对齐时区。' });
+        }
+      }
+    }
+    $('vTzDelta').textContent = deltaLabel;
+    setPill('sTz', tzScore, 15);
+    setPipe('pTz', 'dTz', tzScore === 15 ? '一致' : deltaLabel, tzScore === 15 ? 'pass' : (tzScore >= 10 ? 'warn' : 'fail'));
+
+    // 4. Fonts & FP (10)
+    let fpScore = 10;
+    if (navigator.webdriver) {
+      fpScore -= 5;
+      fixes.push({ w: 70, lv: 'HIGH', text: '检测到 navigator.webdriver 自动化特征，勿在自动化浏览器中登录主力高风控账号。' });
+    }
+    if (claudeOk && fonts.length > 0) {
+      fpScore -= 3;
+      fixes.push({ w: 30, lv: 'LOW', text: '检出本地中文字体（' + fonts.slice(0, 2).join(', ') + '），日用无妨；极致环境隔离可使用独立英文系统/虚拟机。' });
+    }
+    fpScore = Math.max(0, fpScore);
+    setPill('sFp', fpScore, 10);
+    setPipe('pFp', 'dFp', fpScore >= 8 ? '干净' : '含中文特征', fpScore === 10 ? 'pass' : (fpScore >= 7 ? 'warn' : 'fail'));
+
+    // 5. Language (10) + Connectivity (15) = 25
+    const isZh = /^zh/i.test(lang);
+    const langScore = (claudeOk && isZh) ? 6 : 10;
+    if (claudeOk && isZh) {
+      fixes.push({ w: 40, lv: 'LOW', text: '浏览器首选语言为中文（' + lang + '），日用无影响；敏感注册可切换为 en-US。' });
+    }
+    setPipe('pLang', 'dLang', lang, langScore === 10 ? 'pass' : 'warn');
+
+    $('vClaude').textContent = pClaude.ok ? ('正常 · ' + pClaude.ms + ' ms') : '超时 / 不可达';
+    $('vAnth').textContent = pAnth.ok ? ('正常 · ' + pAnth.ms + ' ms') : '超时 / 不可达';
+    $('vOaiGh').textContent = (pOai.ok ? (pOai.ms + 'ms') : '断') + ' / ' + (pGh.ok ? (pGh.ms + 'ms') : '断');
+    const netOnly = (pClaude.ok ? 5 : 0) + (pAnth.ok ? 4 : 0) + (pOai.ok ? 3 : 0) + (pGh.ok ? 3 : 0);
+    const failedHosts = [
+      !pClaude.ok ? 'claude.ai' : '',
+      !pAnth.ok ? 'anthropic.com' : '',
+      !pOai.ok ? 'chatgpt.com' : '',
+      !pGh.ok ? 'github.com' : ''
+    ].filter(Boolean);
+    if (failedHosts.length) {
+      fixes.push({ w: 85, lv: 'HIGH', text: '以下海外端点握手超时或受阻：' + failedHosts.join(' / ') + '，请检查代理分流规则或点击“重新体检”复测。' });
+    }
+    setPill('sNet', langScore + netOnly, 25);
+    setPipe('pNet', 'dNet', netOnly === 15 ? '全通' : (netOnly >= 9 ? '部分通' : '受限'), netOnly === 15 ? 'pass' : (netOnly >= 9 ? 'warn' : 'fail'));
+
+    // Total Score
+    const total = ipScore + rtcScore + tzScore + fpScore + langScore + netOnly;
+    $('totalScore').textContent = String(total);
+    const circ = 314.16;
+    $('scoreArc').setAttribute('stroke-dasharray', ((total / 100) * circ).toFixed(1) + ' ' + circ);
+
+    if (total >= 90) {
+      $('verdictBadge').textContent = 'EXCELLENT · 极度干净';
+      $('verdictText').textContent = '出口地区、防泄漏与海外 AI 连通性均已达标，可以放心使用。';
+    } else if (total >= 75) {
+      $('verdictBadge').textContent = 'GOOD · 日用无忧';
+      $('verdictText').textContent = '核心防泄漏已通过；如用于高风控业务可参考下方清单微调时区与语言。';
+    } else {
+      $('verdictBadge').textContent = 'ATTENTION · 建议修复';
+      $('verdictText').textContent = '检测到高危扣分项，请按下方修复清单从上往下处理。';
+    }
+
+    // Render Fix List
+    fixes.sort((a, b) => b.w - a.w);
+    $('fixCount').textContent = fixes.length ? (fixes.length + ' 项建议') : '0 项异常';
+    $('fixCount').className = 'score-pill ' + (fixes.length === 0 ? 'pass' : 'warn');
+    $('fixList').innerHTML = fixes.length
+      ? fixes.map((f) => '<li class="fix-item"><span class="fix-tag ' + (f.lv === 'HIGH' ? '' : 'low') + '">' + f.lv + '</span><span>' + f.text + '</span></li>').join('')
+      : '<li class="fix-item"><span class="fix-tag">PASS</span><span>全部检测项均表现优秀，无需额外修改。</span></li>';
+
+    if (effectiveIp !== '获取失败') {
+      const nowStr = new Date().toTimeString().slice(0, 5);
+      saveHistory({ ip: effectiveIp, cc: cc || '--', score: total, time: nowStr });
+    }
+
+    lastSummary = { total, effectiveIp, cidr: ipToCidr24(effectiveIp), cc, claudeOk, exit, trace, cnExit, ipv6, cnV6Isp, rtc, sysTz, deltaLabel, lang, fonts, fp, pClaude, pAnth, pOai, pGh, fixes };
+    $('recheckBtn').disabled = false;
+  }
+
+  function buildReportText() {
+    const s = lastSummary;
+    if (!s.effectiveIp) return '';
+    const ipShow = maskMode ? maskIpText(s.effectiveIp) : s.effectiveIp;
+    const cidrShow = maskMode ? maskIpText(s.cidr) : s.cidr;
+    return [
+      'CatEacc 网络防泄漏在线自检报告 (https://cateacc.github.io/check.html)',
+      '总分: ' + s.total + ' / 100',
+      '出口 IP: ' + ipShow + ' (网段 ' + cidrShow + ' | ' + (s.exit.geo || '--') + ' | ' + (s.exit.asn || '--') + ')',
+      '国内探针: ' + (s.cnExit && s.cnExit.ip ? ((maskMode ? maskIpText(s.cnExit.ip) : s.cnExit.ip) + ' (' + (s.cnExit.loc || '--') + ')') : '无国内泄露') + ' | IPv6: ' + (s.ipv6 ? ((maskMode ? maskIpText(s.ipv6) : s.ipv6) + (s.cnV6Isp ? (' [' + s.cnV6Isp + ']') : '')) : '无 IPv6 泄露'),
+      'Claude 支持地区: ' + $('vClaudeReg').textContent + ' | CF: ' + $('vCfTrace').textContent,
+      'WebRTC: ' + $('vRtcStatus').textContent,
+      '时区: 本机 ' + s.sysTz + ' vs 出口 ' + (s.exit.tz || '--') + ' (' + s.deltaLabel + ')',
+      '字体与指纹: ' + $('vFonts').textContent + ' | Canvas=' + s.fp.hash,
+      'AI 连通: claude.ai=' + $('vClaude').textContent + ', api.anthropic.com=' + $('vAnth').textContent
+    ].join('\n');
+  }
+
+  $('recheckBtn').addEventListener('click', runAudit);
+
+  $('copyReportBtn').addEventListener('click', async () => {
+    const txt = buildReportText();
+    if (!txt) return;
+    try { await navigator.clipboard.writeText(txt); showToast('体检报告已复制'); } catch (_) { showToast('复制失败'); }
+  });
+
+  $('downloadTxtBtn').addEventListener('click', () => {
+    const txt = buildReportText();
+    if (!txt) return;
+    const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'cateacc-leak-check-report.txt';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    showToast('已导出 .txt 报告');
+  });
+
+  $('copyAiBtn').addEventListener('click', async () => {
+    const txt = buildReportText();
+    if (!txt) return;
+    const prompt = '以下是我刚在 CatEacc 网络防泄漏在线自检页跑出的结果：\n\n' + txt + '\n\n请参考 https://github.com/CatEacc/vps-clash-runbook 帮我按优先级列出需要修改的客户端/系统设置清单，等我同意后再执行。';
+    try { await navigator.clipboard.writeText(prompt); showToast('AI 修复提示词已复制'); } catch (_) { showToast('复制失败'); }
+  });
+
+  renderHistory();
+  runAudit();
+})();
+</script>
+</body>
+</html>

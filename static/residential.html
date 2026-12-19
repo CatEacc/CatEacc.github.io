@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>原生双 ISP 住宅家宽 · LooriHost · CatEacc</title>
+<meta name="description" content="LooriHost 原生双 ISP 住宅家宽说明与三网线路选型避坑：美国 ATT / Verizon、台湾 HiNet 静态住宅落地 + DMIT CN2 GIA 双线主备中转，专治 Claude / ChatGPT / TikTok 风控。" />
+<link rel="canonical" href="https://cateacc.github.io/residential.html" />
+<link rel="icon" href="./favicon.ico" />
+<style>
+  @property --beam-angle { syntax:'<angle>'; initial-value:0deg; inherits:false; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#050507;
+    --text:#f4f4f5;
+    --muted:#a1a1aa;
+    --subtle:#71717a;
+    --border:rgba(255,255,255,.09);
+    --mono:ui-monospace,"Cascadia Mono","SFMono-Regular",Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  html,body{min-height:100%;background:var(--bg);color:var(--text);font:14px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+
+  .scene{position:fixed;inset:-60px;z-index:0;pointer-events:none;overflow:hidden}
+  .mist{position:absolute;border-radius:50%;filter:blur(110px);opacity:.32;animation:floatSlow 22s ease-in-out infinite alternate}
+  .mist.m1{width:620px;height:620px;left:-140px;top:-160px;background:radial-gradient(circle,rgba(255,255,255,.18) 0%,rgba(161,161,170,.08) 48%,transparent 72%)}
+  .mist.m2{width:640px;height:640px;right:-160px;top:10%;background:radial-gradient(circle,rgba(212,212,216,.15) 0%,transparent 70%);animation-delay:-8s}
+  @keyframes floatSlow{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(26px,-18px,0)}}
+  .grid-lines{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+    background-size:44px 44px;
+    -webkit-mask-image:radial-gradient(ellipse 85% 75% at 50% 35%,#000 15%,transparent 100%);
+    mask-image:radial-gradient(ellipse 85% 75% at 50% 35%,#000 15%,transparent 100%);
+  }
+
+  .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:30px 20px 72px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+  .brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14.5px;color:#fafafa}
+  .brand i{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px rgba(74,222,128,.8);display:inline-block}
+  .nav-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .nav-btn{
+    padding:7px 13px;border-radius:10px;font-size:12.5px;font-weight:600;color:#d4d4d8;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);transition:all .18s ease;
+  }
+  .nav-btn:hover{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.28);color:#ffffff}
+  .nav-btn.active{background:#ffffff;color:#09090b;border-color:#ffffff}
+
+  .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+  .span-12{grid-column:span 12}
+  .span-6{grid-column:span 6}
+  .span-4{grid-column:span 4}
+  @media (max-width:860px){.span-6,.span-4{grid-column:span 12}}
+
+  .glass{
+    position:relative;border-radius:22px;padding:24px 26px;overflow:hidden;
+    background:linear-gradient(155deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,.02) 48%,rgba(255,255,255,.035) 100%);
+    backdrop-filter:blur(28px) saturate(140%);-webkit-backdrop-filter:blur(28px) saturate(140%);
+    border:1px solid var(--border);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 20px 50px rgba(0,0,0,.55);
+  }
+  .border-beam{
+    position:absolute;inset:0;border-radius:inherit;padding:1.4px;pointer-events:none;z-index:2;
+    background:conic-gradient(from var(--beam-angle),transparent 0deg,transparent 285deg,rgba(255,255,255,.16) 315deg,rgba(255,255,255,.9) 345deg,transparent 360deg);
+    -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;
+    animation:beamOrbit 6s linear infinite;opacity:.85;
+  }
+  @keyframes beamOrbit{to{--beam-angle:360deg}}
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:7px;padding:3px 11px;border-radius:999px;margin-bottom:10px;
+    font-family:var(--mono);font-size:11px;color:#d4d4d8;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+  }
+  .eyebrow i{width:6px;height:6px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px rgba(74,222,128,.8);display:inline-block}
+  h1{
+    font-size:clamp(24px,3.2vw,33px);font-weight:800;letter-spacing:-.5px;line-height:1.22;margin-bottom:10px;
+    background:linear-gradient(180deg,#ffffff 0%,#a1a1aa 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  h2{font-size:17px;font-weight:700;color:#fafafa;margin-bottom:12px;letter-spacing:-.2px}
+  h3{font-size:15px;font-weight:700;color:#ffffff;margin-bottom:6px}
+  .sub{color:var(--muted);font-size:13.5px;max-width:740px;margin-bottom:18px}
+
+  .actions{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{
+    display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border-radius:11px;
+    font-size:13px;font-weight:700;border:1px solid rgba(255,255,255,.14);
+    background:rgba(255,255,255,.05);color:#e4e4e7;transition:all .18s ease;
+  }
+  .btn:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.32);color:#ffffff}
+  .btn.primary{background:#ffffff;color:#050507;border-color:#ffffff}
+  .btn.primary:hover{background:#e4e4e7;border-color:#e4e4e7;color:#050507}
+
+  .tag{
+    display:inline-block;padding:2px 9px;border-radius:999px;font-family:var(--mono);font-size:11px;
+    color:#d4d4d8;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);margin-bottom:10px;
+  }
+  .pill{
+    display:inline-block;padding:2px 9px;border-radius:999px;font-family:var(--mono);font-size:11px;font-weight:700;
+  }
+  .pill.pass{color:#4ade80;border:1px solid rgba(74,222,128,.35);background:rgba(74,222,128,.08)}
+  .pill.fail{color:#f87171;border:1px solid rgba(248,113,113,.35);background:rgba(248,113,113,.09)}
+
+  .kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:13px}
+  .kv:last-child{border-bottom:none}
+  .kv span{color:var(--muted)}
+  .kv code{font-family:var(--mono);font-size:12px;color:#f4f4f5}
+
+  .tier-box{
+    font-family:var(--mono);font-size:12.5px;color:#fafafa;
+    padding:12px 15px;border-radius:12px;margin-bottom:14px;
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);overflow-x:auto;
+  }
+  .prose{color:#d4d4d8;font-size:13.3px;display:flex;flex-direction:column;gap:10px}
+  .prose p strong{color:#ffffff}
+  .quote-note{
+    padding:12px 15px;border-radius:12px;border-left:2px solid rgba(255,255,255,.35);
+    background:rgba(255,255,255,.03);color:#e4e4e7;font-size:13px;
+  }
+
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top}
+  th{color:#a1a1aa;font-weight:600;font-size:12px;letter-spacing:.3px}
+  td{color:#e4e4e7}
+  tr:last-child td{border-bottom:none}
+
+  footer{margin-top:34px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--subtle)}
+  footer a{color:#a1a1aa}
+  footer a:hover{color:#ffffff;text-decoration:underline}
+</style>
+</head>
+<body>
+  <div class="scene" aria-hidden="true">
+    <div class="mist m1"></div>
+    <div class="mist m2"></div>
+  </div>
+  <div class="grid-lines" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <header class="topbar">
+      <a class="brand" href="./"><i></i>CatEacc · LooriHost</a>
+      <nav class="nav-links" aria-label="主导航">
+        <a class="nav-btn" href="./">主门户</a>
+        <a class="nav-btn active" href="./residential.html">原生双 ISP 家宽</a>
+        <a class="nav-btn" href="./check.html">100 分在线自检</a>
+        <a class="nav-btn" href="https://github.com/CatEacc" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </header>
+
+    <div class="bento">
+      <!-- Hero -->
+      <section class="glass span-12">
+        <div class="border-beam"></div>
+        <div class="eyebrow"><i></i>LOORIHOST · DUAL-ISP RESIDENTIAL STATIC</div>
+        <h1>原生双 ISP 住宅家宽 · 实测与线路说明</h1>
+        <p class="sub">提供美国 <b>ATT / Verizon</b> 与台湾 <b>HiNet</b> 纯正双 ISP 住宅落地，搭配 <b>DMIT CN2 GIA</b> 双线主备中转。专治 Claude / ChatGPT / Codex / TikTok 机房风控与晚高峰丢包；严控人数拒绝万人骑，支持小火箭 / Clash / v2rayN 一键导入，交付附赠四端 AI 防漏分流规则。</p>
+        <div class="actions">
+          <a class="btn primary" href="https://t.me/yuanshenSHBot" target="_blank" rel="noopener">私信客服看实测与报价 (@yuanshenSHBot) &rarr;</a>
+          <a class="btn" href="./check.html">先测一下自己当前 IP &rarr;</a>
+          <a class="btn" href="https://t.me/CatCryptoMaster" target="_blank" rel="noopener">TG 频道</a>
+          <a class="btn" href="https://t.me/loorigroup" target="_blank" rel="noopener">交流群</a>
+        </div>
+      </section>
+
+      <!-- 3 Residential Regions -->
+      <article class="glass span-4">
+        <span class="tag">US · AS7018 · DUAL-ISP</span>
+        <h3>美国 AT&amp;T 原生家宽</h3>
+        <p style="color:var(--muted);font-size:13px">纯正美国本土电信运营商静态住宅 IP，双库判定 <code>isp / isp</code>，适合 Claude / ChatGPT / Codex / 美区业务与长期稳定养号。</p>
+      </article>
+
+      <article class="glass span-4">
+        <span class="tag">US · AS701 · DUAL-ISP</span>
+        <h3>美国 Verizon 原生家宽</h3>
+        <p style="color:var(--muted);font-size:13px">美国一线宽带运营商原生住宅出口，静态本地画像干净不漂移，适合高风控 AI 账号、美区 TikTok 与跨境电商环境。</p>
+      </article>
+
+      <article class="glass span-4">
+        <span class="tag">TW · AS3462 · DUAL-ISP</span>
+        <h3>台湾 HiNet 原生家宽</h3>
+        <p style="color:var(--muted);font-size:13px">台湾中华电信原生住宅宽带，亚太超低延迟，兼顾繁中/港台流媒体、AI 服务与亚太低延迟办公场景。</p>
+      </article>
+
+      <!-- Comparison: Datacenter vs Dual-ISP -->
+      <article class="glass span-6">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <h2 style="margin:0">普通机房 / 广播段 IP</h2>
+          <span class="pill fail">高风控 · 易封号降智</span>
+        </div>
+        <div class="kv"><span>ASN 类型 (asn.type)</span><code>hosting / datacenter</code></div>
+        <div class="kv"><span>公司类型 (company.type)</span><code>hosting</code></div>
+        <div class="kv"><span>数据中心标记</span><code>is_datacenter: true</code></div>
+        <div class="kv"><span>典型表现</span><code>Claude 封号 / GPT 降智 / 频繁验证</code></div>
+      </article>
+
+      <article class="glass span-6">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <h2 style="margin:0">LooriHost 原生双 ISP 住宅</h2>
+          <span class="pill pass">双 ISP · 静态本地画像</span>
+        </div>
+        <div class="kv"><span>ASN 类型 (asn.type)</span><code>isp (ATT / Verizon / HiNet)</code></div>
+        <div class="kv"><span>公司类型 (company.type)</span><code>isp</code></div>
+        <div class="kv"><span>中转架构</span><code>DMIT CN2 GIA 双线主备 (0 IP 漂移)</code></div>
+        <div class="kv"><span>交付标准</span><code>全客户端订阅 + 四端 AI 防漏规则</code></div>
+      </article>
+
+      <!-- Route Guide from Channel -->
+      <section class="glass span-12">
+        <h2>选线路别只看名字：三网梯队、超售与跨网 QoS 实话</h2>
+        <div class="tier-box">总体梯队参考：CN2 GIA ≈ CN2 CTG &gt; 9929 ≈ CMIN2 &gt; CN2 GT &gt; 4837 ≈ 163 ≈ CMI<br/>电信：CN2 GIA ≈ CTGNet &gt; CN2 GT &gt; 163 &nbsp;|&nbsp; 联通：9929 &gt; 4837 &nbsp;|&nbsp; 移动：CMIN2 &gt; CMI</div>
+        <div class="prose">
+          <p>这只是一个大方向的总体评价，具体到不同商家和套餐，实际体验可能会完全不一样。举两个极端的例子：</p>
+          <div class="quote-note">
+            1. <strong>10G 口的 4837</strong> 和 <strong>限速 20Mbps 的 CN2 GIA</strong>，用起来肯定是 4837 更爽；<br/>
+            2. <strong>1000 个人挤的 100Mbps 共享 CN2 GIA</strong>，和 <strong>你独享的 50Mbps 4837</strong>，毫无疑问也是 4837 更胜一筹。
+          </div>
+          <p>所以不要一看到商家标着“CN2”，就默认它一定碾压其他 163 或 4837 商家——<strong>带宽上限和超售程度同样关键</strong>。</p>
+          <p><strong>常见问题：联通用户是走 CN2 GIA 还是 9929 好？</strong> 一般来说还是优先走 9929。虽然联通走电信 CN2 GIA 体验通常也不错，但毕竟属于跨网，高峰期更容易受跨网互联拥堵或 QoS 影响；走本网 9929 不仅更稳妥，性价比也更高。说到跨网 QoS，最典型的例子就是电信走移动 CMI：移动本网用户能轻松跑到几百 Mbps，而电信用户经常被限到连 10Mbps 都不到。</p>
+          <p><strong>这也是 LooriHost 坚持的原则</strong>：不拿“万人骑超售机”贴个 CN2 标签糊弄人——所有家宽线路均严格控制人数，搭配大口 DMIT 双线主备中转，单机维护无缝切换且后端住宅 IP 纹丝不动。</p>
+        </div>
+      </section>
+
+      <!-- DIY vs Managed Table -->
+      <section class="glass span-12">
+        <h2>自己买机器搭 vs 直接用现成成品，怎么选？</h2>
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:18%">对比项</th>
+                <th style="width:41%">自己从零折腾（中转机 + 家宽落地）</th>
+                <th style="width:41%">LooriHost 成品家宽（合租 / 独享按需定制）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>硬件与线路成本</strong></td>
+                <td>需同时维护 1~2 台优化中转机 + 1 台真双 ISP 住宅落地机，整套独享月成本较高</td>
+                <td>支持<strong>控人数合租</strong>（大幅降本）与<strong>单人独享</strong>按需定制，私信看实测与报价</td>
+              </tr>
+              <tr>
+                <td><strong>部署与防漏门槛</strong></td>
+                <td>需自配 REALITY / Hy2、链式中转、封 TCP 25、防 DNS/IPv6/WebRTC 泄露</td>
+                <td>后台已按生产基线配齐，交付直接给全客户端订阅 + 四端 AI 防漏分流规则</td>
+              </tr>
+              <tr>
+                <td><strong>容灾与售后</strong></td>
+                <td>单机维护或路由波动需自己半夜排查切线</td>
+                <td>DMIT 双线一主一备自动容灾，有问题直接找真人客服排查支持</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Bottom CTA -->
+      <section class="glass span-12" style="display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap">
+        <div style="flex:1;min-width:260px">
+          <h2 style="margin-bottom:6px">合租 / 独享按需定制，先看实测再决定</h2>
+          <p style="color:var(--muted);font-size:13px">告诉我你的主要用途（Claude / ChatGPT / TikTok / 跨境业务）和宽带运营商，直接发你对应地区最新 IP 实测与报价。</p>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="https://t.me/yuanshenSHBot" target="_blank" rel="noopener">私信客服 (@yuanshenSHBot) &rarr;</a>
+          <a class="btn" href="https://t.me/CatCryptoMaster" target="_blank" rel="noopener">TG 频道</a>
+          <a class="btn" href="https://t.me/loorigroup" target="_blank" rel="noopener">交流群</a>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <span>&copy; 2026 CatEacc · LooriHost</span>
+      <span>
+        <a href="./">主门户</a> ·
+        <a href="./check.html">100 分在线自检</a> ·
+        <a href="https://github.com/CatEacc" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://t.me/yuanshenSHBot" target="_blank" rel="noopener">@yuanshenSHBot</a>
+      </span>
+    </footer>
+  </main>
+</body>
+</html>
