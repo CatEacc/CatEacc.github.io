@@ -1,5 +1,5 @@
 ---
-title: "最好用的 Xray & 3x-ui 一键安装脚本"
+title: "Xray & 3x-ui 生产级一键脚本：后量子加密、优选非 CF SNI 与 25MB 无面板双模式"
 date: 2026-12-16T20:15:00+08:00
 tags: ["Xray", "一键脚本", "REALITY"]
 description: "CatEacc 维护的 Xray-core v26 与 3x-ui 一键安装脚本，支持 REALITY、后量子 VLESS Encryption、XHTTP、Hy2 与 48 站非 CF 优选 SNI，附装完连不上 30 秒排障与常用管理速查。"

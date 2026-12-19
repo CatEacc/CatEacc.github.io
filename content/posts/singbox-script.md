@@ -1,5 +1,5 @@
 ---
-title: "最好用的 sing-box 一键安装脚本（~20MB 极简）"
+title: "sing-box 极简一键脚本（256M 小鸡专用）：仅占 20MB、REALITY 与 Hy2 端口跳跃"
 date: 2026-12-12T17:40:00+08:00
 tags: ["sing-box", "一键脚本", "Hysteria2"]
 description: "sing-box v1.14+ 零弃用语法一键安装与管理脚本，常驻仅 20MB 内存，支持 REALITY、Hysteria 2 端口跳跃与 LXC/NAT 小鸡，附装完连不上 30 秒排障与常用管理速查。"
