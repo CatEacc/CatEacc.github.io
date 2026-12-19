@@ -1,151 +1,227 @@
 {{ define "main" }}
 <style>
-  .home-grid{
-    max-width:1180px;margin:28px auto 52px;padding:0 22px;
-    display:grid;grid-template-columns:175px minmax(0,1fr) 265px;gap:20px;align-items:start;
+  /* Full-Bleed Immersive Wallpaper Cover (Plan B) */
+  .cover{
+    position:relative;width:100%;height:clamp(430px,54vh,520px);overflow:hidden;
+    background:#050507 url('/bg.webp') right center/contain no-repeat;
+    display:flex;align-items:flex-end;
   }
-  @media(max-width:1080px){
-    .home-grid{grid-template-columns:1fr;max-width:920px}
-    .side-col{display:none}
+  .cover::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      linear-gradient(90deg,#050507 0%,#050507 22%,rgba(5,5,7,.68) 40%,rgba(5,5,7,.08) 60%,transparent 78%),
+      linear-gradient(180deg,rgba(5,5,7,.28) 0%,transparent 28%,rgba(5,5,7,.52) 78%,#050507 100%);
   }
-  .side-card .card-title{font-size:13px;padding:13px 18px;color:var(--subtle);letter-spacing:.4px;text-transform:uppercase}
-  .side-card .card-body{padding:10px 18px 14px}
-  .side-list{list-style:none}
-  .side-list li{padding:6px 0;font-size:13.5px;border-bottom:1px solid var(--border-soft)}
-  .side-list li:last-child{border-bottom:none}
-  .side-list a{color:var(--muted);display:block;transition:all .16s ease}
-  .side-list a:hover{color:#ffffff;transform:translateX(3px)}
-  .side-list a.accent-link{color:#f4f4f5;font-weight:700}
+  .cover-inner{
+    position:relative;z-index:2;width:100%;max-width:1120px;margin:0 auto;padding:86px 24px 44px;
+  }
+  .cover-id{display:flex;align-items:center;gap:15px;margin-bottom:12px}
+  .cover-id img{
+    width:56px;height:56px;border-radius:50%;
+    border:1.5px solid rgba(255,255,255,.32);object-fit:cover;
+    box-shadow:0 8px 24px rgba(0,0,0,.6);
+  }
+  .cover-id h1{
+    font-size:clamp(26px,3.4vw,36px);font-weight:800;letter-spacing:-.8px;line-height:1.12;
+    background:linear-gradient(180deg,#ffffff 0%,#b4b4bc 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .cover-desc{max-width:460px;font-size:14.5px;color:#d4d4d8;margin-bottom:22px;line-height:1.75}
+  .hero-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .btn-primary{
+    padding:9px 20px;border-radius:11px;background:#ffffff;color:#050507 !important;
+    font-size:13.5px;font-weight:700;transition:all .18s ease;
+  }
+  .btn-primary:hover{background:#e4e4e7;transform:translateY(-1px)}
+  .btn-ghost{
+    padding:9px 18px;border-radius:11px;background:rgba(255,255,255,.08);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.18);color:#ffffff !important;
+    font-size:13.5px;font-weight:600;transition:all .18s ease;
+  }
+  .btn-ghost:hover{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.36);transform:translateY(-1px)}
 
-  .hero-mini{display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid var(--border-soft)}
-  .hero-mini img{width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.25);object-fit:cover}
+  /* Clean 2-Column Content Area */
+  .home-wrap{max-width:1120px;margin:8px auto 52px;padding:0 24px}
+  .two-col{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
 
-  .quick-group{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
-  .quick-item{
-    display:flex;align-items:center;justify-content:space-between;gap:12px;
-    padding:11px 15px;border-radius:12px;
-    background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);
-    text-decoration:none !important;transition:all .18s ease;
+  .tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:18px}
+  .tool-card{
+    position:relative;padding:18px 20px;border-radius:18px;overflow:hidden;
+    display:flex;flex-direction:column;justify-content:space-between;min-height:122px;
+    background:linear-gradient(155deg,rgba(255,255,255,.065) 0%,rgba(255,255,255,.02) 55%,rgba(255,255,255,.035) 100%);
+    backdrop-filter:blur(22px) saturate(135%);-webkit-backdrop-filter:blur(22px) saturate(135%);
+    border:1px solid var(--border);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 14px 36px rgba(0,0,0,.45);
+    transition:border-color .18s ease,background .18s ease;
   }
-  .quick-item:hover{background:rgba(255,255,255,.085);border-color:rgba(255,255,255,.24);transform:translateX(3px)}
-  .quick-item b{font-size:14.2px;color:#ffffff;font-weight:600}
-  .quick-item span{font-size:12px;color:var(--muted);white-space:nowrap}
+  .tool-card::before{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity .25s ease;
+    background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.11),transparent 65%);
+  }
+  .tool-card:hover::before{opacity:1}
+  .tool-card:hover{border-color:rgba(255,255,255,.24)}
+  .tool-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;position:relative;z-index:2}
+  .tool-tag{
+    font-family:var(--mono);font-size:11px;padding:2px 9px;border-radius:999px;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#d4d4d8;
+  }
+  .tool-arrow{font-size:13px;color:var(--subtle);transition:transform .16s ease,color .16s ease}
+  .tool-card:hover .tool-arrow{transform:translateX(3px);color:#ffffff}
+  .tool-body{position:relative;z-index:2}
+  .tool-card h3{font-size:15.5px;font-weight:700;color:#ffffff;margin-bottom:4px}
+  .tool-card p{font-size:12.8px;color:var(--muted);line-height:1.55}
 
-  .home-cta{
-    padding:15px 18px;border-radius:14px;
-    background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.14);
-    display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  .loori-strip{
+    position:relative;padding:18px 22px;border-radius:18px;margin-bottom:18px;overflow:hidden;
+    background:linear-gradient(135deg,rgba(255,255,255,.08) 0%,rgba(255,255,255,.025) 100%);
+    backdrop-filter:blur(22px) saturate(135%);-webkit-backdrop-filter:blur(22px) saturate(135%);
+    border:1px solid rgba(255,255,255,.15);
+    display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
   }
-  .home-cta a{text-decoration:none !important}
-  .home-cta-btn{
-    padding:7px 14px;border-radius:9px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);
+  .loori-strip h3{font-size:15px;font-weight:700;color:#ffffff;margin-bottom:3px}
+  .loori-strip p{font-size:12.8px;color:var(--muted)}
+  .loori-actions{display:flex;align-items:center;gap:8px;position:relative;z-index:3}
+  .loori-btn{
+    padding:7px 14px;border-radius:10px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.20);
     color:#ffffff !important;font-size:12.8px;font-weight:600;white-space:nowrap;
   }
-  .home-cta-btn:hover{background:#ffffff;color:#050507 !important}
+  .loori-btn:hover{background:#ffffff;color:#050507 !important}
+
+  .card-title{display:flex;align-items:center;justify-content:space-between}
+  .card-title span{font-family:var(--mono);font-size:11.5px;color:var(--subtle);font-weight:500}
+
+  .side-list{list-style:none}
+  .side-list li{
+    padding:8px 0;font-size:13.5px;border-bottom:1px solid var(--border-soft);
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  .side-list li:last-child{border-bottom:none}
+  .side-list a{color:var(--muted);transition:all .16s ease}
+  .side-list a:hover{color:#ffffff;transform:translateX(2px)}
+  .side-list a.accent-link{color:#ffffff;font-weight:700}
+  .side-list span{font-family:var(--mono);font-size:11px;color:var(--subtle);flex-shrink:0}
+
+  @media(max-width:960px){
+    .two-col{grid-template-columns:1fr}
+  }
+  @media(max-width:720px){
+    .cover{height:auto;min-height:420px;background-position:center top;background-size:cover}
+    .cover::before{
+      background:linear-gradient(180deg,rgba(5,5,7,.35) 0%,rgba(5,5,7,.55) 45%,rgba(5,5,7,.94) 82%,#050507 100%);
+    }
+    .cover-inner{padding:170px 16px 32px}
+    .home-wrap{padding:0 16px}
+    .tools-grid{grid-template-columns:1fr}
+  }
 </style>
 
-<div class="home-grid">
-  <!-- Left Sidebar -->
-  <aside class="side-col">
-    <div class="card side-card">
-      <div class="card-title">分类浏览</div>
-      <div class="card-body">
-        <ul class="side-list">
-          <li><a href="/tags/xray/">Xray</a></li>
-          <li><a href="/tags/sing-box/">sing-box</a></li>
-          <li><a href="/tags/ai%E9%98%B2%E5%B0%81/">AI 防封</a></li>
-          <li><a href="/tags/%E5%AE%B6%E5%AE%BD/">原生家宽</a></li>
-          <li><a href="/tags/%E4%B8%AD%E8%BD%AC/">中转架构</a></li>
-          <li><a href="/tags/%E5%9B%BE%E6%96%87%E6%95%99%E7%A8%8B/">图文教程</a></li>
-          <li><a href="/residential.html" class="accent-link">LooriHost 家宽 &rarr;</a></li>
-        </ul>
-      </div>
+<section class="cover">
+  <div class="cover-inner">
+    <div class="cover-id">
+      <img src="/avatar.png" alt="CatEacc" />
+      <h1>CatEacc · 猫e/acc</h1>
     </div>
-  </aside>
-
-  <!-- Center Main Column -->
-  <main>
-    <section class="card">
-      <div class="border-beam"></div>
-      <div class="card-body" style="padding:24px 26px">
-        <div class="hero-mini">
-          <img src="https://github.com/CatEacc.png" alt="CatEacc" />
-          <div>
-            <div style="font-size:20px;font-weight:800;color:#ffffff;letter-spacing:-.3px">CatEacc · 猫e/acc</div>
-            <div style="font-size:13px;color:var(--muted)">只相信延迟与吞吐量的数据，拒绝机房风控与 IP 漂移。</div>
-          </div>
-        </div>
-
-        <div class="quick-group">
-          <a class="quick-item" href="/posts/xray-script/">
-            <b>最好用的 Xray &amp; 3x-ui 一键安装脚本</b>
-            <span>REALITY / 后量子 &rarr;</span>
-          </a>
-          <a class="quick-item" href="/posts/singbox-script/">
-            <b>最好用的 sing-box 一键安装脚本（~20MB）</b>
-            <span>Hy2 / 256M 小鸡 &rarr;</span>
-          </a>
-          <a class="quick-item" href="https://github.com/CatEacc/ZeroLeak" target="_blank" rel="noopener">
-            <b>ZeroLeak · 70KB AI 零泄露隔离工作台</b>
-            <span>Claude / ChatGPT &rarr;</span>
-          </a>
-          <a class="quick-item" href="/check.html">
-            <b>100 分网络防泄漏在线自检</b>
-            <span>10 秒查漏 &rarr;</span>
-          </a>
-        </div>
-
-        <div class="home-cta">
-          <div style="flex:1;min-width:200px">
-            <div style="font-size:13.8px;font-weight:700;color:#ffffff;margin-bottom:2px">LooriHost 原生双 ISP 住宅家宽</div>
-            <div style="font-size:12.5px;color:var(--muted)">美国 ATT / Verizon &amp; 台湾 HiNet + DMIT CN2 GIA 双线主备，合租 / 独享按需定制。</div>
-          </div>
-          <a class="home-cta-btn" href="/residential.html">实测与方案 &rarr;</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="card no-tilt">
-      <div class="card-title">最新文章</div>
-      <div class="card-body">
-        {{ range first 10 (where .Site.RegularPages "Section" "posts") }}
-        <div class="post-item">
-          <span class="post-date">{{ .Date.Format "2006-01-02" }}</span>
-          <a class="post-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
-        </div>
-        {{ end }}
-        <div style="margin-top:14px;font-size:13.5px">
-          <a href="/archives/" style="color:#ffffff;font-weight:600">查看全部文章与标签归档 &rarr;</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Right Sidebar -->
-  <aside class="side-col">
-    <div class="card side-card">
-      <div class="card-title">实用入口</div>
-      <div class="card-body">
-        <ul class="side-list">
-          <li><a href="/check.html">100 分网络防泄漏自检</a></li>
-          <li><a href="https://github.com/CatEacc/vps-xray-runbook/blob/main/SNI_STATUS.md" target="_blank" rel="noopener">48 站非 CF 优选 SNI 看板</a></li>
-          <li><a href="https://t.me/yuanshenSHBot" target="_blank" rel="noopener" class="accent-link">私信客服 (@yuanshenSHBot)</a></li>
-          <li><a href="https://t.me/CatCryptoMaster" target="_blank" rel="noopener">Telegram 频道</a></li>
-          <li><a href="https://t.me/loorigroup" target="_blank" rel="noopener">Telegram 交流群</a></li>
-        </ul>
-      </div>
+    <p class="cover-desc">只相信延迟与吞吐量的数据，拒绝机房风控与 IP 漂移。开源一键脚本、AI 防漏工作台与三网线路实战笔记。</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="/residential.html">原生双 ISP 家宽 &rarr;</a>
+      <a class="btn-ghost" href="/check.html">100 分自检</a>
+      <a class="btn-ghost" href="https://github.com/CatEacc" target="_blank" rel="noopener">GitHub 主页</a>
     </div>
+  </div>
+</section>
 
-    <div class="card side-card">
-      <div class="card-title">精选教程</div>
-      <div class="card-body">
-        <ul class="side-list">
-          {{ range first 5 (where .Site.RegularPages "Section" "posts") }}
-          <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+<div class="home-wrap">
+  <div class="two-col">
+    <main>
+      <div class="tools-grid">
+        <a class="tool-card card" href="/posts/xray-script/">
+          <div class="tool-top"><span class="tool-tag">XRAY / 3X-UI</span><span class="tool-arrow">&rarr;</span></div>
+          <div class="tool-body">
+            <h3>最好用的 Xray 一键脚本</h3>
+            <p>REALITY / 后量子 ML-KEM-768 / 纯净 CLI 与面板双模式</p>
+          </div>
+        </a>
+        <a class="tool-card card" href="/posts/singbox-script/">
+          <div class="tool-top"><span class="tool-tag">SING-BOX · 20MB</span><span class="tool-arrow">&rarr;</span></div>
+          <div class="tool-body">
+            <h3>最好用的 sing-box 一键脚本</h3>
+            <p>Hysteria2 端口跳跃 + REALITY，256M 小鸡稳跑不炸内存</p>
+          </div>
+        </a>
+        <a class="tool-card card" href="https://github.com/CatEacc/ZeroLeak" target="_blank" rel="noopener">
+          <div class="tool-top"><span class="tool-tag">ZEROLEAK · 70KB</span><span class="tool-arrow">&rarr;</span></div>
+          <div class="tool-body">
+            <h3>ZeroLeak AI 零泄露隔离工作台</h3>
+            <p>Claude / ChatGPT 独立进程防封 + 家宽双引擎纯净度体检</p>
+          </div>
+        </a>
+        <a class="tool-card card" href="/check.html">
+          <div class="tool-top"><span class="tool-tag">WEB CHECKER</span><span class="tool-arrow">&rarr;</span></div>
+          <div class="tool-body">
+            <h3>100 分网络防泄漏在线自检</h3>
+            <p>10 秒检测 IP 纯净度、DNS / WebRTC / 时区语言泄露</p>
+          </div>
+        </a>
+      </div>
+
+      <section class="loori-strip card">
+        <div class="border-beam"></div>
+        <div style="flex:1;min-width:220px;position:relative;z-index:3">
+          <h3>LooriHost 原生双 ISP 住宅家宽（免折腾开箱即用）</h3>
+          <p>美国 ATT / Verizon &amp; 台湾 HiNet + DMIT CN2 GIA 双线主备中转，合租 / 独享按需定制，附赠四端防漏规则。</p>
+        </div>
+        <div class="loori-actions">
+          <a class="loori-btn" href="/residential.html">实测与方案 &rarr;</a>
+          <a class="loori-btn" href="https://t.me/yuanshenSHBot" target="_blank" rel="noopener">@yuanshenSHBot</a>
+        </div>
+      </section>
+
+      <section class="card no-tilt">
+        <div class="card-title">最新文章<span>AUTO-SYNC</span></div>
+        <div class="card-body">
+          {{ range first 10 (where .Site.RegularPages "Section" "posts") }}
+          <div class="post-item">
+            <span class="post-date">{{ .Date.Format "2006-01-02" }}</span>
+            <a class="post-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
+          </div>
           {{ end }}
-        </ul>
-      </div>
-    </div>
-  </aside>
+          <div style="margin-top:14px;font-size:13.5px">
+            <a href="/archives/" style="color:#ffffff;font-weight:600">查看全部文章与标签归档 &rarr;</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <aside>
+      <section class="card">
+        <div class="card-title">分类标签<span>TAGS</span></div>
+        <div class="card-body">
+          <div class="tag-cloud">
+            <a href="/tags/xray/">Xray</a>
+            <a href="/tags/sing-box/">sing-box</a>
+            <a href="/tags/ai%E9%98%B2%E5%B0%81/">AI 防封</a>
+            <a href="/tags/%E5%AE%B6%E5%AE%BD/">原生家宽</a>
+            <a href="/tags/%E4%B8%AD%E8%BD%AC/">中转架构</a>
+            <a href="/tags/%E5%9B%BE%E6%96%87%E6%95%99%E7%A8%8B/">图文教程</a>
+            <a href="/tags/%E7%BA%BF%E8%B7%AF/">三网线路</a>
+            <a href="/tags/%E4%B8%80%E9%94%AE%E8%84%9A%E6%9C%AC/">一键脚本</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">实用入口<span>LINKS</span></div>
+        <div class="card-body">
+          <ul class="side-list">
+            <li><a href="https://t.me/yuanshenSHBot" target="_blank" rel="noopener" class="accent-link">私信客服 (@yuanshenSHBot)</a><span>TG</span></li>
+            <li><a href="https://github.com/CatEacc/vps-xray-runbook/blob/main/SNI_STATUS.md" target="_blank" rel="noopener">48 站非 CF 优选 SNI 看板</a><span>LIVE</span></li>
+            <li><a href="https://t.me/CatCryptoMaster" target="_blank" rel="noopener">Telegram 频道</a><span>CH</span></li>
+            <li><a href="https://t.me/loorigroup" target="_blank" rel="noopener">Telegram 交流群</a><span>GRP</span></li>
+            <li><a href="/archives/">查看全部文章与归档</a><span>ALL</span></li>
+          </ul>
+        </div>
+      </section>
+    </aside>
+  </div>
 </div>
 {{ end }}
