@@ -51,29 +51,29 @@
   /* Right Telemetry Card with Side-Profile stats_art.webp */
   .gh-card{padding:22px 26px 18px;display:flex;flex-direction:column;justify-content:space-between}
   .gh-art{
-    position:absolute;top:0;right:0;bottom:0;width:270px;max-width:56%;z-index:0;pointer-events:none;
+    position:absolute;top:0;right:0;bottom:0;width:242px;max-width:49%;z-index:0;pointer-events:none;
     background:url('/stats_art.webp') right center/cover no-repeat;
-    -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.45) 32%,#000 74%);
-    mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.45) 32%,#000 74%);
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.45) 34%,#000 76%);
+    mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.45) 34%,#000 76%);
     opacity:.92;
   }
   .gh-top{
     position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;
     font-family:var(--mono);font-size:11px;letter-spacing:1px;color:var(--subtle);text-transform:uppercase;
   }
-  .gh-mid{position:relative;z-index:3;display:flex;align-items:center;gap:24px;padding:12px 0;max-width:340px}
-  .gh-rows{list-style:none;flex:1;min-width:170px}
+  .gh-mid{position:relative;z-index:3;display:flex;align-items:center;gap:22px;padding:12px 0;max-width:270px}
+  .gh-rows{list-style:none;flex:none;width:168px}
   .gh-rows li{display:flex;align-items:center;justify-content:space-between;padding:4px 0;font-size:13.2px;color:var(--muted)}
   .gh-rows li span::before{content:"• ";color:var(--subtle)}
   .gh-rows li b{font-family:var(--mono);font-size:13.8px;font-weight:700;color:#ffffff;font-variant-numeric:tabular-nums}
   .gh-ring{
-    width:74px;height:74px;border-radius:50%;flex-shrink:0;position:relative;
-    background:conic-gradient(#ffffff 0deg 300deg,rgba(255,255,255,.14) 300deg 360deg);
-    display:grid;place-items:center;box-shadow:0 0 24px rgba(255,255,255,.08);
+    width:68px;height:68px;border-radius:50%;flex-shrink:0;position:relative;
+    background:conic-gradient(#ffffff 0deg 300deg,rgba(255,255,255,.16) 300deg 360deg);
+    display:grid;place-items:center;box-shadow:0 0 22px rgba(255,255,255,.07);
   }
   .gh-ring::after{
     content:"A";width:60px;height:60px;border-radius:50%;background:#08080c;
-    display:grid;place-items:center;font-family:var(--sans);font-size:21px;font-weight:800;color:#ffffff;
+    display:grid;place-items:center;font-family:var(--sans);font-size:20px;font-weight:800;color:#ffffff;
   }
   .gh-foot{
     position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;
