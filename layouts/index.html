@@ -1,50 +1,93 @@
 {{ define "main" }}
 <style>
-  /* 1. Full-Bleed Immersive Wallpaper Cover (Plan B) */
-  .cover{
-    position:relative;width:100%;height:clamp(420px,52vh,510px);overflow:hidden;
-    background:#050507 url('/bg.webp') right center/contain no-repeat;
-    display:flex;align-items:flex-end;
+  /* New Custom Wallpaper Moved Down to Lower-Right Ambient Backdrop */
+  .home-bg-art{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:url('/bg.webp') right bottom/auto 76vh no-repeat;
+    opacity:.34;
+    -webkit-mask-image:radial-gradient(ellipse 75% 80% at 82% 72%,#000 35%,transparent 92%);
+    mask-image:radial-gradient(ellipse 75% 80% at 82% 72%,#000 35%,transparent 92%);
   }
-  .cover::before{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background:
-      linear-gradient(90deg,#050507 0%,#050507 22%,rgba(5,5,7,.68) 40%,rgba(5,5,7,.08) 60%,transparent 78%),
-      linear-gradient(180deg,rgba(5,5,7,.28) 0%,transparent 28%,rgba(5,5,7,.52) 78%,#050507 100%);
+
+  .home-wrap{position:relative;z-index:1;max-width:1080px;margin:26px auto 56px;padding:0 24px}
+
+  /* 1. Classic Top Dual-Card Row (Left Profile + Right GitHub Telemetry) */
+  .hero-row{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px;align-items:stretch;
   }
-  .cover-inner{
-    position:relative;z-index:2;width:100%;max-width:1040px;margin:0 auto;padding:86px 24px 40px;
-  }
-  .cover-id{display:flex;align-items:center;gap:15px;margin-bottom:12px}
-  .cover-id img{
-    width:56px;height:56px;border-radius:50%;
+  .hero-row .card{margin-bottom:0 !important;min-height:276px}
+
+  .profile-card{padding:26px 28px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+  .profile-top{display:flex;align-items:center;gap:16px}
+  .profile-top img{
+    width:64px;height:64px;border-radius:50%;flex-shrink:0;
     border:1.5px solid rgba(255,255,255,.32);object-fit:cover;
     box-shadow:0 8px 24px rgba(0,0,0,.6);
   }
-  .cover-id h1{
-    font-size:clamp(26px,3.4vw,36px);font-weight:800;letter-spacing:-.8px;line-height:1.12;
+  .status-pill{
+    display:inline-flex;align-items:center;gap:7px;padding:3px 11px;border-radius:999px;margin-bottom:7px;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+    font-family:var(--mono);font-size:11.5px;color:#d4d4d8;
+  }
+  .status-pill i{width:6px;height:6px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px rgba(74,222,128,.85)}
+  .profile-card h1{
+    font-size:clamp(24px,2.6vw,30px);font-weight:800;letter-spacing:-.6px;line-height:1.15;
     background:linear-gradient(180deg,#ffffff 0%,#b4b4bc 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
   }
-  .cover-desc{max-width:460px;font-size:14.5px;color:#d4d4d8;margin-bottom:22px;line-height:1.75}
-  .hero-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .profile-desc{font-size:13.8px;color:var(--muted);line-height:1.75}
+  .hero-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;position:relative;z-index:3}
   .btn-primary{
-    padding:9px 20px;border-radius:11px;background:#ffffff;color:#050507 !important;
-    font-size:13.5px;font-weight:700;transition:background .18s ease,transform .18s ease;
+    padding:9px 17px;border-radius:11px;background:#ffffff;color:#050507 !important;
+    font-size:13.2px;font-weight:700;transition:background .18s ease,transform .18s ease;
   }
   .btn-primary:hover{background:#e4e4e7}
   .btn-ghost{
-    padding:9px 18px;border-radius:11px;background:rgba(255,255,255,.08);
-    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-    border:1px solid rgba(255,255,255,.18);color:#ffffff !important;
-    font-size:13.5px;font-weight:600;transition:background .18s ease,border-color .18s ease,transform .18s ease;
+    padding:9px 15px;border-radius:11px;background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.14);color:#f4f4f5 !important;
+    font-size:13.2px;font-weight:600;transition:background .18s ease,border-color .18s ease,transform .18s ease;
   }
-  .btn-ghost:hover{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.36)}
+  .btn-ghost:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.32)}
+
+  /* Right Telemetry Card with Side-Profile stats_art.webp */
+  .gh-card{padding:22px 26px 18px;display:flex;flex-direction:column;justify-content:space-between}
+  .gh-art{
+    position:absolute;top:0;right:0;bottom:0;width:270px;max-width:56%;z-index:0;pointer-events:none;
+    background:url('/stats_art.webp') right center/cover no-repeat;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.45) 32%,#000 74%);
+    mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.45) 32%,#000 74%);
+    opacity:.92;
+  }
+  .gh-top{
+    position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;
+    font-family:var(--mono);font-size:11px;letter-spacing:1px;color:var(--subtle);text-transform:uppercase;
+  }
+  .gh-mid{position:relative;z-index:3;display:flex;align-items:center;gap:24px;padding:12px 0;max-width:340px}
+  .gh-rows{list-style:none;flex:1;min-width:170px}
+  .gh-rows li{display:flex;align-items:center;justify-content:space-between;padding:4px 0;font-size:13.2px;color:var(--muted)}
+  .gh-rows li span::before{content:"• ";color:var(--subtle)}
+  .gh-rows li b{font-family:var(--mono);font-size:13.8px;font-weight:700;color:#ffffff;font-variant-numeric:tabular-nums}
+  .gh-ring{
+    width:74px;height:74px;border-radius:50%;flex-shrink:0;position:relative;
+    background:conic-gradient(#ffffff 0deg 300deg,rgba(255,255,255,.14) 300deg 360deg);
+    display:grid;place-items:center;box-shadow:0 0 24px rgba(255,255,255,.08);
+  }
+  .gh-ring::after{
+    content:"A";width:60px;height:60px;border-radius:50%;background:#08080c;
+    display:grid;place-items:center;font-family:var(--sans);font-size:21px;font-weight:800;color:#ffffff;
+  }
+  .gh-foot{
+    position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;
+    padding-top:11px;border-top:1px solid var(--border-soft);
+    font-family:var(--mono);font-size:11.5px;color:var(--subtle);
+  }
+  .gh-foot a{color:var(--muted)}
+  .gh-foot a:hover{color:#ffffff}
 
   /* 2. Seamless Cold-Silver Tech Marquee */
   .marquee-wrap{
-    max-width:1040px;margin:0 auto 20px;padding:0 24px;overflow:hidden;
-    -webkit-mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,1) 8%,rgba(0,0,0,1) 92%,transparent);
-    mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,1) 8%,rgba(0,0,0,1) 92%,transparent);
+    margin:0 0 20px;overflow:hidden;
+    -webkit-mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,1) 7%,rgba(0,0,0,1) 93%,transparent);
+    mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,1) 7%,rgba(0,0,0,1) 93%,transparent);
   }
   .marquee-track{display:flex;gap:10px;width:max-content;animation:marqueeScroll 32s linear infinite}
   .marquee-wrap:hover .marquee-track{animation-play-state:paused}
@@ -56,54 +99,23 @@
   .mq-pill i{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.55)}
   @keyframes marqueeScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 
-  /* 3. Clean Single-Column Main Axis */
-  .home-wrap{max-width:1040px;margin:0 auto 56px;padding:0 24px}
+  /* 3. LooriHost Strip */
+  .loori-strip{
+    padding:20px 24px;margin-bottom:20px;
+    display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  }
+  .loori-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.9px;color:var(--subtle);margin-bottom:5px}
+  .loori-strip h3{font-size:16.5px;font-weight:700;color:#ffffff;margin-bottom:4px}
+  .loori-strip p{font-size:13.2px;color:var(--muted)}
+  .loori-actions{display:flex;align-items:center;gap:8px;position:relative;z-index:3}
+  .loori-btn{
+    padding:8px 15px;border-radius:10px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.20);
+    color:#ffffff !important;font-size:13px;font-weight:600;white-space:nowrap;
+  }
+  .loori-btn:hover{background:#ffffff;color:#050507 !important}
 
-  /* Classic Horizontal GitHub Telemetry Card with Full Side-Profile stats_art.webp */
-  .gh-card{
-    min-height:248px;padding:22px 28px 18px;
-    display:flex;flex-direction:column;justify-content:space-between;
-  }
-  .gh-art{
-    position:absolute;top:0;right:0;bottom:0;width:440px;max-width:52%;z-index:0;pointer-events:none;
-    background:url('/stats_art.webp') right center/cover no-repeat;
-    -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.45) 30%,#000 72%);
-    mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.45) 30%,#000 72%);
-    opacity:.92;
-  }
-  .gh-top{
-    position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;
-    font-family:var(--mono);font-size:11.5px;letter-spacing:1.1px;color:var(--subtle);text-transform:uppercase;
-  }
-  .gh-mid{
-    position:relative;z-index:3;display:flex;align-items:center;gap:46px;padding:18px 0;max-width:560px;
-  }
-  .gh-rows{list-style:none;flex:1;min-width:210px;max-width:255px}
-  .gh-rows li{
-    display:flex;align-items:center;justify-content:space-between;
-    padding:5px 0;font-size:13.8px;color:var(--muted);
-  }
-  .gh-rows li span::before{content:"• ";color:var(--subtle)}
-  .gh-rows li b{font-family:var(--mono);font-size:14.5px;font-weight:700;color:#ffffff;font-variant-numeric:tabular-nums}
-  .gh-ring{
-    width:84px;height:84px;border-radius:50%;flex-shrink:0;position:relative;
-    background:conic-gradient(#ffffff 0deg 300deg,rgba(255,255,255,.14) 300deg 360deg);
-    display:grid;place-items:center;box-shadow:0 0 28px rgba(255,255,255,.08);
-  }
-  .gh-ring::after{
-    content:"A";width:68px;height:68px;border-radius:50%;background:#08080c;
-    display:grid;place-items:center;font-family:var(--sans);font-size:24px;font-weight:800;color:#ffffff;
-  }
-  .gh-foot{
-    position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;
-    padding-top:12px;border-top:1px solid var(--border-soft);
-    font-family:var(--mono);font-size:11.8px;color:var(--subtle);
-  }
-  .gh-foot a{color:var(--muted)}
-  .gh-foot a:hover{color:#ffffff}
-
-  /* 6-Repo 2-Column Grid with Inline One-Click Copy + Hover Menu Preview + Detail Modal */
-  .tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:20px}
+  /* 4. 6-Repo 2-Column Grid with Inline One-Click Copy + Hover Menu Preview + Detail Modal */
+  .tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:22px}
   .tool-card{
     position:relative;padding:22px 24px 18px;border-radius:20px;overflow:visible !important;cursor:pointer;
     display:flex;flex-direction:column;justify-content:space-between;gap:12px;
@@ -212,106 +224,106 @@
   .copy-btn:hover{background:#ffffff;color:#050507}
   .modal-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px}
 
-  /* LooriHost Strip */
-  .loori-strip{
-    padding:20px 24px;
-    display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
-  }
-  .loori-strip h3{font-size:16px;font-weight:700;color:#ffffff;margin-bottom:4px}
-  .loori-strip p{font-size:13.2px;color:var(--muted)}
-  .loori-actions{display:flex;align-items:center;gap:8px;position:relative;z-index:3}
-  .loori-btn{
-    padding:8px 15px;border-radius:10px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.20);
-    color:#ffffff !important;font-size:13px;font-weight:600;white-space:nowrap;
-  }
-  .loori-btn:hover{background:#ffffff;color:#050507 !important}
-
   .card-title{display:flex;align-items:center;justify-content:space-between}
   .card-title span{font-family:var(--mono);font-size:11.5px;color:var(--subtle);font-weight:500}
 
-  @media(max-width:760px){
-    .cover{height:auto;min-height:400px;background-position:center top;background-size:cover}
-    .cover::before{
-      background:linear-gradient(180deg,rgba(5,5,7,.35) 0%,rgba(5,5,7,.55) 45%,rgba(5,5,7,.94) 82%,#050507 100%);
-    }
-    .cover-inner{padding:168px 16px 28px}
-    .home-wrap,.marquee-wrap{padding:0 16px}
-    .tools-grid{grid-template-columns:1fr}
-    .gh-mid{gap:20px;flex-wrap:wrap}
-    .gh-art{opacity:.28;width:220px}
+  @media(max-width:900px){
+    .hero-row,.tools-grid{grid-template-columns:1fr}
+    .home-wrap{padding:0 16px;margin-top:18px}
     .menu-preview{display:none}
     .modal-card{padding:22px 18px}
+    .home-bg-art{opacity:.20;background-size:cover;background-position:center bottom}
   }
 </style>
 
-<!-- 1. Full-Bleed Immersive Wallpaper Cover -->
-<section class="cover">
-  <div class="cover-inner stagger" data-delay="20">
-    <div class="cover-id">
-      <img src="/avatar.png" alt="CatEacc" />
-      <h1>CatEacc · 猫e/acc</h1>
-    </div>
-    <p class="cover-desc">只相信延迟与吞吐量的数据，拒绝机房风控与 IP 漂移。开源一键脚本、AI 防漏工作台与三网线路实战笔记。</p>
-    <div class="hero-actions">
-      <a class="btn-primary" href="/residential.html">原生双 ISP 家宽 &rarr;</a>
-      <a class="btn-ghost" href="/check.html">100 分自检</a>
-      <a class="btn-ghost" href="https://github.com/CatEacc" target="_blank" rel="noopener">GitHub 主页</a>
-      <button type="button" class="btn-ghost cmd-trigger">Ctrl + K 搜索</button>
-    </div>
-  </div>
-</section>
+<!-- New Wallpaper Moved Down to Ambient Lower-Right Backdrop -->
+<div class="home-bg-art" aria-hidden="true"></div>
 
-<!-- 2. Cold-Silver Seamless Tech Marquee -->
-<div class="marquee-wrap stagger" data-delay="90" aria-label="核心技术栈">
-  <div class="marquee-track">
-    <span class="mq-pill"><i></i>VLESS-REALITY · ML-KEM-768</span>
-    <span class="mq-pill"><i></i>sing-box v1.14 (~20MB)</span>
-    <span class="mq-pill"><i></i>Hysteria2 端口跳跃</span>
-    <span class="mq-pill"><i></i>48-Site Non-CF SNI Monitor</span>
-    <span class="mq-pill"><i></i>ZeroLeak 70KB AI 防漏沙箱</span>
-    <span class="mq-pill"><i></i>ATT · Verizon · HiNet 双 ISP</span>
-    <span class="mq-pill"><i></i>DMIT CN2 GIA 双线主备</span>
-    <span class="mq-pill"><i></i>BBR + fq 内核调优</span>
-    <span class="mq-pill"><i></i>VLESS-REALITY · ML-KEM-768</span>
-    <span class="mq-pill"><i></i>sing-box v1.14 (~20MB)</span>
-    <span class="mq-pill"><i></i>Hysteria2 端口跳跃</span>
-    <span class="mq-pill"><i></i>48-Site Non-CF SNI Monitor</span>
-    <span class="mq-pill"><i></i>ZeroLeak 70KB AI 防漏沙箱</span>
-    <span class="mq-pill"><i></i>ATT · Verizon · HiNet 双 ISP</span>
-    <span class="mq-pill"><i></i>DMIT CN2 GIA 双线主备</span>
-    <span class="mq-pill"><i></i>BBR + fq 内核调优</span>
-  </div>
-</div>
-
-<!-- 3. Clean Single-Column Bento Main Axis -->
 <main class="home-wrap">
-  <!-- Classic Horizontal GitHub Telemetry Card with Full stats_art.webp -->
-  <section class="card gh-card stagger" data-delay="140">
+  <!-- 1. Classic Top Dual-Card Row -->
+  <div class="hero-row">
+    <!-- Left: Profile Card -->
+    <section class="card profile-card stagger" data-delay="20">
+      <div class="profile-top">
+        <img src="/avatar.png" alt="CatEacc" />
+        <div>
+          <div class="status-pill"><i></i><span>CatEacc · LooriHost Portal</span></div>
+          <h1>CatEacc · 猫e/acc</h1>
+        </div>
+      </div>
+      <p class="profile-desc">深耕底层网络与极致性能：VPS、软路由与纯正双 ISP 住宅静态家宽。只相信延迟与吞吐量的数据，拒绝机房风控与 IP 漂移。</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="/residential.html">原生双 ISP 家宽</a>
+        <a class="btn-ghost" href="https://github.com/CatEacc" target="_blank" rel="noopener">GitHub 主页</a>
+        <a class="btn-ghost" href="https://t.me/CatCryptoMaster" target="_blank" rel="noopener">Telegram 频道</a>
+        <a class="btn-ghost" href="https://t.me/loorigroup" target="_blank" rel="noopener">Telegram 交流群</a>
+      </div>
+    </section>
+
+    <!-- Right: Live GitHub Telemetry Card -->
+    <section class="card gh-card stagger" data-delay="80">
+      <div class="border-beam"></div>
+      <div class="gh-art" aria-hidden="true"></div>
+      <div class="gh-top">
+        <span>LIVE GITHUB TELEMETRY</span>
+        <span>AUTO-SYNC</span>
+      </div>
+      <div class="gh-mid">
+        <ul class="gh-rows">
+          <li><span>Total Stars</span><b id="gh-stars">345</b></li>
+          <li><span>Total Commits</span><b id="gh-commits">925</b></li>
+          <li><span>Total PRs</span><b id="gh-prs">243</b></li>
+          <li><span>Total Issues</span><b id="gh-issues">13</b></li>
+        </ul>
+        <div class="gh-ring" aria-label="GitHub Rating A"></div>
+      </div>
+      <div class="gh-foot">
+        <span>@CatEacc · Public Repos</span>
+        <a href="https://github.com/CatEacc" target="_blank" rel="noopener">github.com/CatEacc</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- 2. Cold-Silver Seamless Tech Marquee -->
+  <div class="marquee-wrap stagger" data-delay="130" aria-label="核心技术栈">
+    <div class="marquee-track">
+      <span class="mq-pill"><i></i>VLESS-REALITY · ML-KEM-768</span>
+      <span class="mq-pill"><i></i>sing-box v1.14 (~20MB)</span>
+      <span class="mq-pill"><i></i>Hysteria2 端口跳跃</span>
+      <span class="mq-pill"><i></i>48-Site Non-CF SNI Monitor</span>
+      <span class="mq-pill"><i></i>ZeroLeak 70KB AI 防漏沙箱</span>
+      <span class="mq-pill"><i></i>ATT · Verizon · HiNet 双 ISP</span>
+      <span class="mq-pill"><i></i>DMIT CN2 GIA 双线主备</span>
+      <span class="mq-pill"><i></i>BBR + fq 内核调优</span>
+      <span class="mq-pill"><i></i>VLESS-REALITY · ML-KEM-768</span>
+      <span class="mq-pill"><i></i>sing-box v1.14 (~20MB)</span>
+      <span class="mq-pill"><i></i>Hysteria2 端口跳跃</span>
+      <span class="mq-pill"><i></i>48-Site Non-CF SNI Monitor</span>
+      <span class="mq-pill"><i></i>ZeroLeak 70KB AI 防漏沙箱</span>
+      <span class="mq-pill"><i></i>ATT · Verizon · HiNet 双 ISP</span>
+      <span class="mq-pill"><i></i>DMIT CN2 GIA 双线主备</span>
+      <span class="mq-pill"><i></i>BBR + fq 内核调优</span>
+    </div>
+  </div>
+
+  <!-- 3. LooriHost Residential Strip -->
+  <section class="card loori-strip stagger" data-delay="170">
     <div class="border-beam"></div>
-    <div class="gh-art" aria-hidden="true"></div>
-    <div class="gh-top">
-      <span>LIVE GITHUB TELEMETRY</span>
-      <span>AUTO-SYNC</span>
+    <div style="flex:1;min-width:240px;position:relative;z-index:3">
+      <div class="loori-kicker">LOORIHOST · DUAL-ISP RESIDENTIAL STATIC</div>
+      <h3>原生双 ISP 住宅家宽 · 美国 ATT / Verizon &amp; 台湾 HiNet</h3>
+      <p>专为 Claude / ChatGPT / TikTok 风控打造：纯正双 ISP 住宅落地 + DMIT CN2 GIA 双线主备中转，合租 / 独享按需定制，附赠四端防漏规则。</p>
     </div>
-    <div class="gh-mid">
-      <ul class="gh-rows">
-        <li><span>Total Stars</span><b id="gh-stars">345</b></li>
-        <li><span>Total Commits</span><b id="gh-commits">925</b></li>
-        <li><span>Total PRs</span><b id="gh-prs">243</b></li>
-        <li><span>Total Issues</span><b id="gh-issues">13</b></li>
-      </ul>
-      <div class="gh-ring" aria-label="GitHub Rating A"></div>
-    </div>
-    <div class="gh-foot">
-      <span>@CatEacc · Public Repos</span>
-      <a href="https://github.com/CatEacc" target="_blank" rel="noopener">github.com/CatEacc</a>
+    <div class="loori-actions">
+      <a class="loori-btn" href="/residential.html">实测与方案 &rarr;</a>
+      <a class="loori-btn" href="https://t.me/yuanshenSHBot" target="_blank" rel="noopener">@yuanshenSHBot</a>
     </div>
   </section>
 
-  <!-- 6 Flagship Repos with Inline One-Click Copy + Hover Menu Preview + Detail Modal -->
+  <!-- 4. 6 Flagship Repos with Inline One-Click Copy + Hover Menu Preview + Detail Modal -->
   <div class="tools-grid">
     <!-- 1. Xray -->
-    <div class="tool-card card stagger" data-delay="170" data-modal="xray">
+    <div class="tool-card card stagger" data-delay="210" data-modal="xray">
       <div class="menu-preview">
         <img src="https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/xray_menu.png" alt="Xray 终端菜单预览" loading="lazy" />
         <span>Xray &amp; 3x-ui 交互菜单实拍</span>
@@ -333,7 +345,7 @@
     </div>
 
     <!-- 2. sing-box -->
-    <div class="tool-card card stagger" data-delay="210" data-modal="singbox">
+    <div class="tool-card card stagger" data-delay="250" data-modal="singbox">
       <div class="menu-preview">
         <img src="https://raw.githubusercontent.com/CatEacc/vps-singbox-runbook/main/docs/singbox_menu.png" alt="sing-box 终端菜单预览" loading="lazy" />
         <span>sing-box 交互菜单实拍</span>
@@ -355,7 +367,7 @@
     </div>
 
     <!-- 3. ZeroLeak -->
-    <div class="tool-card card stagger" data-delay="250" data-modal="zeroleak">
+    <div class="tool-card card stagger" data-delay="290" data-modal="zeroleak">
       <div class="tool-head">
         <h3>ZeroLeak</h3>
         <span class="ver-pill">v0.1.0</span>
@@ -373,7 +385,7 @@
     </div>
 
     <!-- 4. vps-ip-check -->
-    <div class="tool-card card stagger" data-delay="290" data-modal="check">
+    <div class="tool-card card stagger" data-delay="330" data-modal="check">
       <div class="tool-head">
         <h3>vps-ip-check</h3>
         <span class="ver-pill">v1.2.0</span>
@@ -391,7 +403,7 @@
     </div>
 
     <!-- 5. vps-linux-tuning -->
-    <div class="tool-card card stagger" data-delay="330" data-modal="tuning">
+    <div class="tool-card card stagger" data-delay="370" data-modal="tuning">
       <div class="tool-head">
         <h3>vps-linux-tuning</h3>
         <span class="ver-pill">v1.1.2</span>
@@ -409,7 +421,7 @@
     </div>
 
     <!-- 6. vps-clash-runbook -->
-    <div class="tool-card card stagger" data-delay="370" data-modal="clash">
+    <div class="tool-card card stagger" data-delay="410" data-modal="clash">
       <div class="tool-head">
         <h3>vps-clash-runbook</h3>
         <span class="ver-pill">v1.0.4</span>
@@ -427,20 +439,7 @@
     </div>
   </div>
 
-  <!-- LooriHost Strip with Border Beam -->
-  <section class="card loori-strip stagger" data-delay="410">
-    <div class="border-beam"></div>
-    <div style="flex:1;min-width:240px;position:relative;z-index:3">
-      <h3>LooriHost 原生双 ISP 住宅家宽（免折腾开箱即用）</h3>
-      <p>美国 ATT / Verizon &amp; 台湾 HiNet 纯正双 ISP 静态住宅落地 + DMIT CN2 GIA 双线主备中转，合租 / 独享按需定制，附赠四端防漏规则。</p>
-    </div>
-    <div class="loori-actions">
-      <a class="loori-btn" href="/residential.html">实测与方案 &rarr;</a>
-      <a class="loori-btn" href="https://t.me/yuanshenSHBot" target="_blank" rel="noopener">@yuanshenSHBot</a>
-    </div>
-  </section>
-
-  <!-- Clean 233boy-Style Single-Column Latest Posts -->
+  <!-- 5. Clean 233boy-Style Single-Column Latest Posts -->
   <section class="card no-tilt stagger" data-delay="450">
     <div class="card-title">最新文章<span>AUTO-SYNC</span></div>
     <div class="card-body">
@@ -479,7 +478,6 @@
 
 <script>
 (function(){
-  // Live GitHub Stars refresh
   fetch('https://api.github.com/users/CatEacc/repos?per_page=100')
     .then(function(r){ return r.ok ? r.json() : null; })
     .then(function(repos){
@@ -498,7 +496,6 @@
     setTimeout(function(){ btn.textContent = orig; }, 1600);
   }
 
-  // Inline Copy Buttons (without opening modal)
   document.querySelectorAll('.inline-copy').forEach(function(btn){
     btn.addEventListener('click', function(e){
       e.stopPropagation();
@@ -509,7 +506,6 @@
     a.addEventListener('click', function(e){ e.stopPropagation(); });
   });
 
-  // Spring Detail Modal Data (Updated Unified Copy)
   var MODALS = {
     xray: {
       title: 'vps-xray-runbook',
