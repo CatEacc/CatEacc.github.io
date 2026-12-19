@@ -1,0 +1,24 @@
+baseURL = "https://cateacc.github.io/"
+languageCode = "zh-CN"
+title = "CatEacc"
+hasCJKLanguage = true
+defaultContentLanguage = "zh"
+enableRobotsTXT = false
+
+[taxonomies]
+  tag = "tags"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+  [markup.highlight]
+    style = "github-dark"
+    noClasses = false
+
+[params]
+  description = "CatEacc (猫e/acc) · 最好用的 Xray / sing-box / Clash / AI 防漏一键脚本与原生双 ISP 家宽实战笔记"
+  supportBot = "https://t.me/yuanshenSHBot"
+  tgChannel = "https://t.me/CatCryptoMaster"
+  tgGroup = "https://t.me/loorigroup"
+  github = "https://github.com/CatEacc"
