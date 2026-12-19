@@ -1,6 +1,6 @@
 ---
 title: "为什么买了美国节点用 Claude / ChatGPT 还是封号？6 个隐形漏流坑"
-date: 2026-12-20T01:30:00+08:00
+date: 2026-11-23T16:12:00+08:00
 tags: ["AI防封", "Claude", "防漏"]
 description: "明明买了美国节点甚至家宽，用 Claude Code / ChatGPT 依然封号或降智？盘点 6 个最容易忽略的本地与链路漏流坑。"
 ---

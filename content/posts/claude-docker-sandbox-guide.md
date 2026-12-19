@@ -1,6 +1,6 @@
 ---
 title: "Claude 双容器零泄露沙箱保姆图文教程（物理断网锁）"
-date: 2026-12-20T02:40:00+08:00
+date: 2026-12-05T21:48:00+08:00
 tags: ["AI防封", "Claude", "Docker", "图文教程"]
 description: "手把手从 Docker 装到 D 盘到 30 秒拉起内置 Xray + iptables 物理断网锁的 Claude 零泄露双容器沙箱。"
 ---
