@@ -1,24 +1,30 @@
 {{ define "main" }}
-<article class="card prose">
-  <h1>{{ .Title }}</h1>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:22px;font-family:var(--mono);font-size:12.5px;color:var(--subtle)">
-    {{ if not .Date.IsZero }}<span>{{ .Date.Format "2006-01-02" }}</span>{{ end }}
-    {{ range .Params.tags }}
-      <a class="tag-chip" href="{{ "/tags/" | relLangURL }}{{ . | urlize }}/" style="text-decoration:none">#{{ . }}</a>
+<div class="single-wrap">
+  <article class="card">
+    <div class="prose-head">
+      <h1>{{ .Title }}</h1>
+      {{ if not .Date.IsZero }}<div class="prose-meta">{{ .Date.Format "2006-01-02 15:04" }}</div>{{ end }}
+    </div>
+    <div class="prose">
+      {{ .Content }}
+    </div>
+
+    {{ with .Params.tags }}
+    <div class="tag-cloud" style="padding:6px 24px 18px">
+      {{ range . }}<a href="{{ "/tags/" | relLangURL }}{{ . | urlize }}/">#{{ . }}</a>{{ end }}
+    </div>
     {{ end }}
+
+    <div class="ad-bar">
+      广而告之：推荐备一条 <a href="/residential.html" class="hot-link">LooriHost 原生双 ISP 住宅家宽</a>（美国 ATT / Verizon &amp; 台湾 HiNet + DMIT CN2 GIA 双线主备），专治 Claude / ChatGPT / TikTok 风控且晚高峰不掉线；合租 / 独享按需定制，私信客服 <a href="https://t.me/yuanshenSHBot" target="_blank" rel="noopener">@yuanshenSHBot</a> 看实测与报价。
+    </div>
+  </article>
+
+  {{ if eq .Section "posts" }}
+  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px">
+    {{ with .PrevInSection }}<a href="{{ .RelPermalink }}">&larr; {{ .Title }}</a>{{ else }}<span></span>{{ end }}
+    {{ with .NextInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} &rarr;</a>{{ else }}<span></span>{{ end }}
   </div>
-
-  {{ .Content }}
-
-  <div class="notice-strip">
-    <b>广而告之：</b>如果不想折腾机房 + 中转 + 防漏，或需要防 Claude / ChatGPT / TikTok 风控的干净住宅出口，推荐备一条 <a href="/residential.html">LooriHost 原生双 ISP 住宅家宽</a>（美国 ATT / Verizon &amp; 台湾 HiNet + DMIT CN2 GIA 双线主备，合租 / 独享按需定制，私信客服 <a href="https://t.me/yuanshenSHBot" target="_blank" rel="noopener">@yuanshenSHBot</a> 看实测与报价）。
-  </div>
-</article>
-
-{{ if eq .Section "posts" }}
-<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)">
-  {{ with .PrevInSection }}<a href="{{ .RelPermalink }}">&larr; {{ .Title }}</a>{{ else }}<span></span>{{ end }}
-  {{ with .NextInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} &rarr;</a>{{ else }}<span></span>{{ end }}
+  {{ end }}
 </div>
-{{ end }}
 {{ end }}

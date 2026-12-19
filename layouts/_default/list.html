@@ -1,19 +1,18 @@
 {{ define "main" }}
-<section class="card">
-  <div class="sec-head">{{ if eq .Kind "term" }}标签：{{ .Title }}（{{ len .Pages }} 篇）{{ else }}{{ .Title }}{{ end }}</div>
-  <div class="post-list">
-    {{ range .Pages }}
-    <a class="post-row" href="{{ .RelPermalink }}">
-      {{ if not .Date.IsZero }}<span class="post-date">{{ .Date.Format "2006-01-02" }}</span>{{ end }}
-      <span class="post-title">{{ .Title }}</span>
-      <span class="post-tags">
-        {{ with .Params.tags }}{{ range first 2 . }}<span class="tag-chip">{{ . }}</span>{{ end }}{{ end }}
-      </span>
-    </a>
-    {{ end }}
-  </div>
-  <div style="margin-top:16px;font-size:13px">
-    <a href="/archives/" style="color:#a1a1aa">&larr; 返回全部文章归档</a>
-  </div>
-</section>
+<div class="single-wrap">
+  <section class="card">
+    <div class="card-title" style="font-size:20px">{{ if eq .Kind "term" }}{{ .Title }}{{ else }}{{ .Title }}{{ end }}</div>
+    <div class="card-body">
+      {{ range .Pages }}
+      <div class="post-item">
+        {{ if not .Date.IsZero }}<span class="post-date">{{ .Date.Format "2006-01-02" }}</span>{{ end }}
+        <a class="post-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      </div>
+      {{ end }}
+      <div style="margin-top:16px;font-size:14px">
+        <a href="/archives/">&larr; 返回全部文章归档</a>
+      </div>
+    </div>
+  </section>
+</div>
 {{ end }}
