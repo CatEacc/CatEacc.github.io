@@ -17,7 +17,7 @@ enableRobotsTXT = false
     noClasses = false
 
 [params]
-  description = "CatEacc (猫e/acc) · 最好用的 Xray / sing-box / Clash / AI 防漏一键脚本与原生双 ISP 家宽实战笔记"
+  description = "CatEacc (猫e/acc) · Xray / sing-box 生产级一键脚本、ZeroLeak AI 防封隔离工作台、真双 ISP 家宽验真与三网线路实战笔记"
   supportBot = "https://t.me/yuanshenSHBot"
   tgChannel = "https://t.me/CatCryptoMaster"
   tgGroup = "https://t.me/loorigroup"
