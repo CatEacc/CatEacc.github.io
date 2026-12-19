@@ -56,49 +56,65 @@
   .mq-pill i{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.55)}
   @keyframes marqueeScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 
-  /* 3. Clean Single-Column Main Axis (233boy Simplicity + Cat-UI Glass) */
+  /* 3. Clean Single-Column Main Axis */
   .home-wrap{max-width:1040px;margin:0 auto 56px;padding:0 24px}
 
-  /* Live GitHub Telemetry Card with stats_art.webp */
+  /* Classic Horizontal GitHub Telemetry Card with Full Side-Profile stats_art.webp */
   .gh-card{
-    min-height:172px;padding:22px 26px;padding-right:240px;
-    display:flex;align-items:center;justify-content:space-between;gap:20px;
+    min-height:248px;padding:22px 28px 18px;
+    display:flex;flex-direction:column;justify-content:space-between;
   }
   .gh-art{
-    position:absolute;top:0;right:0;bottom:0;width:300px;z-index:0;pointer-events:none;
+    position:absolute;top:0;right:0;bottom:0;width:440px;max-width:52%;z-index:0;pointer-events:none;
     background:url('/stats_art.webp') right center/cover no-repeat;
-    -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 36%,#000 100%);
-    mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 36%,#000 100%);
-    opacity:.86;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.45) 30%,#000 72%);
+    mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.45) 30%,#000 72%);
+    opacity:.92;
   }
-  .gh-meta{position:relative;z-index:3;display:flex;align-items:center;gap:28px;flex-wrap:wrap;width:100%}
-  .gh-label{font-family:var(--mono);font-size:11px;letter-spacing:.9px;color:var(--subtle);text-transform:uppercase;margin-bottom:10px}
-  .gh-nums{display:grid;grid-template-columns:repeat(3,minmax(82px,1fr));gap:16px}
-  .gh-stat b{display:block;font-family:var(--mono);font-size:22px;font-weight:800;color:#ffffff;font-variant-numeric:tabular-nums;line-height:1.2}
-  .gh-stat span{font-size:12px;color:var(--muted)}
+  .gh-top{
+    position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;
+    font-family:var(--mono);font-size:11.5px;letter-spacing:1.1px;color:var(--subtle);text-transform:uppercase;
+  }
+  .gh-mid{
+    position:relative;z-index:3;display:flex;align-items:center;gap:46px;padding:18px 0;max-width:560px;
+  }
+  .gh-rows{list-style:none;flex:1;min-width:210px;max-width:255px}
+  .gh-rows li{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:5px 0;font-size:13.8px;color:var(--muted);
+  }
+  .gh-rows li span::before{content:"• ";color:var(--subtle)}
+  .gh-rows li b{font-family:var(--mono);font-size:14.5px;font-weight:700;color:#ffffff;font-variant-numeric:tabular-nums}
   .gh-ring{
-    width:68px;height:68px;border-radius:50%;flex-shrink:0;position:relative;
-    background:conic-gradient(#ffffff 0deg 305deg,rgba(255,255,255,.14) 305deg 360deg);
-    display:grid;place-items:center;
+    width:84px;height:84px;border-radius:50%;flex-shrink:0;position:relative;
+    background:conic-gradient(#ffffff 0deg 300deg,rgba(255,255,255,.14) 300deg 360deg);
+    display:grid;place-items:center;box-shadow:0 0 28px rgba(255,255,255,.08);
   }
   .gh-ring::after{
-    content:"A+";width:54px;height:54px;border-radius:50%;background:#09090d;
-    display:grid;place-items:center;font-family:var(--mono);font-size:16px;font-weight:800;color:#ffffff;
+    content:"A";width:68px;height:68px;border-radius:50%;background:#08080c;
+    display:grid;place-items:center;font-family:var(--sans);font-size:24px;font-weight:800;color:#ffffff;
   }
+  .gh-foot{
+    position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;
+    padding-top:12px;border-top:1px solid var(--border-soft);
+    font-family:var(--mono);font-size:11.8px;color:var(--subtle);
+  }
+  .gh-foot a{color:var(--muted)}
+  .gh-foot a:hover{color:#ffffff}
 
-  /* 2x2 Tools Grid with Hover Terminal Menu Preview */
+  /* 2x2 Tools Grid with Hover Terminal Menu Preview + Modal Trigger */
   .tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:20px}
   .tool-card{
-    position:relative;padding:20px 22px;border-radius:20px;overflow:visible !important;
-    display:flex;flex-direction:column;justify-content:space-between;min-height:132px;
+    position:relative;padding:20px 22px;border-radius:20px;overflow:visible !important;cursor:pointer;
+    display:flex;flex-direction:column;justify-content:space-between;min-height:134px;text-align:left;width:100%;
     background:linear-gradient(155deg,rgba(255,255,255,.065) 0%,rgba(255,255,255,.02) 55%,rgba(255,255,255,.035) 100%);
     backdrop-filter:blur(22px) saturate(135%);-webkit-backdrop-filter:blur(22px) saturate(135%);
     border:1px solid var(--border);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 14px 36px rgba(0,0,0,.45);
     margin-bottom:0 !important;
   }
-  .tool-card:hover{z-index:20;border-color:rgba(255,255,255,.26)}
-  .tool-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;position:relative;z-index:2}
+  .tool-card:hover{z-index:20;border-color:rgba(255,255,255,.28)}
+  .tool-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;position:relative;z-index:2;width:100%}
   .tool-tag{
     font-family:var(--mono);font-size:11px;padding:2px 9px;border-radius:999px;
     background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#d4d4d8;
@@ -119,6 +135,57 @@
   .menu-preview img{width:100%;height:auto;border-radius:10px;display:block}
   .menu-preview span{display:block;text-align:center;font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:6px}
   .tool-card:hover .menu-preview{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
+
+  /* Spring Obsidian Detail Modal (No Page Jump) */
+  .modal-backdrop{
+    position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:20px;
+    background:rgba(4,5,8,.76);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    opacity:0;pointer-events:none;transition:opacity .2s ease;
+  }
+  .modal-backdrop.open{opacity:1;pointer-events:auto}
+  .modal-card{
+    width:100%;max-width:680px;border-radius:24px;padding:28px 30px;position:relative;
+    background:linear-gradient(155deg,rgba(22,22,27,.96) 0%,rgba(10,10,14,.98) 100%);
+    border:1px solid rgba(255,255,255,.15);
+    box-shadow:0 32px 90px rgba(0,0,0,.82),inset 0 1px 0 rgba(255,255,255,.18);
+    transform:scale(.94) translateY(10px);transition:transform .26s cubic-bezier(.22,1,.36,1);
+    max-height:90vh;overflow-y:auto;
+  }
+  .modal-backdrop.open .modal-card{transform:scale(1) translateY(0)}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .modal-title-wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .modal-title{font-size:22px;font-weight:800;color:#ffffff;letter-spacing:-.4px}
+  .modal-ver{
+    font-family:var(--mono);font-size:11.5px;padding:3px 10px;border-radius:999px;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#d4d4d8;
+  }
+  .modal-close{
+    width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.14);
+    background:rgba(255,255,255,.06);color:#d4d4d8;font-size:18px;cursor:pointer;
+    display:grid;place-items:center;flex-shrink:0;transition:all .16s ease;
+  }
+  .modal-close:hover{background:rgba(255,255,255,.16);color:#ffffff}
+  .modal-desc{font-size:14px;color:var(--muted);line-height:1.75;margin-bottom:18px}
+  .modal-sec{font-size:12px;color:var(--subtle);letter-spacing:.4px;margin-bottom:8px}
+  .modal-list{list-style:none;margin-bottom:20px}
+  .modal-list li{position:relative;padding-left:14px;font-size:13.8px;color:#e4e4e7;margin-bottom:6px;line-height:1.65}
+  .modal-list li::before{content:"•";position:absolute;left:0;color:var(--subtle)}
+  .cmd-box-label{font-size:12.5px;color:#d4d4d8;margin:10px 0 6px}
+  .cmd-box{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:10px 12px 10px 14px;border-radius:12px;margin-bottom:10px;
+    background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.10);
+  }
+  .cmd-box code{
+    font-family:var(--mono);font-size:12.5px;color:#f4f4f5;overflow-x:auto;white-space:nowrap;flex:1;
+  }
+  .copy-btn{
+    padding:5px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.16);
+    background:rgba(255,255,255,.08);color:#ffffff;font-size:12px;font-weight:600;cursor:pointer;flex-shrink:0;
+    transition:all .16s ease;
+  }
+  .copy-btn:hover{background:#ffffff;color:#050507}
+  .modal-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px}
 
   /* LooriHost Strip */
   .loori-strip{
@@ -145,9 +212,10 @@
     .cover-inner{padding:168px 16px 28px}
     .home-wrap,.marquee-wrap{padding:0 16px}
     .tools-grid{grid-template-columns:1fr}
-    .gh-card{padding-right:22px}
-    .gh-art{opacity:.25;width:180px}
+    .gh-mid{gap:20px;flex-wrap:wrap}
+    .gh-art{opacity:.28;width:220px}
     .menu-preview{display:none}
+    .modal-card{padding:22px 18px}
   }
 </style>
 
@@ -192,67 +260,73 @@
 
 <!-- 3. Clean Single-Column Bento Main Axis -->
 <main class="home-wrap">
-  <!-- Live GitHub Telemetry Card with stats_art.webp + Border Beam -->
+  <!-- Classic Horizontal GitHub Telemetry Card with Full stats_art.webp -->
   <section class="card gh-card stagger" data-delay="140">
     <div class="border-beam"></div>
     <div class="gh-art" aria-hidden="true"></div>
-    <div class="gh-meta">
-      <div class="gh-ring" aria-label="GitHub Rating A+"></div>
-      <div style="flex:1;min-width:220px">
-        <div class="gh-label">LIVE GITHUB TELEMETRY · @CATEACC</div>
-        <div class="gh-nums">
-          <div class="gh-stat"><b id="gh-stars">350+</b><span>Total Stars</span></div>
-          <div class="gh-stat"><b id="gh-repos">9</b><span>Public Repos</span></div>
-          <div class="gh-stat"><b id="gh-followers">60+</b><span>Followers</span></div>
-        </div>
-      </div>
+    <div class="gh-top">
+      <span>LIVE GITHUB TELEMETRY</span>
+      <span>AUTO-SYNC</span>
+    </div>
+    <div class="gh-mid">
+      <ul class="gh-rows">
+        <li><span>Total Stars</span><b id="gh-stars">345</b></li>
+        <li><span>Total Commits</span><b id="gh-commits">925</b></li>
+        <li><span>Total PRs</span><b id="gh-prs">243</b></li>
+        <li><span>Total Issues</span><b id="gh-issues">13</b></li>
+      </ul>
+      <div class="gh-ring" aria-label="GitHub Rating A"></div>
+    </div>
+    <div class="gh-foot">
+      <span>@CatEacc · Public Repos</span>
+      <a href="https://github.com/CatEacc" target="_blank" rel="noopener">github.com/CatEacc</a>
     </div>
   </section>
 
-  <!-- 2x2 Flagship Tools with Hover Terminal Menu Preview -->
+  <!-- 2x2 Flagship Tools (Click opens Spring Detail Modal with One-Click Copy) -->
   <div class="tools-grid">
-    <a class="tool-card card stagger" data-delay="190" href="/posts/xray-script/">
+    <button type="button" class="tool-card card stagger" data-delay="190" data-modal="xray">
       <div class="menu-preview">
         <img src="https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/xray_menu.png" alt="Xray 终端菜单预览" loading="lazy" />
         <span>Xray &amp; 3x-ui 交互菜单实拍</span>
       </div>
-      <div class="tool-top"><span class="tool-tag">XRAY / 3X-UI</span><span class="tool-hint">悬停预览菜单 &rarr;</span></div>
+      <div class="tool-top"><span class="tool-tag">XRAY / 3X-UI</span><span class="tool-hint">点击复制命令 &rarr;</span></div>
       <div class="tool-body">
         <h3>最好用的 Xray &amp; 3x-ui 一键脚本</h3>
         <p>REALITY / 后量子 ML-KEM-768 / 纯净 CLI 与面板双模式，一键零折腾</p>
       </div>
-    </a>
+    </button>
 
-    <a class="tool-card card stagger" data-delay="240" href="/posts/singbox-script/">
+    <button type="button" class="tool-card card stagger" data-delay="240" data-modal="singbox">
       <div class="menu-preview">
         <img src="https://raw.githubusercontent.com/CatEacc/vps-singbox-runbook/main/docs/singbox_menu.png" alt="sing-box 终端菜单预览" loading="lazy" />
         <span>sing-box 交互菜单实拍</span>
       </div>
-      <div class="tool-top"><span class="tool-tag">SING-BOX · 20MB</span><span class="tool-hint">悬停预览菜单 &rarr;</span></div>
+      <div class="tool-top"><span class="tool-tag">SING-BOX · 20MB</span><span class="tool-hint">点击复制命令 &rarr;</span></div>
       <div class="tool-body">
         <h3>最好用的 sing-box 一键脚本</h3>
         <p>Hysteria2 端口跳跃 + REALITY，仅占 ~20MB 内存，256M 小鸡稳跑</p>
       </div>
-    </a>
+    </button>
 
-    <a class="tool-card card stagger" data-delay="290" href="https://github.com/CatEacc/ZeroLeak" target="_blank" rel="noopener">
-      <div class="tool-top"><span class="tool-tag">ZEROLEAK · 70KB</span><span class="tool-hint">GitHub Release &rarr;</span></div>
+    <button type="button" class="tool-card card stagger" data-delay="290" data-modal="zeroleak">
+      <div class="tool-top"><span class="tool-tag">ZEROLEAK · 70KB</span><span class="tool-hint">点击查看详情 &rarr;</span></div>
       <div class="tool-body">
         <h3>ZeroLeak AI 零泄露隔离工作台</h3>
         <p>70KB 单文件双击即用，Claude / ChatGPT 独立进程防封 + 家宽双引擎体检</p>
       </div>
-    </a>
+    </button>
 
-    <a class="tool-card card stagger" data-delay="340" href="/check.html">
-      <div class="tool-top"><span class="tool-tag">WEB CHECKER</span><span class="tool-hint">10 秒查漏 &rarr;</span></div>
+    <button type="button" class="tool-card card stagger" data-delay="340" data-modal="check">
+      <div class="tool-top"><span class="tool-tag">IP CHECK · 100分自检</span><span class="tool-hint">点击查看工具 &rarr;</span></div>
       <div class="tool-body">
-        <h3>100 分网络防泄漏在线自检</h3>
-        <p>纯前端零广告实测出口 IP 纯净度、DNS / WebRTC / 时区语言泄露</p>
+        <h3>100 分网络防泄漏自检 &amp; 家宽体检</h3>
+        <p>纯前端 10 秒查漏 + 服务器端双 ISP 体检与 Docker 物理断网锁沙箱</p>
       </div>
-    </a>
+    </button>
   </div>
 
-  <!-- LooriHost Residential Strip with Border Beam -->
+  <!-- LooriHost Strip with Border Beam -->
   <section class="card loori-strip stagger" data-delay="390">
     <div class="border-beam"></div>
     <div style="flex:1;min-width:240px;position:relative;z-index:3">
@@ -283,26 +357,159 @@
   </section>
 </main>
 
+<!-- Spring Obsidian Detail Modal -->
+<div class="modal-backdrop" id="toolModal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="modal-head">
+      <div class="modal-title-wrap">
+        <h2 class="modal-title" id="mTitle"></h2>
+        <span class="modal-ver" id="mVer"></span>
+      </div>
+      <button type="button" class="modal-close" id="mClose" aria-label="关闭">&times;</button>
+    </div>
+    <p class="modal-desc" id="mDesc"></p>
+    <div class="modal-sec">核心特点</div>
+    <ul class="modal-list" id="mList"></ul>
+    <div class="modal-sec">一键部署 / 使用命令</div>
+    <div id="mCmds"></div>
+    <div class="modal-foot" id="mFoot"></div>
+  </div>
+</div>
+
 <script>
 (function(){
+  // Live GitHub Stars refresh
   fetch('https://api.github.com/users/CatEacc/repos?per_page=100')
     .then(function(r){ return r.ok ? r.json() : null; })
     .then(function(repos){
       if (!Array.isArray(repos)) return;
       var stars = repos.reduce(function(s, r){ return s + (r.stargazers_count || 0); }, 0);
       var elS = document.getElementById('gh-stars');
-      var elR = document.getElementById('gh-repos');
       if (elS && stars > 0) elS.textContent = String(stars);
-      if (elR && repos.length > 0) elR.textContent = String(repos.length);
     }).catch(function(){});
-  fetch('https://api.github.com/users/CatEacc')
-    .then(function(r){ return r.ok ? r.json() : null; })
-    .then(function(u){
-      if (u && typeof u.followers === 'number') {
-        var elF = document.getElementById('gh-followers');
-        if (elF) elF.textContent = String(u.followers);
-      }
-    }).catch(function(){});
+
+  // Spring Detail Modal Data (Updated Unified Copy)
+  var MODALS = {
+    xray: {
+      title: 'vps-xray-runbook',
+      ver: 'v1.4.0',
+      desc: '最好用的 Xray & 3x-ui 一键安装脚本 & 管理脚本。提供 25MB 极简纯 JSON 无面板版与 3x-ui 面板版双路线，零学习成本、出厂即带防封与安全加固。',
+      points: [
+        '原生支持 VLESS-REALITY、XHTTP 与后量子 VLESS Encryption (X25519 + ML-KEM-768)',
+        '内置 48 站非 CF 优选 SNI 每日自动测速池，自动选延迟最低伪装域名',
+        '自签 TLS 全量升级 ECDSA P-384，默认封禁出站 TCP 25 防滥用封机',
+        '支持原生住宅家宽链式分流、Argo 救活、WARP 解锁与自有域名 HTTPS 订阅'
+      ],
+      cmds: [
+        { label: '无面板纯 JSON 版（推荐，~25MB 内存，支持无交互一行模式）', code: 'bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/pure.sh)' },
+        { label: '3x-ui 面板版（面板默认锁死 127.0.0.1，仅允许 SSH 隧道访问）', code: 'bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/setup.sh)' }
+      ],
+      primary: { text: '打开 GitHub 仓库', href: 'https://github.com/CatEacc/vps-xray-runbook', ext: true },
+      secondary: { text: '纯小白图文教程', href: '/posts/xray-beginner-guide/', ext: false }
+    },
+    singbox: {
+      title: 'vps-singbox-runbook',
+      ver: 'v1.3.1',
+      desc: '最好用的 sing-box 一键安装脚本 & 管理脚本，支持 VLESS-REALITY、Hysteria2 端口跳跃与多协议共存，仅占 ~20MB 内存，256MB 小鸡稳跑不炸。',
+      points: [
+        '仅占 ~20MB 内存，专为 256MB / 512MB 低配 VPS 与极致并发优化',
+        '一键部署 VLESS-REALITY + Hysteria2（含 Salamander 混淆与多端口跳跃）',
+        '内置优选非 CF SNI 自动测速 + 自动封禁出站 TCP 25 防发信封机',
+        '原生输出 v2rayN / Clash Meta / Shadowrocket 全端通用链接与客户端配置'
+      ],
+      cmds: [
+        { label: 'sing-box 一键安装 & 管理脚本（支持菜单交互与快捷管理）', code: 'bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-singbox-runbook/main/singbox.sh)' }
+      ],
+      primary: { text: '打开 GitHub 仓库', href: 'https://github.com/CatEacc/vps-singbox-runbook', ext: true },
+      secondary: { text: '256M 小鸡图文教程', href: '/posts/singbox-beginner-guide/', ext: false }
+    },
+    zeroleak: {
+      title: 'ZeroLeak',
+      ver: 'v0.1.0',
+      desc: '最好用的 Claude / ChatGPT 零泄露隔离沙箱 & 家宽体检工具。70KB 单文件免安装双击即用，原生隔离浏览器配置与时区语言，彻底告别多账号关联与地区穿帮。',
+      points: [
+        '70KB 轻量单文件 EXE，零臃肿依赖、免装 Electron、双击直接启动',
+        '原生 Chrome 独立 Profile 物理隔离（Edge 兜底自动禁用微软同步弹窗）',
+        'ip-api.com + ipapi.is 双引擎交叉验证家宽纯净度，精准识别真实双 ISP',
+        '自动对齐代理出口时区、语言并屏蔽 WebRTC 泄露，与 Docker 沙箱互补'
+      ],
+      cmds: [
+        { label: 'PowerShell 一键下载最新 v0.1.0 到桌面', code: 'irm https://github.com/CatEacc/ZeroLeak/releases/latest/download/ZeroLeak.exe -OutFile "$HOME\\Desktop\\ZeroLeak.exe"' }
+      ],
+      primary: { text: '直接下载 ZeroLeak.exe', href: 'https://github.com/CatEacc/ZeroLeak/releases/latest', ext: true },
+      secondary: { text: '打开 GitHub 仓库', href: 'https://github.com/CatEacc/ZeroLeak', ext: true }
+    },
+    check: {
+      title: '100 分网络防泄漏自检 & vps-ip-check',
+      ver: 'ONLINE + CLI',
+      desc: '最好用的住宅家宽 IP 纯净度检测 & AI 防漏工具集。提供纯前端 10 秒浏览器自检，以及服务器端双 ISP 体检与 Docker 物理断网锁沙箱。',
+      points: [
+        '纯前端零广告实测出口 IP、/24 网段、Claude 支持地区与 Cloudflare PoP',
+        '10 秒查出 WebRTC / DNS 泄露、精确时区小时差与中文字体指纹冲突',
+        '配套开源 check.sh / check.ps1 脚本，服务器与 Windows 本地一键跑分',
+        '内置 Docker 双容器物理断网锁沙箱方案，节点掉线直接断网零回退'
+      ],
+      cmds: [
+        { label: 'Linux / VPS 端一键家宽纯净度体检', code: 'bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/check.sh)' },
+        { label: 'Windows 端一键防漏体检 (PowerShell)', code: 'irm https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/check.ps1 | iex' }
+      ],
+      primary: { text: '进入 100 分在线自检', href: '/check.html', ext: false },
+      secondary: { text: 'Docker 沙箱图文教程', href: '/posts/claude-docker-sandbox-guide/', ext: false }
+    }
+  };
+
+  var modal = document.getElementById('toolModal');
+  var mTitle = document.getElementById('mTitle');
+  var mVer = document.getElementById('mVer');
+  var mDesc = document.getElementById('mDesc');
+  var mList = document.getElementById('mList');
+  var mCmds = document.getElementById('mCmds');
+  var mFoot = document.getElementById('mFoot');
+  var mClose = document.getElementById('mClose');
+
+  function openModal(key){
+    var d = MODALS[key];
+    if (!d) return;
+    mTitle.textContent = d.title;
+    mVer.textContent = d.ver;
+    mDesc.textContent = d.desc;
+    mList.innerHTML = d.points.map(function(p){ return '<li>' + p + '</li>'; }).join('');
+    mCmds.innerHTML = d.cmds.map(function(c, i){
+      return '<div class="cmd-box-label">' + c.label + '</div>' +
+        '<div class="cmd-box"><code>' + c.code + '</code>' +
+        '<button type="button" class="copy-btn" data-copy-idx="' + i + '">复制</button></div>';
+    }).join('');
+    mCmds.querySelectorAll('.copy-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var idx = parseInt(btn.getAttribute('data-copy-idx'), 10);
+        var txt = d.cmds[idx].code;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).catch(function(){});
+        }
+        btn.textContent = '已复制';
+        setTimeout(function(){ btn.textContent = '复制'; }, 1600);
+      });
+    });
+    mFoot.innerHTML =
+      '<a class="btn-primary" href="' + d.primary.href + '"' + (d.primary.ext ? ' target="_blank" rel="noopener"' : '') + '>' + d.primary.text + '</a>' +
+      '<a class="btn-ghost" href="' + d.secondary.href + '"' + (d.secondary.ext ? ' target="_blank" rel="noopener"' : '') + '>' + d.secondary.text + '</a>';
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeModal(){
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+  }
+
+  document.querySelectorAll('[data-modal]').forEach(function(el){
+    el.addEventListener('click', function(){ openModal(el.getAttribute('data-modal')); });
+  });
+  mClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  });
 })();
 </script>
 {{ end }}
