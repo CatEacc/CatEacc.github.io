@@ -264,7 +264,7 @@
           <div class="kv"><span>DNS 出口 IP 实测</span><code id="vDnsExit" data-raw="">探测中...</code></div>
           <div class="kv"><span>DNS 深度防漏</span><code><a href="https://browserleaks.com/dns" target="_blank" rel="noopener" style="text-decoration:underline">打开 browserleaks.com/dns &rarr;</a></code></div>
         </div>
-        <div class="tip" id="tRtc">仅开系统代理时浏览器 WebRTC 容易暴露本机真实 IP；建议在 Clash Verge Rev 开启虚拟网卡模式（TUN）。</div>
+        <div class="tip" id="tRtc">仅开系统代理时浏览器 WebRTC 容易暴露本机真实 IP；建议在 FlClash / Clash Party / v2rayN 开启虚拟网卡模式（TUN）。</div>
       </article>
 
       <!-- 3. Timezone Exact Delta -->
@@ -848,7 +848,7 @@
     } else if (leakedPub.length > 0) {
       rtcScore = 0;
       $('vRtcStatus').textContent = '发现异源公网 IP 泄露';
-      fixes.push({ w: 100, lv: 'HIGH', text: '最高优先级：WebRTC 暴露了真实公网 IP，请立即在 Clash Verge Rev 开启虚拟网卡模式（TUN）或禁用浏览器 WebRTC。' });
+      fixes.push({ w: 100, lv: 'HIGH', text: '最高优先级：WebRTC 暴露了真实公网 IP，请立即在 FlClash / Clash Party / v2rayN 开启虚拟网卡模式（TUN）或禁用浏览器 WebRTC。' });
     } else if (rtc.priv.length > 0) {
       rtcScore = 18;
       $('vRtcStatus').textContent = '暴露内网 IP（建议隐藏）';
