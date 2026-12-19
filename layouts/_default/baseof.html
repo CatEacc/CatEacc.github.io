@@ -60,6 +60,47 @@
   .nav-links a:hover,.nav-links a.active{color:#ffffff;background:rgba(255,255,255,.08)}
   .nav-links a.cta-pill{background:#ffffff;color:#050507 !important;border-radius:999px;padding:6px 15px;margin-left:6px}
   .nav-links a.cta-pill:hover{background:#e4e4e7}
+  .cmd-trigger{
+    display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+    color:var(--muted);font-family:var(--mono);font-size:11.5px;cursor:pointer;transition:all .16s ease;
+  }
+  .cmd-trigger:hover{color:#ffffff;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28)}
+
+  /* Stagger Reveal (unlocks transform once .ready is added) */
+  .stagger{opacity:0;transform:translateY(18px);transition:opacity .52s cubic-bezier(.22,1,.36,1),transform .52s cubic-bezier(.22,1,.36,1)}
+  .stagger.in{opacity:1;transform:none}
+  .stagger.ready{opacity:1}
+
+  /* Ctrl+K Command Palette */
+  .cmd-backdrop{
+    position:fixed;inset:0;z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:12vh 16px 24px;
+    background:rgba(4,5,8,.74);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    opacity:0;pointer-events:none;transition:opacity .2s ease;
+  }
+  .cmd-backdrop.open{opacity:1;pointer-events:auto}
+  .cmd-dialog{
+    width:100%;max-width:580px;border-radius:22px;overflow:hidden;
+    background:linear-gradient(155deg,rgba(24,24,29,.95) 0%,rgba(10,10,14,.97) 100%);
+    border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 80px rgba(0,0,0,.78),inset 0 1px 0 rgba(255,255,255,.18);
+    transform:scale(.95) translateY(-10px);transition:transform .24s cubic-bezier(.22,1,.36,1);
+  }
+  .cmd-backdrop.open .cmd-dialog{transform:scale(1) translateY(0)}
+  .cmd-head{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--border-soft)}
+  .cmd-input{flex:1;background:none;border:none;outline:none;color:#ffffff;font:15px/1.5 var(--sans)}
+  .cmd-input::placeholder{color:var(--subtle)}
+  .cmd-kbd{font-family:var(--mono);font-size:11px;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:var(--muted)}
+  .cmd-list{max-height:360px;overflow-y:auto;padding:8px}
+  .cmd-row{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;
+    transition:background .14s ease;
+  }
+  .cmd-row b{display:block;font-size:13.8px;color:#ffffff;font-weight:600}
+  .cmd-row span{display:block;font-size:12px;color:var(--muted)}
+  .cmd-row em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--subtle);flex-shrink:0}
+  .cmd-row:hover,.cmd-row.active{background:rgba(255,255,255,.09)}
+  .cmd-row.active em{color:#ffffff}
+  .cmd-empty{padding:26px 14px;text-align:center;color:var(--subtle);font-size:13.5px}
 
   .page-main{position:relative;z-index:1;flex:1;width:100%}
   .single-wrap{max-width:960px;margin:28px auto 52px;padding:0 22px}
@@ -168,6 +209,7 @@
         <a href="/archives/" {{ if eq .Section "archives" }}class="active"{{ end }}>文章归档</a>
         <a href="/check.html">100 分自检</a>
         <a href="/about/" {{ if eq .RelPermalink "/about/" }}class="active"{{ end }}>关于本站</a>
+        <button type="button" class="cmd-trigger" title="快捷键 Ctrl + K">Ctrl K</button>
         <a href="/residential.html" class="cta-pill">原生双 ISP 家宽</a>
       </nav>
     </div>
