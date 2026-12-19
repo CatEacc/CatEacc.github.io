@@ -67,7 +67,7 @@
     }
     requestAnimationFrame(drawRibbon);
 
-    // 3. 3D Tilt + Cursor Spotlight on Cards
+    // 3. 3D Tilt + Cursor Spotlight on Cards (expressive obsidian tilt feel)
     var cards = document.querySelectorAll('.card:not(.no-tilt), .glass:not(.no-tilt)');
     cards.forEach(function(el){
       el.addEventListener('pointermove', function(e){
@@ -76,15 +76,17 @@
         var x = e.clientX - r.left, y = e.clientY - r.top;
         el.style.setProperty('--mx', x + 'px');
         el.style.setProperty('--my', y + 'px');
-        var rx = ((y / r.height) - 0.5) * -4.0;
-        var ry = ((x / r.width) - 0.5) * 4.0;
-        el.style.transition = 'transform 120ms cubic-bezier(.22,1,.36,1), border-color 220ms ease';
-        el.style.transform = 'perspective(1100px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateZ(0)';
+        var nx = (x / r.width) - 0.5;
+        var ny = (y / r.height) - 0.5;
+        var rx = ny * -8.5;
+        var ry = nx * 8.5;
+        el.style.transition = 'transform 90ms cubic-bezier(.22,1,.36,1), border-color 220ms ease';
+        el.style.transform = 'perspective(880px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-2px) scale(1.012)';
       });
       el.addEventListener('pointerleave', function(){
         if (el.classList.contains('stagger') && !el.classList.contains('ready')) return;
-        el.style.transition = 'transform 320ms cubic-bezier(.22,1,.36,1), border-color 220ms ease';
-        el.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg) translateZ(0)';
+        el.style.transition = 'transform 380ms cubic-bezier(.22,1,.36,1), border-color 220ms ease';
+        el.style.transform = 'perspective(880px) rotateX(0deg) rotateY(0deg) translateY(0) scale(1)';
       });
     });
 
