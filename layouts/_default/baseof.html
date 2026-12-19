@@ -20,6 +20,59 @@
 <meta name="twitter:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}" />
 <meta name="twitter:image" content="https://cateacc.github.io/og-cover-v4.jpg" />
 <link rel="icon" href="/favicon.ico" />
+{{- if .IsHome }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "CatEacc · 猫e/acc",
+      "url": "https://cateacc.github.io/",
+      "description": {{ .Site.Params.description | jsonify | safeJS }},
+      "inLanguage": "zh-CN"
+    },
+    {
+      "@type": "Person",
+      "name": "CatEacc",
+      "alternateName": "猫e/acc",
+      "url": "https://cateacc.github.io/",
+      "image": "https://cateacc.github.io/avatar.png",
+      "sameAs": [
+        "https://github.com/CatEacc",
+        "https://t.me/CatCryptoMaster",
+        "https://t.me/loorigroup"
+      ]
+    }
+  ]
+}
+</script>
+{{- else if eq .Section "posts" }}
+{{- $desc := .Description | default .Site.Params.description }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": {{ .Title | jsonify | safeJS }},
+  "description": {{ $desc | jsonify | safeJS }},
+  "datePublished": "{{ .Date.Format "2006-01-02T15:04:05+08:00" }}",
+  "dateModified": "{{ .Lastmod.Format "2006-01-02T15:04:05+08:00" }}",
+  "image": "https://cateacc.github.io/og-cover-v4.jpg",
+  "mainEntityOfPage": {{ .Permalink | jsonify | safeJS }},
+  "author": {
+    "@type": "Person",
+    "name": "CatEacc",
+    "url": "https://github.com/CatEacc"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "CatEacc · LooriHost",
+    "url": "https://cateacc.github.io/"
+  },
+  "inLanguage": "zh-CN"
+}
+</script>
+{{- end }}
 <style>
   @property --beam-angle { syntax:'<angle>'; initial-value:0deg; inherits:false; }
   *{box-sizing:border-box;margin:0;padding:0}
