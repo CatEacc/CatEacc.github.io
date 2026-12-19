@@ -2,20 +2,22 @@
 <div class="single-wrap">
   <section class="card">
     {{ $tags := .Site.Taxonomies.tags }}
-    <div class="card-title" style="font-size:19px">当前共有 {{ len $tags }} 个标签</div>
+    <div class="card-title" style="font-size:17px">标签索引（共 {{ len $tags }} 个）</div>
     <div class="card-body">
       <div class="tag-cloud">
         {{ range $name, $taxonomy := $tags }}
-          <a href="{{ "/tags/" | relLangURL }}{{ $name | urlize }}/">{{ $name }}</a>
+          <a href="{{ "/tags/" | relLangURL }}{{ $name | urlize }}/">{{ $name }} ({{ len $taxonomy }})</a>
         {{ end }}
       </div>
     </div>
+  </section>
 
+  <section class="card">
     {{ $posts := where .Site.RegularPages "Section" "posts" }}
-    <div class="card-title" style="font-size:19px;border-top:1px solid var(--border)">当前共有 {{ len $posts }} 篇文章</div>
+    <div class="card-title" style="font-size:17px">文章归档（共 {{ len $posts }} 篇）</div>
     <div class="card-body">
       {{ range $posts.GroupByDate "2006" }}
-        <h3 style="font-size:21px;font-weight:700;color:var(--heading);margin:10px 0 8px">{{ .Key }}</h3>
+        <h3 style="font-size:18px;font-weight:700;color:var(--ink);margin:8px 0 8px;font-family:var(--mono)">{{ .Key }}</h3>
         {{ range .Pages }}
         <div class="post-item">
           <span class="post-date">{{ .Date.Format "01-02" }}</span>
