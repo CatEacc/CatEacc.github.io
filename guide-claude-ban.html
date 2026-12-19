@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>为什么买了美国节点用 Claude / ChatGPT 还是封号？6 个隐形漏流坑 · CatEacc</title>
+<meta name="description" content="明明买了美国节点甚至家宽，用 Claude Code / ChatGPT 依然封号或降智？盘点 6 个最容易忽略的本地与链路漏流坑及排查工具。" />
+<link rel="canonical" href="https://cateacc.github.io/guide-claude-ban.html" />
+<link rel="icon" href="./favicon.ico" />
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--bg:#050507;--text:#f4f4f5;--muted:#a1a1aa;--subtle:#71717a;--border:rgba(255,255,255,.09);--mono:ui-monospace,"Cascadia Mono","SFMono-Regular",Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  html,body{min-height:100%;background:var(--bg);color:var(--text);font:14.5px/1.75 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .grid-lines{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse 85% 75% at 50% 25%,#000 15%,transparent 100%);mask-image:radial-gradient(ellipse 85% 75% at 50% 25%,#000 15%,transparent 100%)}
+  .wrap{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:30px 20px 72px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+  .brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14.5px;color:#fafafa}
+  .brand i{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px rgba(74,222,128,.8);display:inline-block}
+  .nav-links{display:flex;gap:8px;flex-wrap:wrap}
+  .nav-btn{padding:6px 12px;border-radius:10px;font-size:12.5px;font-weight:600;color:#d4d4d8;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);transition:all .18s ease}
+  .nav-btn:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#fff}
+  .glass{border-radius:22px;padding:28px 30px;background:linear-gradient(155deg,rgba(255,255,255,.065) 0%,rgba(255,255,255,.02) 50%,rgba(255,255,255,.035) 100%);backdrop-filter:blur(24px);border:1px solid var(--border);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 20px 50px rgba(0,0,0,.5);margin-bottom:18px}
+  .meta{font-family:var(--mono);font-size:11.5px;color:var(--subtle);margin-bottom:10px}
+  h1{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.4px;line-height:1.25;margin-bottom:14px;color:#ffffff}
+  h2{font-size:17px;font-weight:700;color:#ffffff;margin:22px 0 8px}
+  p{color:#d4d4d8;margin-bottom:11px}
+  strong{color:#ffffff}
+  code{font-family:var(--mono);font-size:12.5px;background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px;color:#fafafa}
+  .cta-card{padding:18px 20px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);margin:22px 0;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;padding:8px 15px;border-radius:10px;font-size:12.8px;font-weight:700;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#f4f4f5;transition:all .18s ease}
+  .btn:hover{background:rgba(255,255,255,.14);color:#fff}
+  .btn.primary{background:#fff;color:#050507;border-color:#fff}
+  .btn.primary:hover{background:#e4e4e7}
+  .related{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+  @media(max-width:680px){.related{grid-template-columns:1fr}.glass{padding:22px 18px}}
+  .rel-item{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);transition:all .18s ease}
+  .rel-item:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.24)}
+  .rel-item b{display:block;font-size:13.5px;color:#fff;margin-bottom:4px}
+  .rel-item span{font-size:12px;color:var(--muted)}
+  footer{margin-top:26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--subtle)}
+  footer a{color:#a1a1aa}
+</style>
+</head>
+<body>
+  <div class="grid-lines" aria-hidden="true"></div>
+  <main class="wrap">
+    <header class="topbar">
+      <a class="brand" href="./"><i></i>CatEacc · 实战笔记</a>
+      <nav class="nav-links">
+        <a class="nav-btn" href="./">主门户</a>
+        <a class="nav-btn" href="./residential.html">原生双 ISP 家宽</a>
+        <a class="nav-btn" href="./check.html">100 分在线自检</a>
+      </nav>
+    </header>
+
+    <article class="glass">
+      <div class="meta">CAT-GUIDE · 2026-12 · AI 防封与本地防漏</div>
+      <h1>为什么买了美国节点用 Claude / ChatGPT 还是封号？6 个隐形漏流坑</h1>
+
+      <p>很多人花钱买了干净美国节点甚至住宅家宽，结果登上去没几天依然封号或者直接降智。排查下来，绝大多数不是“玄学”，而是下面 6 个肉眼看不见的漏流坑在背后穿帮：</p>
+
+      <h2>1. 光猫偷偷发了国内 IPv6（240e / 2408 / 2409）</h2>
+      <p>代理软件只接管了 IPv4，浏览器或 CLI 碰到双栈域名优先走了光猫分发的电信/联通/移动 IPv6，海外平台一眼看到你的真实国内 IP。</p>
+
+      <h2>2. 代理重启或切节点那 1~2 秒回退直连</h2>
+      <p>Claude Code / Codex 后台一直在发心跳和遥测（<code>statsig.com</code> / <code>datadoghq.com</code> / <code>sentry.io</code>），客户端一旦崩溃重启，瞬间就会把国内 IP 漏出去。</p>
+
+      <h2>3. IP 在美国，系统时区和浏览器语言却是 Asia/Shanghai</h2>
+      <p>风控系统非常看重环境一致性。出口在洛杉矶，但浏览器 <code>Intl.DateTimeFormat</code> 报的是北京时区、首选语言全是 <code>zh-CN</code>，很容易被标成高危代理环境。</p>
+
+      <h2>4. 多账号共用同一个浏览器 Profile 串号</h2>
+      <p>同一个 Chrome 窗口里切号登录，Cookie、LocalStorage、IndexedDB 和缓存互相串联，一个号出事直接连坐。</p>
+
+      <div class="cta-card">
+        <div style="flex:1;min-width:220px">
+          <div style="font-weight:700;color:#fff;margin-bottom:3px">先 10 秒测一下你现在的环境有没有漏</div>
+          <div style="font-size:12.5px;color:var(--muted)">跑一次纯前端 100 分防漏自检，或用 70KB 的 ZeroLeak 隔离工作台；如果测出本身就是机房 IP，可以直接看我们的原生双 ISP 家宽。</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn primary" href="./check.html">立即跑 100 分自检 &rarr;</a>
+          <a class="btn" href="./residential.html">原生双 ISP 家宽</a>
+        </div>
+      </div>
+
+      <h2>5. WebRTC 与 UDP 443 (QUIC) 绕过规则</h2>
+      <p>很多客户端对 UDP 代理支持不完善，浏览器默认走 QUIC 或 WebRTC STUN 探测，容易暴露局域网或真实公网出口。最稳妥的办法是在规则里直接 <code>REJECT UDP 443</code>，让浏览器无感回退 TCP 443。</p>
+
+      <h2>6. 买到了“万人骑机房”或假广播家宽</h2>
+      <p>本地防漏做得再完美，如果出口 IP 本身是几百人共用的数据中心机房段（<code>is_datacenter: true</code>），依然挡不住批量风控。</p>
+
+      <h2>推荐的防漏组合</h2>
+      <p>日常多账号推荐用 <a href="https://github.com/CatEacc/ZeroLeak" target="_blank" rel="noopener" style="text-decoration:underline">ZeroLeak（70KB 原生隔离工作台）</a> 做好浏览器与 CLI 隔离；重度 Claude Max 怕断线漏流直接上 <a href="https://github.com/CatEacc/vps-ip-check/blob/main/docker/claude-sandbox/README.md" target="_blank" rel="noopener" style="text-decoration:underline">Docker 双容器物理断网锁沙箱</a>；底层出口直接配一条干净的 <a href="./residential.html" style="text-decoration:underline">美国 ATT / Verizon 或台湾 HiNet 双 ISP 原生家宽</a>，基本就稳了。</p>
+    </article>
+
+    <section class="glass">
+      <div style="font-weight:700;color:#fff;margin-bottom:8px">延伸阅读</div>
+      <div class="related">
+        <a class="rel-item" href="./guide-isp-check.html"><b>怎么分辨真双 ISP 住宅家宽和机房假家宽？</b><span>拒绝玄学假打分，只看 6 库原始字段</span></a>
+        <a class="rel-item" href="./guide-routes.html"><b>三网线路怎么选：CN2 GIA / 9929 / CMIN2 / 4837</b><span>带宽上限、超售与跨网 QoS 实话</span></a>
+        <a class="rel-item" href="./guide-relay-residential.html"><b>中转机 + 家宽落地 0 IP 漂移搭建思路</b><span>为什么高风控账号建议双线主备</span></a>
+        <a class="rel-item" href="./residential.html"><b>LooriHost 原生双 ISP 住宅家宽说明</b><span>合租 / 独享按需定制，附赠防漏规则</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 CatEacc · LooriHost</span>
+      <span><a href="./">主门户</a> · <a href="https://t.me/yuanshenSHBot" target="_blank" rel="noopener">@yuanshenSHBot</a> · <a href="https://t.me/CatCryptoMaster" target="_blank" rel="noopener">TG 频道</a></span>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>中转机 + 家宽落地 0 IP 漂移搭建思路（为什么建议双线主备） · CatEacc</title>
+<meta name="description" content="真住宅家宽直连国内丢包卡顿怎么解决？拆解 DMIT CN2 GIA 双线主备中转 + 原生双 ISP 家宽落地的 0 IP 漂移架构。" />
+<link rel="canonical" href="https://cateacc.github.io/guide-relay-residential.html" />
+<link rel="icon" href="./favicon.ico" />
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--bg:#050507;--text:#f4f4f5;--muted:#a1a1aa;--subtle:#71717a;--border:rgba(255,255,255,.09);--mono:ui-monospace,"Cascadia Mono","SFMono-Regular",Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  html,body{min-height:100%;background:var(--bg);color:var(--text);font:14.5px/1.75 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .grid-lines{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse 85% 75% at 50% 25%,#000 15%,transparent 100%);mask-image:radial-gradient(ellipse 85% 75% at 50% 25%,#000 15%,transparent 100%)}
+  .wrap{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:30px 20px 72px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+  .brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14.5px;color:#fafafa}
+  .brand i{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px rgba(74,222,128,.8);display:inline-block}
+  .nav-links{display:flex;gap:8px;flex-wrap:wrap}
+  .nav-btn{padding:6px 12px;border-radius:10px;font-size:12.5px;font-weight:600;color:#d4d4d8;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);transition:all .18s ease}
+  .nav-btn:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#fff}
+  .glass{border-radius:22px;padding:28px 30px;background:linear-gradient(155deg,rgba(255,255,255,.065) 0%,rgba(255,255,255,.02) 50%,rgba(255,255,255,.035) 100%);backdrop-filter:blur(24px);border:1px solid var(--border);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 20px 50px rgba(0,0,0,.5);margin-bottom:18px}
+  .meta{font-family:var(--mono);font-size:11.5px;color:var(--subtle);margin-bottom:10px}
+  h1{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.4px;line-height:1.25;margin-bottom:14px;color:#ffffff}
+  h2{font-size:17px;font-weight:700;color:#ffffff;margin:22px 0 8px}
+  p{color:#d4d4d8;margin-bottom:11px}
+  strong{color:#ffffff}
+  code{font-family:var(--mono);font-size:12.5px;background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px;color:#fafafa}
+  .code-box{font-family:var(--mono);font-size:12.5px;color:#fafafa;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.11);margin:12px 0;overflow-x:auto;line-height:1.7}
+  .cta-card{padding:18px 20px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);margin:22px 0;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;padding:8px 15px;border-radius:10px;font-size:12.8px;font-weight:700;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#f4f4f5;transition:all .18s ease}
+  .btn:hover{background:rgba(255,255,255,.14);color:#fff}
+  .btn.primary{background:#fff;color:#050507;border-color:#fff}
+  .btn.primary:hover{background:#e4e4e7}
+  .related{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+  @media(max-width:680px){.related{grid-template-columns:1fr}.glass{padding:22px 18px}}
+  .rel-item{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);transition:all .18s ease}
+  .rel-item:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.24)}
+  .rel-item b{display:block;font-size:13.5px;color:#fff;margin-bottom:4px}
+  .rel-item span{font-size:12px;color:var(--muted)}
+  footer{margin-top:26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--subtle)}
+  footer a{color:#a1a1aa}
+</style>
+</head>
+<body>
+  <div class="grid-lines" aria-hidden="true"></div>
+  <main class="wrap">
+    <header class="topbar">
+      <a class="brand" href="./"><i></i>CatEacc · 实战笔记</a>
+      <nav class="nav-links">
+        <a class="nav-btn" href="./">主门户</a>
+        <a class="nav-btn" href="./residential.html">原生双 ISP 家宽</a>
+        <a class="nav-btn" href="./check.html">100 分在线自检</a>
+      </nav>
+    </header>
+
+    <article class="glass">
+      <div class="meta">CAT-GUIDE · 2026-12 · 链式中转与容灾架构</div>
+      <h1>中转机 + 家宽落地 0 IP 漂移搭建思路（为什么建议双线主备）</h1>
+
+      <p>真正纯正的美国 ATT / Verizon 或台湾 HiNet 住宅家宽，本质上是给当地居民用的普通宽带，根本没有针对中国大陆做回国路由优化。直接连上去，白天凑合，一到晚高峰丢包飙升、延迟跳到 400ms+ 很常见。</p>
+
+      <h2>标准生产架构：优化中转 + 原生落地</h2>
+      <div class="code-box">本地客户端 (VLESS REALITY Vision)<br/>  └──▶ 前置优化中转 (DMIT CN2 GIA 主机 + 备用机)<br/>         └──▶ 后端原生家宽落地 (美国 ATT / Verizon / 台湾 HiNet)<br/>                └──▶ Claude / ChatGPT / TikTok (永远只看到同一个静态住宅 IP)</div>
+
+      <h2>为什么一定要做“双线主备”？</h2>
+      <p>如果只靠一台单中转机，一旦机房临时维护、母鸡重启或者跨海路由抖动，整个家宽就彻底断联。很多人在断联时会顺手切去别的机场节点应急——<strong>这一切换，账号出口 IP 立刻从美西家宽跳到香港/新加坡机房，直接触发异地风控</strong>。</p>
+      <p>用两台优质优化机做一主一备（客户端 <code>dialer-proxy</code> 指向前置策略组，或在面板端下发双入口订阅），主中转维护时切到备用中转，<strong>后端出口依然是同一个静态住宅 IP，实现 0 IP 漂移</strong>。</p>
+
+      <h2>自己搭一套的真实账单</h2>
+      <p>如果你打算自己搭：1 台美西 CN2 GIA 优化机 + 1 台备用优化机 + 1 台真双 ISP 住宅落地机，不仅每月硬成本高，还得自己维护 SSH 加固、封 TCP 25、防漏规则和故障切换。配合我们的开源脚本 <a href="https://github.com/CatEacc/vps-xray-runbook" target="_blank" rel="noopener" style="text-decoration:underline">vps-xray-runbook</a> 和 <a href="https://github.com/CatEacc/vps-clash-runbook" target="_blank" rel="noopener" style="text-decoration:underline">vps-clash-runbook</a> 可以完全自主搭起来。</p>
+
+      <div class="cta-card">
+        <div style="flex:1;min-width:220px">
+          <div style="font-weight:700;color:#fff;margin-bottom:3px">嫌自己买三台机器太贵、懒得维护？</div>
+          <div style="font-size:12.5px;color:var(--muted)">LooriHost 已经把 DMIT CN2 GIA 双线主备 + 美国 ATT / Verizon &amp; 台湾 HiNet 原生家宽全部配齐，支持控人数合租与单人独享。</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn primary" href="./residential.html">查看实测与交付说明 &rarr;</a>
+          <a class="btn" href="https://t.me/yuanshenSHBot" target="_blank" rel="noopener">@yuanshenSHBot</a>
+        </div>
+      </div>
+    </article>
+
+    <section class="glass">
+      <div style="font-weight:700;color:#fff;margin-bottom:8px">延伸阅读</div>
+      <div class="related">
+        <a class="rel-item" href="./guide-routes.html"><b>三网线路怎么选：CN2 GIA / 9929 / CMIN2 / 4837</b><span>带宽上限、超售与跨网 QoS 实话</span></a>
+        <a class="rel-item" href="./guide-claude-ban.html"><b>为什么买了美国节点用 Claude 还是封号？</b><span>6 个隐形漏流坑与本地防漏排查</span></a>
+        <a class="rel-item" href="./guide-isp-check.html"><b>怎么分辨真双 ISP 住宅家宽和机房假家宽？</b><span>拒绝玄学假打分，只看 6 库原始字段</span></a>
+        <a class="rel-item" href="./check.html"><b>100 分网络防泄漏在线自检</b><span>纯前端 10 秒实测当前出口环境</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 CatEacc · LooriHost</span>
+      <span><a href="./">主门户</a> · <a href="https://t.me/yuanshenSHBot" target="_blank" rel="noopener">@yuanshenSHBot</a> · <a href="https://t.me/CatCryptoMaster" target="_blank" rel="noopener">TG 频道</a></span>
+    </footer>
+  </main>
+</body>
+</html>

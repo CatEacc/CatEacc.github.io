@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>三网线路怎么选：CN2 GIA / 9929 / CMIN2 / 4837 避坑与反超售实话 · CatEacc</title>
+<meta name="description" content="电信、联通、移动三网 VPS 线路梯队真实评价，拆解 CN2 GIA / 9929 / CMIN2 / 4837 带宽上限、超售陷阱与跨网 QoS 避坑。" />
+<link rel="canonical" href="https://cateacc.github.io/guide-routes.html" />
+<link rel="icon" href="./favicon.ico" />
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--bg:#050507;--text:#f4f4f5;--muted:#a1a1aa;--subtle:#71717a;--border:rgba(255,255,255,.09);--mono:ui-monospace,"Cascadia Mono","SFMono-Regular",Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  html,body{min-height:100%;background:var(--bg);color:var(--text);font:14.5px/1.75 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .grid-lines{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse 85% 75% at 50% 25%,#000 15%,transparent 100%);mask-image:radial-gradient(ellipse 85% 75% at 50% 25%,#000 15%,transparent 100%)}
+  .wrap{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:30px 20px 72px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+  .brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14.5px;color:#fafafa}
+  .brand i{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px rgba(74,222,128,.8);display:inline-block}
+  .nav-links{display:flex;gap:8px;flex-wrap:wrap}
+  .nav-btn{padding:6px 12px;border-radius:10px;font-size:12.5px;font-weight:600;color:#d4d4d8;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);transition:all .18s ease}
+  .nav-btn:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#fff}
+  .glass{border-radius:22px;padding:28px 30px;background:linear-gradient(155deg,rgba(255,255,255,.065) 0%,rgba(255,255,255,.02) 50%,rgba(255,255,255,.035) 100%);backdrop-filter:blur(24px);border:1px solid var(--border);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 20px 50px rgba(0,0,0,.5);margin-bottom:18px}
+  .meta{font-family:var(--mono);font-size:11.5px;color:var(--subtle);margin-bottom:10px}
+  h1{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.4px;line-height:1.25;margin-bottom:14px;color:#ffffff}
+  h2{font-size:17px;font-weight:700;color:#ffffff;margin:24px 0 10px}
+  p{color:#d4d4d8;margin-bottom:12px}
+  strong{color:#ffffff}
+  .code-box{font-family:var(--mono);font-size:12.8px;color:#fafafa;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.11);margin:14px 0;overflow-x:auto;line-height:1.7}
+  .note{padding:14px 16px;border-radius:12px;border-left:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.03);color:#e4e4e7;margin:14px 0}
+  .cta-card{padding:18px 20px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);margin:22px 0;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;padding:8px 15px;border-radius:10px;font-size:12.8px;font-weight:700;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#f4f4f5;transition:all .18s ease}
+  .btn:hover{background:rgba(255,255,255,.14);color:#fff}
+  .btn.primary{background:#fff;color:#050507;border-color:#fff}
+  .btn.primary:hover{background:#e4e4e7}
+  .related{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+  @media(max-width:680px){.related{grid-template-columns:1fr}.glass{padding:22px 18px}}
+  .rel-item{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);transition:all .18s ease}
+  .rel-item:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.24)}
+  .rel-item b{display:block;font-size:13.5px;color:#fff;margin-bottom:4px}
+  .rel-item span{font-size:12px;color:var(--muted)}
+  footer{margin-top:26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--subtle)}
+  footer a{color:#a1a1aa}
+</style>
+</head>
+<body>
+  <div class="grid-lines" aria-hidden="true"></div>
+  <main class="wrap">
+    <header class="topbar">
+      <a class="brand" href="./"><i></i>CatEacc · 实战笔记</a>
+      <nav class="nav-links">
+        <a class="nav-btn" href="./">主门户</a>
+        <a class="nav-btn" href="./residential.html">原生双 ISP 家宽</a>
+        <a class="nav-btn" href="./check.html">100 分在线自检</a>
+      </nav>
+    </header>
+
+    <article class="glass">
+      <div class="meta">CAT-GUIDE · 2026-12 · 线路选型与反超售</div>
+      <h1>三网线路怎么选：CN2 GIA / 9929 / CMIN2 / 4837 避坑与反超售实话</h1>
+
+      <p>买海外 VPS 或者选落地中转时，大家最常问的就是各种线路怎么排。先给一个大方向的总体梯队：</p>
+
+      <div class="code-box">综合梯队：CN2 GIA ≈ CN2 CTG &gt; 9929 ≈ CMIN2 &gt; CN2 GT &gt; 4837 ≈ 163 ≈ CMI<br/><br/>电信用户：CN2 GIA ≈ CTGNet &gt; CN2 GT &gt; 163<br/>联通用户：9929 &gt; 4837<br/>移动用户：CMIN2 &gt; CMI</div>
+
+      <h2>别光看名字：带宽上限和超售程度同样关键</h2>
+      <p>上面只是大方向，落实到具体商家和套餐，体验可能完全反过来。举两个极端的例子：</p>
+      <div class="note">
+        1. <strong>10G 口的 4837</strong> 和 <strong>限速 20Mbps 的 CN2 GIA</strong>，用起来肯定是 4837 更爽；<br/>
+        2. <strong>1000 个人挤的 100Mbps 共享 CN2 GIA</strong>，和 <strong>你独享的 50Mbps 4837</strong>，毫无疑问也是 4837 更胜一筹。
+      </div>
+      <p>所以不要一看到商家标着“CN2”，就默认它一定碾压其他 163 或 4837 商家。很多小商家挂个 CN2 招牌、限死小口还疯狂超售，晚高峰一样卡成 PPT。</p>
+
+      <div class="cta-card">
+        <div style="flex:1;min-width:220px">
+          <div style="font-weight:700;color:#fff;margin-bottom:3px">不想自己踩坑测线路 + 找干净家宽？</div>
+          <div style="font-size:12.5px;color:var(--muted)">LooriHost 提供严控人数的美国 ATT / Verizon、台湾 HiNet 双 ISP 原生家宽，搭配 DMIT CN2 GIA 双线主备中转，合租 / 独享按需定制。</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn primary" href="./residential.html">查看实测与方案 &rarr;</a>
+          <a class="btn" href="https://t.me/yuanshenSHBot" target="_blank" rel="noopener">@yuanshenSHBot</a>
+        </div>
+      </div>
+
+      <h2>常见问题：联通用户走 CN2 GIA 还是 9929 好？</h2>
+      <p>一般来说，<strong>还是优先走 9929</strong>。虽然联通走电信 CN2 GIA 的实际体验通常也不错，但毕竟属于跨网，晚高峰更容易受跨网互联拥堵或 QoS 影响；走本网 9929 不仅更稳妥，价格通常也比 CN2 GIA 便宜不少，性价比高得多。</p>
+
+      <h2>跨网 QoS 有多狠？</h2>
+      <p>最典型的例子就是<strong>电信走移动 CMI</strong>：移动本网用户能轻松跑到几百 Mbps，而电信用户跨过去经常被限到连 10Mbps 都不到。所以买机器前一定要先看清楚自己家里宽带是电信、联通还是移动，再挑对应回程优化的机房。</p>
+
+      <h2>自建机房怎么选最省心？</h2>
+      <p>如果打算自己买一台主力机房直连或者做中转前置，长期实测下来最省心的还是老牌大厂（不推灵车）：<a href="https://bandwagonhost.com/aff.php?aff=86554" target="_blank" rel="noopener" style="text-decoration:underline">BandwagonHost 搬瓦工</a> 和 <a href="https://www.dmit.io/aff.php?aff=27495" target="_blank" rel="noopener" style="text-decoration:underline">DMIT</a>（链接含 AFF，官网同价）。配完节点记得跑一次 <a href="./check.html" style="text-decoration:underline">100 分在线防漏自检</a> 验一下出口状态。</p>
+    </article>
+
+    <section class="glass">
+      <div style="font-weight:700;color:#fff;margin-bottom:8px">延伸阅读</div>
+      <div class="related">
+        <a class="rel-item" href="./guide-claude-ban.html"><b>为什么买了美国节点用 Claude 还是封号？</b><span>6 个隐形漏流坑与本地防漏排查</span></a>
+        <a class="rel-item" href="./guide-isp-check.html"><b>怎么分辨真双 ISP 住宅家宽和机房假家宽？</b><span>拒绝玄学假打分，只看 6 库原始字段</span></a>
+        <a class="rel-item" href="./guide-relay-residential.html"><b>中转机 + 家宽落地 0 IP 漂移搭建思路</b><span>为什么高风控账号建议双线主备</span></a>
+        <a class="rel-item" href="./residential.html"><b>LooriHost 原生双 ISP 住宅家宽说明</b><span>美国 ATT / Verizon &amp; 台湾 HiNet</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 CatEacc · LooriHost</span>
+      <span><a href="./">主门户</a> · <a href="https://t.me/CatCryptoMaster" target="_blank" rel="noopener">TG 频道</a> · <a href="https://t.me/loorigroup" target="_blank" rel="noopener">交流群</a></span>
+    </footer>
+  </main>
+</body>
+</html>

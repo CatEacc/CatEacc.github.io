@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>怎么分辨真双 ISP 住宅家宽和机房广播假家宽？ · CatEacc</title>
+<meta name="description" content="拒绝 0-100 玄学纯净度假打分，教你用 ASN 类型、Company 类型、RIR RDAP 与 PTR 反向解析一眼辨清真双 ISP 住宅家宽与广播机房 IP。" />
+<link rel="canonical" href="https://cateacc.github.io/guide-isp-check.html" />
+<link rel="icon" href="./favicon.ico" />
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--bg:#050507;--text:#f4f4f5;--muted:#a1a1aa;--subtle:#71717a;--border:rgba(255,255,255,.09);--mono:ui-monospace,"Cascadia Mono","SFMono-Regular",Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  html,body{min-height:100%;background:var(--bg);color:var(--text);font:14.5px/1.75 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .grid-lines{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse 85% 75% at 50% 25%,#000 15%,transparent 100%);mask-image:radial-gradient(ellipse 85% 75% at 50% 25%,#000 15%,transparent 100%)}
+  .wrap{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:30px 20px 72px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+  .brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14.5px;color:#fafafa}
+  .brand i{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px rgba(74,222,128,.8);display:inline-block}
+  .nav-links{display:flex;gap:8px;flex-wrap:wrap}
+  .nav-btn{padding:6px 12px;border-radius:10px;font-size:12.5px;font-weight:600;color:#d4d4d8;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);transition:all .18s ease}
+  .nav-btn:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#fff}
+  .glass{border-radius:22px;padding:28px 30px;background:linear-gradient(155deg,rgba(255,255,255,.065) 0%,rgba(255,255,255,.02) 50%,rgba(255,255,255,.035) 100%);backdrop-filter:blur(24px);border:1px solid var(--border);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 20px 50px rgba(0,0,0,.5);margin-bottom:18px}
+  .meta{font-family:var(--mono);font-size:11.5px;color:var(--subtle);margin-bottom:10px}
+  h1{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.4px;line-height:1.25;margin-bottom:14px;color:#ffffff}
+  h2{font-size:17px;font-weight:700;color:#ffffff;margin:22px 0 8px}
+  p{color:#d4d4d8;margin-bottom:11px}
+  strong{color:#ffffff}
+  code{font-family:var(--mono);font-size:12.5px;background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px;color:#fafafa}
+  .code-box{font-family:var(--mono);font-size:12.5px;color:#fafafa;padding:13px 15px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.11);margin:12px 0;overflow-x:auto}
+  .cta-card{padding:18px 20px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);margin:22px 0;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;padding:8px 15px;border-radius:10px;font-size:12.8px;font-weight:700;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#f4f4f5;transition:all .18s ease}
+  .btn:hover{background:rgba(255,255,255,.14);color:#fff}
+  .btn.primary{background:#fff;color:#050507;border-color:#fff}
+  .btn.primary:hover{background:#e4e4e7}
+  .related{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+  @media(max-width:680px){.related{grid-template-columns:1fr}.glass{padding:22px 18px}}
+  .rel-item{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);transition:all .18s ease}
+  .rel-item:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.24)}
+  .rel-item b{display:block;font-size:13.5px;color:#fff;margin-bottom:4px}
+  .rel-item span{font-size:12px;color:var(--muted)}
+  footer{margin-top:26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--subtle)}
+  footer a{color:#a1a1aa}
+</style>
+</head>
+<body>
+  <div class="grid-lines" aria-hidden="true"></div>
+  <main class="wrap">
+    <header class="topbar">
+      <a class="brand" href="./"><i></i>CatEacc · 实战笔记</a>
+      <nav class="nav-links">
+        <a class="nav-btn" href="./">主门户</a>
+        <a class="nav-btn" href="./residential.html">原生双 ISP 家宽</a>
+        <a class="nav-btn" href="./check.html">100 分在线自检</a>
+      </nav>
+    </header>
+
+    <article class="glass">
+      <div class="meta">CAT-GUIDE · 2026-12 · 住宅家宽验真</div>
+      <h1>怎么分辨真双 ISP 住宅家宽和机房广播假家宽？</h1>
+
+      <p>市面上标着“双 ISP 原生家宽”的商家一抓一大把，很多其实只是把机房段或者第三方租来的 IP 广播到某个地区，甚至拿国内小站的“0~100 纯净度假打分”截图糊弄人。要辨真假，只看 4 个客观原始字段就够了：</p>
+
+      <h2>1. 看 asn.type 和 company.type 是不是双 isp</h2>
+      <p>用 <code>ipapi.is</code> 或 <code>IPinfo</code> 查出口 IP：真正的原生双 ISP 住宅宽带（比如美国 AT&amp;T AS7018、Verizon AS701、台湾中华电信 HiNet AS3462），<strong>ASN 类型和公司类型必须同时是 <code>isp</code></strong>，并且 <code>is_datacenter: false</code>。如果有一个显示 <code>hosting</code>，那基本就是机房托管段。</p>
+
+      <h2>2. 看 RIR RDAP 注册归属与地理位置是否打架</h2>
+      <p>广播 IP 最容易露馅的地方是：IP 定位库显示在美国洛杉矶，但一查 ARIN / APNIC / RIPE 的 RDAP 原始注册信息，归属主体却是一家不知名的小型主机商或跨国租用公司。</p>
+
+      <h2>3. 看 DoH PTR 反向解析记录</h2>
+      <p>真实的宽带运营商 IP 往往带有规律的宽带接入 PTR 记录（例如 <code>*.lightspeed.*.sbcglobal.net</code>、<code>*.hinet-ip.hinet.net</code> 等），而机房 IP 往往没有 PTR 或者直接指向某 IDC 域名。</p>
+
+      <h2>4. 别只信单个免费 API</h2>
+      <p>像 <code>ip-api.com</code> 这种单库经常把中小宽带商误标成 <code>hosting</code>，也经常漏掉某些机房广播段。一定要多库交叉验证，直接跑开源脚本一行就能查清：</p>
+
+      <div class="code-box">bash &lt;(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/check.sh) --ip</div>
+
+      <div class="cta-card">
+        <div style="flex:1;min-width:220px">
+          <div style="font-weight:700;color:#fff;margin-bottom:3px">不想花钱试错买到假家宽？</div>
+          <div style="font-size:12.5px;color:var(--muted)">LooriHost 仅提供实测全绿的美国 ATT / Verizon 与台湾 HiNet 双 ISP 原生住宅，支持先看实时 IP 体检再决定。</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn primary" href="./residential.html">查看原生家宽方案 &rarr;</a>
+          <a class="btn" href="https://t.me/yuanshenSHBot" target="_blank" rel="noopener">@yuanshenSHBot</a>
+        </div>
+      </div>
+    </article>
+
+    <section class="glass">
+      <div style="font-weight:700;color:#fff;margin-bottom:8px">延伸阅读</div>
+      <div class="related">
+        <a class="rel-item" href="./guide-claude-ban.html"><b>为什么买了美国节点用 Claude 还是封号？</b><span>6 个隐形漏流坑与本地防漏排查</span></a>
+        <a class="rel-item" href="./guide-routes.html"><b>三网线路怎么选：CN2 GIA / 9929 / CMIN2 / 4837</b><span>带宽上限、超售与跨网 QoS 实话</span></a>
+        <a class="rel-item" href="./guide-relay-residential.html"><b>中转机 + 家宽落地 0 IP 漂移搭建思路</b><span>为什么高风控账号建议双线主备</span></a>
+        <a class="rel-item" href="./check.html"><b>100 分网络防泄漏在线自检</b><span>纯前端 10 秒实测当前出口环境</span></a>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 CatEacc · LooriHost</span>
+      <span><a href="./">主门户</a> · <a href="https://t.me/yuanshenSHBot" target="_blank" rel="noopener">@yuanshenSHBot</a> · <a href="https://t.me/CatCryptoMaster" target="_blank" rel="noopener">TG 频道</a></span>
+    </footer>
+  </main>
+</body>
+</html>
