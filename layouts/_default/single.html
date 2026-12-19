@@ -1,7 +1,7 @@
 {{ define "main" }}
 <article class="card prose">
   <h1>{{ .Title }}</h1>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:20px;font-family:var(--mono);font-size:12px;color:var(--subtle)">
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:22px;font-family:var(--mono);font-size:12.5px;color:var(--subtle)">
     {{ if not .Date.IsZero }}<span>{{ .Date.Format "2006-01-02" }}</span>{{ end }}
     {{ range .Params.tags }}
       <a class="tag-chip" href="{{ "/tags/" | relLangURL }}{{ . | urlize }}/" style="text-decoration:none">#{{ . }}</a>
@@ -10,20 +10,13 @@
 
   {{ .Content }}
 
-  <div class="cta-box">
-    <div style="flex:1;min-width:220px">
-      <div style="font-weight:700;color:#ffffff;margin-bottom:3px">不想自己折腾选机房 + 搭中转 + 验家宽？</div>
-      <div style="font-size:12.8px;color:#a1a1aa">提供美国 <strong>ATT / Verizon</strong> 与台湾 <strong>HiNet</strong> 纯正双 ISP 原生家宽 + <strong>DMIT CN2 GIA</strong> 双线主备中转，合租 / 独享按需定制，交付送全套 AI 防漏规则。</div>
-    </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <a class="btn primary" href="/residential.html">查看家宽实测与方案 &rarr;</a>
-      <a class="btn" href="https://t.me/yuanshenSHBot" target="_blank" rel="noopener">@yuanshenSHBot</a>
-    </div>
+  <div class="notice-strip">
+    <b>广而告之：</b>如果不想折腾机房 + 中转 + 防漏，或需要防 Claude / ChatGPT / TikTok 风控的干净住宅出口，推荐备一条 <a href="/residential.html">LooriHost 原生双 ISP 住宅家宽</a>（美国 ATT / Verizon &amp; 台湾 HiNet + DMIT CN2 GIA 双线主备，合租 / 独享按需定制，私信客服 <a href="https://t.me/yuanshenSHBot" target="_blank" rel="noopener">@yuanshenSHBot</a> 看实测与报价）。
   </div>
 </article>
 
 {{ if eq .Section "posts" }}
-<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)">
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)">
   {{ with .PrevInSection }}<a href="{{ .RelPermalink }}">&larr; {{ .Title }}</a>{{ else }}<span></span>{{ end }}
   {{ with .NextInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} &rarr;</a>{{ else }}<span></span>{{ end }}
 </div>
