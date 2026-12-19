@@ -1,9 +1,9 @@
 {{ define "main" }}
 <div class="home-grid">
-  <!-- Left Sidebar: Categories + Red Nail CTA -->
+  <!-- Left Sidebar -->
   <aside class="side-col">
     <div class="card side-card">
-      <div class="card-title">分类</div>
+      <div class="card-title">分类浏览</div>
       <div class="card-body">
         <ul class="side-list">
           <li><a href="/tags/xray/">Xray</a></li>
@@ -12,30 +12,31 @@
           <li><a href="/tags/%E5%AE%B6%E5%AE%BD/">原生家宽</a></li>
           <li><a href="/tags/%E4%B8%AD%E8%BD%AC/">中转架构</a></li>
           <li><a href="/tags/%E5%9B%BE%E6%96%87%E6%95%99%E7%A8%8B/">图文教程</a></li>
-          <li><a href="/residential.html" class="hot-link">LooriHost 家宽</a></li>
+          <li><a href="/residential.html" class="featured-cta">LooriHost 家宽</a></li>
         </ul>
       </div>
     </div>
   </aside>
 
-  <!-- Center Main Column: Welcome + Featured Scripts + Latest Posts -->
+  <!-- Main Center Column -->
   <main>
     <section class="card">
-      <div class="card-title" style="font-size:20px;padding:20px 26px">欢迎来到 CatEacc 网站</div>
-      <div class="card-body prose" style="padding:18px 26px 26px">
-        <p>这里集中维护我自用并长期实测的开源一键脚本、防漏体检工具与避坑笔记。</p>
+      <div class="card-title" style="font-size:19px;padding:18px 26px">CatEacc · 开源一键脚本与实战笔记</div>
+      <div class="card-body prose" style="padding:18px 26px 24px">
+        <p style="color:var(--muted)">只相信延迟与吞吐量的数据，拒绝机房风控与 IP 漂移。</p>
 
-        <h2>Xray 脚本 (推荐)</h2>
-        <p><a href="/posts/xray-script/">最好用的 Xray &amp; 3x-ui 一键安装脚本 &amp; 管理脚本</a> · <a href="/posts/xray-beginner-guide/">5 分钟图文保姆教程</a></p>
+        <h3 style="margin-top:16px">Xray 脚本（推荐）</h3>
+        <p><a href="/posts/xray-script/">最好用的 Xray &amp; 3x-ui 一键安装脚本 &amp; 管理脚本</a> &nbsp;·&nbsp; <a href="/posts/xray-beginner-guide/">5 分钟保姆图文教程</a></p>
 
-        <h2>sing-box 脚本 (轻量 ~20MB)</h2>
-        <p><a href="/posts/singbox-script/">最好用的 sing-box 一键安装脚本 &amp; 管理脚本</a> · <a href="/posts/singbox-beginner-guide/">256M 小鸡图文教程</a></p>
+        <h3>sing-box 脚本（轻量 ~20MB）</h3>
+        <p><a href="/posts/singbox-script/">最好用的 sing-box 一键安装脚本 &amp; 管理脚本</a> &nbsp;·&nbsp; <a href="/posts/singbox-beginner-guide/">256M 小鸡图文教程</a></p>
 
-        <h2>AI 防封与家宽体检</h2>
-        <p><a href="https://github.com/CatEacc/ZeroLeak" target="_blank" rel="noopener">ZeroLeak 70KB 零泄露工作台</a> · <a href="/posts/claude-docker-sandbox-guide/">Claude 双容器物理断网锁沙箱教程</a> · <a href="/check.html">100 分在线防漏自检</a></p>
+        <h3>AI 防封与家宽体检</h3>
+        <p><a href="https://github.com/CatEacc/ZeroLeak" target="_blank" rel="noopener">ZeroLeak 70KB 零泄露工作台</a> &nbsp;·&nbsp; <a href="/posts/claude-docker-sandbox-guide/">Claude 双容器物理断网锁沙箱</a> &nbsp;·&nbsp; <a href="/check.html">100 分在线自检</a></p>
 
-        <h2>原生双 ISP 家宽（懒得自己折腾）</h2>
-        <p>如果你只是想稳定用 Claude / ChatGPT / TikTok，不想自己买中转 + 淘家宽 + 折腾防漏，直接看 <a href="/residential.html" class="hot-link">LooriHost 原生双 ISP 住宅家宽</a>（美国 ATT / Verizon &amp; 台湾 HiNet + DMIT CN2 GIA 双线主备，合租 / 独享按需定制，私信客服 <a href="https://t.me/yuanshenSHBot" target="_blank" rel="noopener">@yuanshenSHBot</a> 看实测与报价）。</p>
+        <blockquote style="margin-top:18px;margin-bottom:0">
+          <p><strong>懒得自己折腾中转 + 家宽落地？</strong> LooriHost 提供美国 <strong>ATT / Verizon</strong> 与台湾 <strong>HiNet</strong> 纯正双 ISP 原生家宽，搭配 <strong>DMIT CN2 GIA</strong> 双线主备中转，合租 / 独享按需定制。<a href="/residential.html">查看实测与方案 &rarr;</a> ｜ 私信 <a href="https://t.me/yuanshenSHBot" target="_blank" rel="noopener">@yuanshenSHBot</a></p>
+        </blockquote>
       </div>
     </section>
 
@@ -48,32 +49,32 @@
           <a class="post-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
         </div>
         {{ end }}
-        <div style="margin-top:16px;font-size:14.5px">
-          <a href="/archives/">查看全部文章 &rarr;</a>
+        <div style="margin-top:14px;font-size:14px">
+          <a href="/archives/">查看全部文章与标签归档 &rarr;</a>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Right Sidebar: Notice + Hot CTA + Recent -->
+  <!-- Right Sidebar -->
   <aside class="side-col">
     <div class="card side-card">
-      <div class="card-title">公告</div>
+      <div class="card-title">实用入口</div>
       <div class="card-body">
         <ul class="side-list">
           <li><a href="/check.html">100 分网络防泄漏在线自检</a></li>
           <li><a href="https://github.com/CatEacc/vps-xray-runbook/blob/main/SNI_STATUS.md" target="_blank" rel="noopener">48 站非 CF 优选 SNI 看板</a></li>
-          <li><a href="https://t.me/CatCryptoMaster" target="_blank" rel="noopener">关注我们 (Telegram 频道)</a></li>
-          <li><a href="https://t.me/loorigroup" target="_blank" rel="noopener">加入交流群 (@loorigroup)</a></li>
+          <li><a href="https://t.me/CatCryptoMaster" target="_blank" rel="noopener">Telegram 频道 (@CatCryptoMaster)</a></li>
+          <li><a href="https://t.me/loorigroup" target="_blank" rel="noopener">Telegram 交流群 (@loorigroup)</a></li>
         </ul>
       </div>
     </div>
 
     <div class="card side-card">
-      <div class="card-title">最新文章</div>
+      <div class="card-title">热门推荐</div>
       <div class="card-body">
         <ul class="side-list">
-          <li><a href="/residential.html" class="hot-link">原生双 ISP 家宽推荐</a></li>
+          <li><a href="/residential.html" class="featured-cta" style="margin-top:0;margin-bottom:8px">原生双 ISP 家宽方案</a></li>
           {{ range first 5 (where .Site.RegularPages "Section" "posts") }}
           <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
           {{ end }}
