@@ -1,81 +1,210 @@
-/* CatEacc Cold-Silver Micro-Interactions (Ribbon Trail + 3D Tilt + Spotlight + Magnetic Buttons) */
+/* CatEacc Full Cold-Silver Micro-Interactions Suite
+   1. Cold-Silver Ribbon Trail   2. 3D Tilt + Spotlight   3. Magnetic Buttons
+   4. Stagger Reveal (unlocks transform after settle)     5. Ctrl+K Command Palette
+*/
 (function(){
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if ('ontouchstart' in window && window.innerWidth < 900) return;
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var isTouchNarrow = ('ontouchstart' in window && window.innerWidth < 900);
 
-  // 1. Cold-Silver Cursor Ribbon Trail
-  var cv = document.createElement('canvas');
-  cv.setAttribute('aria-hidden', 'true');
-  cv.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999;';
-  document.body.appendChild(cv);
-  var ctx = cv.getContext('2d');
-  var dpr = Math.min(window.devicePixelRatio || 1, 2);
-  function resize(){
-    cv.width = Math.floor(window.innerWidth * dpr);
-    cv.height = Math.floor(window.innerHeight * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  // 1. Stagger Reveal (always unlocks transform into .ready so 3D tilt works freely)
+  var staggers = document.querySelectorAll('.stagger');
+  if (staggers.length) {
+    if (reduced) {
+      staggers.forEach(function(el){ el.classList.add('in', 'ready'); });
+    } else {
+      staggers.forEach(function(el, idx){
+        var delay = parseInt(el.getAttribute('data-delay') || String(idx * 65), 10);
+        setTimeout(function(){
+          el.classList.add('in');
+          setTimeout(function(){ el.classList.add('ready'); }, 520);
+        }, delay);
+      });
+    }
   }
-  resize();
-  window.addEventListener('resize', resize, { passive: true });
 
-  var pts = [];
-  var MAX_PTS = 18;
-  window.addEventListener('pointermove', function(e){
-    pts.push({ x: e.clientX, y: e.clientY, t: performance.now() });
-    if (pts.length > MAX_PTS) pts.shift();
-  }, { passive: true });
+  // 2. Cold-Silver Cursor Ribbon Trail
+  if (!reduced && !isTouchNarrow) {
+    var cv = document.createElement('canvas');
+    cv.setAttribute('aria-hidden', 'true');
+    cv.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999;';
+    document.body.appendChild(cv);
+    var ctx = cv.getContext('2d');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function resize(){
+      cv.width = Math.floor(window.innerWidth * dpr);
+      cv.height = Math.floor(window.innerHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
 
-  function drawRibbon(){
-    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-    var now = performance.now();
-    while (pts.length && now - pts[0].t > 260) pts.shift();
-    if (pts.length > 2) {
-      for (var i = 1; i < pts.length; i++) {
-        var p0 = pts[i - 1], p1 = pts[i];
-        var ratio = i / pts.length;
-        var alpha = ratio * 0.55;
-        ctx.beginPath();
-        ctx.moveTo(p0.x, p0.y);
-        ctx.lineTo(p1.x, p1.y);
-        ctx.strokeStyle = 'rgba(244,244,245,' + alpha.toFixed(3) + ')';
-        ctx.lineWidth = Math.max(0.6, ratio * 2.2);
-        ctx.lineCap = 'round';
-        ctx.stroke();
+    var pts = [];
+    var MAX_PTS = 22;
+    window.addEventListener('pointermove', function(e){
+      pts.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+      if (pts.length > MAX_PTS) pts.shift();
+    }, { passive: true });
+
+    function drawRibbon(){
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      var now = performance.now();
+      while (pts.length && now - pts[0].t > 280) pts.shift();
+      if (pts.length > 2) {
+        for (var i = 1; i < pts.length; i++) {
+          var p0 = pts[i - 1], p1 = pts[i];
+          var ratio = i / pts.length;
+          var alpha = ratio * 0.68;
+          ctx.beginPath();
+          ctx.moveTo(p0.x, p0.y);
+          ctx.lineTo(p1.x, p1.y);
+          ctx.strokeStyle = 'rgba(244,244,245,' + alpha.toFixed(3) + ')';
+          ctx.lineWidth = Math.max(0.7, ratio * 2.6);
+          ctx.lineCap = 'round';
+          ctx.stroke();
+        }
       }
+      requestAnimationFrame(drawRibbon);
     }
     requestAnimationFrame(drawRibbon);
-  }
-  requestAnimationFrame(drawRibbon);
 
-  // 2. 3D Tilt + Cursor Spotlight on Cards (skip long prose article cards so reading stays rock-steady)
-  var cards = document.querySelectorAll('.card:not(.no-tilt), .glass:not(.no-tilt)');
-  cards.forEach(function(el){
-    el.style.transition = 'transform 220ms cubic-bezier(.22,1,.36,1), border-color 220ms ease';
-    el.addEventListener('pointermove', function(e){
-      var r = el.getBoundingClientRect();
-      var x = e.clientX - r.left, y = e.clientY - r.top;
-      el.style.setProperty('--mx', x + 'px');
-      el.style.setProperty('--my', y + 'px');
-      var rx = ((y / r.height) - 0.5) * -4.2;
-      var ry = ((x / r.width) - 0.5) * 4.2;
-      el.style.transform = 'perspective(1100px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateZ(0)';
+    // 3. 3D Tilt + Cursor Spotlight on Cards
+    var cards = document.querySelectorAll('.card:not(.no-tilt), .glass:not(.no-tilt)');
+    cards.forEach(function(el){
+      el.addEventListener('pointermove', function(e){
+        if (el.classList.contains('stagger') && !el.classList.contains('ready')) return;
+        var r = el.getBoundingClientRect();
+        var x = e.clientX - r.left, y = e.clientY - r.top;
+        el.style.setProperty('--mx', x + 'px');
+        el.style.setProperty('--my', y + 'px');
+        var rx = ((y / r.height) - 0.5) * -4.0;
+        var ry = ((x / r.width) - 0.5) * 4.0;
+        el.style.transition = 'transform 120ms cubic-bezier(.22,1,.36,1), border-color 220ms ease';
+        el.style.transform = 'perspective(1100px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateZ(0)';
+      });
+      el.addEventListener('pointerleave', function(){
+        if (el.classList.contains('stagger') && !el.classList.contains('ready')) return;
+        el.style.transition = 'transform 320ms cubic-bezier(.22,1,.36,1), border-color 220ms ease';
+        el.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg) translateZ(0)';
+      });
     });
-    el.addEventListener('pointerleave', function(){
-      el.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg) translateZ(0)';
+
+    // 4. Magnetic Buttons
+    var btns = document.querySelectorAll('.btn, .btn-primary, .btn-ghost, .loori-btn, .cta-pill, .cmd-trigger');
+    btns.forEach(function(b){
+      b.addEventListener('pointermove', function(e){
+        var r = b.getBoundingClientRect();
+        var dx = (e.clientX - (r.left + r.width / 2)) * 0.2;
+        var dy = (e.clientY - (r.top + r.height / 2)) * 0.2;
+        b.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0)';
+      });
+      b.addEventListener('pointerleave', function(){
+        b.style.transform = '';
+      });
     });
+  }
+
+  // 5. Global Ctrl + K Command Palette
+  var CMD_ITEMS = [
+    { t: '原生双 ISP 住宅家宽 (ATT / Verizon / HiNet)', d: 'LooriHost 自营 · 实测与方案', u: '/residential.html', k: 'loori isp att verizon hinet 家宽' },
+    { t: '100 分网络防泄漏在线自检', d: '10 秒检测 IP 纯净度 / DNS / WebRTC / 时区', u: '/check.html', k: 'check 自检 防漏 ip webrtc dns' },
+    { t: '最好用的 Xray & 3x-ui 一键安装脚本', d: 'REALITY / 后量子 ML-KEM-768 / 纯净与面板双模式', u: '/posts/xray-script/', k: 'xray 3x-ui reality 脚本' },
+    { t: '最好用的 sing-box 一键安装脚本 (~20MB)', d: 'Hysteria2 端口跳跃 + REALITY，256M 小鸡稳跑', u: '/posts/singbox-script/', k: 'sing-box singbox hy2 hysteria2 脚本' },
+    { t: 'ZeroLeak · 70KB AI 零泄露隔离工作台', d: 'Claude / ChatGPT 独立进程防封 + 家宽体检', u: 'https://github.com/CatEacc/ZeroLeak', ext: true, k: 'zeroleak claude chatgpt 防封 沙箱' },
+    { t: 'Xray 一键搭建保姆图文教程', d: '从买 VPS 到全端导入', u: '/posts/xray-beginner-guide/', k: 'xray 教程 保姆 图文' },
+    { t: '256M 小鸡 sing-box 一键搭建保姆图文教程', d: '低内存优化与客户端导入', u: '/posts/singbox-beginner-guide/', k: 'sing-box 256m 教程 保姆' },
+    { t: 'Claude 双容器零泄露沙箱保姆图文教程', d: 'Docker 物理断网锁防漏方案', u: '/posts/claude-docker-sandbox-guide/', k: 'claude docker 沙箱 断网锁' },
+    { t: '三网线路怎么选：CN2 GIA / 9929 / CMIN2 / 4837', d: '避坑与反超售实话', u: '/posts/cn-routes-guide/', k: 'cn2 gia 9929 cmin2 4837 三网 线路' },
+    { t: '为什么买了美国节点用 Claude / ChatGPT 还是封号？', d: '6 个隐形漏流坑排查', u: '/posts/claude-anti-ban/', k: 'claude chatgpt 封号 漏流' },
+    { t: '48 站非 CF 优选 SNI 实时看板', d: '每日自动测速筛选', u: 'https://github.com/CatEacc/vps-xray-runbook/blob/main/SNI_STATUS.md', ext: true, k: 'sni 看板 reality' },
+    { t: '文章归档与全部标签', d: '按时间与标签浏览全站文章', u: '/archives/', k: 'archives 归档 标签' },
+    { t: '私信客服 (@yuanshenSHBot)', d: 'Telegram 客服机器人', u: 'https://t.me/yuanshenSHBot', ext: true, k: 'tg telegram 客服 购买' },
+    { t: 'Telegram 频道 (@CatCryptoMaster)', d: '实测笔记与更新通知', u: 'https://t.me/CatCryptoMaster', ext: true, k: 'tg telegram 频道' }
+  ];
+
+  var backdrop = document.createElement('div');
+  backdrop.className = 'cmd-backdrop';
+  backdrop.innerHTML =
+    '<div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="快捷命令面板">' +
+      '<div class="cmd-head">' +
+        '<input type="text" class="cmd-input" placeholder="搜索脚本、文章、家宽或工具... (Esc 关闭)" autocomplete="off" />' +
+        '<span class="cmd-kbd">ESC</span>' +
+      '</div>' +
+      '<div class="cmd-list"></div>' +
+    '</div>';
+  document.body.appendChild(backdrop);
+
+  var input = backdrop.querySelector('.cmd-input');
+  var listEl = backdrop.querySelector('.cmd-list');
+  var activeIdx = 0;
+  var filtered = CMD_ITEMS.slice();
+
+  function renderCmd(){
+    if (!filtered.length) {
+      listEl.innerHTML = '<div class="cmd-empty">没有匹配结果，换个关键词试试</div>';
+      return;
+    }
+    listEl.innerHTML = filtered.map(function(it, i){
+      return '<a class="cmd-row' + (i === activeIdx ? ' active' : '') + '" href="' + it.u + '"' +
+        (it.ext ? ' target="_blank" rel="noopener"' : '') + ' data-idx="' + i + '">' +
+        '<div><b>' + it.t + '</b><span>' + it.d + '</span></div>' +
+        '<em>' + (it.ext ? 'EXT ↗' : 'GO →') + '</em></a>';
+    }).join('');
+  }
+
+  function openCmd(){
+    backdrop.classList.add('open');
+    input.value = '';
+    filtered = CMD_ITEMS.slice();
+    activeIdx = 0;
+    renderCmd();
+    setTimeout(function(){ input.focus(); }, 30);
+  }
+  function closeCmd(){
+    backdrop.classList.remove('open');
+  }
+
+  input.addEventListener('input', function(){
+    var q = input.value.trim().toLowerCase();
+    filtered = !q ? CMD_ITEMS.slice() : CMD_ITEMS.filter(function(it){
+      return (it.t + ' ' + it.d + ' ' + it.k).toLowerCase().indexOf(q) !== -1;
+    });
+    activeIdx = 0;
+    renderCmd();
   });
 
-  // 3. Magnetic Buttons
-  var btns = document.querySelectorAll('.btn, .cta-pill');
-  btns.forEach(function(b){
-    b.addEventListener('pointermove', function(e){
-      var r = b.getBoundingClientRect();
-      var dx = (e.clientX - (r.left + r.width / 2)) * 0.16;
-      var dy = (e.clientY - (r.top + r.height / 2)) * 0.16;
-      b.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0)';
-    });
-    b.addEventListener('pointerleave', function(){
-      b.style.transform = '';
+  input.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (filtered.length) { activeIdx = (activeIdx + 1) % filtered.length; renderCmd(); }
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (filtered.length) { activeIdx = (activeIdx - 1 + filtered.length) % filtered.length; renderCmd(); }
+    } else if (e.key === 'Enter' && filtered[activeIdx]) {
+      e.preventDefault();
+      var item = filtered[activeIdx];
+      closeCmd();
+      if (item.ext) window.open(item.u, '_blank', 'noopener');
+      else window.location.href = item.u;
+    }
+  });
+
+  backdrop.addEventListener('click', function(e){
+    if (e.target === backdrop) closeCmd();
+  });
+
+  document.addEventListener('keydown', function(e){
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (backdrop.classList.contains('open')) closeCmd(); else openCmd();
+    } else if (e.key === 'Escape' && backdrop.classList.contains('open')) {
+      closeCmd();
+    }
+  });
+
+  document.querySelectorAll('.cmd-trigger').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      openCmd();
     });
   });
 })();
