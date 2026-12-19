@@ -6,6 +6,19 @@
 <title>{{ if .IsHome }}{{ .Site.Title }} · 猫e/acc{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
 <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}" />
 <link rel="canonical" href="{{ .Permalink }}" />
+<meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}" />
+<meta property="og:site_name" content="CatEacc · 猫e/acc" />
+<meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }} · 猫e/acc{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}" />
+<meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}" />
+<meta property="og:url" content="{{ .Permalink }}" />
+<meta property="og:image" content="https://cateacc.github.io/og-cover-v4.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="{{ if .IsHome }}{{ .Site.Title }} · 猫e/acc{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}" />
+<meta name="twitter:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}" />
+<meta name="twitter:image" content="https://cateacc.github.io/og-cover-v4.jpg" />
 <link rel="icon" href="/favicon.ico" />
 <style>
   @property --beam-angle { syntax:'<angle>'; initial-value:0deg; inherits:false; }
