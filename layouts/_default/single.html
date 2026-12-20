@@ -11,7 +11,7 @@
     </div>
 
     {{ with .Params.tags }}
-    <div class="tag-cloud" style="padding:0 32px 20px">
+    <div class="tag-cloud prose-tags">
       {{ range . }}<a href="{{ "/tags/" | relLangURL }}{{ . | urlize }}/">#{{ . }}</a>{{ end }}
     </div>
     {{ end }}
