@@ -420,12 +420,16 @@
 
     <!-- 3. ZeroLeak -->
     <div class="tool-card card stagger" data-delay="290" data-modal="zeroleak">
+      <div class="menu-preview">
+        <img src="https://raw.githubusercontent.com/CatEacc/ZeroLeak/main/docker/claude-sandbox/images/step5_verify_zero_leak.png" alt="ZeroLeak 物理断网锁实拍预览" loading="lazy" />
+        <span>ZeroLeak 物理断网锁一键中文验收实拍</span>
+      </div>
       <div class="tool-head">
         <h3>ZeroLeak</h3>
         <span class="ver-pill">v0.1.0</span>
       </div>
-      <div class="tool-pills"><span>70KB 单文件</span><span>Claude 防封隔离</span><span>双引擎家宽体检</span></div>
-      <p class="tool-desc">70KB 单文件 Claude / ChatGPT 零泄露防封工作台：原生 Chrome 独立隔离、自动对齐时区语言并内置双引擎家宽纯净度体检。</p>
+      <div class="tool-pills"><span>70KB 单文件</span><span>Docker 断网锁</span><span>双引擎家宽体检</span></div>
+      <p class="tool-desc">Claude / ChatGPT 零泄露防封双模式工作台：日常用 70KB 单文件原生 Chrome 隔离，硬核用 Docker 双容器 iptables 物理断网锁。</p>
       <div class="inline-cmd">
         <code>irm https://github.com/CatEacc/ZeroLeak/releases/latest/download/ZeroLeak.exe -OutFile "$HOME\Desktop\ZeroLeak.exe"</code>
         <button type="button" class="inline-copy" data-copy='irm https://github.com/CatEacc/ZeroLeak/releases/latest/download/ZeroLeak.exe -OutFile "$HOME\Desktop\ZeroLeak.exe"'>复制</button>
@@ -438,6 +442,10 @@
 
     <!-- 4. vps-ip-check -->
     <div class="tool-card card stagger" data-delay="330" data-modal="check">
+      <div class="menu-preview">
+        <img src="https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/docs/check_ps1_v120_real.png" alt="vps-ip-check 深度体检实拍预览" loading="lazy" />
+        <span>vps-ip-check 6 步深度防漏体检实拍</span>
+      </div>
       <div class="tool-head">
         <h3>vps-ip-check</h3>
         <span class="ver-pill">v1.2.0</span>
@@ -595,18 +603,19 @@
     zeroleak: {
       title: 'ZeroLeak',
       ver: 'v0.1.0',
-      desc: '70KB 单文件 Claude / ChatGPT 零泄露防封隔离工作台与双引擎家宽体检工具，免安装双击即用，彻底告别多账号关联与地区穿帮。',
+      desc: 'Claude / ChatGPT / Codex 零泄露防封双模式隔离工作台：轻量版 70KB 单文件双击即用，硬核版 Docker 双容器物理断网锁 (iptables OUTPUT DROP) 0 字节回退直连。',
       points: [
-        '70KB 轻量单文件 EXE，零臃肿依赖、免装 Electron、双击直接启动',
-        '原生 Chrome 独立 Profile 物理隔离（Edge 兜底自动禁用微软同步弹窗）',
+        '轻量模式：70KB 单文件 EXE 免安装，原生 Chrome 独立 Profile 物理隔离 + 代理掉线拦截',
+        '硬核模式：Docker 双容器内置 Xray + iptables OUTPUT DROP，节点断线 0 字节回退国内宽带',
         'ip-api.com + ipapi.is 双引擎交叉验证家宽纯净度，精准识别真实双 ISP',
-        '自动对齐代理出口时区、语言并屏蔽 WebRTC 泄露，与 Docker 沙箱互补'
+        '一键中文防漏验收脚本 (verify.bat / verify.sh)，无需手敲英文命令'
       ],
       cmds: [
-        { label: 'PowerShell 一键下载最新 v0.1.0 到桌面', code: 'irm https://github.com/CatEacc/ZeroLeak/releases/latest/download/ZeroLeak.exe -OutFile "$HOME\\Desktop\\ZeroLeak.exe"' }
+        { label: '轻量版：PowerShell 一键下载 70KB ZeroLeak.exe 到桌面', code: 'irm https://github.com/CatEacc/ZeroLeak/releases/latest/download/ZeroLeak.exe -OutFile "$HOME\\Desktop\\ZeroLeak.exe"' },
+        { label: '硬核版：克隆后进入 docker/claude-sandbox 双击 start.bat (macOS/Linux 跑 bash start.sh)', code: 'git clone https://github.com/CatEacc/ZeroLeak.git && cd ZeroLeak/docker/claude-sandbox' }
       ],
-      primary: { text: '直接下载 ZeroLeak.exe', href: 'https://github.com/CatEacc/ZeroLeak/releases/latest', ext: true },
-      secondary: { text: '打开 GitHub 仓库', href: 'https://github.com/CatEacc/ZeroLeak', ext: true }
+      primary: { text: '打开 GitHub 仓库', href: 'https://github.com/CatEacc/ZeroLeak', ext: true },
+      secondary: { text: '直接下载 ZeroLeak.exe', href: 'https://github.com/CatEacc/ZeroLeak/releases/latest', ext: true }
     },
     check: {
       title: 'vps-ip-check · 家宽体检与防漏',
