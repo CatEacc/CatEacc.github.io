@@ -1,253 +1,134 @@
 ---
 title: "Xray 一键搭建保姆图文教程（从买 VPS 到全端导入）"
 date: 2026-12-17T15:20:00+08:00
-tags: ["Xray", "图文教程", "新手搭建"]
-description: "零基础 5 分钟图文保姆教程：从买海外 VPS、登录 SSH、跑一键脚本到手机/电脑客户端导入与 100 分防漏验收。"
+tags: ["Xray", "图文教程", "新手搭建", "教程"]
+description: "零基础手把手 Xray 一键搭建保姆图文教程：从三网选 VPS（搬瓦工/DMIT）、自带终端 SSH 登录、一键部署 VLESS-REALITY / 3x-ui 到全端导入与 30 秒排障。"
 ---
-
-> 不想自己买服务器、敲命令折腾？也可以直接用现成的 [LooriHost 原生双 ISP 住宅家宽](/residential.html)（美国 ATT / Verizon & 台湾 HiNet + DMIT CN2 GIA 双线主备，交付即用，私信 [`@yuanshenSHBot`](https://t.me/yuanshenSHBot) 看实测与报价）。
-
-> **适合人群**：刚买完 VPS、完全不懂 Linux / 网络协议 / 面板配置的新手。  
-> **配套脚本**：[`CatEacc/vps-xray-runbook`](https://github.com/CatEacc/vps-xray-runbook)（已自动集成 BBR + fq 加速、内存防 OOM 调优、默认封禁 TCP 25、防扫描加固、REALITY 自动优选 SNI，**不需要再去网上找任何其他 BBR 或 3x-ui 脚本叠加**）。
+这篇教程专门写给**从来没碰过 Linux 服务器的新手**。只要你会用电脑复制粘贴，跟着下面 6 步一步步操作，5 分钟就能亲手搭好一台稳定、加密强、默认防封的 Xray 节点。
 
 ---
 
-## 开始前：你手里只需要准备好 3 个东西
+## 第 0 步：先花 10 秒想清楚，你需不需要自己折腾？
 
-买完一台海外 VPS（系统推荐 **Debian 12** 或 **Ubuntu 22.04/24.04**）后，去商家后台或开通邮件里找到这 3 项抄下来：
-
-| 信息 | 示例 | 说明 |
-| :--- | :--- | :--- |
-| **VPS 公网 IP** | `1.2.3.4` | 服务器的地址 |
-| **SSH 端口** | `22` | 绝大多数商家默认是 `22`，如果邮件里写了其他数字就用邮件里的 |
-| **root 密码** | `Abc123456!` | 服务器的管理员密码 |
+- **如果你主要用来跑 Claude、ChatGPT、TikTok 或跨境电商**：普通机房 VPS 搭出来的节点是「机房 IP」，容易触发 AI 和平台风控。如果不想自己买机房 + 搭中转 + 找真家宽落地，可以直接用我们自营的 **[LooriHost 原生双 ISP 住宅家宽](https://cateacc.github.io/residential.html)**（美国 AT&T / Verizon & 台湾 HiNet 静态住宅落地 + DMIT CN2 GIA 双线主备中转，开箱即用，实测与报价直接私信 Telegram 客服 [@yuanshenSHBot](https://t.me/yuanshenSHBot)）。
+- **如果你想自己动手拥有一台专属节点，或者准备买中转机自建**：往下照抄就行，非常简单。
 
 ---
 
-## 第 0 步：在自己电脑连上 VPS（SSH 登录）
+## 第 1 步：买一台靠谱的海外 VPS（避坑 + 拿到 3 个登录信息）
 
-> **零基础强烈推荐（最不容易输错密码）**：直接下载图形化 SSH 工具 **Termius**（[termius.com](https://termius.com/)）或 **FinalShell**，点「新建主机 / SSH 连接」，把邮件里的 **IP、端口（默认 22）、用户名 `root`、密码** 填进输入框后点连接即可（能直接明文粘贴密码，完全不会踩黑框盲打的坑）。
+### 1.1 怎么选线路不交智商税？
+不同宽带走不同线路，晚高峰体验差十倍（完整对比见 [三网线路怎么选](https://cateacc.github.io/posts/three-network-routes/)）：
+- **中国电信**：优先选 `CN2 GIA`（晚高峰最稳），普通 `163` 晚上容易丢包；
+- **中国联通**：优先选 `9929` 或大口 `4837`；
+- **中国移动**：优先选 `CMIN2` 或亚太直连 `CMI`；
+- **实用大实话**：香港/日本/新加坡等亚太节点想用得舒服没有便宜货，要稳定大流量直接看**美西（洛杉矶）优化线路**。
 
-**不想装软件（Windows / Mac 自带终端）**：
-- **Windows**：按 `Win + X` -> 点 **「终端」** 或 **「Windows PowerShell」**（Mac 直接打开自带的 **「终端」**）。
-- 输入下面这行命令并回车（把 `1.2.3.4` 换成你的 VPS IP；如果端口不是 22，在 `root@` 前面加 `-p 你的端口`）：
+长期自用、晚高峰实测最稳的两家主力机房（链接含作者推广返佣，官网同价，介意可自行搜索官网）：
+- **[BandwagonHost 搬瓦工](https://bandwagonhost.com/aff.php?aff=86554)**：首选洛杉矶 `CN2 GIA-E` 套餐，支持支付宝，自带 KiwiVM 面板 30 秒一键重装系统，极其省心。
+- **[DMIT](https://www.dmit.io/aff.php?aff=27495)**：美西 `Pro`（三网 CN2 GIA）或 `EB`（9929/CMIN2）与亚太顶级优化线，晚高峰极低抖动。
+
+### 1.2 选什么系统？
+购买或重装系统时，统一选 **Debian 12（64 位）**（最干净、最省内存，512MB 以上内存就能跑得很轻松）。
+
+### 1.3 记下这 3 个登录信息
+买完在商家后台（比如搬瓦工的 `KiwiVM Control Panel`）找到并记下：
+1. **IP 地址**：例如 `104.22.33.44`
+2. **SSH 端口**：大多数商家是 `22`，**注意搬瓦工是随机 5 位端口**（比如 `27654`），在 KiwiVM 首页直接写着
+3. **root 密码**：开通邮件里或后台一键重置生成的密码
+
+---
+
+## 第 2 步：用电脑自带终端连上服务器（不用装任何 SSH 软件）
+
+Windows 和 Mac 系统自带终端，完全不需要去网上乱下第三方 SSH 软件：
+
+- **Windows 电脑**：同时按键盘 **`Win + R`** -> 输入 **`cmd`** -> 按回车打开黑色命令框。
+- **Mac 电脑**：按 **`Command + 空格`** -> 输入 **`终端`** -> 按回车打开。
+
+在黑色窗口里输入下面这条命令（把 `端口` 和 `你的IP` 替换成第 1 步记下的真实数字）：
 
 ```bash
-ssh root@1.2.3.4
+ssh -p 端口 root@你的IP
 ```
 
+> 比如端口是 `22`、IP 是 `104.22.33.44`，就输 `ssh -p 22 root@104.22.33.44` 回车。
 
-> **新手最常卡住的 3 个瞬间**：
-> 1. 第一次连接会问 `Are you sure you want to continue connecting (yes/no)?`，完整输入 **`yes`** 回车。
-> 2. 提示输入 `password:` 时，**屏幕完全不会显示 `*` 号，光标也不会动——这不是键盘坏了！** 从邮件里复制密码（注意别多复制空格），在黑框里**只点一次鼠标右键**粘贴后直接按回车（千万别以为没粘进去连点两次右键，连错多次会触发防爆破封掉你本地 IP）。看到 `root@xxx:~#` 就成功了。
-> 3. 如果报 **`Connection timed out`**（超时连不上）：
->    - 先把电脑断开 Wi-Fi，改连 **手机 4G/5G 热点** 换个公网 IP 再试（排查是不是刚才密码输错触发了防爆破，或本地宽带连机房 22 端口抽风）；
->    - 去 [ping.pe](https://ping.pe) 测一下 `你的IP:22`，如果**海外全绿、国内全红**说明 IP 被墙了，本地开一下代理再连；
->    - **终极兜底**：直接登录主机商欢迎邮件里的控制面板（如 SolusVM），点 **「VNC / HTML5 Console」** 网页控制台直连服务器，那个不走 22 端口肯定能进。
+### 新手最容易卡住的 3 个正常画面（别慌！）
+1. **第一次连弹出 `Are you sure you want to continue connecting (yes/no)?`**
+   直接输入 **`yes`** 再按回车。
+2. **提示输入 `root@xxx's password:` 时，键盘敲字屏幕完全没反应**
+   这是 Linux 的密码隐藏保护（连星号都不显示）。先复制好密码，在 Windows 黑色窗口里**点一下鼠标右键就是粘贴**（Mac 按 `Command + V`），贴完直接按回车！
+3. **看到类似 `root@debian:~#` 的提示符**
+   恭喜你，已经成功登进海外服务器了！
 
 ---
 
-## 第 1 步：粘贴 1 行一键命令，按 3 下键全自动建好节点
+## 第 3 步：粘贴一条命令，全自动安装 Xray
 
-连上 VPS 看到 `root@xxx:~#` 后，复制下面整行命令粘贴进去，按回车：
+我们提供两条路线，**新手强烈推荐路线 A（最省心、仅占 25MB 内存）**：
+
+### 路线 A：无面板纯原生 JSON 版（推荐，15 秒装完）
+
+复制下面整行命令，在黑色窗口点鼠标右键粘贴，按回车：
+
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/pure.sh)
+```
+
+![Xray 纯净版交互菜单](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/xray_pure_menu.png)
+
+出现菜单后：
+1. 输入 **`1`** 回车（安装 **VLESS-REALITY**，免域名、免证书、目前直连抗检测最强）；
+2. 端口直接按回车默认 `443`（或填你想要的端口）；
+3. 伪装域名（SNI）脚本会自动从我们的 [48 站非 CF 优选 SNI 池](https://github.com/CatEacc/vps-xray-runbook/blob/main/SNI_STATUS.md) 里测速选延迟最低的，直接回车确认；
+4. 脚本会自动顺手帮你开启跨境最稳的 **`BBRv1 + fq`** 加速、封禁出站 **`TCP 25`**（防垃圾邮件投诉封机）；
+5. 跑完后屏幕会打印出一条以 **`vless://`** 开头的长链接和二维码。用鼠标左键把整条 `vless://...` 拖选高亮，在 Windows cmd 里**点一下鼠标右键**就复制成功了！
+
+### 路线 B：3x-ui 可视化面板版（适合需要网页多用户管理）
 
 ```bash
 bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/setup.sh)
 ```
 
-脚本会自动检测你的系统并弹出菜单，**新手照着下面按 3 下键就行**：
+![3x-ui 交互菜单](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/xray_menu.png)
 
-> **重要选型提醒（先看自己的 VPS 线路再选方案）**：
-> - **有中国大陆回国优化线路的机子**（如 CN2 GIA / 9929 / CMIN2 / 精品日新）：直接选模式 **`[1]` VLESS + REALITY**，直连延迟最低、跑满带宽。
-> - **普通廉价机房（如 RackNerd 等没有回国优化的美西普通线路）**：晚高峰直连 REALITY 容易丢包卡顿，**这是机房本身回国线路问题，不是脚本或协议问题**——这类机器强烈建议直接选模式 **`[2]` Cloudflare CDN 优选**（自带企业级优选入口）或模式 **`[3]` Hysteria 2**。
-
-1. 主菜单输入 **`1`** 回车（选 `VLESS + REALITY`，**无需买域名**；如果买的是 RN 等无回国优化廉价机或 IP 已墙，推荐直接选 `2`）。
-2. 协议形态输入 **`2`** 回车（选 `VLESS + raw + REALITY + Vision`，小火箭 / v2rayN / Clash 全客户端通吃）。
-3. 后面的「监听端口」「优选 SNI」「是否中转海外家宽」**全部直接按回车走默认**即可（脚本会自动按机房地区并发测速、做四重体检挑出最优伪装域名）。
-
-> **Debian 12 实机运行 `setup.sh` 交互过程**：
->
-> ![实机运行 setup.sh 交互选择截图](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/real_shot1_interactive.png)
-
-等待约 30 秒 ~ 1 分钟，脚本会自动装好底层 BBR 内核调优、Xray 与 3x-ui 面板。
-
-<details>
-<summary><b>进阶选读（有自有域名）：REALITY「偷自己」一键部署实拍（点击展开）</b></summary>
-
-如果手里有闲置域名，想彻底消除机房 IP 与外部大厂 SNI 的 ASN 差异，只需 2 步：
-
-1. 在 Cloudflare 添加一条指向本机 IP 的 **灰云（仅 DNS，务必关掉小黄云）** `A` 记录：
-
-![Cloudflare 添加灰云 A 记录](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/guide_self_steal_dns.png)
-
-2. 跑脚本到 SNI 菜单时选 **`[5] 偷自己域名（Caddy 自动建站）`** 并输入域名。脚本会自动装 Caddy、签发 Let's Encrypt TLS 1.3 证书、把回落指向 `127.0.0.1:8443` 并封锁外网直连 `8443`；部署完浏览器直接打开 `https://你的域名` 看到正常网页与 HTTPS 小锁即验收通过：
-
-![REALITY 菜单选择偷自己域名](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/guide_self_steal_menu.png)
-
-</details>
+> 为了防止面板被全网扫描器爆破，脚本默认把 3x-ui 锁死在 `127.0.0.1`。以后要进网页后台时，在自己电脑新开一个 `cmd` 窗口跑 `ssh -L 20530:127.0.0.1:<面板端口> root@你的IP -N`，然后浏览器访问 `http://127.0.0.1:20530/<面板路径>` 即可安全管理。
 
 ---
 
-## 第 2 步：扫码导入手机 / 电脑，直接起飞
+## 第 4 步：下载客户端并导入节点（全平台手把手）
 
-跑完之后，屏幕上会依次输出 **3x-ui 面板登录信息**、**`vless://` 节点链接** 和 **终端二维码**：
+手里已经复制好刚才那条 `vless://...` 链接了，按你的设备挑对应客户端：
 
-> **部署完成界面 & 终端二维码示例**：
->
-> ![实机部署完成与 3x-ui SSH 隧道指引截图](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/real_shot2_complete.png)
->
-> ![实机终端打印可直接扫码的二维码截图](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/real_shot3_qr.png)
-
-> **先做一件事**：把屏幕打印出来的 **3x-ui 面板初始账号、随机密码与 SSH 隧道命令** 截图或记到备忘录（为保安全，脚本绝不把明文密码存进硬盘；面板打开方式见下方第 3 步）。
-
-### 2.1 下载正版客户端并导入节点
-
-拿出手机或电脑装好对应客户端（**请只从下面官方地址下载，切勿百度搜索防下到盗版木马**），扫描二维码或复制 `vless://` / `hysteria2://` 链接导入：
-  - **Windows（推荐 v2rayN）**：
-    1. 下载：[v2rayN 官方 Releases](https://github.com/2dust/v2rayN/releases) -> 展开底部的 **Assets**，选 **`v2rayN-windows-64.zip`**（约 161 MB，自带运行环境；Mac M 系列芯片选 `v2rayN-macos-arm64.dmg`）下载并**完整解压** -> 双击 `v2rayN.exe`。
-    2. 导入：复制终端里的 `vless://...` 链接 -> 点一下 v2rayN 窗口按 **`Ctrl + V`** -> 选中导入的节点按**回车**设为当前活动服务器。
-    3. 开启上网：**最下面一栏把「系统代理」改为「自动配置系统代理」**（如果部分桌面软件/命令行也要走代理，可开启底部 **「启用 Tun」**）。
-
-    ![v2rayN 官方下载版本红框指引](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/guide_dl_v2rayn.png)
-
-  - **Android 安卓（推荐 v2rayNG）**：
-    1. 下载：[v2rayNG 官方 Releases](https://github.com/2dust/v2rayNG/releases) -> 展开 **Assets**，绝大多数安卓手机选 **`v2rayNG_x.x.x_arm64-v8a.apk`**（老机型装不上再选 `universal.apk`）。
-    2. 导入并开启：复制链接 -> 点右上角 **`+`** -> 选「从剪贴板导入」（或直接扫码）-> 点一下新节点选中 -> **点右下角「V」按钮启动**。
-
-    ![v2rayNG 官方下载版本红框指引](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/guide_dl_v2rayng.png)
-  - **iPhone / iPad（推荐 Shadowrocket 小火箭）**：
-    1. 下载：App Store 登录**美区 / 外区 Apple ID** 购买正版 **Shadowrocket**（**务必更新到 App Store 最新版本**，老版本不兼容 Xray 新版后量子握手）。
-    2. 导入并开启：点左上角扫码（或复制链接后打开小火箭自动提示添加）-> 选中节点 -> **打开顶部连接开关** -> 确认「全局路由」为 **「配置」**。
-  - **macOS / Clash 系用户**：推荐 [FlClash](https://github.com/chen08209/FlClash/releases) 或 [Clash Party](https://github.com/mihomo-party-org/clash-party/releases)，配套模板见 [`CatEacc/vps-clash-runbook`](https://github.com/CatEacc/vps-clash-runbook)。
-
-### 2.2 一键导入 AI & 跨境防漏分流规则（强烈推荐）
-
-免手敲，屏蔽 QUIC/STUN 防漏真 IP、锁死 AI 全家桶与海外社媒、国内直连不浪费流量：
-  - **v2rayN（Windows / Mac 电脑）**：进 `设置 -> 路由设置 -> 添加 -> 从订阅 Url 中导入规则`（域名解析策略选 `IPIfNonMatch`），直接粘贴下方链接：
-    ```text
-    https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/rules/v2rayn_ai_antileak.json
-    ```
-  - **v2rayNG（Android 安卓）**：安卓版没有“从 URL 导入规则”按钮，请用手机浏览器打开上方链接 -> **全选复制**全部 JSON 内容 -> 打开 v2rayNG -> 左上角 `≡` -> `路由设置` -> 右上角 `⋮` -> 点 **「从剪贴板导入规则」**（域名解析策略选 `IPIfNonMatch`）。
-  - **Shadowrocket（小火箭）**：进底部 `配置 -> 右上角 +` 粘贴下方链接下载 -> 点一下选中「使用配置」-> 返回首页确保「全局路由」选 **「配置」**：
-    ```text
-    https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/rules/shadowrocket_ai_antileak.conf
-    ```
+- **Windows 电脑**：
+  - 推荐 **[v2rayN](https://github.com/2dust/v2rayN/releases)**（下载带 `With-Core` 的 zip 解压双击运行）。打开软件直接按 **`Ctrl + V`** 导入节点 -> 选中节点按 **回车** 设为活动 -> 底部开关打开 **「自动配置系统代理」**，路由选 **「绕过大陆」**（如果用终端或防 WebRTC 泄露，把底部的 **「Tun 模式」** 也打开）。
+  - 也可用 **[FlClash](https://github.com/chen08209/FlClash/releases)**。
+- **macOS 电脑**：
+  - 推荐 **[FlClash](https://github.com/chen08209/FlClash/releases)** 或 **[Clash Party](https://github.com/mihomo-party-org/clash-party/releases)**。导入后选择 **Rule（规则模式）+ 开启 TUN**，并在设置里打开 **「统一延迟」**（否则测速数字会虚高）。
+- **Android 手机**：
+  - 推荐 **[v2rayNG](https://github.com/2dust/v2rayNG/releases)** 或 **FlClash**（点右上角 `+` -> 从剪贴板导入 -> 点右下角启动按钮）。
+- **iPhone / iPad**：
+  - 使用美区 Apple ID 下载 **Shadowrocket（小火箭）**，打开点右上角扫描屏幕二维码或点 `+` 粘贴导入。
+  - **小火箭测速必看**：自建直连节点，去小火箭 `设置 -> 延迟测试方法` 选 **TCP**（中转节点才选 Connect，详见 [节点测速与延迟真相](https://cateacc.github.io/posts/latency-and-speedtest/)）。
 
 ---
 
-## 第 3 步：如何安全打开 3x-ui 面板 & 给朋友加账号
+## 第 5 步：用对姿势 + 10 秒防泄露验收（小白变老手）
 
-为了防止你的 VPS 面板被全网扫描器爆破，脚本已经把 3x-ui 面板**锁死在 `127.0.0.1`（仅本机可访）**，不能直接在浏览器里输 `VPS_IP:端口` 打开。
-
-正确打开方式非常简单，**左右两步并排操作**：
-
-
-1. **左边（本地电脑新开一个黑框终端）**：粘贴安装完成后给你的那行 `ssh -L ...` 命令，输入 VPS root 密码回车登录。**登录成功后，这个黑框窗口千万不要关闭，最小化放一边就行。**
-2. **右边（电脑浏览器）**：打开脚本给你的 `https://127.0.0.1:端口/随机路径/`。
-   - 浏览器如果提示 **「您的连接不是私密连接」**，这是本地自签证书的正常现象，点左下角 **「高级」 -> 「继续前往 127.0.0.1」**。
-   - 输入你刚才保存的面板账号和密码即可登录。
-
-### 3x-ui 面板逐屏实拍操作指南（照红框点，零门槛上手）
-
-> 说明：以下 6 张均为 **3x-ui v3.11.0 简体中文界面真机实拍**，截图中的二维码与示例标识均已替换为**演示假码（无法连接）**，实际操作时请扫描你自己面板里的二维码。
-
-#### 3.1 登录面板（可右上角一键切简体中文）
-
-打开 `https://127.0.0.1:端口/随机路径/` 后，如果默认显示英文，先点右上角语言图标切到 **简体中文**，再填脚本输出的 `Username` 和 `Password` 登录：
-
-![3x-ui 登录页实拍指引](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/xui_01_login.png)
-
-#### 3.2 系统状态首页（一眼看内核是否正常）
-
-登录后先看左上角 **`Xray · 运行中`** 是否为绿灯；日常最常用的是左侧菜单第 2 个 **「入站列表」** 和第 3 个 **「客户端」**：
-
-![3x-ui 系统状态首页实拍指引](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/xui_02_dashboard.png)
-
-#### 3.3 查看入站列表（不要随便复制整条入站）
-
-点左侧 **「入站列表」**，就能看到脚本帮你建好的 `443` 端口 REALITY 节点；需要修改端口或换伪装域名（SNI）时，点这一行的 **铅笔编辑图标**：
-
-![3x-ui 入站列表实拍指引](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/xui_03_inbounds.png)
-
-#### 3.4 查看节点二维码 / 一键复制链接
-
-在 3x-ui v3.11+ 中，点左侧 **「客户端」** -> 点对应用户操作栏里的 **二维码图标**，就会弹出节点链接与扫码窗口（电脑点复制按钮，手机直接扫码；下图中二维码为演示假码）：
-
-![3x-ui 客户端二维码与复制链接实拍指引](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/xui_04_qrcode.png)
-
-#### 3.5 自己更换 REALITY 伪装域名（SNI）
-
-如果以后需要换 SNI：在「入站列表」点铅笔编辑 -> 顶部切到 **「安全」** 标签 -> 把 **「目标」** 改成 `新域名:443`、**「SNI」** 同步改成同一个域名 -> 拉到底部点保存，最后在手机/电脑客户端里把 `sni` 同步改掉即可：
-
-![3x-ui 编辑入站修改 REALITY SNI 实拍指引](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/xui_05_edit_sni.png)
-
-#### 3.6 同端口给朋友新增子账号（支持限流量 / 限设备数 / 到期时间）
-
-点左侧 **「客户端」** -> 点左上角蓝色 **`+`** 号 -> 填好 **邮箱（客户标识）**、**流量上限（GB，0 表示不限）**、**IP 限制（同时在线设备数）** 和 **过期时间** -> 点右下角 **「创建」** 即可（千万不要复制整个入站去改端口）：
-
-![3x-ui 添加客户端限流限设备实拍指引](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/xui_06_add_client.png)
-
-### 面板里最常用的 3 个操作（避坑必看）
-
-- **怎么给朋友多加一个账号（多设备/限制流量）？**
-  - 进入左侧 **「入站列表（Inbounds）」** -> 点已经建好的入站展开（或在左侧 **「客户（Clients）」** 点 **「+ 添加客户」**），填个名字和流量上限即可。
-  - **千万不要「复制整个入站」再随便改端口！** 同一个端口本来就可以挂几十个客户，共用原端口最稳妥。
-- **怎么在同一个端口下，单独开一个走自己「住宅代理 IP」的节点？**
-  - 同样**不要复制入站改端口**：先在原入站里点「添加客户」新建一个用户（如 `home-ip`）-> 左侧进 **「出站规则（Outbounds）」** 添加你的 `socks`/`http` 住宅代理（标签如 `my-home`）-> 左侧进 **「路由规则（Routing）」** 加一条「用户 `home-ip` -> 出站 `my-home`」保存重载即可，原节点和新住宅节点互不影响。
-- **忘记 3x-ui 面板密码怎么办？**
-  - 重新 SSH 连上 VPS，再跑一遍 `setup.sh` 选模式 **`[6]`（一键导出所有节点链接 & 面板访问命令）**，屏幕上会直接显示你的面板用户名，并给出一行可直接复制的一键重置密码命令。
+1. **日常永远开 Rule（规则模式），别开 Global（全局）**：开全局会让淘宝、微信、抖音绕去海外变慢，还容易触发支付宝/网银风控（原理见 [代理模式与 TUN 指南](https://cateacc.github.io/posts/proxy-modes-and-tun/) 和 [为什么开代理后国内 App 变慢](https://cateacc.github.io/posts/dns-split-and-leak/)）。
+2. **别盯着 150ms 的美国延迟焦虑**：看 4K 视频靠的是带宽和不丢包，200ms 才 0.2 秒（还没眨眼慢），直接打开 YouTube 播一个 4K 视频看进度条拉得快不快最准。
+3. **10 秒自检防泄露**：打开 **[CatEacc 100 分网络防泄漏在线自检](https://cateacc.github.io/check.html)**，确认出口 IP、DNS、WebRTC 和时区没有穿帮。
+4. **要用 Claude / ChatGPT / TikTok 防封**：务必配合 70KB 免安装的 **[ZeroLeak 隔离工作台](https://github.com/CatEacc/ZeroLeak)**，出口换成真双 ISP 住宅落地（详见 [挑真家宽 6 条硬规则](https://cateacc.github.io/posts/residential-isp-check/) 与 [`/24` 连坐送中避坑](https://cateacc.github.io/posts/ip-send-to-china-and-socks5-trap/)），或直接用 [LooriHost 原生双 ISP 家宽](https://cateacc.github.io/residential.html)。
 
 ---
 
-## 第 4 步（选读）：IP 被墙 / 晚高峰卡顿 -> Cloudflare CDN 优选救砖
+## 第 6 步：连不上 / 很卡？对照这里 30 秒解决
 
-如果你的 VPS IP 不幸被墙了，或者直连晚高峰丢包严重，只需要花 10 块钱买一个托管在 Cloudflare 的**自有域名**，照着下面 **3 步** 就能救活并跑出企业级优选速度（**注意：走 CF 优选必须有自己的域名托管在 Cloudflare；如果没有域名，直接用免域名的模式 `[1]` REALITY 或模式 `[3]` Hysteria 2 即可**）：
-
-### 4.1 Cloudflare 添加小黄云 DNS 解析
-
-进 Cloudflare 后台 -> 选中你的域名 -> 左侧点 **DNS** -> 添加 `A` 记录，名称填 `cf`，IPv4 填你的 VPS IP，**代理状态必须点亮小黄云（Proxied / 已代理）**，点保存：
-
-![Cloudflare 添加小黄云 A 记录](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/guide_cf_dns.png)
-
-### 4.2 SSL/TLS 加密模式选「完整（Full）」
-
-左侧点 **SSL/TLS -> 概述**，把加密模式选为 **`完整`（Full）** 并拉到底部点保存（千万不要选 `灵活` 会死循环，也不要选 `完整（严格）` 自签证书必报 `526`）：
-
-![Cloudflare SSL/TLS 选择完整模式](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/guide_cf_ssl_full.png)
-
-### 4.3 VPS 跑脚本选模式 `[2]`（一次吐出 3 条跨段优选链接）
-
-运行 `setup.sh` -> 选 **`[2] Cloudflare CDN 优选`** -> 回源端口直接回车默认 **`2053`** -> 输入 `cf.你的域名.com`。
-
-优选入口已按 **4 个独立 CF 企业 IP 段**错开（`104.18.*` `www.visa.com.hk` / `172.64.*` `www.udacity.com` / `162.159.*` `time.is` / `104.16.*` `www.shopify.com`，也可手动填 `CloudflareST` 自测 IP）。直接回车默认选 `[1]`：
-
-![Cloudflare 4 个独立 IP 段优选菜单](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/guide_cf_opt_menu.png)
-
-跑完不仅会打印**主选优选二维码**，还会自动附带 **2 条跨 IP 段备用链接**；全部导入客户端后在本地一键测真连接延迟，哪个段在你家宽带快就切哪个：
-
-![部署完成自动输出主选与 2 条跨段备用链接](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/guide_cf_opt_3links.png)
-
-> **Cloudflare 两条铁律**：
-> 1. CF 免费版小黄云（HTTPS）只支持固定 6 个端口：**`443`、`2053`、`2083`、`2087`、`2096`、`8443`**，切勿改成其他端口。
-> 2. 以后在客户端里手动更换其他优选 IP/域名时，**只能改「服务器地址（Address）」**，下面的 **SNI 和 Host（伪装域名）必须保持你自己的域名不动**，否则会出现“有延迟但打不开任何网页”。
-
----
-
-## 第 5 步：小白高频报错 1 分钟对照表
-
-| 遇到的问题 | 最可能原因 | 10 秒解决办法 |
-| :--- | :--- | :--- |
-| **SSH / FinalShell 连不上，报 `Connection timed out` 或 `Connection closed by ... port 22`** | IP 被墙 / 旧版脚本输错密码太多次触发 `fail2ban` 封了自己家里 IP / 梯子套娃 / 安全组没放行 | 新版脚本已自动把当前 SSH 来源 IP 加进 `ignoreip` 白名单并放宽阈值；若仍被误封，先关电脑梯子或连**手机 4G/5G 热点**换个 IP 连上（或进商家后台 VNC），执行 `fail2ban-client unban --all` 一键解封 |
-| **只装了模式 `[3]`（Hysteria 2），进 3x-ui 面板看到没节点也没客户端，但链接能正常用** | Hysteria 2 走的是独立官方服务端 `hysteria-server`（UDP 8443），不归 3x-ui（Xray）管理 | **完全正常，不是 Bug**；若要在 3x-ui 里看到节点，再跑一次脚本选模式 `[1]` 或 `[2]` 即可，与 Hy2 完全共存不冲突 |
-| **直连 VLESS REALITY 晚高峰很卡、丢包严重** | 廉价普通机房（如 RackNerd）没有中国大陆回国优化线路，属于线路问题而非脚本问题 | 改用模式 **`[2]` Cloudflare CDN 优选**（自带实测企业级入口）或模式 **`[3]` Hysteria 2** |
-| **小火箭能导入、延迟测试（Ping）也通，但内外网都打不开** | 延迟测试只是 TCPing 端口，不代表 REALITY 握手成功；老版小火箭/旧指纹不兼容 Xray v26.x 后量子握手，叠加全局路由选了「代理」或导入了坏配置 | 1）先把小火箭升级到 App Store 最新版；2）全局路由改选「配置」并切回 `default.conf` 或上面第 2 步的防漏配置；3）节点编辑里把指纹改为 `chrome`（新版 Chrome 140+）或 `safari` |
-| **Clash / Mihomo 导入 REALITY 节点一直超时报 `REALITY authentication failed`** | Mihomo 默认关闭后量子握手，无法匹配 Xray v26.x + 后量子 SNI | 升级 Mihomo 内核到最新版，并在节点 `reality-opts:` 下添加 `support-x25519mlkem768: true` |
-| **节点测速超时、完全连不上** | 云厂商安全组没放行 `443`（或你选的端口）/ 节点地址误填了 `localhost` | 检查 AWS/阿里云/甲骨文后台安全组放行对应 TCP 端口；检查客户端里服务器地址是不是 VPS 真实公网 IP |
-| **测速有延迟，但所有网页都打不开** | CF 端口改成了非白名单端口 / CF SSL 模式没选 `Full` / 换优选时把 SNI 也改了 | 端口改回 `2053` 或 `443`；CF 后台 SSL 选 `Full`；客户端确认 SNI 和 Host 填的是你自己的域名 |
-| **手机流量（4G/5G）能用，连家里移动宽带能搜谷歌但点不开结果** | 中国移动宽带 IPv6 丢包，或客户端分流规则没覆盖/DNS 污染 | 先把代理软件切 **「全局模式」** 测试；并在代理软件设置里 **关闭 IPv6**（或关闭路由器 IPv6） |
-| **忘了节点链接或 3x-ui 面板地址/密码** | 关掉终端忘截图了 | SSH 连上 VPS 重跑 `setup.sh` 选模式 **`[6]`**（只读导出，零改动），一键找回所有链接和重置密码命令 |
-| **跑完这个脚本还需要再装其他 BBR 脚本吗？** | 不需要！ | 脚本已内置原厂 BBR + fq 与分档内存调优，**千万不要叠跑第三方魔改内核/BBR 脚本**，容易覆盖参数导致断流 |
-
----
-
-如果这份教程帮到了你，欢迎给项目点个 Star：[`CatEacc/vps-xray-runbook`](https://github.com/CatEacc/vps-xray-runbook)。
+| 遇到的现象 | 真实原因与 1 步解法 |
+| --- | --- |
+| 刚装完完全连不上 | 1）甲骨文/AWS/阿里云等后台**安全组防火墙**没放行端口；2）打开 `https://tcp.ping.pe/` 测 `IP:端口`，海外绿国内红说明端口被拦，重跑脚本换个端口。 |
+| 报错 `received real certificate` | 旧版客户端内核太旧，或 `minClientVer` 未设 `"1.0.0"`；先更新 v2rayN / 小火箭到最新版。 |
+| Telegram 图片发不出、一直转圈 | 群和频道太多把流量堵死了：手机去 `设置 -> 数据和存储 -> 自动下载媒体` 关掉群组/频道自动下载（电脑在 `设置 -> 高级`）。 |
+| 千兆宽带挂路由器只跑一两百兆 | 家用路由器低频 CPU 扛不住实时加密算力，改回电脑/手机本机跑代理，或换带 AES-NI 的软路由（详见 [QoS 与路由器瓶颈排障](https://cateacc.github.io/posts/qos-router-and-tg-troubleshoot/)）。 |
+| 需要套 Cloudflare CDN 救活被墙 IP | 查看进阶页：[Cloudflare优选与实战排障手册](https://github.com/CatEacc/vps-xray-runbook/wiki/Cloudflare%E4%BC%98%E9%80%89%E4%B8%8E%E5%AE%9E%E6%88%98%E6%8E%92%E9%9A%9C%E6%89%8B%E5%86%8C)。 |
