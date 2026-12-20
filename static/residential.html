@@ -141,7 +141,33 @@
   .footer-col li{margin-bottom:6px;color:var(--subtle)}
   .footer-col a{color:var(--muted)}
   .footer-col a:hover{color:#ffffff}
-  @media(max-width:760px){.topbar-inner{padding:0 14px}.wrap{padding:0 14px}.footer-inner{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:760px){
+    .topbar{height:auto}
+    .topbar-inner{padding:10px 14px;height:auto;flex-wrap:wrap;gap:8px 10px}
+    .brand{font-size:15px}
+    .nav-links{
+      width:100%;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;
+      scrollbar-width:none;gap:5px;padding-bottom:2px;
+    }
+    .nav-links::-webkit-scrollbar{display:none}
+    .nav-links a{white-space:nowrap;flex-shrink:0;padding:5px 10px;font-size:12.5px}
+    .nav-links a.cta-pill{margin-left:2px;padding:5px 12px}
+    .wrap{padding:0 12px;margin:16px auto 38px}
+    .grid{gap:14px}
+    .card{padding:18px 16px;border-radius:18px}
+    h1{font-size:21px}
+    h2{font-size:16px}
+    .sub{font-size:13.2px}
+    .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .actions .btn.primary{grid-column:span 2}
+    .btn{justify-content:center;text-align:center;padding:9px 10px;font-size:12.6px}
+    .kv{flex-wrap:wrap;gap:4px 10px;font-size:13px}
+    .kv code{word-break:break-all;font-size:12px}
+    .tier-box{font-size:12px;padding:12px}
+    th,td{padding:9px 10px;font-size:12.8px;min-width:110px}
+    .site-footer{padding:24px 16px}
+    .footer-inner{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;font-size:12.5px}
+  }
 </style>
 </head>
 <body>
@@ -264,7 +290,7 @@
 
       <section class="card span-12" style="display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap">
         <div class="border-beam"></div>
-        <div style="flex:1;min-width:260px">
+        <div style="flex:1;min-width:0">
           <h2 style="margin-bottom:6px">合租 / 独享按需定制，先看实测再决定</h2>
           <p style="color:var(--muted);font-size:13.5px">告诉我你的主要用途（Claude / ChatGPT / TikTok / 跨境业务）和宽带运营商，直接发你对应地区最新 IP 实测与报价。</p>
         </div>

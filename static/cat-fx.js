@@ -4,7 +4,7 @@
 */
 (function(){
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var isTouchNarrow = ('ontouchstart' in window && window.innerWidth < 900);
+  var isTouchNarrow = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || ('ontouchstart' in window && window.innerWidth < 900);
 
   // 1. Stagger Reveal (always unlocks transform into .ready so 3D tilt works freely)
   var staggers = document.querySelectorAll('.stagger');
