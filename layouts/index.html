@@ -117,7 +117,7 @@
   /* 4. 6-Repo 2-Column Grid with Inline One-Click Copy + Hover Menu Preview + Detail Modal */
   .tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:22px}
   .tool-card{
-    position:relative;padding:22px 24px 18px;border-radius:20px;overflow:visible !important;cursor:pointer;
+    position:relative;padding:22px 24px 18px;border-radius:20px;overflow:visible !important;cursor:pointer;min-width:0;max-width:100%;
     display:flex;flex-direction:column;justify-content:space-between;gap:12px;
     background:linear-gradient(155deg,rgba(255,255,255,.065) 0%,rgba(255,255,255,.02) 55%,rgba(255,255,255,.035) 100%);
     backdrop-filter:blur(22px) saturate(135%);-webkit-backdrop-filter:blur(22px) saturate(135%);
@@ -139,7 +139,7 @@
   }
   .tool-desc{font-size:13.2px;color:var(--muted);line-height:1.65;position:relative;z-index:2;flex:1}
   .inline-cmd{
-    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;max-width:100%;
     padding:8px 8px 8px 13px;border-radius:11px;position:relative;z-index:3;
     background:rgba(0,0,0,.52);border:1px solid rgba(255,255,255,.10);
   }
@@ -229,9 +229,9 @@
   .card-title span{font-family:var(--mono);font-size:11.5px;color:var(--subtle);font-weight:500}
 
   @media(max-width:900px){
-    .hero-row,.tools-grid{grid-template-columns:1fr}
+    .hero-row,.tools-grid{grid-template-columns:minmax(0,1fr)}
+    .hero-row .card{min-width:0;min-height:auto}
     .home-wrap{padding:0 14px;margin:16px auto 40px}
-    .hero-row .card{min-height:auto}
     .menu-preview{display:none}
     .home-bg-art{opacity:.20;background-size:auto 54vh;background-position:right bottom}
   }
