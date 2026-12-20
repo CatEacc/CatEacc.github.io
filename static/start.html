@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>30 秒极速上手指南 · 选你的设备照着点 · CatEacc</title>
+<meta name="description" content="CatEacc 零门槛客户极速上手指南：自动识别 Windows / Mac / iPhone / Android 设备，只显示你当前设备的 3 步极简导入、红框实拍与就地排障。" />
+<link rel="canonical" href="https://cateacc.github.io/start.html" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="30 秒极速上手指南 · CatEacc" />
+<meta property="og:description" content="选你的设备，只看 3 步照红框点：Windows / Mac / iPhone / Android 全端导入与 AI 防漏规则一键复制。" />
+<meta property="og:url" content="https://cateacc.github.io/start.html" />
+<meta property="og:image" content="https://cateacc.github.io/og-cover-v4.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.ico" />
+<style>
+  @property --beam-angle { syntax:'<angle>'; initial-value:0deg; inherits:false; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#050507;
+    --ink:#ffffff;
+    --text:#d4d4d8;
+    --muted:#a1a1aa;
+    --subtle:#71717a;
+    --border:rgba(255,255,255,.11);
+    --border-soft:rgba(255,255,255,.06);
+    --mono:ui-monospace,"Cascadia Mono","SFMono-Regular",Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  html,body{min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:15px/1.75 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:#e4e4e7;text-decoration:none;transition:all .16s ease}
+  a:hover{color:#ffffff}
+  button{font:inherit;color:inherit;cursor:pointer}
+
+  .bg-mist{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(640px 380px at 18% 12%,rgba(255,255,255,.055),transparent 70%),radial-gradient(540px 340px at 84% 72%,rgba(255,255,255,.04),transparent 70%)}
+  .grid-lines{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse 85% 70% at 50% 25%,#000 10%,transparent 100%);mask-image:radial-gradient(ellipse 85% 70% at 50% 25%,#000 10%,transparent 100%)}
+
+  .topbar{position:sticky;top:0;z-index:40;height:60px;background:rgba(5,5,7,.78);backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);border-bottom:1px solid var(--border)}
+  .topbar-inner{max-width:1120px;margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .brand{display:inline-flex;align-items:center;gap:9px;color:#ffffff !important;font-size:16px;font-weight:800;letter-spacing:-.3px}
+  .brand i{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px rgba(74,222,128,.8);display:inline-block}
+  .nav-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .nav-links a{padding:6px 12px;border-radius:9px;font-size:13.5px;font-weight:600;color:var(--muted)}
+  .nav-links a:hover,.nav-links a.active{color:#ffffff;background:rgba(255,255,255,.08)}
+  .nav-links a.cta-pill{background:#ffffff;color:#050507 !important;border-radius:999px;padding:6px 15px;margin-left:6px}
+  .nav-links a.cta-pill:hover{background:#e4e4e7}
+
+  .wrap{position:relative;z-index:1;flex:1;width:100%;max-width:860px;margin:26px auto 52px;padding:0 20px}
+
+  .card{
+    position:relative;border-radius:22px;padding:24px 26px;margin-bottom:18px;overflow:hidden;
+    background:linear-gradient(155deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,.02) 48%,rgba(255,255,255,.035) 100%);
+    backdrop-filter:blur(26px) saturate(140%);-webkit-backdrop-filter:blur(26px) saturate(140%);
+    border:1px solid var(--border);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 20px 50px rgba(0,0,0,.55);
+  }
+  .border-beam{position:absolute;inset:0;border-radius:inherit;padding:1.3px;pointer-events:none;z-index:2;background:conic-gradient(from var(--beam-angle),transparent 0deg,transparent 285deg,rgba(255,255,255,.16) 315deg,rgba(255,255,255,.9) 345deg,transparent 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;animation:beamOrbit 6s linear infinite;opacity:.75}
+  @keyframes beamOrbit{to{--beam-angle:360deg}}
+
+  .eyebrow{display:inline-flex;align-items:center;gap:7px;padding:3px 11px;border-radius:999px;margin-bottom:10px;font-family:var(--mono);font-size:11px;color:#d4d4d8;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+  .eyebrow i{width:6px;height:6px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px rgba(74,222,128,.8);display:inline-block}
+  h1{font-size:clamp(22px,3.2vw,30px);font-weight:800;letter-spacing:-.5px;line-height:1.25;margin-bottom:8px;background:linear-gradient(180deg,#ffffff 0%,#b4b4bc 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);font-size:14px;margin-bottom:16px}
+
+  .alert-rule{
+    padding:12px 15px;border-radius:14px;margin-bottom:18px;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);
+    font-size:13.5px;color:#f4f4f5;line-height:1.65;
+  }
+  .alert-rule strong{color:#ffffff}
+
+  /* 4 Device Picker Tabs */
+  .dev-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;z-index:3}
+  .dev-btn{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    padding:14px 10px;border-radius:16px;
+    background:rgba(255,255,255,.045);border:1px solid var(--border);
+    color:var(--muted);font-weight:700;font-size:14px;transition:all .18s ease;
+  }
+  .dev-btn small{font-size:11.5px;font-weight:500;color:var(--subtle);font-family:var(--mono)}
+  .dev-btn:hover{border-color:rgba(255,255,255,.32);color:#ffffff;background:rgba(255,255,255,.08)}
+  .dev-btn.active{
+    background:#ffffff;color:#050507;border-color:#ffffff;
+    box-shadow:0 10px 30px rgba(255,255,255,.16);
+  }
+  .dev-btn.active small{color:#3f3f46}
+
+  /* Step Panel */
+  .panel{display:none}
+  .panel.active{display:block;animation:fadeUp .26s cubic-bezier(.22,1,.36,1)}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .step{padding:20px 0;border-bottom:1px solid var(--border-soft)}
+  .step:first-child{padding-top:4px}
+  .step:last-child{border-bottom:none;padding-bottom:4px}
+  .step-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .step-num{
+    width:26px;height:26px;border-radius:50%;flex-shrink:0;
+    background:#ffffff;color:#050507;font-family:var(--mono);font-size:13px;font-weight:800;
+    display:grid;place-items:center;
+  }
+  .step-head h2{font-size:17px;font-weight:800;color:#ffffff;letter-spacing:-.2px}
+  .step p,.step li{font-size:14.2px;color:var(--text);line-height:1.75}
+  .step ol,.step ul{margin:8px 0 10px 20px}
+  .step li{margin-bottom:5px}
+  .step strong{color:#ffffff}
+  .step code{font-family:var(--mono);font-size:12.5px;background:rgba(255,255,255,.09);color:#fafafa;padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
+
+  .dl-row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    padding:9px 16px;border-radius:11px;font-size:13.2px;font-weight:700;
+    border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#ffffff;
+  }
+  .btn:hover{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.35)}
+  .btn.primary{background:#ffffff;color:#050507 !important;border-color:#ffffff}
+  .btn.primary:hover{background:#e4e4e7}
+
+  .copy-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:9px 10px 9px 14px;border-radius:12px;margin:10px 0 12px;
+    background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.12);
+  }
+  .copy-bar code{background:none;padding:0;font-size:12.2px;color:#f4f4f5;word-break:break-all;flex:1;min-width:0}
+  .copy-btn{
+    padding:6px 13px;border-radius:8px;border:1px solid rgba(255,255,255,.18);
+    background:rgba(255,255,255,.10);color:#ffffff;font-size:12.2px;font-weight:700;flex-shrink:0;
+  }
+  .copy-btn:hover{background:#ffffff;color:#050507}
+
+  .inline-tip{
+    margin-top:12px;padding:12px 15px;border-radius:0 12px 12px 0;
+    border-left:3px solid rgba(255,255,255,.55);background:rgba(255,255,255,.045);
+    font-size:13.5px;color:#e4e4e7;line-height:1.7;
+  }
+  .inline-tip b{color:#ffffff}
+
+  .shot{
+    width:100%;height:auto;display:block;margin:12px 0;border-radius:12px;
+    border:1px solid var(--border);background:#000;
+  }
+  .shot-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0}
+
+  details{margin-top:14px;padding:12px 15px;border-radius:14px;border:1px solid var(--border);background:rgba(255,255,255,.03)}
+  summary{cursor:pointer;font-weight:700;color:#ffffff;font-size:13.8px}
+  details[open] summary{margin-bottom:10px}
+
+  .site-footer{position:relative;z-index:1;background:rgba(5,5,7,.75);backdrop-filter:blur(16px);border-top:1px solid var(--border);padding:26px 24px;margin-top:auto;text-align:center;font-size:13px;color:var(--subtle)}
+  .site-footer a{color:var(--muted);margin:0 8px}
+  .site-footer a:hover{color:#ffffff}
+
+  @media(max-width:760px){
+    .topbar{height:auto}
+    .topbar-inner{padding:10px 14px;height:auto;flex-wrap:wrap;gap:8px 10px}
+    .brand{font-size:15px}
+    .nav-links{width:100%;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:4px;padding-bottom:2px}
+    .nav-links::-webkit-scrollbar{display:none}
+    .nav-links a{white-space:nowrap;flex-shrink:0;padding:4px 7px;font-size:12px}
+    .nav-links a.cta-pill{margin-left:2px;padding:4px 10px;font-size:11.8px}
+    .wrap{padding:0 12px;margin:16px auto 38px}
+    .card{padding:18px 16px;border-radius:18px}
+    .dev-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .dev-btn{padding:12px 8px;font-size:13.5px}
+    .copy-bar{flex-direction:column;align-items:stretch}
+    .copy-btn{align-self:flex-end}
+  }
+</style>
+</head>
+<body>
+  <div class="bg-mist" aria-hidden="true"></div>
+  <div class="grid-lines" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/"><i></i>CatEacc</a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/archives/">文章归档</a>
+        <a href="/check.html">100 分自检</a>
+        <a href="/about/">关于本站</a>
+        <a href="/residential.html" class="cta-pill">原生双 ISP 家宽</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <div class="border-beam"></div>
+      <div class="eyebrow"><i></i>30-SECOND QUICKSTART · 点你的设备照着做</div>
+      <h1>拿到订阅后怎么用？选你的设备，照这 3 步点</h1>
+      <p class="sub">页面已自动选中你当前的设备。你只需要看这 3 步，遇到任何弹窗或报错，答案直接写在当前步骤正下方。</p>
+
+      <div class="alert-rule">
+        <strong>先记住这一条（90% 新手唯一容易点错的地方）：</strong><br/>
+        聊天框里发你 <code>https://...</code> 订阅链接时，<strong>只长按/右键复制蓝色网址本身</strong>，千万不要点聊天软件自动弹出来的绿色文件下载图标。
+      </div>
+
+      <div class="dev-grid" role="tablist" aria-label="选择设备">
+        <button type="button" class="dev-btn" data-tab="win">Windows 电脑<small>v2rayN</small></button>
+        <button type="button" class="dev-btn" data-tab="mac">Mac 苹果电脑<small>v2rayN</small></button>
+        <button type="button" class="dev-btn" data-tab="ios">iPhone / iPad<small>小火箭</small></button>
+        <button type="button" class="dev-btn" data-tab="android">Android 手机<small>v2rayNG</small></button>
+      </div>
+    </section>
+
+    <!-- Windows -->
+    <section class="card panel" id="panel-win">
+      <div class="step">
+        <div class="step-head"><span class="step-num">1</span><h2>下载官方正版 v2rayN（别下错包）</h2></div>
+        <p>点下面按钮进官方页面 -> 展开底部 <code>Assets</code> -> 照红框下 <strong><code>v2rayN-windows-64.zip</code></strong>（或带 <code>With-Core</code> 的包），下载后<strong>完整解压到文件夹</strong>，双击里面的 <code>v2rayN.exe</code>。</p>
+        <div class="dl-row">
+          <a class="btn primary" href="https://github.com/2dust/v2rayN/releases" target="_blank" rel="noopener">打开 v2rayN 官方下载页 &rarr;</a>
+        </div>
+        <img class="shot" src="https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/guide_dl_v2rayn.png" alt="v2rayN 官方下载版本红框指引" loading="lazy" />
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-num">2</span><h2>粘贴订阅并开启上网</h2></div>
+        <ol>
+          <li>复制发给你的订阅链接（<code>https://...</code>），点一下 v2rayN 主界面按 <strong><code>Ctrl + V</code></strong>；</li>
+          <li>点顶部 <strong><code>订阅分组 -> 更新当前订阅（不通过代理）</code></strong> 刷出节点；</li>
+          <li>点一下列表第 1 行的节点按 <strong>回车键</strong>（出现红色「活动」标签）；</li>
+          <li>最底下一栏：系统代理选 <strong>「自动配置系统代理」</strong>；如果用 Claude Code / Cursor / 终端，顺手打开底部 <strong>「启用 Tun」</strong>。</li>
+        </ol>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-num">3</span><h2>导入 AI 防漏分流规则（照 3 张红框图点）</h2></div>
+        <p>复制下方规则直链，在 v2rayN 顶部点 <strong><code>设置 -> 路由设置 -> 添加</code></strong>：</p>
+        <div class="copy-bar">
+          <code>https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/rules/v2rayn_ai_antileak.json</code>
+          <button type="button" class="copy-btn" data-copy="https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/rules/v2rayn_ai_antileak.json">复制链接</button>
+        </div>
+        <div class="shot-grid">
+          <img class="shot" src="https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/v2rayn_rule_01_fill.png" alt="步骤1：填别名、选 IPIfNonMatch、粘链接、点顶部从订阅Url导入" loading="lazy" />
+          <img class="shot" src="https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/v2rayn_rule_02_confirm.png" alt="步骤2：弹窗点确定" loading="lazy" />
+          <img class="shot" src="https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/v2rayn_rule_03_save.png" alt="步骤3：看到底下刷出规则后点确定，并在底部切到该规则" loading="lazy" />
+        </div>
+        <div class="inline-tip">
+          <b>Chrome 打开 Google 如果提示 <code>ERR_QUIC_PROTOCOL_ERROR</code>：</b>在 Chrome 地址栏输入 <code>chrome://flags/#enable-quic</code>，把第一项改成 <code>Disabled</code> 点右下角重启浏览器即永久解决。
+        </div>
+      </div>
+    </section>
+
+    <!-- macOS -->
+    <section class="card panel" id="panel-mac">
+      <div class="step">
+        <div class="step-head"><span class="step-num">1</span><h2>下载官方正版 Mac 版 v2rayN</h2></div>
+        <p>点下面按钮进官方页面 -> 展开底部 <code>Assets</code>：苹果 M 系列芯片选 <strong><code>v2rayN-macos-arm64.dmg</code></strong>，老 Intel 芯片选 <strong><code>v2rayN-macos-64.dmg</code></strong>，安装后打开。</p>
+        <div class="dl-row">
+          <a class="btn primary" href="https://github.com/2dust/v2rayN/releases" target="_blank" rel="noopener">打开 v2rayN 官方下载页 &rarr;</a>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-num">2</span><h2>粘贴订阅并选中新节点</h2></div>
+        <ol>
+          <li>复制订阅链接（<code>https://...</code>），点一下 v2rayN 主界面按 <strong><code>Command + V</code></strong>；</li>
+          <li>点顶部 <strong><code>订阅分组 -> 更新当前订阅（不通过代理）</code></strong> 刷出节点；</li>
+          <li>点一下列表第 1 行的节点按 <strong>回车键</strong>（或右键「设为活动服务器」，看到红色「活动」标签）；</li>
+          <li>最底部选 <strong>「自动配置系统代理」</strong>（需要终端/桌面客户端也走代理时，再打开「启用 Tun」）。</li>
+        </ol>
+        <div class="inline-tip">
+          <b>打开「启用 Tun」如果弹出「系统的 sudo 密码」：</b>这不是让你自己新设密码，直接输入你这台 <b>Mac 电脑平时开机解锁屏幕的登录密码</b> 点确定即可（如果平时只用浏览器，也可以点「取消」再关掉底部「启用 Tun」，只留「自动配置系统代理」一样能用）。
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-num">3</span><h2>导入 AI 防漏分流规则（Mac 版必看下方 Geo 提示）</h2></div>
+        <p>复制下方规则直链 -> 顶部 <strong><code>设置 -> 路由设置 -> 添加</code></strong> -> 填别名（如 <code>AI防漏</code>）、域名解析策略选 <code>IPIfNonMatch</code> -> 粘进地址框并点顶部 <strong>「从订阅 Url 中导入规则」</strong> -> 刷出规则后点确定，最后在底部切到 <code>AI防漏</code>：</p>
+        <div class="copy-bar">
+          <code>https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/rules/v2rayn_ai_antileak.json</code>
+          <button type="button" class="copy-btn" data-copy="https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/rules/v2rayn_ai_antileak.json">复制链接</button>
+        </div>
+        <div class="shot-grid">
+          <img class="shot" src="https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/v2rayn_rule_01_fill.png" alt="v2rayN 导入防漏规则 1/3" loading="lazy" />
+          <img class="shot" src="https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/v2rayn_rule_03_save.png" alt="v2rayN 导入防漏规则 3/3" loading="lazy" />
+        </div>
+        <div class="inline-tip">
+          <b>如果切完 <code>AI防漏</code> 连不上、底部日志报 <code>failed to open geoip.dat</code>：</b><br/>
+          1. 先把底部 <code>AI防漏</code> 临时切回「V4-全局」连上网；<br/>
+          2. 点顶部 <b>「帮助」->「检查更新」</b> -> 确认 <code>GeoFiles</code> 开关为绿（On）-> 点右下角 <b>「检查更新」</b>（注意别只点“仅检查”）；<br/>
+          3. 等下完后把底部切回 <code>AI防漏</code>，点顶部 <b>「重启服务」</b> 立刻就通。<br/>
+          <b>Chrome 提示 <code>ERR_QUIC_PROTOCOL_ERROR</code>：</b>地址栏输入 <code>chrome://flags/#enable-quic</code> 把第一项改 <code>Disabled</code> 重启浏览器。
+        </div>
+      </div>
+    </section>
+
+    <!-- iOS -->
+    <section class="card panel" id="panel-ios">
+      <div class="step">
+        <div class="step-head"><span class="step-num">1</span><h2>把 Shadowrocket（小火箭）更到最新版</h2></div>
+        <p>用外区 Apple ID 在 App Store 下载或更新 <strong>Shadowrocket</strong> 到最新版本。</p>
+        <div class="inline-tip">
+          <b>为什么必须更新？</b>老版本小火箭不兼容新版 Xray 后量子握手，会出现「测速有延迟但所有网页都打不开」。
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-num">2</span><h2>添加订阅链接并开启自动更新</h2></div>
+        <ol>
+          <li>打开小火箭首页 -> 点右上角 <strong><code>+</code></strong>；</li>
+          <li>第一行「类型」改成 <strong><code>Subscribe（订阅）</code></strong>；</li>
+          <li>在「URL」里粘贴发给你的订阅链接 -> 点右上角 <strong>完成</strong>；</li>
+          <li>顺手进底部 <strong><code>设置 -> 订阅</code></strong> 打开 <strong>「打开时更新」</strong>，以后切备线自动同步。</li>
+        </ol>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-num">3</span><h2>导入 AI 防漏配置并连接</h2></div>
+        <p>复制下方配置直链 -> 进底部 <strong><code>配置</code></strong> -> 右上角 <strong><code>+</code></strong> 粘贴下载 -> 点一下刚下的文件选 <strong>「使用配置」</strong> -> 回首页确认顶部「全局路由」为 <strong>「配置」</strong>，打开开关即可。</p>
+        <div class="copy-bar">
+          <code>https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/rules/shadowrocket_ai_antileak.conf</code>
+          <button type="button" class="copy-btn" data-copy="https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/rules/shadowrocket_ai_antileak.conf">复制链接</button>
+        </div>
+        <div class="inline-tip">
+          <b>测速数字看哪项？</b>中转节点去 <code>设置 -> 延迟测试方法</code> 选 <b>Connect</b>；纯自建直连节点选 <b>TCP</b>。
+        </div>
+      </div>
+    </section>
+
+    <!-- Android -->
+    <section class="card panel" id="panel-android">
+      <div class="step">
+        <div class="step-head"><span class="step-num">1</span><h2>下载官方正版 v2rayNG</h2></div>
+        <p>点下面按钮进官方页面 -> 展开底部 <code>Assets</code> -> 绝大多数安卓手机照红框下 <strong><code>v2rayNG_x.x.x_arm64-v8a.apk</code></strong> 安装（老机型装不上再选 <code>universal.apk</code>）。</p>
+        <div class="dl-row">
+          <a class="btn primary" href="https://github.com/2dust/v2rayNG/releases" target="_blank" rel="noopener">打开 v2rayNG 官方下载页 &rarr;</a>
+        </div>
+        <img class="shot" src="https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/guide_dl_v2rayng.png" alt="v2rayNG 官方下载版本红框指引" loading="lazy" />
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-num">2</span><h2>添加订阅并连接</h2></div>
+        <ol>
+          <li>打开 v2rayNG -> 左上角 <code>≡</code> -> <strong>订阅分组设置</strong> -> 右上角 <code>+</code>；</li>
+          <li>备注随便填，「可选地址 (Url)」粘贴订阅链接 -> 点右上角 <code>✓</code> 保存；</li>
+          <li>回首页 -> 右上角 <code>⋮</code> -> <strong>更新订阅</strong> -> 点选中第 1 个节点 -> 点右下角「V」按钮连接。</li>
+        </ol>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-num">3</span><h2>导入 AI 防漏分流规则</h2></div>
+        <p>安卓版没有直接填 URL 导入规则的按钮，按这 3 步操作：</p>
+        <ol>
+          <li>用手机浏览器打开下面这个链接，全选复制里面的全部文本；</li>
+          <li>打开 v2rayNG -> 左上角 <code>≡</code> -> <strong>路由设置</strong> -> 右上角 <code>⋮</code> -> 点 <strong>「从剪贴板导入规则」</strong>；</li>
+          <li>确认「域名解析策略」为 <code>IPIfNonMatch</code>，断开重连一次生效。</li>
+        </ol>
+        <div class="copy-bar">
+          <code>https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/rules/v2rayn_ai_antileak.json</code>
+          <button type="button" class="copy-btn" data-copy="https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/rules/v2rayn_ai_antileak.json">复制链接</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 4: Verify & Help -->
+    <section class="card">
+      <div class="step" style="padding:0;border:none">
+        <div class="step-head"><span class="step-num">✓</span><h2>最后 10 秒验真（登 Claude / ChatGPT 前必测）</h2></div>
+        <p>连上节点后，在浏览器点开下面这个免费自检页，确认出口 IP、Claude 地区、WebRTC 与时区全绿即可放心使用：</p>
+        <div class="dl-row">
+          <a class="btn primary" href="/check.html">打开 100 分防漏在线自检 &rarr;</a>
+          <a class="btn" href="https://t.me/yuanshenSHBot" target="_blank" rel="noopener">还是连不上？私信客服 (@yuanshenSHBot)</a>
+        </div>
+        <details>
+          <summary>我平时习惯用 FlClash / Clash Party（展开看）</summary>
+          <p style="font-size:13.5px;color:var(--muted)">直接去 <a href="https://github.com/chen08209/FlClash/releases" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">FlClash 官方下载页</a> 安装 -> 左侧「配置」粘贴订阅链接点导入 -> 出站模式保持 <strong>Rule（规则）</strong> 并开启「统一延迟」即可。我们的专属订阅已在服务端内置防漏规则，无需手动再导。</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>&copy; 2026 CatEacc (猫e/acc) · <a href="/">首页</a> · <a href="/check.html">100 分自检</a> · <a href="/residential.html">原生双 ISP 家宽</a></div>
+  </footer>
+
+  <script>
+  (function(){
+    var btns = document.querySelectorAll('.dev-btn');
+    var panels = {
+      win: document.getElementById('panel-win'),
+      mac: document.getElementById('panel-mac'),
+      ios: document.getElementById('panel-ios'),
+      android: document.getElementById('panel-android')
+    };
+    function selectTab(k){
+      if (!panels[k]) k = 'win';
+      btns.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-tab') === k); });
+      Object.keys(panels).forEach(function(id){ panels[id].classList.toggle('active', id === k); });
+    }
+    btns.forEach(function(b){
+      b.addEventListener('click', function(){ selectTab(b.getAttribute('data-tab')); });
+    });
+    // Auto-detect visitor OS so they see their exact device immediately
+    var ua = navigator.userAgent || '';
+    var def = 'win';
+    if (/iPhone|iPad|iPod/i.test(ua)) def = 'ios';
+    else if (/Android/i.test(ua)) def = 'android';
+    else if (/Macintosh|Mac OS X/i.test(ua)) def = 'mac';
+    selectTab(def);
+
+    document.querySelectorAll('.copy-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var txt = btn.getAttribute('data-copy') || '';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).catch(function(){});
+        }
+        var orig = btn.textContent;
+        btn.textContent = '已复制';
+        setTimeout(function(){ btn.textContent = orig; }, 1600);
+      });
+    });
+  })();
+  </script>
+  <script src="/cat-fx.js" defer></script>
+</body>
+</html>
