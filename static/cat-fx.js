@@ -118,6 +118,7 @@
     { t: '三网线路怎么选：CN2 GIA / 9929 / CMIN2 / 4837', d: '国内 VIP 高架与反超售实话', u: '/posts/three-network-routes/', k: 'cn2 gia 9929 cmin2 4837 三网 线路' },
     { t: '真双 ISP 住宅家宽怎么验：6 条硬规则与打假 ping0', d: '大厂真实风控库、RDAP / PTR / IP2Location', u: '/posts/residential-isp-check/', k: '家宽 ntt ping0 ip2location scamalytics rdap ptr 假家宽' },
     { t: '为什么美国家宽会被 Google / Meta 送中？', d: '/24 居民楼连坐原理与廉价 SOCKS5 避坑', u: '/posts/ip-send-to-china-and-socks5-trap/', k: '送中 meta google 私有库 24 连坐 socks5 假家宽' },
+    { t: '什么是大内网与 CGNAT？破除换区炸号迷思', d: '37 亿 IPv4 现实、五维风控与 VPS 大白话', u: '/posts/cgnat-ipv4-and-risk-myths/', k: '大内网 cgnat ipv4 换区 炸号 tg 风控 vps' },
     { t: '线路与协议扫盲：直连 / 中转 / 专线与协议选型', d: 'REALITY / VLESS Encryption / Hysteria 2', u: '/posts/protocols-and-lines-guide/', k: 'iplc iepl 专线 reality vless encryption xhttp 协议' },
     { t: 'Hysteria 2 深度拆解：Brutal / 0-RTT / 端口跳跃', d: '含 BBRv1 vs BBRv3 跨境实测结论', u: '/posts/hysteria2-deep-dive/', k: 'hysteria2 hy2 brutal quic 端口跳跃 bbrv1 bbrv3' },
     { t: '为什么测速 500M 看视频却转圈？QoS 与排障', d: '路由器单核 CPU、TG 关自动下载与 Downdetector', u: '/posts/qos-router-and-tg-troubleshoot/', k: 'qos 路由器 cpu tg telegram 转圈 downdetector' },

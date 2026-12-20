@@ -3,7 +3,7 @@
 > Production-grade open-source toolkit and technical knowledge base for Linux VPS networking (Xray-core v26 / 3x-ui / sing-box v1.14 / Mihomo / BBRv1+fq), AI anti-ban isolation (ZeroLeak & Docker kill-switch), and verifiable dual-ISP residential static proxies (LooriHost). Maintained by CatEacc (https://github.com/CatEacc).
 
 - Portal: https://cateacc.github.io/
-- Archives (16 Original Guides): https://cateacc.github.io/archives/
+- Archives (17 Original Guides): https://cateacc.github.io/archives/
 - 100-Point Online Anti-Leak Self-Check: https://cateacc.github.io/check.html
 - Dual-ISP Residential Proxies (LooriHost): https://cateacc.github.io/residential.html
 - Daily 48-Site Non-CF REALITY SNI Monitor: https://github.com/CatEacc/vps-xray-runbook/blob/main/SNI_STATUS.md
@@ -48,6 +48,7 @@
 
 - Real Dual-ISP Residential IP Verification & 6 Hard Rules: https://cateacc.github.io/posts/residential-isp-check/
 - Why Clean US Residential IPs Get Sent to China by Google/Meta (/24 Voting & Cheap SOCKS5 Trap): https://cateacc.github.io/posts/ip-send-to-china-and-socks5-trap/
+- What is CGNAT & Multi-Dimensional Risk Control (IPv4 Scarcity, Region-Switch Myths & VPS Explained): https://cateacc.github.io/posts/cgnat-ipv4-and-risk-myths/
 - China Three-ISP Routing Guide (CN2 GIA / 9929 / CMIN2 / 4837 & Anti-Overselling): https://cateacc.github.io/posts/three-network-routes/
 - Lines & Protocols Guide (Direct / Relay / IPLC, VLESS-REALITY / VLESS Encryption / Hysteria 2): https://cateacc.github.io/posts/protocols-and-lines-guide/
 - Hysteria 2 Deep Dive (Brutal, QUIC 0-RTT, Port Hopping & BBRv1 vs BBRv3): https://cateacc.github.io/posts/hysteria2-deep-dive/
