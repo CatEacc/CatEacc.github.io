@@ -26,15 +26,19 @@ Cloudflare、Google、Meta、TikTok、Stripe、PayPal 这些巨头压根不用�
 
 ### 真实名场面：中文“纯净度”网站是怎么把五角大楼查成 VPN 的？
 
-圈里常拿来调侃的几句反讽——*“IP2Location 的数据不对，我打算去 ping0 看看是不是家宽”*、*“不看 IPinfo / IP2Location，细品 ping0.cc 和 ippure”*、*“不是 ping0 显示的 Cogent 住宅家宽我不要”*——真不是夸张，直接看实测现场：
+Cloudflare、Google、Meta、TikTok、Stripe、PayPal 用的是 MaxMind、IP2Location、自建 BGP/RPKI、RIPE Atlas、RouteViews……而我只相信中文小站看一眼纯净度分数并奉为圭臬。
+
+我的评价是：*“IP2Location 的数据不对，我打算去 ping0 看看是不是家宽”*、*“不看 IPinfo / IP2Location，细品 ping0.cc 和 ippure”* 就很……你们懂吧、*“不是 ping0 显示的 Cogent 住宅家宽我不要”*。直接看实测现场：
 
 1. **美国国防部 `11.0.0.0/8`（`AS749 DoD`）多查几次直接从 97 分掉成 78 分**：
    - 第一次在 `IPFinal` 查 `11.0.0.0`，给出 **97 分 · 显然是本地居民区**（五角大楼直接变居民区）；
-   - 多查几次再看，11 项正规国际黑名单（Spamhaus / Firehol / Stop Forum Spam / VPN Gate 等）全绿干净，评分却暴跌到 **78 分**，风险因子赫然写着「代理、VPN、滥用记录、垃圾信息」，提示 **Claude / OpenAI 可能触发风控**——照这逻辑，过两天特朗普兄弟都得找它买个“纯净静态美国家宽”。
+   - 多查几次再看，11 项正规国际黑名单（Spamhaus / Firehol / Stop Forum Spam / VPN Gate 等）全绿干净，评分却暴跌到 **78 分**，风险因子赫然写着「代理、VPN、滥用记录、垃圾信息」，机器人直接提示 **Claude / OpenAI 可能触发风控（命中代理 / VPN / Tor）**——照这逻辑，过两天特朗普兄弟都得找它买个“纯净静态美国家宽”。
 
 ![IPFinal 首次查询美国国防部 11.0.0.0 给出 97 分本地居民区](/img/dod-97.webp)
 
-![IPFinal 复查美国国防部 11.0.0.0 跌至 78 分并标记为 VPN 与代理](/img/dod-78.webp)
+![IPFinal 机器人复查美国国防部 11.0.0.0 跌至 78 分并提示 Claude 与 OpenAI 风控](/img/dod-bot-78.webp)
+
+![IPFinal 网页端实测 11 项国际黑名单全绿却仍被扣成 78 分并标为 VPN](/img/dod-78.webp)
 
 2. **全球一级骨干网 `AS174 Cogent` 被投成绿标「住宅宽带 82 分」**：
    - `IP2Location` 已经明明白白标成机房/IDC，中文站却拿免费接口里的 `Fixed Line ISP` 硬译成“住宅宽带”凑所谓多源投票，正好给市面上拿 Cogent / GTT 骨干网包装成“疑似家宽”收割 TikTok 新手的商家打配合。
