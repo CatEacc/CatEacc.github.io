@@ -113,6 +113,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/mai
 
 ### 4. macOS 苹果电脑（推荐 `v2rayN` 或 `FlClash`）
 - `v2rayN`：在上方官方 Releases 下载（M 芯片选 `v2rayN-macos-arm64.dmg`，Intel 选 `v2rayN-macos-64.dmg`）；
+  > **Mac 开 Tun 弹窗提示**：打开底部「启用 Tun」如果弹出「系统的 sudo 密码」，不是新设密码，直接输入你 Mac 电脑的开机解锁密码点确定（只用浏览器也可点取消并关掉 Tun，只开「自动配置系统代理」）。
 - `FlClash`：去 [FlClash 官方 Releases](https://github.com/chen08209/FlClash/releases) 下载对应芯片安装包，导入后保持 **Rule（规则模式）+ TUN**，并在设置里打开 **「统一延迟」**。
 - 习惯 Clash / Mihomo 系客户端的用户，完整零泄露防漏模板见 [`CatEacc/vps-clash-runbook`](https://github.com/CatEacc/vps-clash-runbook)。
 
@@ -134,6 +135,10 @@ https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/rules/v2rayn_ai_anti
 ![v2rayN 防漏规则导入（2/3）：弹窗提示追加或替换时，新建空规则集直接点「确定」](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/v2rayn_rule_02_confirm.png)
 
 ![v2rayN 防漏规则导入（3/3）：确认下方出现 AI 防漏与国内直连规则，点右下角「确定」保存，最后在主界面底部切换为该规则集](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/v2rayn_rule_03_save.png)
+
+> **切完防漏规则连不上就地排查**：
+> - **Mac 版日志报 `failed to open geoip.dat`**：先把底部临时切回「V4-全局」连上网 -> 点顶部「检查更新」-> 勾选 `GeoFiles` 点右下角 **「检查更新」**（别只点「仅检查」）-> 下完切回防漏规则点「重启服务」；
+> - **Chrome 报 `ERR_QUIC_PROTOCOL_ERROR`**：地址栏输 `chrome://flags/#enable-quic`，把第一项改为 `Disabled` 重启浏览器。
 
 ### v2rayNG（Android 安卓）
 安卓版没有「从 URL 导入规则」按钮：用手机浏览器打开上面那条 `.json` 链接 -> 全选复制全部内容 -> 打开 v2rayNG -> 左上角 `≡` -> 路由设置 -> 右上角 `⋮` -> 点 **「从剪贴板导入规则」**（域名解析策略选 `IPIfNonMatch`）。
@@ -197,8 +202,6 @@ https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/rules/shadowrocket_a
 | 手机流量能用，家里移动宽带点不开谷歌结果 | 宽带 IPv6 丢包或客户端规则没配好 | 在代理软件设置里关闭 IPv6，并按第 2.5 步导入防漏分流规则 |
 | 淘宝、微信、抖音变慢 | 误开了「全局模式（Global）」 | 立刻切回「规则模式（Rule / 绕过大陆）」 |
 | 只装了 Hy2，3x-ui 面板里看不到节点 | 正常现象！Hy2 走独立官方服务端不归 3x-ui 管 | 想在 3x-ui 里加节点再跑脚本选 `[1]` 或 `[2]` 即可，与 Hy2 共存不冲突 |
-| Mac 版 v2rayN 切防漏规则报 `failed to open geoip.dat` | Mac 版刚装完缺少 `geoip.dat` 地理规则库 | 先切回「V4-全局」连上网 -> 点顶部「检查更新」勾选 `GeoFiles` 点右下角「检查更新」（别只点「仅检查」）-> 下完切回防漏规则点「重启服务」 |
-| Mac 版 v2rayN 弹「系统的 sudo 密码」/ Chrome 报 `ERR_QUIC_PROTOCOL_ERROR` | 开 Tun 需系统授权 / 防漏规则拦了 UDP 443 QUIC | sudo 密码填 Mac 电脑开机密码（只用浏览器可关 Tun）；Chrome 进 `chrome://flags/#enable-quic` 设 `Disabled` 重启 |
 
 ---
 
