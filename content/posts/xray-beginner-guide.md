@@ -197,6 +197,8 @@ https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/rules/shadowrocket_a
 | 手机流量能用，家里移动宽带点不开谷歌结果 | 宽带 IPv6 丢包或客户端规则没配好 | 在代理软件设置里关闭 IPv6，并按第 2.5 步导入防漏分流规则 |
 | 淘宝、微信、抖音变慢 | 误开了「全局模式（Global）」 | 立刻切回「规则模式（Rule / 绕过大陆）」 |
 | 只装了 Hy2，3x-ui 面板里看不到节点 | 正常现象！Hy2 走独立官方服务端不归 3x-ui 管 | 想在 3x-ui 里加节点再跑脚本选 `[1]` 或 `[2]` 即可，与 Hy2 共存不冲突 |
+| Mac 版 v2rayN 切防漏规则报 `failed to open geoip.dat` | Mac 版刚装完缺少 `geoip.dat` 地理规则库 | 先切回「V4-全局」连上网 -> 点顶部「检查更新」勾选 `GeoFiles` 点右下角「检查更新」（别只点「仅检查」）-> 下完切回防漏规则点「重启服务」 |
+| Mac 版 v2rayN 弹「系统的 sudo 密码」/ Chrome 报 `ERR_QUIC_PROTOCOL_ERROR` | 开 Tun 需系统授权 / 防漏规则拦了 UDP 443 QUIC | sudo 密码填 Mac 电脑开机密码（只用浏览器可关 Tun）；Chrome 进 `chrome://flags/#enable-quic` 设 `Disabled` 重启 |
 
 ---
 
