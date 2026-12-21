@@ -314,6 +314,9 @@
           <button type="button" class="copy-btn" data-copy="https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/rules/shadowrocket_ai_antileak.conf">复制链接</button>
         </div>
         <div class="inline-tip">
+          <b>防 WebRTC 与 Safari 绕过（推荐顺手设好）：</b><br/>
+          1. 进小火箭底部 <code>设置 -> UDP</code> -> 打开 <b>「禁用 STUN」</b>（从源头掐断 WebRTC 探测；如平时需用网页音视频通话，受影响时按需关回）；<br/>
+          2. Safari 用户去手机 <code>系统设置 -> 顶部 Apple 账户 -> iCloud -> 专用代理</code>，关闭 <b>iCloud 专用代理</b>，防止流量绕开小火箭。<br/>
           <b>测速数字看哪项？</b>中转节点去 <code>设置 -> 延迟测试方法</code> 选 <b>Connect</b>；纯自建直连节点选 <b>TCP</b>。
         </div>
       </div>
@@ -350,6 +353,9 @@
         <div class="copy-bar">
           <code>https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/rules/v2rayn_ai_antileak.json</code>
           <button type="button" class="copy-btn" data-copy="https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/rules/v2rayn_ai_antileak.json">复制链接</button>
+        </div>
+        <div class="inline-tip">
+          <b>自检提示 DNS 泄露或流量绕过代理？</b>去手机 <code>系统设置 -> 网络与互联网（或更多连接）-> 私人 DNS</code> 设为 <b>关闭</b>，统一交由 <code>v2rayNG</code> 接管；若节点不支持 IPv6，顺手在 <code>v2rayNG</code> 设置里关掉 IPv6 路由，防止运营商 IPv6 直连泄露。
         </div>
       </div>
     </section>
