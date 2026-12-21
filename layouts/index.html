@@ -169,7 +169,7 @@
     box-shadow:0 24px 60px rgba(0,0,0,.85);opacity:0;
     transition:opacity .2s ease,transform .22s cubic-bezier(.22,1,.36,1);
   }
-  .menu-preview img{width:100%;height:auto;border-radius:10px;display:block}
+  .menu-preview img{width:100%;height:auto;max-height:310px;object-fit:cover;object-position:top;border-radius:10px;display:block}
   .menu-preview span{display:block;text-align:center;font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:6px}
   .tool-card:hover .menu-preview{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
 
@@ -422,8 +422,8 @@
     <!-- 3. ZeroLeak -->
     <div class="tool-card card stagger" data-delay="290" data-modal="zeroleak">
       <div class="menu-preview">
-        <img src="https://raw.githubusercontent.com/CatEacc/ZeroLeak/main/docker/claude-sandbox/images/step5_verify_zero_leak.png" alt="ZeroLeak 物理断网锁实拍预览" loading="lazy" />
-        <span>ZeroLeak 物理断网锁一键中文验收实拍</span>
+        <img src="/previews/zeroleak_preview.png" alt="ZeroLeak 物理断网锁预览" loading="lazy" />
+        <span>ZeroLeak 物理断网锁一键中文验收</span>
       </div>
       <div class="tool-head">
         <h3>ZeroLeak</h3>
@@ -444,15 +444,15 @@
     <!-- 4. vps-ip-check -->
     <div class="tool-card card stagger" data-delay="330" data-modal="check">
       <div class="menu-preview">
-        <img src="https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/docs/check_ps1_v120_real.png" alt="vps-ip-check 深度体检实拍预览" loading="lazy" />
-        <span>vps-ip-check 6 步深度防漏体检实拍</span>
+        <img src="/previews/ipcheck_preview.png" alt="vps-ip-check 6 步深度防漏体检预览" loading="lazy" />
+        <span>vps-ip-check 6 步深度防漏体检</span>
       </div>
       <div class="tool-head">
         <h3>vps-ip-check</h3>
         <span class="ver-pill">v1.2.0</span>
       </div>
-      <div class="tool-pills"><span>Claude 6 步深检</span><span>双容器断网锁</span><span>Win / Linux / Mac</span></div>
-      <p class="tool-desc">真双 ISP 住宅家宽多库验真脚本（RDAP / PTR / IP2Location），内置 Docker 双容器物理断网锁沙箱与 100 分在线防漏自检。</p>
+      <div class="tool-pills"><span>Claude 6 步深检</span><span>四端 AI 防漏规则</span><span>Win / Linux / Mac</span></div>
+      <p class="tool-desc">真双 ISP 住宅家宽多库验真脚本（RDAP / PTR / IP2Location），配套四端 AI 防漏分流规则与 100 分在线防漏自检。</p>
       <div class="inline-cmd">
         <code>bash &lt;(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/check.sh)</code>
         <button type="button" class="inline-copy" data-copy="bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/check.sh)">复制</button>
@@ -621,10 +621,10 @@
     check: {
       title: 'vps-ip-check · 家宽体检与防漏',
       ver: 'v1.2.0',
-      desc: '真双 ISP 住宅家宽多库验真脚本（RDAP / PTR / IP2Location），内置 Docker 双容器物理断网锁沙箱与 100 分网页在线防漏自检。',
+      desc: '真双 ISP 住宅家宽多库验真脚本（RDAP / PTR / IP2Location），配套四端 AI 防漏分流规则与 100 分网页在线防漏自检。',
       points: [
         '多库交叉验证出口双 ISP 属性、/24 网段、Claude 支持地区与国内 IPv6 前缀',
-        '内置 Docker 双容器物理断网锁沙箱，节点意外掉线直接断网零回退',
+        '配套四端 AI 防漏分流规则（v2rayN / 小火箭 / Mihomo），自动屏蔽 QUIC、STUN 与 280+ 风控遥测域',
         '配套 100 分纯前端网页自检，10 秒查出 WebRTC / DNS / 时区语言泄露',
         '同时提供 Linux (check.sh) 与 Windows PowerShell (check.ps1) 双端脚本'
       ],
@@ -633,7 +633,7 @@
         { label: 'Windows 端一键防漏体检 (PowerShell)', code: 'irm https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/check.ps1 | iex' }
       ],
       primary: { text: '进入 100 分在线自检', href: '/check.html', ext: false },
-      secondary: { text: 'Docker 沙箱图文教程', href: '/posts/claude-docker-sandbox-guide/', ext: false }
+      secondary: { text: '30 秒四端上手指南', href: '/start.html', ext: false }
     },
     tuning: {
       title: 'vps-linux-tuning',
