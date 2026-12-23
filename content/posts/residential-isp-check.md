@@ -7,11 +7,14 @@ description: "梳理挑真双 ISP 住宅家宽的 6 条硬规则：先分清 IDC
 
 做 Claude、ChatGPT、TikTok 或跨境电商的人，最容易交的智商税就是买到“贴牌假家宽”。把大厂真实风控逻辑和挑真家宽的硬标准讲透，几分钟就能自己辨真假。
 
-## 一、先分清：IDC 机房机器 vs 真住宅家宽，你到底需不需要家宽？
+## 一、先分清：IDC 机房、商用专线（Business ISP）与真住宅家宽
 
-很多人一上来就盲目追“家宽”，其实先得看自己的真实用途：
+很多人一上来就盲目追“家宽”，甚至看到 `Business ISP` 就以为是假家宽，或者担心动态家宽换 IP 会封号。其实先分清三者的真实分工就行：
 
 - **IDC 机房机器（AWS / DMIT / 搬瓦工等）**：专业机柜、工业级电源与骨干网直连，上下行对等（1G/10G 口）、SLA 99.9%+，天生适合做**线路机和中转节点**。唯一弱点是在 MaxMind / IPinfo 里被严格标成 `Hosting / Data Center`，银行、Claude、TikTok 运营端一看就识别为代理。
+- **商用宽带 / 企业专线（Business ISP / DIA，如 AT&T 商宽、Pilot Fiber DIA）**：面向公司和办公室的固定宽带，上下行稳、IP 固定、通常不进机房黑名单，在权威库里多标为 `Business` / `ISP`，权重同样很高，**不是假机房**，只是比纯家庭宽带更偏企业属性。
+- **真住宅家宽（Residential ISP，如 AT&T / Verizon / CenturyLink / 台湾 HiNet）**：普通家庭用户日常上网的宽带段，在风控模型里最贴近真实自然人流量。
+- **破除一个常见误区（动态换 IP 会不会封号？）**：真家宽很多本来就是动态 IP，**同城、同运营商范围内的正常重拨换 IP 本身并不会直接触发风控**；大厂真正重拳打击的是**短时间跨省/跨国瞬移、机房段多人混用、以及本地漏流（同时冒出国内和美国两个 IP）**。
 - **大实话**：如果你平时只看 4K 视频、刷网页、不用高风控 AI 或跨境支付，**根本不需要花冤枉钱买家宽**。直接选优化线路机房跑 VLESS-REALITY 或 Hysteria 2，只要 IP 滥用率和欺诈分低，体验比普通家宽快得多。只有跑高风控 AI、养号或跨境业务，才需要真双 ISP 家宽做落地。
 
 ## 二、大厂到底用什么库？别再迷信中文站的“IP 纯净度”
@@ -73,6 +76,6 @@ Cloudflare、Google、Meta、TikTok、Stripe、PayPal 用的是 MaxMind、IP2Loc
 bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/check.sh) --ip
 ```
 
-Windows 本地也可以直接双击运行 70KB 的 [`ZeroLeak`](https://github.com/CatEacc/ZeroLeak) 工作台做双引擎家宽体检与浏览器防漏隔离。
+Windows 本地也可以直接双击运行 70KB 的 [`ZeroLeak`](https://github.com/CatEacc/ZeroLeak) 工作台做双引擎家宽体检与浏览器防漏隔离；如果手头没装脚本，也可以直接把 [`AUDIT.md` AI 客观验货提示词](https://github.com/CatEacc/vps-ip-check/blob/main/AUDIT.md) 丢给任意联网 AI 自动生成中文验货单。
 
 不想自己踩坑到处买机测 IP，可以直接看我们自营的 [LooriHost 原生双 ISP 住宅家宽](/residential.html)，只做真可查的 **美国 AT&T / Verizon 与台湾 HiNet** 静态住宅落地 + DMIT CN2 GIA 双线主备中转，购买前可直接私信 [@yuanshenSHBot](https://t.me/yuanshenSHBot) 看实时体检截图。
