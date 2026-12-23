@@ -228,12 +228,30 @@
   .card-title{display:flex;align-items:center;justify-content:space-between}
   .card-title span{font-family:var(--mono);font-size:11.5px;color:var(--subtle);font-weight:500}
 
+  /* 4.5. 01 -> 04 Cold-Silver Reading Roadmap */
+  .roadmap-card{padding:20px 24px 22px;margin-bottom:20px}
+  .roadmap-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+  .rm-item{
+    display:flex;flex-direction:column;gap:6px;padding:14px 15px;border-radius:14px;
+    background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);
+    transition:background .18s ease,border-color .18s ease,transform .18s ease;
+    text-decoration:none;
+  }
+  .rm-item:hover{background:rgba(255,255,255,.075);border-color:rgba(255,255,255,.24);transform:translateY(-2px)}
+  .rm-step{font-family:var(--mono);font-size:11px;letter-spacing:.8px;color:var(--subtle);font-variant-numeric:tabular-nums}
+  .rm-title{font-size:14.2px;font-weight:700;color:#ffffff;line-height:1.35}
+  .rm-desc{font-size:12.2px;color:var(--muted);line-height:1.55}
+
   @media(max-width:900px){
     .hero-row,.tools-grid{grid-template-columns:minmax(0,1fr)}
+    .roadmap-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     .hero-row .card{min-width:0;min-height:auto}
     .home-wrap{padding:0 14px;margin:16px auto 40px}
     .menu-preview{display:none}
     .home-bg-art{opacity:.20;background-size:auto 54vh;background-position:right bottom}
+  }
+  @media(max-width:540px){
+    .roadmap-grid{grid-template-columns:minmax(0,1fr)}
   }
   @media(max-width:760px){
     .profile-card{padding:20px 18px;gap:14px}
@@ -405,7 +423,7 @@
       </div>
       <div class="tool-head">
         <h3>vps-singbox-runbook</h3>
-        <span class="ver-pill">v1.3.1</span>
+        <span class="ver-pill">v1.3.2</span>
       </div>
       <div class="tool-pills"><span>~20MB 内存</span><span>REALITY Vision</span><span>Hy2 端口跳跃</span></div>
       <p class="tool-desc">256M 小鸡专用 sing-box 极简一键脚本：仅占 ~20MB 内存，自动配置 VLESS-REALITY、Hysteria 2 端口跳跃与火蜥蜴混淆。</p>
@@ -508,6 +526,33 @@
     </div>
   </div>
 
+  <!-- 4.5. 01 -> 04 Guided Reading Roadmap -->
+  <section class="card roadmap-card no-tilt stagger" data-delay="435">
+    <div class="card-title">新手按顺序必看 4 篇<span>ROADMAP 01 &rarr; 04</span></div>
+    <div class="roadmap-grid">
+      <a class="rm-item" href="/posts/three-network-routes/">
+        <span class="rm-step">01 / 线路基础</span>
+        <span class="rm-title">三网线路与协议选型</span>
+        <span class="rm-desc">搞懂 CN2 GIA / 9929 / CMIN2 与实测带宽底层逻辑。</span>
+      </a>
+      <a class="rm-item" href="/posts/residential-isp-check/">
+        <span class="rm-step">02 / 家宽验真</span>
+        <span class="rm-title">真双 ISP 家宽怎么验</span>
+        <span class="rm-desc">分清机房 / 商宽 / 真家宽，打假野鸡纯净度评分。</span>
+      </a>
+      <a class="rm-item" href="/posts/claude-anti-ban/">
+        <span class="rm-step">03 / 防封避坑</span>
+        <span class="rm-title">AI 账号 8 大隐形漏流坑</span>
+        <span class="rm-desc">避开 IPv6、遥测误封、手机 SIM 国家码与串号雷区。</span>
+      </a>
+      <a class="rm-item" href="/posts/dns-split-and-leak/">
+        <span class="rm-step">04 / 分流验收</span>
+        <span class="rm-title">DNS 防漏与三路出口自检</span>
+        <span class="rm-desc">核对国内 / 海外 / AI 三路出口去向，确认 0 泄露。</span>
+      </a>
+    </div>
+  </section>
+
   <!-- 5. Clean 233boy-Style Single-Column Latest Posts -->
   <section class="card no-tilt stagger" data-delay="450">
     <div class="card-title">最新文章<span>AUTO-SYNC</span></div>
@@ -595,7 +640,7 @@
     },
     singbox: {
       title: 'vps-singbox-runbook',
-      ver: 'v1.3.1',
+      ver: 'v1.3.2',
       desc: '256M 小鸡专用 sing-box 极简一键脚本，仅占 ~20MB 内存，自动配好 VLESS-REALITY、Hysteria 2 端口跳跃与多协议共存。',
       points: [
         '仅占 ~20MB 内存，专为 256MB / 512MB 低配 VPS 与极致并发优化',
