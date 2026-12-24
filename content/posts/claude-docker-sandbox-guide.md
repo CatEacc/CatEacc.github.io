@@ -1,8 +1,8 @@
 ---
-title: "ZeroLeak 零泄露防封隔离沙箱保姆图文教程（一行命令 + 双模式逐屏实拍）"
-date: 2026-12-24T09:50:00+08:00
+title: "ZeroLeak 零泄露防封隔离沙箱保姆图文教程（一行命令 + 三档模式逐屏实拍）"
+date: 2026-12-24T12:25:00+08:00
 tags: ["AI防封", "Claude", "Docker", "ZeroLeak", "图文教程"]
-description: "手把手从一行 PowerShell 总控菜单开始，实拍模式 A 轻量单文件 EXE（一键同步时区）与模式 B Docker 双容器物理断网锁（全自动装 Docker/WSL2 + 5 项全绿验收）。"
+description: "手把手从一行 PowerShell 总控菜单开始，实拍模式 A 轻量单文件 EXE（一键同步时区）、模式 B Docker 轻量纯浏览器物理断网锁，以及模式 C 全能 Linux 桌面（官方 Chrome + 官方 Claude Desktop + Claude Code）。"
 ---
 
 > 本地沙箱负责 0 泄露与不串号，但如果出口 IP 本身是机房段仍可能被风控。需要原生双 ISP 静态住宅出口可看 [LooriHost 双 ISP 家宽](/residential.html)（美国 ATT / Verizon & 台湾 HiNet，私信 [`@yuanshenSHBot`](https://t.me/yuanshenSHBot)）。
@@ -13,10 +13,11 @@ description: "手把手从一行 PowerShell 总控菜单开始，实拍模式 A 
 
 ---
 
-## 先选模式：模式 A 还是模式 B？
+## 先选模式：模式 A、B、C 怎么选？
 
 - **模式 A（约 108KB 单文件 `ZeroLeak.exe`）**：适合日常多号、不想装 Docker 的人。自带独立黑猫盾徽图标，打开后跑完 6 项体检（双库家宽验真 + `claude.ai/cdn-cgi/trace` 实见 IP 比对 + 一键同步出口时区），直接拉起独立 Profile 原生 Chrome 或带 HTTP 代理的 `Claude Code` 终端。
-- **模式 B（Docker 双容器物理断网锁）**：适合 Claude Max 主号或高价值账号。内置 `Xray-core` 和 `iptables OUTPUT DROP` 规则，把 Docker 内置 DNS `127.0.0.11` 一并封死，代理就算当场崩溃也 0 字节回退直连。
+- **模式 B（Docker 轻量纯浏览器 · 端口 `3000`）**：适合 Claude Max 主号或高价值网页端账号。内置 `Xray-core` 和 `iptables OUTPUT DROP` 规则，把 Docker 内置 DNS `127.0.0.11` 一并封死，代理就算当场崩溃也 0 字节回退直连，镜像约 1 GB、内存占用轻。
+- **模式 C（Docker 全能 Linux 桌面 · 端口 `3001`）**：适合既要物理断网锁，又要在里面跑官方 Linux 版 Claude Desktop 和 Claude Code 写代码的重度用户。复用同一套 `proxy-gate` 物理断网锁，独立挂载 `workspace` 目录，镜像约 5~6 GB，**建议 16 GB 内存以上的电脑使用**。
 
 ---
 
@@ -81,7 +82,7 @@ Windows 版 Chrome 会忽略 `TZ` 环境变量，始终读取操作系统时区�
 
 ## 第 4 步：跑一次 5 项掐断验收 + WebRTC 实测
 
-回到总控菜单输入 `3` 回车，会自动运行 `verify.bat`（macOS / Linux 运行 `verify.sh`），实测 5 项硬指标：
+回到总控菜单输入 `4` 回车，会自动运行 `verify.bat`（macOS / Linux 运行 `verify.sh`），实测 5 项硬指标：
 
 1. 双容器 `proxy-gate` 与 `claude-box` 均为运行状态。
 2. 强行绕过代理直连 `1.1.1.1`，必须被 `iptables OUTPUT DROP` 掐死（返回 `exit 28`，0 字节泄露）。
@@ -97,9 +98,35 @@ Windows 版 Chrome 会忽略 `TZ` 环境变量，始终读取操作系统时区�
 
 ---
 
-## 日常维护与多开
+## 第 5 步：模式 C 实操（全能 Linux 桌面：Chrome + 官方 Claude Desktop + Claude Code）
 
-- **停机省内存**：平时不用时在总控菜单选 `5` 停止沙箱。你的登录 Cookie 存在 Docker 命名卷里，下次按 `2` 秒开免重登。
-- **升级浏览器内核**：总控菜单选 `4` 拉取最新 Chromium 镜像（超过 30 天未更新时启动脚本也会黄字提醒），Cookie 同样保留。
-- **一台电脑多开多个主号**：总控菜单选 `6`，脚本会自动复制一份独立文件夹 `claude-sandbox-2`，启动时把端口改成 `3001` 即可，两套容器与登录卷互相隔离。
+如果电脑有 **16 GB 以上内存**，希望把网页版、官方 Linux 桌面端和终端里的 Claude Code 全关进同一套物理断网锁里，在总控菜单里直接选 **`3`** 回车。
+
+脚本会把模式 C 独立部署到 `%USERPROFILE%\ZeroLeak\claude-desktop`（默认端口 `3001`，与模式 B 互不冲突），首次构建需要拉取 Ubuntu XFCE 底座、官方 Google Chrome、Anthropic 官方 Linux APT 源的 `claude-desktop` 和 Node.js 22 / Claude Code，大约耗时 5~7 分钟，以后每次启动秒开。
+
+启动完成后，Windows 会自动以 Chrome / Edge 的独立无地址栏应用窗口弹出 `CatEacc ZeroLeak` 桌面，左下角自带 4 个快捷图标和独立挂载的 `workspace` 目录，右上角时间已锁死为美国当地时间：
+
+![模式 C 独立 Linux 桌面实拍](/images/zeroleak/08_mode_c_desktop.jpg)
+
+在里面可以直接同时运行官方 Chrome、官方 `Claude for Linux` 桌面客户端以及预配好代理环境变量（`HTTP_PROXY` + `NODE_USE_ENV_PROXY=1`）的 Claude Code 终端：
+
+![模式 C 三大核心程序同屏实拍](/images/zeroleak/09_mode_c_apps.jpg)
+
+打开桌面里的 Chrome，默认就会跳转到 `https://cateacc.github.io/check.html` 做在线防漏自检。实测直接 100 / 100 满分零泄露，系统底层严格锁死 `en-US`，同时预装了 `fonts-noto-cjk` 中文字体，中文聊天和看文档都清晰无方块：
+
+![模式 C 100 分防漏自检实拍](/images/zeroleak/10_mode_c_check100.jpg)
+
+### 模式 C 常用操作与防封提醒
+
+- **窗口自由拖大小**：在 XFCE 桌面里按住 **`Alt` + 鼠标右键** 在终端或任意窗口内拖动即可顺滑调整大小，比抠细边框顺手很多；点右上角 `+` 或双击标题栏可最大化。
+- **终端字号缩放**：按 `Ctrl + Shift + =` 放大、`Ctrl + -` 缩小（或点顶部菜单 `View -> Zoom In / Zoom Out`）。
+- **关于英文界面与汉化风险**：容器只装了中文字体保证中文不乱码，Claude 本体 100% 保持官方原版英文，不做任何篡改。切勿把系统或浏览器语言改成 `zh-CN`，也不要去解包修改 Claude Desktop 的 `app.asar` 或装 CDP 注入类汉化补丁，容易触发反自动化风控。
+
+---
+
+## 日常维护、持久化与多开
+
+- **重启免重登**：Chrome Cookie、Claude、ChatGPT、官方 Claude Desktop 和 Claude Code 的登录状态全保存在 Docker 持久化数据卷里，平时选菜单 **`6`** 停机省内存、重启电脑或升级镜像都无需重新登录（切勿手动敲带 `-v` 的删卷命令）。
+- **升级内核 / 桌面**：总控菜单选 **`5`** 拉取最新镜像并保留登录态；模式 C 桌面里也可以直接双击 `Update Claude` 一键通过代理升级官方客户端与 CLI。
+- **一台电脑多开多个主号**：总控菜单选 **`7`**，脚本会自动复制一份独立文件夹 `claude-sandbox-2`，启动时换个不冲突的端口（如 `3002`）即可，容器与登录卷互相隔离。
 - **规则与自检联动**：搭配 [vps-ip-check 仓库](https://github.com/CatEacc/vps-ip-check) 的四端分流规则（把 Claude 相关域名与遥测域固定锁死到同一家宽节点，切勿拦截遥测）效果更稳。
