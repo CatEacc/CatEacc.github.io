@@ -216,13 +216,22 @@
       </div>
 
       <div class="step">
-        <div class="step-head"><span class="step-num">2</span><h2>粘贴订阅并开启上网</h2></div>
+        <div class="step-head"><span class="step-num">2</span><h2>添加订阅链接并刷出节点</h2></div>
         <ol>
-          <li>复制发给你的订阅链接（<code>https://...</code>），点一下 v2rayN 主界面按 <strong><code>Ctrl + V</code></strong>；</li>
-          <li>点顶部 <strong><code>订阅分组 -> 更新当前订阅（不通过代理）</code></strong> 刷出节点；</li>
-          <li>点一下列表第 1 行的节点按 <strong>回车键</strong>（出现红色「活动」标签）；</li>
-          <li>最底下一栏：系统代理选 <strong>「自动配置系统代理」</strong>；如果用 Claude Code / Cursor / 终端，顺手打开底部 <strong>「启用 Tun」</strong>。</li>
+          <li>点顶部菜单 <strong><code>订阅分组 -> 订阅分组设置 -> 添加</code></strong>；</li>
+          <li><strong>「别名」</strong>填自己喜欢的名字，<strong>「可选地址 (Url)」</strong>粘贴发给你的订阅链接（或自己的机场链接），点底部 <strong>确定</strong>，然后关掉设置窗口返回主界面；</li>
+          <li>在主界面<strong>鼠标左键点一下刚刚新建的分组</strong>（切到该分组）；</li>
+          <li>点顶部 <strong><code>订阅分组 -> 更新当前订阅（不通过代理）</code></strong> 刷出节点（若直连超时，可临时挂其他可用节点点「通过代理」更新）；</li>
+          <li>点一下列表里的节点按 <strong>回车键</strong>（出现红色「活动」标签）；</li>
+          <li>底部开关：配合下面第 3 步我们的 <code>AI防漏</code> 分流使用时，请开启 <strong>「启用 Tun」</strong>、系统代理选 <strong>「清除系统代理」</strong>、路由切到 <strong>「AI防漏」</strong>（不开 Tun 仅浏览器使用时再选「自动配置系统代理」）。</li>
         </ol>
+        <div class="shot-grid">
+          <img class="shot" src="/images/start/v2rayn_sub_01_add.png" alt="订阅分组设置：填别名、粘贴订阅链接、点确定" loading="lazy" />
+          <img class="shot" src="/images/start/v2rayn_sub_02_update.png" style="max-width:300px" alt="订阅分组 -> 更新当前订阅（不通过代理）" loading="lazy" />
+        </div>
+        <div class="inline-tip">
+          <b>为什么按 <code>Ctrl + V</code> 提示「未找到服务器配置」？</b><code>https://...</code> 是订阅链接，不能直接在主界面按 <code>Ctrl + V</code>（<code>Ctrl + V</code> 只用于单条 <code>vless://</code> 节点链接），必须按上面第 1-4 步从「订阅分组设置」里添加并更新。
+        </div>
       </div>
 
       <div class="step">
@@ -254,14 +263,20 @@
       </div>
 
       <div class="step">
-        <div class="step-head"><span class="step-num">2</span><h2>粘贴订阅并选中新节点</h2></div>
+        <div class="step-head"><span class="step-num">2</span><h2>添加订阅链接并选中新节点</h2></div>
         <ol>
-          <li>复制订阅链接（<code>https://...</code>），点一下 v2rayN 主界面按 <strong><code>Command + V</code></strong>；</li>
-          <li>点顶部 <strong><code>订阅分组 -> 更新当前订阅（不通过代理）</code></strong> 刷出节点；</li>
-          <li>点一下列表第 1 行的节点按 <strong>回车键</strong>（或右键「设为活动服务器」，看到红色「活动」标签）；</li>
-          <li>最底部选 <strong>「自动配置系统代理」</strong>（需要终端/桌面客户端也走代理时，再打开「启用 Tun」）。</li>
+          <li>点顶部菜单 <strong><code>订阅分组 -> 订阅分组设置 -> 添加</code></strong>；</li>
+          <li><strong>「别名」</strong>填自己喜欢的名字，<strong>「可选地址 (Url)」</strong>粘贴发给你的订阅链接（或自己的机场链接），点底部 <strong>确定</strong>，返回主界面；</li>
+          <li>在主界面<strong>鼠标左键点一下刚刚新建的分组</strong>，再点顶部 <strong><code>订阅分组 -> 更新当前订阅（不通过代理）</code></strong> 刷出节点；</li>
+          <li>点一下列表里的节点按 <strong>回车键</strong>（或右键「设为活动服务器」，看到红色「活动」标签）；</li>
+          <li>底部开关：配合下面第 3 步我们的 <code>AI防漏</code> 分流使用时，请开启 <strong>「启用 Tun」</strong>、系统代理选 <strong>「清除系统代理」</strong>、路由切到 <strong>「AI防漏」</strong>（不开 Tun 仅浏览器使用时再选「自动配置系统代理」）。</li>
         </ol>
+        <div class="shot-grid">
+          <img class="shot" src="/images/start/v2rayn_sub_01_add.png" alt="Mac 版 v2rayN 订阅分组设置示意" loading="lazy" />
+          <img class="shot" src="/images/start/v2rayn_sub_02_update.png" style="max-width:300px" alt="更新当前订阅（不通过代理）" loading="lazy" />
+        </div>
         <div class="inline-tip">
+          <b>提示「未找到服务器配置」？</b><code>https://...</code> 订阅链接不能直接在主界面按 <code>Command + V</code>，必须从「订阅分组设置」添加并更新。<br/>
           <b>打开「启用 Tun」如果弹出「系统的 sudo 密码」：</b>这不是让你自己新设密码，直接输入你这台 <b>Mac 电脑平时开机解锁屏幕的登录密码</b> 点确定即可（如果平时只用浏览器，也可以点「取消」再关掉底部「启用 Tun」，只留「自动配置系统代理」一样能用）。
         </div>
       </div>
