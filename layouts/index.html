@@ -361,7 +361,7 @@
       <span class="mq-pill"><i></i>sing-box v1.14 (~20MB)</span>
       <span class="mq-pill"><i></i>Hysteria2 端口跳跃</span>
       <span class="mq-pill"><i></i>48-Site Non-CF SNI Monitor</span>
-      <span class="mq-pill"><i></i>ZeroLeak 70KB AI 防漏沙箱</span>
+      <span class="mq-pill"><i></i>ZeroLeak 零泄露 AI 防封沙箱</span>
       <span class="mq-pill"><i></i>ATT · Verizon · HiNet 双 ISP</span>
       <span class="mq-pill"><i></i>DMIT CN2 GIA 双线主备</span>
       <span class="mq-pill"><i></i>BBR + fq 内核调优</span>
@@ -369,7 +369,7 @@
       <span class="mq-pill"><i></i>sing-box v1.14 (~20MB)</span>
       <span class="mq-pill"><i></i>Hysteria2 端口跳跃</span>
       <span class="mq-pill"><i></i>48-Site Non-CF SNI Monitor</span>
-      <span class="mq-pill"><i></i>ZeroLeak 70KB AI 防漏沙箱</span>
+      <span class="mq-pill"><i></i>ZeroLeak 零泄露 AI 防封沙箱</span>
       <span class="mq-pill"><i></i>ATT · Verizon · HiNet 双 ISP</span>
       <span class="mq-pill"><i></i>DMIT CN2 GIA 双线主备</span>
       <span class="mq-pill"><i></i>BBR + fq 内核调优</span>
@@ -467,18 +467,18 @@
     <!-- 3. ZeroLeak -->
     <div class="tool-card card stagger" data-delay="290" data-modal="zeroleak">
       <div class="menu-preview">
-        <img src="/previews/zeroleak_preview.png?v=6" alt="ZeroLeak 物理断网锁预览" loading="lazy" />
-        <span>ZeroLeak 物理断网锁一键中文验收</span>
+        <img src="/previews/zeroleak_preview.png?v=7" alt="ZeroLeak 一键总控与物理断网锁预览" loading="lazy" />
+        <span>ZeroLeak 一键总控与物理断网锁</span>
       </div>
       <div class="tool-head">
         <h3>ZeroLeak</h3>
-        <span class="ver-pill">v1.0.0</span>
+        <span class="ver-pill">v1.0.1</span>
       </div>
       <div class="tool-pills"><span>70KB 单文件</span><span>Docker 断网锁</span><span>双引擎家宽体检</span></div>
       <p class="tool-desc">Claude / ChatGPT 零泄露防封双模式工作台：日常用 70KB 单文件原生 Chrome 隔离，硬核用 Docker 双容器 iptables 物理断网锁。</p>
       <div class="inline-cmd">
-        <code>irm https://github.com/CatEacc/ZeroLeak/releases/latest/download/ZeroLeak.exe -OutFile "$HOME\Desktop\ZeroLeak.exe"</code>
-        <button type="button" class="inline-copy" data-copy='irm https://github.com/CatEacc/ZeroLeak/releases/latest/download/ZeroLeak.exe -OutFile "$HOME\Desktop\ZeroLeak.exe"'>复制</button>
+        <code>irm https://raw.githubusercontent.com/CatEacc/ZeroLeak/main/install.ps1 | iex</code>
+        <button type="button" class="inline-copy" data-copy='irm https://raw.githubusercontent.com/CatEacc/ZeroLeak/main/install.ps1 | iex'>复制</button>
       </div>
       <div class="tool-foot">
         <a href="https://github.com/CatEacc/ZeroLeak" target="_blank" rel="noopener" data-stop>GitHub 仓库 &rarr;</a>
@@ -656,8 +656,8 @@
     },
     zeroleak: {
       title: 'ZeroLeak',
-      ver: 'v1.0.0',
-      desc: 'Claude / ChatGPT / Codex 零泄露防封双模式隔离工作台：轻量版 70KB 单文件双击即用，硬核版 Docker 双容器物理断网锁 (iptables OUTPUT DROP) 0 字节回退直连。',
+      ver: 'v1.0.1',
+      desc: 'Claude / ChatGPT / Codex 零泄露防封双模式隔离工作台：一行总控菜单免 git clone，涵盖 ~108KB 单文件黑猫盾徽 EXE（一键同步时区）与 Docker 双容器物理断网锁 (iptables OUTPUT DROP)。',
       points: [
         '轻量模式：70KB 单文件 EXE 免安装，原生 Chrome 独立 Profile 物理隔离 + 代理掉线拦截',
         '硬核模式：Docker 双容器内置 Xray + iptables OUTPUT DROP，节点断线 0 字节回退国内宽带',
@@ -665,8 +665,8 @@
         '一键中文防漏验收脚本 (verify.bat / verify.sh)，无需手敲英文命令'
       ],
       cmds: [
-        { label: '轻量版：PowerShell 一键下载 70KB ZeroLeak.exe 到桌面', code: 'irm https://github.com/CatEacc/ZeroLeak/releases/latest/download/ZeroLeak.exe -OutFile "$HOME\\Desktop\\ZeroLeak.exe"' },
-        { label: '硬核版：克隆后进入 docker/claude-sandbox 双击 start.bat (macOS/Linux 跑 bash start.sh)', code: 'git clone https://github.com/CatEacc/ZeroLeak.git && cd ZeroLeak/docker/claude-sandbox' }
+        { label: 'Windows 一键总控菜单（内置模式 A/B、5 项验收、多开与时区同步）', code: 'irm https://raw.githubusercontent.com/CatEacc/ZeroLeak/main/install.ps1 | iex' },
+        { label: 'macOS / Linux 一键总控菜单（免 git clone）', code: 'bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/ZeroLeak/main/install.sh)' }
       ],
       primary: { text: '打开 GitHub 仓库', href: 'https://github.com/CatEacc/ZeroLeak', ext: true },
       secondary: { text: '直接下载 ZeroLeak.exe', href: 'https://github.com/CatEacc/ZeroLeak/releases/latest', ext: true }
