@@ -467,15 +467,15 @@
     <!-- 3. ZeroLeak -->
     <div class="tool-card card stagger" data-delay="290" data-modal="zeroleak">
       <div class="menu-preview">
-        <img src="/previews/zeroleak_preview.png?v=7" alt="ZeroLeak 一键总控与物理断网锁预览" loading="lazy" />
+        <img src="/previews/zeroleak_preview.png?v=8" alt="ZeroLeak 一键总控与物理断网锁预览" loading="lazy" />
         <span>ZeroLeak 一键总控与物理断网锁</span>
       </div>
       <div class="tool-head">
         <h3>ZeroLeak</h3>
-        <span class="ver-pill">v1.0.1</span>
+        <span class="ver-pill">v1.1.0</span>
       </div>
-      <div class="tool-pills"><span>70KB 单文件</span><span>Docker 断网锁</span><span>双引擎家宽体检</span></div>
-      <p class="tool-desc">Claude / ChatGPT 零泄露防封双模式工作台：日常用 70KB 单文件原生 Chrome 隔离，硬核用 Docker 双容器 iptables 物理断网锁。</p>
+      <div class="tool-pills"><span>108KB 单文件</span><span>Docker 断网锁</span><span>全能 Linux 桌面</span></div>
+      <p class="tool-desc">Claude / ChatGPT / Codex 零泄露防封三档工作台：模式 A 108KB 免 Docker 原生隔离、模式 B Docker 轻量浏览器、模式 C 全能 Linux 桌面（内置官方 Claude Desktop 与 Claude Code）。</p>
       <div class="inline-cmd">
         <code>irm https://raw.githubusercontent.com/CatEacc/ZeroLeak/main/install.ps1 | iex</code>
         <button type="button" class="inline-copy" data-copy='irm https://raw.githubusercontent.com/CatEacc/ZeroLeak/main/install.ps1 | iex'>复制</button>
@@ -656,8 +656,8 @@
     },
     zeroleak: {
       title: 'ZeroLeak',
-      ver: 'v1.0.1',
-      desc: 'Claude / ChatGPT / Codex 零泄露防封双模式隔离工作台：一行总控菜单免 git clone，涵盖 ~108KB 单文件黑猫盾徽 EXE（一键同步时区）与 Docker 双容器物理断网锁 (iptables OUTPUT DROP)。',
+      ver: 'v1.1.0',
+      desc: 'Claude / ChatGPT / Codex 零泄露防封三档隔离工作台：一行总控菜单免 git clone，涵盖 ~108KB 单文件黑猫盾徽 EXE、Docker 轻量浏览器与 Docker 全能 Linux 桌面（官方 Chrome + 官方 Claude Desktop + Claude Code）。',
       points: [
         '轻量模式：70KB 单文件 EXE 免安装，原生 Chrome 独立 Profile 物理隔离 + 代理掉线拦截',
         '硬核模式：Docker 双容器内置 Xray + iptables OUTPUT DROP，节点断线 0 字节回退国内宽带',
@@ -665,7 +665,7 @@
         '一键中文防漏验收脚本 (verify.bat / verify.sh)，无需手敲英文命令'
       ],
       cmds: [
-        { label: 'Windows 一键总控菜单（内置模式 A/B、5 项验收、多开与时区同步）', code: 'irm https://raw.githubusercontent.com/CatEacc/ZeroLeak/main/install.ps1 | iex' },
+        { label: 'Windows 一键总控菜单（内置模式 A/B/C、5 项验收、多开与时区同步）', code: 'irm https://raw.githubusercontent.com/CatEacc/ZeroLeak/main/install.ps1 | iex' },
         { label: 'macOS / Linux 一键总控菜单（免 git clone）', code: 'bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/ZeroLeak/main/install.sh)' }
       ],
       primary: { text: '打开 GitHub 仓库', href: 'https://github.com/CatEacc/ZeroLeak', ext: true },
