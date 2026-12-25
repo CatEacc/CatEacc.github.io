@@ -47,9 +47,16 @@ Claude Code / Codex 后台一直在发心跳和遥测（`statsig.com` / `statsig
 - **登录钥匙串跨号残留**：新版 Claude Code 会生成持久 ECDSA P-256 设备密钥并注册远端指纹。Windows 与 Linux 存在普通文件 `.device-keys.json` 里（删目录即清），macOS 则独立写进系统 Login Keychain（`Claude Code-device-keys`，设了 `CLAUDE_CONFIG_DIR` 时带 8 位路径哈希），删目录、卸载或 `/logout` 都清不掉，同机换号极易连坐。
 - **默认自动定位把时区弹回国内**：手动改了美国时区但忘了关闭「根据当前位置自动设置时区」和定位服务，连 Wi-Fi 或重启后系统画像会自动弹回国内。
 - **多代理切换静默裸连与 UDP 旁路**：macOS 难以像 Windows 防火墙那样按进程把浏览器 UDP/QUIC 彻底封死。多款代理软件或公司 VPN 抢走系统代理后，只认系统代理的 Claude 桌面端会直接静默裸连，TUN 未开严格路由时 `mDNSResponder` 也可能穿透漏出国内 DNS。
-- **菜单栏监控插件与 KYC 探针误杀**：切勿安装读取 `sessionKey` 后台裸刷的 Mac 监控插件（如 CodexBar）。若本地叠加了去广告拦截规则，务必将 Persona KYC 相关域名（`withpersona.com` / `fpcdn.io` / `fptls.com` / `fpjs.io`）排在拦截规则前走代理放行，避免身份验证被反欺诈探针误杀秒拒。
+- **菜单栏监控插件与 KYC 探针误杀**：Anthropic 在 2026-12-14 更新的条款中明确禁止第三方应用收集或中继本地 OAuth / Session Token，务必关闭 CodexBar / OpenUsage / Orca 等菜单栏监控工具的 Claude 联动，查额度只用官方 `/usage` 或网页后台。若本地叠加了去广告拦截规则，务必将 Persona KYC 相关域名（`withpersona.com` / `fpcdn.io` / `fptls.com` / `fpjs.io`）排在拦截规则前走代理放行，避免身份验证被反欺诈探针误杀秒拒。
 
 省心的做法是别在 macOS 宿主机裸跑，直接丢进 [ZeroLeak 模式 C 独立 Linux 桌面](https://github.com/CatEacc/ZeroLeak/blob/main/docker/claude-sandbox/README.md)，容器内没有 macOS 钥匙串，时区由环境变量写死，且自带 `iptables` 物理断网锁。
+
+## 10. 行为风控红线与遇 401 / 429 掉登录的安全恢复
+
+网络和环境都干净的情况下，以下两类操作依然容易把号送走：
+
+- **遇到 401 / 429 或掉登录千万别连点 `/login`**：碰到刷新锁死锁或被踢下线时，连续重复提交登录最容易直接触发异常接管风控。正确步骤是彻底关掉所有终端、VS Code 和桌面端，运行 `claude update` 升到 `v2.1.354` 以上，若 `~/.claude/` 下残留 `.oauth_refresh.lock` 先手动删掉，最后只登录 1 次。
+- **控制并发，避免 24 小时挂机顶满额度**：单人正常开发建议同时保持 1-3 路并发（不要一口气拉超过 5 路子代理同时狂发请求），否则容易被判成多人拼车或脚本刷量。至于额度，正常个人偶尔用满 5 小时上限不必恐慌，但新号或刚换环境时，不要 24 小时连轴转把每轮 5 小时和周额度都刷到 100%（典型号池特征）。
 
 ## 排查与防漏工具
 
