@@ -68,11 +68,11 @@
   .gh-rows li b{font-family:var(--mono);font-size:13.8px;font-weight:700;color:#ffffff;font-variant-numeric:tabular-nums}
   .gh-ring{
     width:68px;height:68px;border-radius:50%;flex-shrink:0;position:relative;
-    background:conic-gradient(#ffffff 0deg 300deg,rgba(255,255,255,.16) 300deg 360deg);
+    background:conic-gradient(#ffffff 0deg var(--gh-deg,329deg),rgba(255,255,255,.16) var(--gh-deg,329deg) 360deg);
     display:grid;place-items:center;box-shadow:0 0 22px rgba(255,255,255,.07);
   }
   .gh-ring::after{
-    content:"A";width:60px;height:60px;border-radius:50%;background:#08080c;
+    content:attr(data-grade);width:60px;height:60px;border-radius:50%;background:#08080c;
     display:grid;place-items:center;font-family:var(--sans);font-size:20px;font-weight:800;color:#ffffff;
   }
   .gh-foot{
@@ -340,12 +340,12 @@
       </div>
       <div class="gh-mid">
         <ul class="gh-rows">
-          <li><span>Total Stars</span><b id="gh-stars">345</b></li>
-          <li><span>Total Commits</span><b id="gh-commits">925</b></li>
-          <li><span>Total PRs</span><b id="gh-prs">243</b></li>
-          <li><span>Total Issues</span><b id="gh-issues">13</b></li>
+          <li><span>Total Stars</span><b id="gh-stars">384</b></li>
+          <li><span>Total Commits</span><b id="gh-commits">1,307</b></li>
+          <li><span>Total PRs</span><b id="gh-prs">403</b></li>
+          <li><span>Total Issues</span><b id="gh-issues">43</b></li>
         </ul>
-        <div class="gh-ring" aria-label="GitHub Rating A"></div>
+        <div class="gh-ring" id="gh-ring" data-grade="A+" aria-label="GitHub Rating A+"></div>
       </div>
       <div class="gh-foot">
         <span>@CatEacc · Public Repos</span>
@@ -592,13 +592,42 @@
 
 <script>
 (function(){
-  fetch('https://api.github.com/users/CatEacc/repos?per_page=100')
+  fetch('https://api.github.com/users/CatEacc/repos?per_page=100&type=owner')
     .then(function(r){ return r.ok ? r.json() : null; })
     .then(function(repos){
       if (!Array.isArray(repos)) return;
-      var stars = repos.reduce(function(s, r){ return s + (r.stargazers_count || 0); }, 0);
+      var stars = repos.reduce(function(s, r){ return s + (r.fork ? 0 : (r.stargazers_count || 0)); }, 0);
       var elS = document.getElementById('gh-stars');
-      if (elS && stars > 0) elS.textContent = String(stars);
+      if (elS && stars > 0) elS.textContent = stars.toLocaleString();
+    }).catch(function(){});
+
+  fetch('https://raw.githubusercontent.com/CatEacc/CatEacc/main/stats_card.svg', { cache: 'no-store' })
+    .then(function(r){ return r.ok ? r.text() : ''; })
+    .then(function(svg){
+      if (!svg) return;
+      function pick(label){
+        var m = svg.match(new RegExp(label + ':<\\/text>\\s*<text[^>]*>([\\d,]+)<\\/text>'));
+        return m ? parseInt(m[1].replace(/,/g, ''), 10) : 0;
+      }
+      var c = pick('Total Commits'), p = pick('Total PRs'), i = pick('Total Issues');
+      var elC = document.getElementById('gh-commits');
+      var elP = document.getElementById('gh-prs');
+      var elI = document.getElementById('gh-issues');
+      if (elC && c > 0) elC.textContent = c.toLocaleString();
+      if (elP && p > 0) elP.textContent = p.toLocaleString();
+      if (elI && i > 0) elI.textContent = i.toLocaleString();
+      var gm = svg.match(/font-size="22"[^>]*>([^<]+)<\/text>/);
+      var am = svg.match(/stroke-dasharray="([\d.]+)\s+([\d.]+)"/);
+      var ring = document.getElementById('gh-ring');
+      if (ring && gm) {
+        var g = gm[1].trim();
+        ring.setAttribute('data-grade', g);
+        ring.setAttribute('aria-label', 'GitHub Rating ' + g);
+      }
+      if (ring && am) {
+        var ratio = Math.max(0.1, Math.min(1, parseFloat(am[1]) / parseFloat(am[2])));
+        ring.style.setProperty('--gh-deg', Math.round(ratio * 360) + 'deg');
+      }
     }).catch(function(){});
 
   function copyText(txt, btn){
