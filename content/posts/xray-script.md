@@ -56,7 +56,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/mai
 长期自用、晚高峰实测稳定的两家主力机房（链接含 AFF，官网同价）：
 
 - [BandwagonHost 搬瓦工](https://bandwagonhost.com/aff.php?aff=86554)（CN2 GIA / KiwiVM 30 秒重装 Debian 12）
-- [DMIT](https://www.dmit.io/aff.php?aff=27495)（美西 / 亚太三网顶级优化，晚高峰低抖动）
+- [DMIT](https://www.dmit.io/aff.php?aff=27495)（美西 / 亚太三网优化，晚高峰低抖动）
 
 ---
 

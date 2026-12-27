@@ -390,7 +390,7 @@
       <article class="glass span-12" style="display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap">
         <div style="flex:1;min-width:260px">
           <div class="card-title" style="margin-bottom:6px">测出机房 IP 或懒得自己搭中转？原生双 ISP 住宅家宽开箱即用</div>
-          <div class="tip" style="margin-top:0;border-top:none;padding-top:0">提供美国 <b>ATT / Verizon</b> 与台湾 <b>HiNet</b> 纯正双 ISP 原生家宽，搭配 <b>DMIT CN2 GIA</b> 双线主备中转，专治 Claude / ChatGPT / TikTok 风控降智；合租 / 独享按需定制，交付即送四端防漏分流规则。</div>
+          <div class="tip" style="margin-top:0;border-top:none;padding-top:0">提供美国 <b>ATT / Verizon</b> 与台湾 <b>HiNet</b> 双 ISP 静态住宅落地，搭配 <b>DMIT CN2 GIA</b> 双线主备中转，适合 Claude / ChatGPT / TikTok 等高风控场景；支持合租或独享，交付附四端防漏分流规则。</div>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <a class="btn primary" href="/residential.html">查看家宽实测与线路科普 &rarr;</a>
@@ -943,7 +943,7 @@
     }
     if (claudeOk && fonts.length > 0) {
       fpScore -= 3;
-      fixes.push({ w: 30, lv: 'LOW', text: '检出本地中文字体（' + fonts.slice(0, 2).join(', ') + '），日用无妨；极致环境隔离可使用独立英文系统/虚拟机。' });
+      fixes.push({ w: 30, lv: 'LOW', text: '检出本地中文字体（' + fonts.slice(0, 2).join(', ') + '），日常使用没影响；需要彻底隔离的话可用独立英文系统或虚拟机。' });
     }
     fpScore = Math.max(0, fpScore);
     setPill('sFp', fpScore, 10);
@@ -980,7 +980,7 @@
     $('scoreArc').setAttribute('stroke-dasharray', ((total / 100) * circ).toFixed(1) + ' ' + circ);
 
     if (total >= 90) {
-      $('verdictBadge').textContent = 'EXCELLENT · 极度干净';
+      $('verdictBadge').textContent = 'PASS · 环境干净';
       $('verdictText').textContent = '出口地区、防泄漏与海外 AI 连通性均已达标，可以放心使用。';
     } else if (total >= 75) {
       $('verdictBadge').textContent = 'GOOD · 日用无忧';
