@@ -17,7 +17,7 @@ Claude Code / Codex 后台一直在发心跳和遥测（`statsig.com` / `statsig
 
 ## 3. 千万别粗暴封死遥测域名，要“放行并强制走固定代理”
 
-不少人为了图省事，在广告拦截器或代理规则里把 `statsigapi.net`、`datadoghq.com`、`siftscience.com`、`r.stripe.com` 直接 `REJECT` 拦截掉。大厂风控和支付系统恰恰会用这些探针判断你是不是正常人类浏览器——**直接封死反而会被标记为异常脚本环境**。正确做法是**全部放行，并在分流规则里强制锁死到和 `claude.ai` 同一个固定海外出口**，绝不让它们偷偷直连国内宽带。
+不少人为了图省事，在广告拦截器或代理规则里把 `statsigapi.net`、`datadoghq.com`、`siftscience.com`、`r.stripe.com` 直接 `REJECT` 拦截掉。大厂风控和支付系统会用这些探针判断你是不是正常浏览器，**直接封死反而容易被标成异常脚本环境**。正确做法是**全部放行，并在分流规则里强制锁死到和 `claude.ai` 同一个固定海外出口**，绝不让它们偷偷直连国内宽带。
 
 ## 4. IP 在美国，系统时区和浏览器语言却是 Asia/Shanghai
 
@@ -25,7 +25,7 @@ Claude Code / Codex 后台一直在发心跳和遥测（`statsig.com` / `statsig
 
 ## 5. 手机原生 App 在后台直接读取 SIM 卡国家码
 
-在 Android（以及部分 iOS 场景）上，原生 App 调用系统接口读取 SIM 卡的 MCC/MNC 国家码（比如中国 `460 / CN`）**甚至不需要弹出任何隐私授权框**。TikTok、X（`China Android App` 标记）以及各类海外大厂官方 App 都会把 SIM 国家码、商店地区和时区一并纳入风控画像——所以**高价值 AI / 社媒主号尽量用电脑隔离浏览器，手机端原生 App 尽量不要插着国内 SIM 卡直接裸登**。
+在 Android（以及部分 iOS 场景）上，原生 App 调用系统接口读取 SIM 卡的 MCC/MNC 国家码（比如中国 `460 / CN`）**甚至不需要弹出任何隐私授权框**。TikTok、X（`China Android App` 标记）以及各类海外官方 App 都会把 SIM 国家码、商店地区和时区一并纳入风控画像。**高价值 AI 或社媒主号尽量用电脑隔离浏览器，手机端原生 App 不要插着国内 SIM 卡直接裸登**。
 
 ## 6. 多账号共用同一个浏览器 Profile 串号
 
