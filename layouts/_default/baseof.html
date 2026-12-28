@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>{{ if .IsHome }}{{ .Site.Title }} · 猫e/acc{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
+<title>{{ if .IsHome }}Xray / sing-box 一键脚本、VPS 网络调优与住宅 IP 验真 | {{ .Site.Title }} · 猫e/acc{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
 <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}" />
 <link rel="canonical" href="{{ .Permalink }}" />
 <meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}" />
 <meta property="og:site_name" content="CatEacc · 猫e/acc" />
-<meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }} · 猫e/acc{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}" />
+<meta property="og:title" content="{{ if .IsHome }}Xray / sing-box 一键脚本、VPS 网络调优与住宅 IP 验真 | {{ .Site.Title }} · 猫e/acc{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}" />
 <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}" />
 <meta property="og:url" content="{{ .Permalink }}" />
 <meta property="og:image" content="https://cateacc.github.io/og-cover-v4.jpg" />
@@ -16,7 +16,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="{{ if .IsHome }}{{ .Site.Title }} · 猫e/acc{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}" />
+<meta name="twitter:title" content="{{ if .IsHome }}Xray / sing-box 一键脚本、VPS 网络调优与住宅 IP 验真 | {{ .Site.Title }} · 猫e/acc{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}" />
 <meta name="twitter:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}" />
 <meta name="twitter:image" content="https://cateacc.github.io/og-cover-v4.jpg" />
 <link rel="icon" href="/favicon.ico" />
@@ -70,6 +70,32 @@
     "url": "https://cateacc.github.io/"
   },
   "inLanguage": "zh-CN"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://cateacc.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "文章归档",
+      "item": "https://cateacc.github.io/archives/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": {{ .Title | jsonify | safeJS }},
+      "item": {{ .Permalink | jsonify | safeJS }}
+    }
+  ]
 }
 </script>
 {{- end }}
