@@ -1,117 +1,98 @@
-/* CatEacc Full Cold-Silver Micro-Interactions Suite
-   1. Cold-Silver Ribbon Trail   2. 3D Tilt + Spotlight   3. Magnetic Buttons
-   4. Stagger Reveal (unlocks transform after settle)     5. Ctrl+K Command Palette
+/* CatEacc Light Editorial Interactions Suite
+   1. Coline Architectural Geometric Hairline Canvas (blog.ixk.me exact rhythm, progressive 60-vertex draw)
+   2. Stagger Reveal
+   3. Global Ctrl+K Command Palette
 */
 (function(){
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var isTouchNarrow = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || ('ontouchstart' in window && window.innerWidth < 900);
 
-  // 1. Stagger Reveal (always unlocks transform into .ready so 3D tilt works freely)
+  // 1. Stagger Reveal
   var staggers = document.querySelectorAll('.stagger');
   if (staggers.length) {
     if (reduced) {
       staggers.forEach(function(el){ el.classList.add('in', 'ready'); });
     } else {
       staggers.forEach(function(el, idx){
-        var delay = parseInt(el.getAttribute('data-delay') || String(idx * 65), 10);
+        var delay = parseInt(el.getAttribute('data-delay') || String(idx * 55), 10);
         setTimeout(function(){
-          el.classList.add('in');
-          setTimeout(function(){ el.classList.add('ready'); }, 520);
+          el.classList.add('in', 'ready');
         }, delay);
       });
     }
   }
 
-  // 2. Cold-Silver Cursor Ribbon Trail
-  if (!reduced && !isTouchNarrow) {
-    var cv = document.createElement('canvas');
-    cv.setAttribute('aria-hidden', 'true');
-    cv.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999;';
-    document.body.appendChild(cv);
-    var ctx = cv.getContext('2d');
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    function resize(){
-      cv.width = Math.floor(window.innerWidth * dpr);
-      cv.height = Math.floor(window.innerHeight * dpr);
+  // 2. Coline Architectural Geometric Hairline Canvas (no dots, 60 vertices, bleed +-100px, threshold min(W,H)/2)
+  var mesh = document.getElementById('coline-mesh');
+  if (mesh && !document.body.classList.contains('post-magazine')) {
+    var ctx = mesh.getContext('2d');
+    var rafId = 0;
+
+    function drawColine(instant) {
+      if (rafId) cancelAnimationFrame(rafId);
+      var W = window.innerWidth;
+      var H = window.innerHeight;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      mesh.width = Math.floor(W * dpr);
+      mesh.height = Math.floor(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
+      ctx.clearRect(0, 0, W, H);
 
-    var pts = [];
-    var MAX_PTS = 22;
-    window.addEventListener('pointermove', function(e){
-      pts.push({ x: e.clientX, y: e.clientY, t: performance.now() });
-      if (pts.length > MAX_PTS) pts.shift();
-    }, { passive: true });
+      var pts = [];
+      for (var n = 0; n < 60; n++) {
+        pts.push([Math.random() * (W + 200) - 100, Math.random() * (H + 200) - 100]);
+      }
+      var maxDist = Math.min(W, H) / 2;
+      ctx.lineWidth = 0.65;
 
-    function drawRibbon(){
-      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-      var now = performance.now();
-      while (pts.length && now - pts[0].t > 280) pts.shift();
-      if (pts.length > 2) {
-        for (var i = 1; i < pts.length; i++) {
-          var p0 = pts[i - 1], p1 = pts[i];
-          var ratio = i / pts.length;
-          var alpha = ratio * 0.68;
-          ctx.beginPath();
-          ctx.moveTo(p0.x, p0.y);
-          ctx.lineTo(p1.x, p1.y);
-          ctx.strokeStyle = 'rgba(244,244,245,' + alpha.toFixed(3) + ')';
-          ctx.lineWidth = Math.max(0.7, ratio * 2.6);
-          ctx.lineCap = 'round';
-          ctx.stroke();
+      function drawVertex(i) {
+        for (var j = i + 1; j < pts.length; j++) {
+          var dx = pts[i][0] - pts[j][0];
+          var dy = pts[i][1] - pts[j][1];
+          if (Math.hypot(dx, dy) < maxDist && Math.random() > 0.5) {
+            var alpha = (0.11 + Math.random() * 0.14).toFixed(3);
+            ctx.strokeStyle = 'rgba(24,24,27,' + alpha + ')';
+            ctx.beginPath();
+            ctx.moveTo(pts[i][0], pts[i][1]);
+            ctx.lineTo(pts[j][0], pts[j][1]);
+            ctx.stroke();
+          }
         }
       }
-      requestAnimationFrame(drawRibbon);
+
+      if (instant || reduced) {
+        for (var k = 0; k < pts.length; k++) drawVertex(k);
+        return;
+      }
+
+      var tick = 0;
+      function step() {
+        if (tick % 2 === 0) {
+          var idx = tick / 2;
+          if (idx < pts.length) drawVertex(idx);
+          else return;
+        }
+        tick++;
+        rafId = requestAnimationFrame(step);
+      }
+      rafId = requestAnimationFrame(step);
     }
-    requestAnimationFrame(drawRibbon);
 
-    // 3. 3D Tilt + Cursor Spotlight on Cards (expressive obsidian tilt feel)
-    var cards = document.querySelectorAll('.card:not(.no-tilt), .glass:not(.no-tilt)');
-    cards.forEach(function(el){
-      el.addEventListener('pointermove', function(e){
-        if (el.classList.contains('stagger') && !el.classList.contains('ready')) return;
-        var r = el.getBoundingClientRect();
-        var x = e.clientX - r.left, y = e.clientY - r.top;
-        el.style.setProperty('--mx', x + 'px');
-        el.style.setProperty('--my', y + 'px');
-        var nx = (x / r.width) - 0.5;
-        var ny = (y / r.height) - 0.5;
-        var rx = ny * -8.5;
-        var ry = nx * 8.5;
-        el.style.transition = 'transform 90ms cubic-bezier(.22,1,.36,1), border-color 220ms ease';
-        el.style.transform = 'perspective(880px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-2px) scale(1.012)';
-      });
-      el.addEventListener('pointerleave', function(){
-        if (el.classList.contains('stagger') && !el.classList.contains('ready')) return;
-        el.style.transition = 'transform 380ms cubic-bezier(.22,1,.36,1), border-color 220ms ease';
-        el.style.transform = 'perspective(880px) rotateX(0deg) rotateY(0deg) translateY(0) scale(1)';
-      });
-    });
-
-    // 4. Magnetic Buttons
-    var btns = document.querySelectorAll('.btn, .btn-primary, .btn-ghost, .loori-btn, .cta-pill, .cmd-trigger');
-    btns.forEach(function(b){
-      b.addEventListener('pointermove', function(e){
-        var r = b.getBoundingClientRect();
-        var dx = (e.clientX - (r.left + r.width / 2)) * 0.2;
-        var dy = (e.clientY - (r.top + r.height / 2)) * 0.2;
-        b.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0)';
-      });
-      b.addEventListener('pointerleave', function(){
-        b.style.transform = '';
-      });
-    });
+    drawColine(false);
+    var resizeTimer = 0;
+    window.addEventListener('resize', function(){
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function(){ drawColine(true); }, 220);
+    }, { passive: true });
   }
 
-  // 5. Global Ctrl + K Command Palette
+  // 3. Global Ctrl + K Command Palette
   var CMD_ITEMS = [
     { t: '原生双 ISP 住宅家宽 (ATT / Verizon / HiNet)', d: 'LooriHost 自营 · 实测与方案', u: '/residential.html', k: 'loori isp att verizon hinet 家宽' },
+    { t: '关于猫e (About Me)', d: '猫e的技术 & 生活日记 · 个人自述', u: '/about/', k: 'about 关于 猫e 自述' },
     { t: '100 分网络防泄漏在线自检', d: '10 秒检测 IP 纯净度 / DNS / WebRTC / 时区', u: '/check.html', k: 'check 自检 防漏 ip webrtc dns' },
     { t: 'Xray & 3x-ui 生产级一键脚本', d: '后量子加密 / 48 站优选非 CF SNI / 25MB 双模式', u: '/posts/xray-script/', k: 'xray 3x-ui reality 后量子 脚本' },
     { t: 'sing-box 极简一键脚本（256M 小鸡专用）', d: '仅占 ~20MB / REALITY + Hy2 端口跳跃', u: '/posts/singbox-script/', k: 'sing-box singbox hy2 hysteria2 256m 脚本' },
-    { t: 'ZeroLeak · 70KB AI 零泄露隔离工作台', d: 'Claude / ChatGPT 独立进程防封 + 家宽体检', u: 'https://github.com/CatEacc/ZeroLeak', ext: true, k: 'zeroleak claude chatgpt 防封 沙箱' },
+    { t: 'ZeroLeak · 108KB AI 零泄露隔离工作台', d: 'Claude / ChatGPT 独立进程防封 + 家宽体检', u: 'https://github.com/CatEacc/ZeroLeak', ext: true, k: 'zeroleak claude chatgpt 防封 沙箱' },
     { t: 'Xray 一键搭建保姆图文教程', d: '从买 VPS 到全端导入', u: '/posts/xray-beginner-guide/', k: 'xray 教程 保姆 图文' },
     { t: '256M 小鸡 sing-box 一键搭建保姆图文教程', d: '低内存优化与客户端导入', u: '/posts/singbox-beginner-guide/', k: 'sing-box 256m 教程 保姆' },
     { t: 'Claude 双容器零泄露沙箱保姆图文教程', d: 'Docker 物理断网锁防漏方案', u: '/posts/claude-docker-sandbox-guide/', k: 'claude docker 沙箱 断网锁' },
