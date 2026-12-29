@@ -18,7 +18,7 @@
     <div class="card-title">文章归档（共 {{ len $posts }} 篇）</div>
     <div class="card-body">
       {{ range $posts.GroupByDate "2006" }}
-        <h3 style="font-size:17px;font-weight:700;color:#ffffff;margin:8px 0 8px;font-family:var(--mono)">{{ .Key }}</h3>
+        <h3 style="font-size:17px;font-weight:700;color:var(--ink);margin:8px 0 8px;font-family:var(--mono)">{{ .Key }}</h3>
         {{ range .Pages }}
         <div class="post-item">
           <span class="post-date">{{ .Date.Format "01-02" }}</span>
