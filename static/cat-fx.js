@@ -27,7 +27,8 @@
       '.cat-beam::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;z-index:4;background:conic-gradient(from var(--beam-angle),transparent 0deg,transparent 230deg,#0047ff 285deg,#06b6d4 335deg,transparent 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .26s ease;animation:cat-beam-spin 5s linear infinite}' +
       '.cat-beam:hover::after{opacity:1}' +
       '@keyframes cat-beam-spin{to{--beam-angle:360deg}}' +
-      '.cat-ripple{position:fixed;width:12px;height:12px;border-radius:50%;pointer-events:none;z-index:999;border:1.5px solid rgba(0,71,255,.55);background:rgba(6,182,212,.10);transform:translate(-50%,-50%) scale(.4);opacity:.9;animation:cat-rip .52s cubic-bezier(.16,1,.3,1) forwards}' +
+      '.cat-ripple{position:fixed;width:12px;height:12px;border-radius:50%;pointer-events:none;z-index:999;border:1.5px solid rgba(24,24,27,.30);background:rgba(24,24,27,.05);transform:translate(-50%,-50%) scale(.4);opacity:.9;animation:cat-rip .52s cubic-bezier(.16,1,.3,1) forwards}' +
+      '[data-theme="dark"] .cat-ripple{border-color:rgba(244,244,245,.42);background:rgba(244,244,245,.07)}' +
       '@keyframes cat-rip{to{transform:translate(-50%,-50%) scale(3.4);opacity:0}}';
     document.head.appendChild(st);
   })();
@@ -503,19 +504,18 @@
           var now = performance.now();
           while (pts.length && now - pts[0].t > 280) pts.shift();
           if (pts.length > 2) {
+            var isDarkTrail = getTheme() === 'dark';
             for (var i = 1; i < pts.length; i++) {
               var p0 = pts[i - 1], p1 = pts[i];
               var ratio = i / pts.length;
-              // Interpolate from Ice Cyan (6,182,212) at tail to Klein Electric Blue (0,71,255) at head
-              var cr = Math.round(6 + (0 - 6) * ratio);
-              var cg = Math.round(182 + (71 - 182) * ratio);
-              var cb = Math.round(212 + (255 - 212) * ratio);
-              var alpha = ratio * 0.78;
+              var alpha = isDarkTrail ? (ratio * 0.68) : (ratio * 0.34);
               tctx.beginPath();
               tctx.moveTo(p0.x, p0.y);
               tctx.lineTo(p1.x, p1.y);
-              tctx.strokeStyle = 'rgba(' + cr + ',' + cg + ',' + cb + ',' + alpha.toFixed(3) + ')';
-              tctx.lineWidth = Math.max(0.9, ratio * 3.0);
+              tctx.strokeStyle = isDarkTrail
+                ? ('rgba(244,244,245,' + alpha.toFixed(3) + ')')
+                : ('rgba(24,24,27,' + alpha.toFixed(3) + ')');
+              tctx.lineWidth = Math.max(0.7, ratio * 2.5);
               tctx.lineCap = 'round';
               tctx.stroke();
             }
