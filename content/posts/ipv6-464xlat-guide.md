@@ -5,7 +5,7 @@ categories: ["技术科普"]
 tags: ["网络协议", "宽带路由"]
 tagline: "搞懂 CLAT、PLAT 与 DNS64，纯 IPv6 单栈环境照样丝滑访问老旧 IPv4 服务。"
 description: "拆解 464XLAT（RFC 6877）如何在纯 IPv6 单栈网络里兼容传统 IPv4 应用与硬编码 IP，附带 Linux、OpenWRT 与移动端的实际排坑经验。"
-cover: "/cover-prism.png"
+cover: "/covers/summer.jpg"
 ---
 
 这两年不管是国内三大运营商的蜂窝网络，还是海外一些只给 IPv6 的便宜小鸡，纯 IPv6 单栈环境越来越多。很多同学一拿到纯 IPv6 环境就发愁：GitHub、Docker Hub 甚至大量老牌软件内部依然写死了 IPv4 地址，难道单栈就只能吃灰？

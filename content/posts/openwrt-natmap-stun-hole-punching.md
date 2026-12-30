@@ -5,7 +5,7 @@ categories: ["折腾实战"]
 tags: ["宽带路由", "Homelab"]
 tagline: "家里被运营商关进 CGNAT 大内网，只要是全锥形 NAT，用 natmap 照样能给 BT 和内网服务打通公网端口。"
 description: "实操在 OpenWRT 软路由上用 natmap 配合 STUN 穿透运营商 CGNAT（NAT1），无需公网 IPv4 即可为 qBittorrent、WireGuard 或内网网页服务拿到直连公网端口。"
-cover: "/covers/tokyo.jpg"
+cover: "/covers/overpass.jpg"
 ---
 
 现在新装家庭宽带，电信和联通收回公网 IPv4 越来越狠，移动更是一直把家宽关在 `100.64.x.x` 的 CGNAT 大内网里。没了公网 IPv4，玩 PT/BT 下载经常连不上别人（做种没上传），自建 WireGuard 回家也只能找中转。

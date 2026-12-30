@@ -5,7 +5,7 @@ categories: ["技术科普"]
 tags: ["线路", "家宽"]
 description: "讲透延迟≠速度≠丢包率、一宽带多卖与上行卖政企的真实定价逻辑（附政企专线实价）、三网出海口与国内 VIP 高架、国际互联（Peering/Transit）及亚太与美西大水管取舍。"
 tagline: "讲透 CN2 GIA、9929 与 CMIN2 的真实定价逻辑，避开超售与带宽误区。"
-cover: "/covers/clouds.jpg"
+cover: "/covers/bluebird-light.jpg"
 ---
 
 买海外 VPS 或者选落地中转时，大家最常问的就是各种线路怎么排。先给一个大方向的总体梯队：

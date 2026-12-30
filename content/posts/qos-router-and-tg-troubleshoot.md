@@ -6,7 +6,7 @@ tags: ["线路", "宽带路由"]
 aliases: ["/posts/latency-and-speedtest/"]
 tagline: "搞懂 TCPing、Connect 和 RTT 测速区别，顺手排查晚高峰 QoS、路由器 CPU 瓶颈与 TG 转圈。"
 description: "讲清中转与直连节点的正确测速方式，为什么 150ms 美国比 40ms 香港更顺，以及晚高峰 QoS 限速、路由器加密瓶颈和 Telegram 转圈排障。"
-cover: "/covers/tokyo.jpg"
+cover: "/covers/seaside-train.jpg"
 ---
 
 节点列表里一测速，有人看到香港 30ms 就觉得稳了，看到美国 160ms 就觉得卡；或者 Speedtest 跑出四五百兆，一打开 YouTube 和 Telegram 却一直转圈。把测速原理和常见瓶颈理顺，几分钟就能定位原因。

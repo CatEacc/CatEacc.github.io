@@ -5,7 +5,7 @@ categories: ["技术科普"]
 tags: ["网络协议", "线路"]
 tagline: "搞清 ASN 与 BGP 路由的基本逻辑，以及个人申请公网 IPv6 段的真实成本。"
 description: "给想入坑公网路由的运维和网络爱好者一份不绕弯的入门指南：讲清怎么申请 ASN 和 IP 段，如何建立 BGP 会话，以及 1C1G 小鸡怎么用 FRRouting 或 BIRD2 跑动态路由。"
-cover: "/covers/clouds.jpg"
+cover: "/covers/seaside-train.jpg"
 ---
 
 平时选 VPS 或者看线路测评，经常会看到 `AS4809`、`BGP 多线` 和 `RPKI` 这些词。稍微再往深处玩一点，就会发现不少个人极客甚至自己注册了专属的 **ASN（自治系统号）**，还在公网上广播了自己的 IPv6 段。
