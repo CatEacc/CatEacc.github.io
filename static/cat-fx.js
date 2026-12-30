@@ -528,34 +528,36 @@
       requestAnimationFrame(drawRibbon);
 
       // 4.2 Expressive 3D Card Tilt + Cursor Spotlight + Flowing Border Beam (site-wide)
-      var tiltSel = '.cat-spot, .zk-card, .void-card, .proj-item, .about-portrait, article.card, section.card, .exit-box, .pipe-item, .v-pn-card, .v-ad';
+      var tiltSel = '.cat-spot, .zk-card, .void-card, .proj-item, .about-portrait, .card, .step, .exit-box, .pipe-item, .v-pn-card, .v-ad, .v-toc';
       var spotCards = document.querySelectorAll(tiltSel);
       spotCards.forEach(function(el){
         if (el.classList.contains('no-tilt')) return;
+        // Skip wrapping panel containers whose inner .step/.exit-box cards tilt independently
+        if (el.classList.contains('panel') && el.querySelector('.step')) return;
         el.classList.add('cat-spot');
-        if (!el.classList.contains('pipe-item')) el.classList.add('cat-beam');
+        if (!el.classList.contains('pipe-item') && !el.classList.contains('step')) el.classList.add('cat-beam');
         el.addEventListener('pointerenter', function(){
           el.classList.remove('cat-reveal', 'shown');
           el.style.transitionDelay = '';
         });
         el.addEventListener('pointermove', function(e){
           var r = el.getBoundingClientRect();
-          if (r.width < 40 || r.height < 30) return;
+          if (r.width < 40 || r.height < 28) return;
           var x = e.clientX - r.left, y = e.clientY - r.top;
           el.style.setProperty('--mx', x.toFixed(1) + 'px');
           el.style.setProperty('--my', y.toFixed(1) + 'px');
           var nx = (x / r.width) - 0.5;
           var ny = (y / r.height) - 0.5;
           var isProj = el.classList.contains('proj-item');
-          var mult = r.height > 460 ? 4.5 : (isProj ? 13 : (r.width > 560 ? 15 : 17));
+          var mult = r.height > 620 ? 6 : (isProj ? 14 : (r.width > 640 ? 16 : 19));
           var rx = ny * -mult;
           var ry = nx * mult;
-          el.style.transition = 'transform 85ms cubic-bezier(.22,1,.36,1), box-shadow 220ms ease, border-color 220ms ease';
-          el.style.transform = 'perspective(880px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-3px) scale(1.015)';
+          el.style.transition = 'transform 80ms cubic-bezier(.22,1,.36,1), box-shadow 200ms ease, border-color 200ms ease';
+          el.style.transform = 'perspective(780px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-4px) scale(1.018)';
         });
         el.addEventListener('pointerleave', function(){
-          el.style.transition = 'transform 380ms cubic-bezier(.22,1,.36,1), box-shadow 220ms ease, border-color 220ms ease';
-          el.style.transform = 'perspective(880px) rotateX(0deg) rotateY(0deg) translateY(0) scale(1)';
+          el.style.transition = 'transform 360ms cubic-bezier(.22,1,.36,1), box-shadow 200ms ease, border-color 200ms ease';
+          el.style.transform = 'perspective(780px) rotateX(0deg) rotateY(0deg) translateY(0) scale(1)';
         });
       });
 
