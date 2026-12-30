@@ -1,11 +1,11 @@
 ---
 title: "内网穿透选型：Tailscale vs Cloudflare Tunnel"
-date: 2026-12-27T11:10:00+08:00
+date: 2026-12-22T20:15:00+08:00
 categories: ["折腾实战"]
 tags: ["Homelab", "宽带路由"]
 tagline: "家里没公网 IP 怎么连回 NAS 和内网服务器？对比两套主流零配置方案的适用边界。"
 description: "从底层原理与直连打洞率出发，结合国内延迟和安全性，对比 Tailscale（含自建 DERP）与 Cloudflare Tunnel 的真实体验，给出不同场景的选型建议。"
-cover: "/cover-prism.png"
+cover: "/cover-fiber.jpg"
 ---
 
 家里放了一台 NAS、PVE 宿主机或者开发机，出门在外想连回家拿个文件、SSH 敲两行命令，但运营商不给公网 IPv4，怎么办？

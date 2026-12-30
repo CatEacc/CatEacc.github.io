@@ -1,6 +1,6 @@
 ---
 title: "Linux 用 NUT 接 UPS 自动关机"
-date: 2026-12-27T18:20:00+08:00
+date: 2026-01-28T21:05:00+08:00
 categories: ["折腾实战"]
 tags: ["Homelab"]
 tagline: "家里突然跳闸最怕机械硬盘掉盘坏阵列，用 NUT 给 Debian / PVE 接上 UPS 实现自动安全关机。"

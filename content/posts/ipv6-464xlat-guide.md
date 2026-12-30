@@ -1,6 +1,6 @@
 ---
 title: "纯 IPv6 单栈怎么访问 IPv4（464XLAT）"
-date: 2026-12-25T11:20:00+08:00
+date: 2026-03-15T19:40:00+08:00
 categories: ["技术科普"]
 tags: ["网络协议", "宽带路由"]
 tagline: "搞懂 CLAT、PLAT 与 DNS64，纯 IPv6 单栈环境照样丝滑访问老旧 IPv4 服务。"
