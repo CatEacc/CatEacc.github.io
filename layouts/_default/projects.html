@@ -34,11 +34,12 @@
   [data-theme="dark"] .proj-ver{background:rgba(129,140,248,.16);color:#c7d2fe}
   .proj-desc{font-size:13.8px;color:var(--text);line-height:1.75;flex:1}
   .proj-cmd{
-    display:flex;align-items:center;justify-content:space-between;gap:8px;
-    padding:8px 10px 8px 12px;border-radius:8px;background:rgba(15,23,42,.04);border:1px solid var(--border-soft);
-    font:12px/1.4 var(--mono);color:var(--title);
+    display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;
+    padding:8px 10px 8px 12px;border-radius:8px;background:#f8f9fc;border:1px solid rgba(99,102,241,.18);
+    font:12px/1.4 var(--mono);color:#1e293b;transition:border-color .16s ease,background .16s ease;
   }
-  [data-theme="dark"] .proj-cmd{background:rgba(255,255,255,.05)}
+  .proj-cmd:hover{border-color:rgba(79,70,229,.45);background:#f3f5fc}
+  [data-theme="dark"] .proj-cmd{background:rgba(255,255,255,.06);color:#e2e8f0;border-color:rgba(129,140,248,.22)}
   .proj-cmd code{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
   .proj-copy{
     border:none;background:rgba(79,70,229,.08);color:var(--accent-solid);border-radius:6px;
@@ -50,20 +51,7 @@
   .proj-foot span{transition:transform .2s ease,color .2s ease}
   .proj-item:hover .proj-foot span{color:var(--accent-solid);transform:translateX(2px)}
 
-  /* Hover Floating Preview Card (Desktop) */
-  .proj-preview-pop{
-    position:fixed;z-index:200;width:360px;padding:8px;border-radius:14px;pointer-events:none;
-    background:rgba(255,255,255,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    border:1px solid rgba(79,70,229,.22);box-shadow:0 22px 54px rgba(15,23,42,.18);
-    opacity:0;transform:translateY(8px) scale(.96);transition:opacity .18s ease,transform .18s cubic-bezier(.22,1,.36,1);
-  }
-  [data-theme="dark"] .proj-preview-pop{background:rgba(24,24,27,.96);border-color:rgba(129,140,248,.28);box-shadow:0 22px 54px rgba(0,0,0,.55)}
-  .proj-preview-pop.show{opacity:1;transform:translateY(0) scale(1)}
-  .proj-preview-pop img{width:100%;height:auto;display:block;border-radius:9px;background:#0b0e17}
-  .proj-preview-cap{font:11.5px/1.4 var(--mono);color:var(--muted);text-align:center;padding-top:6px}
-  @media(max-width:960px){.proj-preview-pop{display:none}}
-
-  /* Elevated Frosted Modal (Mounted on body, zero ugly scrollbars, inline preview image) */
+  /* Elevated Frosted Modal (Full uncropped preview image, clean light command bars, click-to-copy) */
   .m-bg{
     position:fixed;inset:0;z-index:260;display:flex;align-items:center;justify-content:center;padding:20px;
     background:rgba(15,23,42,.52);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
@@ -71,7 +59,7 @@
   }
   .m-bg.open{opacity:1;pointer-events:auto}
   .m-box{
-    width:100%;max-width:760px;border-radius:18px;padding:26px 28px;
+    width:100%;max-width:780px;border-radius:18px;padding:26px 28px;
     background:rgba(255,255,255,.98);border:1px solid rgba(79,70,229,.16);
     box-shadow:0 32px 80px rgba(15,23,42,.26);max-height:90vh;overflow-y:auto;
     transform:scale(.95) translateY(8px);transition:transform .22s cubic-bezier(.22,1,.36,1);
@@ -88,8 +76,8 @@
   }
   .m-close:hover{background:var(--hover-mist);border-color:var(--border);color:var(--title)}
   .m-shot{
-    width:100%;max-height:300px;object-fit:cover;object-position:top center;display:block;
-    border-radius:12px;border:1px solid var(--border);margin-bottom:16px;background:#0b0e17;cursor:zoom-in;
+    width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--border);
+    margin-bottom:16px;background:#0b0e17;cursor:zoom-in;
   }
   .m-desc{font-size:14px;color:var(--text);line-height:1.75;margin-bottom:12px}
   .m-list{margin:0 0 16px 20px;font-size:13.6px;color:var(--text);line-height:1.75}
@@ -97,17 +85,20 @@
   .m-clabel{font-size:12.4px;font-weight:600;color:var(--muted);margin:12px 0 6px}
   .m-cbox{
     display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:10px;
-    background:#14161f;border:1px solid rgba(255,255,255,.08);color:#e2e8f0;
-    font:12px/1.5 var(--mono);margin-bottom:8px;
+    background:#f8f9fc;border:1px solid rgba(99,102,241,.22);color:#1e293b;cursor:pointer;
+    font:12px/1.5 var(--mono);margin-bottom:8px;transition:border-color .16s ease,background .16s ease;
   }
+  .m-cbox:hover{border-color:rgba(79,70,229,.5);background:#f3f5fc}
+  [data-theme="dark"] .m-cbox{background:#181b26;border-color:rgba(129,140,248,.24);color:#e2e8f0}
   .m-cbox code{white-space:nowrap;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none;-ms-overflow-style:none}
   .m-cbox code::-webkit-scrollbar{display:none}
   .m-cbox button{
-    border:1px solid rgba(129,140,248,.35);background:rgba(99,102,241,.18);color:#e0e7ff;
+    border:1px solid rgba(79,70,229,.25);background:rgba(79,70,229,.09);color:#4f46e5;
     padding:5px 12px;border-radius:7px;cursor:pointer;font:600 12px/1 var(--sans);flex-shrink:0;
     transition:all .15s ease;
   }
-  .m-cbox button:hover{background:#4f46e5;color:#ffffff;border-color:#4f46e5}
+  .m-cbox:hover button,.m-cbox button:hover{background:#4f46e5;color:#ffffff;border-color:#4f46e5}
+  [data-theme="dark"] .m-cbox button{background:rgba(129,140,248,.18);color:#e0e7ff;border-color:rgba(129,140,248,.35)}
   .m-foot{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid var(--border-soft);font-size:13.5px}
   .m-foot a{
     padding:8px 18px;border-radius:9px;border:1px solid var(--border);color:var(--title);font-weight:500;
@@ -194,11 +185,6 @@
   </div>
 </div>
 
-<div class="proj-preview-pop" id="projPreviewPop" aria-hidden="true">
-  <img id="projPreviewImg" src="" alt="实时预览" />
-  <div class="proj-preview-cap" id="projPreviewCap"></div>
-</div>
-
 <script>
 (function(){
   fetch('https://api.github.com/users/CatEacc/repos?per_page=100&type=owner')
@@ -215,8 +201,14 @@
     var o = btn.textContent; btn.textContent = '已复制';
     setTimeout(function(){ btn.textContent = o; }, 1400);
   }
-  document.querySelectorAll('.proj-copy').forEach(function(b){
-    b.addEventListener('click', function(e){ e.stopPropagation(); copyTxt(b.getAttribute('data-copy') || '', b); });
+  document.querySelectorAll('.proj-cmd').forEach(function(box){
+    var btn = box.querySelector('.proj-copy');
+    if (!btn) return;
+    box.title = '点击整条复制命令';
+    box.addEventListener('click', function(e){
+      e.stopPropagation();
+      copyTxt(btn.getAttribute('data-copy') || '', btn);
+    });
   });
   document.querySelectorAll('[data-stop]').forEach(function(a){
     a.addEventListener('click', function(e){ e.stopPropagation(); });
@@ -232,30 +224,9 @@
   };
 
   var bg = document.getElementById('projModal');
-  var pop = document.getElementById('projPreviewPop');
-  var popImg = document.getElementById('projPreviewImg');
-  var popCap = document.getElementById('projPreviewCap');
   if (bg && bg.parentNode !== document.body) document.body.appendChild(bg);
-  if (pop && pop.parentNode !== document.body) document.body.appendChild(pop);
-
-  function hidePop(){ if (pop) pop.classList.remove('show'); }
-  function showPop(k, ev){
-    var d = DATA[k]; if (!d || !d.img || !pop) return;
-    if (popImg.src !== d.img) popImg.src = d.img;
-    popCap.textContent = d.title + ' · 点击查看完整命令';
-    var pw = 360, ph = 250;
-    var x = ev.clientX + 20;
-    var y = ev.clientY - 40;
-    if (x + pw > window.innerWidth - 16) x = ev.clientX - pw - 20;
-    if (y + ph > window.innerHeight - 16) y = window.innerHeight - ph - 16;
-    if (y < 68) y = 68;
-    pop.style.left = Math.max(16, x) + 'px';
-    pop.style.top = y + 'px';
-    pop.classList.add('show');
-  }
 
   function openM(k){
-    hidePop();
     var d = DATA[k]; if (!d) return;
     document.getElementById('pmTitle').textContent = d.title;
     var shot = document.getElementById('pmShot');
@@ -264,10 +235,12 @@
     document.getElementById('pmDesc').textContent = d.desc;
     document.getElementById('pmList').innerHTML = d.points.map(function(x){ return '<li>' + x + '</li>'; }).join('');
     document.getElementById('pmCmds').innerHTML = d.cmds.map(function(c, i){
-      return '<div class="m-clabel">' + c.l + '</div><div class="m-cbox"><code>' + c.c + '</code><button type="button" data-ci="' + i + '">复制</button></div>';
+      return '<div class="m-clabel">' + c.l + '</div><div class="m-cbox" data-ci="' + i + '" title="点击整条复制命令"><code>' + c.c + '</code><button type="button" data-ci="' + i + '">复制</button></div>';
     }).join('');
-    document.querySelectorAll('#pmCmds button').forEach(function(b){
-      b.addEventListener('click', function(){ copyTxt(d.cmds[parseInt(b.getAttribute('data-ci'),10)].c, b); });
+    document.querySelectorAll('#pmCmds .m-cbox').forEach(function(box){
+      var idx = parseInt(box.getAttribute('data-ci'), 10);
+      var btn = box.querySelector('button');
+      box.addEventListener('click', function(){ copyTxt(d.cmds[idx].c, btn); });
     });
     document.getElementById('pmFoot').innerHTML =
       '<a class="pri" href="' + d.p.u + '"' + (d.p.e ? ' target="_blank" rel="noopener"' : '') + '>' + d.p.t + '</a>' +
@@ -278,9 +251,6 @@
   document.querySelectorAll('[data-modal]').forEach(function(el){
     var k = el.getAttribute('data-modal');
     el.addEventListener('click', function(){ openM(k); });
-    el.addEventListener('mouseenter', function(e){ if (!bg.classList.contains('open')) showPop(k, e); });
-    el.addEventListener('mousemove', function(e){ if (!bg.classList.contains('open') && pop.classList.contains('show')) showPop(k, e); });
-    el.addEventListener('mouseleave', hidePop);
   });
   document.getElementById('pmClose').addEventListener('click', closeM);
   bg.addEventListener('click', function(e){ if (e.target === bg) closeM(); });
