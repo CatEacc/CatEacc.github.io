@@ -2,6 +2,7 @@
 title: "ZeroLeak 零泄露防封隔离沙箱保姆图文教程（一行命令 + 三档模式逐屏实拍）"
 date: 2026-12-24T12:25:00+08:00
 tags: ["AI防封", "Claude", "Docker", "ZeroLeak", "图文教程"]
+tagline: "一行命令跑通三档防封隔离，从单文件 EXE 到全能桌面。"
 description: "手把手从一行 PowerShell 总控菜单开始，实拍模式 A 轻量单文件 EXE（一键同步时区）、模式 B Docker 轻量纯浏览器物理断网锁，以及模式 C 全能 Linux 桌面（官方 Chrome + 官方 Claude Desktop + Claude Code）。"
 ---
 
