@@ -171,13 +171,13 @@
     height:58px;padding:0 11px;font-size:13.8px;font-weight:400;color:var(--text);
     transition:color .16s ease;white-space:nowrap;
   }
-  .nav-link svg{width:15px;height:15px;opacity:.75;flex-shrink:0;transition:opacity .16s ease,color .16s ease}
+  .nav-link svg{width:16px;height:16px;flex-shrink:0;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+  .nav-link:hover svg,.nav-item:hover>.nav-link svg{transform:translateY(-2px) scale(1.12)}
   .nav-link::after{
     content:"";position:absolute;left:11px;right:11px;bottom:0;height:2px;border-radius:2px;
     background:var(--accent-solid);transform:scaleX(0);transform-origin:center;transition:transform .22s ease;
   }
   .nav-link:hover,.nav-link.active,.nav-item:hover>.nav-link{color:var(--accent-solid)}
-  .nav-link:hover svg,.nav-link.active svg,.nav-item:hover>.nav-link svg{opacity:1;color:var(--accent-solid)}
   .nav-link:hover::after,.nav-link.active::after,.nav-item:hover>.nav-link::after{transform:scaleX(1)}
 
   /* Archive Hover Dropdown (zankyo.cc style) */
@@ -289,6 +289,105 @@
   .site-footer a{color:var(--muted);margin:0 7px}
   .site-footer a:hover{color:var(--accent)}
 
+  /* Soft Click Ripple */
+  .cat-ripple{
+    position:fixed;width:12px;height:12px;border-radius:50%;pointer-events:none;z-index:999;
+    border:1.5px solid rgba(99,102,241,.48);background:rgba(99,102,241,.08);
+    transform:translate(-50%,-50%) scale(.4);opacity:.9;
+    animation:cat-rip .52s cubic-bezier(.16,1,.3,1) forwards;
+  }
+  @keyframes cat-rip{to{transform:translate(-50%,-50%) scale(3.4);opacity:0}}
+
+  /* Scroll Reveal */
+  .cat-reveal{opacity:0;transform:translateY(14px);transition:opacity .48s ease,transform .48s cubic-bezier(.22,1,.36,1)}
+  .cat-reveal.shown{opacity:1;transform:translateY(0)}
+
+  /* Bottom-Right Floating Control Panel (zankyo.cc inspired) */
+  .cat-fab{
+    position:fixed;right:24px;bottom:26px;z-index:60;
+    display:flex;flex-direction:column;align-items:flex-end;gap:10px;
+  }
+  .cat-fab-btn{
+    position:relative;width:42px;height:42px;border-radius:12px;cursor:pointer;
+    background:rgba(255,255,255,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border:1px solid rgba(15,23,42,.09);box-shadow:0 8px 24px rgba(15,23,42,.08);
+    color:var(--title);display:inline-flex;align-items:center;justify-content:center;
+    transition:transform .2s ease,color .18s ease,opacity .22s ease,border-color .18s ease;
+  }
+  [data-theme="dark"] .cat-fab-btn{background:rgba(24,24,27,.86);border-color:rgba(255,255,255,.12);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+  .cat-fab-btn:hover{transform:translateY(-2px);color:var(--accent-solid);border-color:rgba(79,70,229,.35)}
+  .cat-fab-top{opacity:0;pointer-events:none;transform:translateY(8px)}
+  .cat-fab-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+  .cat-fab-top svg.ring{position:absolute;inset:0;width:42px;height:42px;transform:rotate(-90deg)}
+  .cat-fab-top circle{fill:none;stroke:var(--accent-solid);stroke-width:2;stroke-linecap:round;opacity:.55}
+
+  .cat-panel{
+    position:absolute;right:52px;bottom:0;width:214px;padding:14px;border-radius:14px;
+    background:rgba(255,255,255,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border:1px solid rgba(15,23,42,.09);box-shadow:0 16px 40px rgba(15,23,42,.12);
+    opacity:0;visibility:hidden;transform:translateX(8px);pointer-events:none;
+    transition:opacity .2s ease,transform .2s ease,visibility .2s ease;
+  }
+  [data-theme="dark"] .cat-panel{background:rgba(24,24,27,.95);border-color:rgba(255,255,255,.12);box-shadow:0 16px 40px rgba(0,0,0,.5)}
+  .cat-panel.open{opacity:1;visibility:visible;transform:translateX(0);pointer-events:auto}
+  .cat-panel-ttl{font-size:11.5px;color:var(--muted);margin-bottom:8px;letter-spacing:.4px}
+  .cat-panel-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+  .cat-panel-row.tri{grid-template-columns:repeat(3,1fr);margin-bottom:0}
+  .cat-chip{
+    border:1px solid var(--border);background:transparent;color:var(--text);
+    border-radius:8px;padding:6px 4px;font:12px/1.2 var(--sans);cursor:pointer;
+    transition:all .16s ease;text-align:center;
+  }
+  .cat-chip:hover{border-color:rgba(79,70,229,.4);color:var(--accent-solid)}
+  .cat-chip.active{background:var(--accent-solid);color:#fff;border-color:var(--accent-solid)}
+
+  /* Bottom-Left Collapsible BGM Music Drawer */
+  .cat-bgm{
+    position:fixed;left:0;bottom:26px;z-index:60;display:flex;align-items:center;
+    transform:translateX(-244px);transition:transform .32s cubic-bezier(.22,1,.36,1);
+  }
+  .cat-bgm.open{transform:translateX(0)}
+  .cat-bgm-body{
+    width:244px;padding:12px 14px;border-radius:0 14px 14px 0;
+    background:rgba(255,255,255,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border:1px solid rgba(15,23,42,.09);border-left:none;box-shadow:0 12px 32px rgba(15,23,42,.09);
+  }
+  [data-theme="dark"] .cat-bgm-body{background:rgba(24,24,27,.94);border-color:rgba(255,255,255,.12);box-shadow:0 12px 32px rgba(0,0,0,.45)}
+  .cat-bgm-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .cat-bgm-name{font-size:13px;font-weight:500;color:var(--title);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cat-bgm-sub{font-size:11px;color:var(--muted)}
+  .cat-bgm-eq{display:inline-flex;align-items:flex-end;gap:2px;height:14px;flex-shrink:0}
+  .cat-bgm-eq i{display:block;width:2.5px;height:4px;border-radius:2px;background:var(--accent-solid);transition:height .2s ease}
+  .cat-bgm.playing .cat-bgm-eq i:nth-child(1){animation:eq1 .7s ease-in-out infinite alternate}
+  .cat-bgm.playing .cat-bgm-eq i:nth-child(2){animation:eq2 .55s ease-in-out infinite alternate}
+  .cat-bgm.playing .cat-bgm-eq i:nth-child(3){animation:eq3 .85s ease-in-out infinite alternate}
+  @keyframes eq1{from{height:4px}to{height:13px}}
+  @keyframes eq2{from{height:12px}to{height:4px}}
+  @keyframes eq3{from{height:5px}to{height:11px}}
+  .cat-bgm-ctrl{display:flex;align-items:center;gap:8px}
+  .cat-bgm-btn{
+    width:28px;height:28px;border-radius:8px;border:1px solid var(--border);
+    background:transparent;color:var(--title);cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;transition:all .15s ease;
+  }
+  .cat-bgm-btn:hover{border-color:var(--accent-solid);color:var(--accent-solid)}
+  .cat-bgm-btn.play{background:var(--accent-solid);color:#fff;border-color:var(--accent-solid)}
+  .cat-bgm-vol{flex:1;accent-color:var(--accent-solid);height:4px;cursor:pointer}
+  .cat-bgm-tab{
+    width:26px;height:52px;border-radius:0 10px 10px 0;border:1px solid rgba(15,23,42,.09);border-left:none;
+    background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    box-shadow:6px 6px 20px rgba(15,23,42,.07);color:var(--accent-solid);cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;margin-left:-1px;
+    transition:background .16s ease,color .16s ease;
+  }
+  [data-theme="dark"] .cat-bgm-tab{background:rgba(24,24,27,.9);border-color:rgba(255,255,255,.12)}
+  .cat-bgm-tab:hover{background:var(--accent-solid);color:#fff}
+
+  @media(max-width:760px){
+    .cat-fab{right:14px;bottom:16px}
+    .cat-bgm{bottom:16px}
+  }
+
   @media(max-width:860px){
     .topbar-inner{height:auto;padding:10px 16px;flex-wrap:wrap;gap:6px}
     .nav-links{gap:2px;flex-wrap:wrap}
@@ -307,13 +406,13 @@
       <nav class="nav-links" aria-label="主导航">
         <div class="nav-item">
           <a class="nav-link{{ if .IsHome }} active{{ end }}" href="/">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg>
+            <svg viewBox="0 0 24 24" fill="none"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1v-9.5z" fill="#f43f5e" fill-opacity=".16" stroke="#f43f5e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span>首页</span>
           </a>
         </div>
         <div class="nav-item">
           <a class="nav-link{{ if eq .Section "archives" }} active{{ end }}" href="/archives/">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none"><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" fill="#f59e0b" fill-opacity=".18" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round"/></svg>
             <span>归档</span>
           </a>
           <div class="nav-drop" role="menu">
@@ -329,7 +428,7 @@
         </div>
         <div class="nav-item">
           <a class="nav-link" href="https://t.me/CatCryptoMaster" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none"><path d="M22 2L15 22l-4-9-9-4 20-7z" fill="#0ea5e9" fill-opacity=".18" stroke="#0ea5e9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 2L11 13" stroke="#0ea5e9" stroke-width="1.8" stroke-linecap="round"/></svg>
             <span>频道</span>
           </a>
           <div class="nav-drop" role="menu">
@@ -340,25 +439,25 @@
         </div>
         <div class="nav-item">
           <a class="nav-link{{ if eq .RelPermalink "/projects/" }} active{{ end }}" href="/projects/">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="3" fill="#6366f1" fill-opacity=".14" stroke="#6366f1" stroke-width="1.8"/><path d="M10 9.5L7.5 12 10 14.5M14 9.5l2.5 2.5L14 14.5" stroke="#6366f1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span>项目</span>
           </a>
         </div>
         <div class="nav-item">
           <a class="nav-link" href="/residential.html">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#10b981" fill-opacity=".16" stroke="#10b981" stroke-width="1.8"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" stroke="#10b981" stroke-width="1.5"/></svg>
             <span>双 ISP 家宽</span>
           </a>
         </div>
         <div class="nav-item">
           <a class="nav-link" href="/check.html">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="#14b8a6" fill-opacity=".18" stroke="#14b8a6" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="#14b8a6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span>100分自检</span>
           </a>
         </div>
         <div class="nav-item">
           <a class="nav-link{{ if eq .RelPermalink "/about/" }} active{{ end }}" href="/about/">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <svg viewBox="0 0 24 24" fill="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" fill="#ec4899" fill-opacity=".18" stroke="#ec4899" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span>自述</span>
           </a>
         </div>
@@ -384,23 +483,6 @@
     </div>
     <div>Copyright &copy; 2026 CatEacc (猫e/acc) · 仅供 Linux 服务器调优与网络技术学习</div>
   </footer>
-  <script>
-  (function(){
-    var saved = localStorage.getItem('cat_theme');
-    if (saved === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-    var btn = document.getElementById('navThemeBtn');
-    if (btn) btn.addEventListener('click', function(){
-      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      if (next === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-      else document.documentElement.removeAttribute('data-theme');
-      localStorage.setItem('cat_theme', next);
-      var f = document.querySelector('iframe.giscus-frame');
-      if (f && f.contentWindow) {
-        f.contentWindow.postMessage({giscus:{setConfig:{theme:next==='dark'?'https://cateacc.github.io/giscus-dark.css':'https://cateacc.github.io/giscus-light.css'}}}, 'https://giscus.app');
-      }
-    });
-  })();
-  </script>
   <script src="/cat-fx.js" defer></script>
 </body>
 </html>
