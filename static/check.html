@@ -41,8 +41,8 @@
     --text:rgba(0,7,20,.68);
     --muted:rgba(0,7,27,.48);
     --subtle:rgba(0,7,27,.52);
-    --accent:#2400b7a9;
-    --accent-solid:#4f46e5;
+    --accent:#18181b;
+    --accent-solid:#18181b;
     --accent-hover:rgba(54,0,255,.14);
     --hover-mist:rgba(73,0,255,.04);
     --line:rgba(54,0,255,.14);
@@ -58,8 +58,8 @@
     --text:#d4d4d8;
     --muted:#a1a1aa;
     --subtle:#a1a1aa;
-    --accent:#c7d2fe;
-    --accent-solid:#818cf8;
+    --accent:#e4e4e7;
+    --accent-solid:#f4f4f5;
     --accent-hover:rgba(129,140,248,.24);
     --hover-mist:rgba(129,140,248,.10);
     --line:rgba(129,140,248,.26);
@@ -92,9 +92,9 @@
   .nav-link:hover svg,.nav-item:hover>.nav-link svg{transform:translateY(-2px) rotate(-4deg) scale(1.12)}
   .nav-link::after{
     content:"";position:absolute;left:8px;right:8px;bottom:2px;height:2.5px;border-radius:3px;
-    background:linear-gradient(90deg,#6366f1,#ec4899);transform:scaleX(0);transform-origin:center;transition:transform .22s ease;
+    background:#fa7289;transform:scaleX(0);transform-origin:center;transition:transform .22s ease;
   }
-  .nav-link:hover,.nav-link.active,.nav-item:hover>.nav-link,.nav-item.drop-open>.nav-link{color:#4f46e5}
+  .nav-link:hover,.nav-link.active,.nav-item:hover>.nav-link,.nav-item.drop-open>.nav-link{color:#18181b}
   [data-theme="dark"] .nav-link:hover,[data-theme="dark"] .nav-link.active{color:#a5b4fc}
   .nav-link:hover::after,.nav-link.active::after,.nav-item:hover>.nav-link::after,.nav-item.drop-open>.nav-link::after{transform:scaleX(1)}
   .nav-drop{
@@ -152,7 +152,7 @@
   [data-theme="dark"] .btn,[data-theme="dark"] .nav-btn{background:rgba(255,255,255,.06)}
   .btn:hover,.nav-btn:hover{border-color:rgba(79,70,229,.45);color:var(--accent-solid);background:var(--hover-mist)}
   .btn.primary{
-    background:linear-gradient(135deg,#4f46e5,#6366f1);color:#ffffff !important;border-color:transparent;
+    background:#18181b;color:#ffffff !important;border-color:transparent;
     box-shadow:0 6px 16px rgba(79,70,229,.22);
   }
   .btn.primary:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(79,70,229,.32)}
@@ -160,8 +160,8 @@
   .gauge-wrap{display:flex;align-items:center;gap:18px;flex-shrink:0;flex-wrap:wrap}
   .gauge{position:relative;width:124px;height:124px;flex-shrink:0}
   .gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
-  #scoreArc{stroke:#4f46e5 !important}
-  [data-theme="dark"] #scoreArc{stroke:#818cf8 !important}
+  #scoreArc{stroke:#18181b !important}
+  [data-theme="dark"] #scoreArc{stroke:#f4f4f5 !important}
   .gauge circle:first-of-type{stroke:rgba(15,23,42,.09) !important}
   [data-theme="dark"] .gauge circle:first-of-type{stroke:rgba(255,255,255,.12) !important}
   .gauge-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
