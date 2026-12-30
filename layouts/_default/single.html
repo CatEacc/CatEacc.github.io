@@ -172,9 +172,28 @@
   }
   .v-pop button:hover{background:var(--hover-mist);border-color:var(--accent)}
 
-  @media(max-width:1120px){
+  .v-toc-btn{
+    display:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--border);
+    background:rgba(255,255,255,.94);color:var(--title);cursor:pointer;
+    align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(15,23,42,.12);
+    transition:border-color .16s ease,color .16s ease,transform .16s ease;
+  }
+  [data-theme="dark"] .v-toc-btn{background:rgba(24,24,27,.94);border-color:rgba(255,255,255,.16);color:#f4f4f5}
+  .v-toc-btn:hover,.v-toc-btn.active{border-color:var(--accent-solid);color:var(--accent-solid);transform:translateY(-1px)}
+
+  @media(max-width:1239px){
+    .v-shell{grid-template-columns:minmax(0,760px) 232px;gap:24px;padding:34px 20px 64px}
+    .v-shell>div:first-child{display:none}
+  }
+  @media(max-width:979px){
     .v-shell{grid-template-columns:minmax(0,760px);padding:28px 20px 56px;gap:0}
-    .v-toc{display:none}
+    .v-toc-btn{display:flex}
+    .v-toc{
+      display:none;position:fixed;right:16px;bottom:144px;top:auto;z-index:88;
+      width:min(300px,calc(100vw - 32px));max-height:60vh;
+      box-shadow:0 20px 50px rgba(15,23,42,.22);
+    }
+    .v-toc.mobile-open{display:block}
   }
   @media(max-width:720px){
     .v-banner{height:260px}
@@ -266,6 +285,9 @@
 </div>
 
 <div class="v-tools">
+  <button type="button" class="v-toc-btn" id="vTocBtn" title="文章目录" aria-label="文章目录">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+  </button>
   <button type="button" class="v-top-ring" id="vTopRing" title="回到顶部" aria-label="回到顶部"></button>
   <div class="v-gear-wrap">
     <div class="v-pop" id="vPop">
@@ -303,10 +325,12 @@
   var tocPctEl = document.getElementById('vTocPct');
   var links = [];
   var secItems = [];
+  var tocBtn = document.getElementById('vTocBtn');
   if (prose && tocList) {
     var heads = prose.querySelectorAll('h2, h3');
     if (!heads.length) {
       if (tocWrap) tocWrap.style.display = 'none';
+      if (tocBtn) tocBtn.style.display = 'none';
     } else {
       var curSec = null;
       heads.forEach(function(h, idx){
@@ -374,6 +398,26 @@
   onScroll();
 
   if (topRing) topRing.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  if (tocBtn && tocWrap) {
+    tocBtn.addEventListener('click', function(e){
+      e.stopPropagation();
+      var opened = tocWrap.classList.toggle('mobile-open');
+      tocBtn.classList.toggle('active', opened);
+    });
+    tocWrap.addEventListener('click', function(e){
+      if (e.target && e.target.tagName === 'A') {
+        tocWrap.classList.remove('mobile-open');
+        tocBtn.classList.remove('active');
+      }
+    });
+    document.addEventListener('click', function(e){
+      if (tocWrap.classList.contains('mobile-open') && !tocWrap.contains(e.target) && e.target !== tocBtn && !tocBtn.contains(e.target)) {
+        tocWrap.classList.remove('mobile-open');
+        tocBtn.classList.remove('active');
+      }
+    });
+  }
 
   var gearBtn = document.getElementById('vGearBtn');
   var pop = document.getElementById('vPop');

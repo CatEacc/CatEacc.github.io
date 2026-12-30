@@ -528,7 +528,7 @@
       requestAnimationFrame(drawRibbon);
 
       // 4.2 Expressive 3D Card Tilt + Cursor Spotlight + Flowing Border Beam (site-wide)
-      var tiltSel = '.cat-spot, .zk-card, .void-card, .proj-item, .about-portrait, .card, .step, .exit-box, .pipe-item, .v-pn-card, .v-ad, .v-toc';
+      var tiltSel = '.cat-spot, .zk-card, .void-card, .proj-item, .about-portrait, .card, .step, .exit-box, .pipe-item, .v-pn-card, .v-ad';
       var spotCards = document.querySelectorAll(tiltSel);
       spotCards.forEach(function(el){
         if (el.classList.contains('no-tilt')) return;
