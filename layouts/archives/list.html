@@ -2,51 +2,86 @@
 {{- $posts := where .Site.RegularPages "Section" "posts" }}
 {{- $tags := .Site.Taxonomies.tags }}
 <style>
-  .arc-wrap{max-width:780px;margin:0 auto;padding:48px 28px 64px}
-  .arc-summary{font-size:13.5px;color:var(--muted);margin-bottom:32px}
-  .arc-tags{display:flex;flex-wrap:wrap;gap:10px 14px;margin-bottom:38px;font-size:13.5px}
-  .arc-tags a{color:var(--accent)}
-  .arc-tags a:hover{background:linear-gradient(transparent 60%,var(--accent-hover) 60%)}
-  .arc-year{font:400 20px/1.3 var(--mono);color:var(--title);margin:28px 0 12px}
-  .arc-row{
-    display:flex;align-items:baseline;justify-content:space-between;gap:16px;
-    padding:9px 10px;margin:0 -10px;border-radius:5px;transition:background .16s ease;
+  /* blog.conoha.vip (VOID) Sharp 2-Column Editorial Card Grid for Archives */
+  .arc-wrap{max-width:1060px;margin:0 auto;padding:44px 28px 68px}
+  .arc-filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+  .arc-tag-btn{
+    padding:5px 12px;border:1px solid var(--border);background:rgba(255,255,255,.72);
+    color:var(--text);font-size:12.8px;cursor:pointer;transition:all .16s ease;
   }
-  .arc-row:hover{background:var(--hover-mist)}
-  .arc-row-l{display:flex;align-items:baseline;gap:16px;min-width:0}
-  .arc-date{font:12.5px/1 var(--mono);color:var(--muted);flex-shrink:0}
-  .arc-title{font-size:15.5px;font-weight:400;color:var(--title)}
-  .arc-words{font:12px/1 var(--mono);color:var(--muted);flex-shrink:0}
-  @media(max-width:640px){
+  [data-theme="dark"] .arc-tag-btn{background:rgba(255,255,255,.04)}
+  .arc-tag-btn:hover,.arc-tag-btn.active{background:#18181b;color:#ffffff;border-color:#18181b}
+  [data-theme="dark"] .arc-tag-btn.active{background:#f4f4f5;color:#18181b;border-color:#f4f4f5}
+
+  .void-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+  .void-card{
+    display:flex;flex-direction:column;justify-content:space-between;gap:12px;
+    padding:26px 28px;border:1px solid #27272a;background:rgba(255,255,255,.88);
+    transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s ease;
+  }
+  [data-theme="dark"] .void-card{border-color:rgba(255,255,255,.18);background:rgba(24,24,27,.86)}
+  .void-card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(15,23,42,.08)}
+  .void-card.hidden{display:none}
+  .void-meta{font:12px/1 var(--mono);color:var(--muted);letter-spacing:.6px;text-transform:uppercase}
+  .void-card h3{font-size:19px;font-weight:700;color:var(--title);line-height:1.42}
+  .void-card p{font-size:13.8px;color:var(--text);line-height:1.75;flex:1}
+  .void-tags{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--accent)}
+
+  @media(max-width:780px){
     .arc-wrap{padding:28px 18px 48px}
-    .arc-words{display:none}
+    .void-grid{grid-template-columns:1fr;gap:16px}
+    .void-card{padding:20px 20px}
   }
 </style>
 
 <main class="arc-wrap">
   <div class="ixk-sec-hd">
     <h2>文章归档</h2>
-    <span>{{ len $posts }} 篇文章 · {{ len $tags }} 个标签</span>
+    <span>共 {{ len $posts }} 篇文章 · {{ len $tags }} 个标签</span>
   </div>
-  <p class="arc-summary">按标签与时间线浏览全站实战笔记与脚本教程。</p>
 
-  <div class="arc-tags">
+  <div class="arc-filter" id="arcFilter">
+    <button type="button" class="arc-tag-btn active" data-tag="all">全部 ({{ len $posts }})</button>
     {{ range $name, $taxonomy := $tags }}
-      <a href="{{ "/tags/" | relLangURL }}{{ $name | urlize }}/">#{{ $name }} ({{ len $taxonomy }})</a>
+      {{ if ge (len $taxonomy) 2 }}
+      <button type="button" class="arc-tag-btn" data-tag="{{ $name }}">#{{ $name }} ({{ len $taxonomy }})</button>
+      {{ end }}
     {{ end }}
   </div>
 
-  {{ range $posts.GroupByDate "2006" }}
-    <h3 class="arc-year">{{ .Key }}</h3>
-    {{ range .Pages }}
-    <a class="arc-row" href="{{ .RelPermalink }}">
-      <span class="arc-row-l">
-        <span class="arc-date">{{ .Date.Format "01-02" }}</span>
-        <span class="arc-title">{{ .Title }}</span>
-      </span>
-      <span class="arc-words">+ {{ .WordCount }} 字</span>
+  <section class="void-grid" id="voidGrid">
+    {{ range $posts }}
+    {{- $tagStr := "" }}
+    {{- with .Params.tags }}{{ $tagStr = delimit . "," }}{{ end }}
+    <a class="void-card" href="{{ .RelPermalink }}" data-tags="{{ $tagStr }}">
+      <div class="void-meta">{{ .Date.Format "Jan 02, 2006" }} &nbsp;+&nbsp; {{ .WordCount }} 字</div>
+      <h3>{{ .Title }}</h3>
+      {{ with .Description }}<p>{{ . }}</p>{{ end }}
+      {{ with .Params.tags }}
+      <div class="void-tags">
+        {{ range first 3 . }}<span>#{{ . }}</span>{{ end }}
+      </div>
+      {{ end }}
     </a>
     {{ end }}
-  {{ end }}
+  </section>
 </main>
+
+<script>
+(function(){
+  var btns = document.querySelectorAll('#arcFilter .arc-tag-btn');
+  var cards = document.querySelectorAll('#voidGrid .void-card');
+  btns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var t = btn.getAttribute('data-tag');
+      btns.forEach(function(b){ b.classList.toggle('active', b === btn); });
+      cards.forEach(function(c){
+        if (t === 'all') { c.classList.remove('hidden'); return; }
+        var list = (c.getAttribute('data-tags') || '').split(',');
+        c.classList.toggle('hidden', list.indexOf(t) === -1);
+      });
+    });
+  });
+})();
+</script>
 {{ end }}

@@ -1,49 +1,52 @@
 {{ define "main" }}
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" />
 <style>
-  /* Exact blog.ixk.me Desktop 2-Column Split Homepage */
+  /* Exact blog.ixk.me 1:1 Desktop 2-Column Split Homepage */
   .home-split{
-    max-width:1120px;margin:0 auto;padding:64px 32px 56px;
-    display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:84px;align-items:start;
+    max-width:1080px;margin:0 auto;padding:64px 32px 56px;
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:84px;align-items:start;
   }
 
-  .home-left{position:sticky;top:72px}
+  .home-left{position:sticky;top:72px;max-width:440px}
   .home-avatar{
-    width:92px;height:92px;border-radius:50%;object-fit:cover;display:block;margin-bottom:20px;
+    width:92px;height:92px;border-radius:50%;object-fit:cover;display:block;margin-bottom:18px;
     box-shadow:0 6px 22px rgba(0,0,0,.07);
   }
   .home-name{
-    font:400 34px/1.2 var(--sans);color:var(--title);letter-spacing:-.4px;margin-bottom:8px;
+    font:600 42px/1.15 "Caveat",Georgia,serif;color:var(--title);letter-spacing:.03em;margin-bottom:6px;
   }
   .home-sub{
-    font-size:14.5px;font-weight:400;color:var(--muted);margin-bottom:26px;
+    font-size:14px;font-weight:400;color:var(--muted);margin-bottom:26px;
   }
   .home-bio p{
-    font-size:15px;line-height:1.9;color:var(--text);margin-bottom:16px;font-weight:400;
+    font-size:15px;line-height:1.92;color:var(--text);margin-bottom:16px;font-weight:400;
   }
   .home-bio a{color:var(--accent)}
   .home-bio a:hover{background:linear-gradient(transparent 60%,var(--accent-hover) 60%)}
 
   .home-right{min-width:0}
-  .home-more{margin-top:16px;font-size:13.5px}
+  .home-right .ixk-post{padding:16px 16px;margin:0 -16px 14px}
+  .home-more{margin-top:18px;font-size:13.5px}
 
-  @media(max-width:960px){
-    .home-split{grid-template-columns:1fr;gap:44px;padding:34px 20px 44px;max-width:740px}
-    .home-left{position:static}
+  @media(max-width:920px){
+    .home-split{grid-template-columns:1fr;gap:44px;padding:34px 20px 44px;max-width:720px}
+    .home-left{position:static;max-width:none}
   }
 </style>
 
 <main class="home-split">
   <section class="home-left">
-    <img class="home-avatar" src="/avatar.png" alt="CatEacc" />
-    <h1 class="home-name">CatEacc · 猫e</h1>
-    <div class="home-sub">猫e的技术 &amp; 生活日记 · 看实测延迟和吞吐数据说话。</div>
+    <img class="avatar home-avatar" src="/avatar.png" alt="CatEacc" />
+    <h1 class="home-name">CatEacc</h1>
+    <div class="home-sub">猫猫的技术 &amp; 生活日记 · 农村人喜欢去城里玩。</div>
 
     <div class="home-bio">
-      <p>你好，我是猫e，农村人喜欢去城里玩。平时主要折腾底层网络与服务器性能，是一个重度 VPS、软路由与 Homelab 爱好者。</p>
-      <p>长期专注双 ISP 住宅 VPS 静态本地画像、三网国际出口路由，以及开源自动化脚本——你可以在 <a href="/projects/">开源项目</a> 或 <a href="https://github.com/CatEacc" target="_blank" rel="noopener">GitHub</a> 里找到我维护的全部脚本（Xray / sing-box / ZeroLeak / 家宽验真），也可以顺手跑一下 <a href="/check.html">100 分防漏在线自检</a>。</p>
-      <p>除了写脚本和做实测，我也自营 <a href="/residential.html">LooriHost 原生双 ISP 住宅家宽</a>（美国 ATT / Verizon、台湾 HiNet + DMIT CN2 GIA 双线主备中转），配套 <a href="/start.html">30 秒上手指南</a>。</p>
-      <p>日常实测笔记和脚本更新会发在 <a href="https://t.me/CatCryptoMaster" target="_blank" rel="noopener">Telegram 频道</a>，折腾交流欢迎来 <a href="https://t.me/loorigroup" target="_blank" rel="noopener">Telegram 交流群</a>，需要看家宽实测和报价可以直接找 <a href="https://t.me/yuanshenSHBot" target="_blank" rel="noopener">私信客服</a>。</p>
-      <p>想了解更多？请看我的 <a href="/about/">自述</a>。</p>
+      <p>Hi，我是猫e（CatEacc），平时主要折腾底层网络、VPS 调优、软路由和 Homelab，顺手倒腾点本地大模型。</p>
+      <p>最早只是给自己写点懒人脚本省事，后来陆续把 Xray、sing-box、家宽验真和 ZeroLeak 整理开源了出来，你可以在 <a href="/projects/">这里</a> 找到我的完整项目列表。</p>
+      <p>写脚本和挑线路都只认实测延迟和吞吐数据，平时也自营 <a href="/residential.html">LooriHost 双 ISP 家宽</a>，实测笔记会随手发在 <a href="https://t.me/CatCryptoMaster" target="_blank" rel="noopener">Telegram 频道</a>。</p>
+      <p>这个小站就当成互联网上的一块自留地，记点踩过的坑。想了解更多？请看我的 <a href="/about/">自述</a>。</p>
     </div>
   </section>
 
@@ -53,7 +56,7 @@
       <a href="/archives/">全部归档</a>
     </div>
 
-    {{ range first 8 (where .Site.RegularPages "Section" "posts") }}
+    {{ range first 6 (where .Site.RegularPages "Section" "posts") }}
     <a class="ixk-post" href="{{ .RelPermalink }}">
       <h3>{{ .Title }}</h3>
       {{ with .Description }}<p>{{ . }}</p>{{ end }}
@@ -70,7 +73,7 @@
     {{ end }}
 
     <div class="home-more">
-      <a href="/archives/">查看全部 {{ len (where .Site.RegularPages "Section" "posts") }} 篇文章归档 &rarr;</a>
+      <a href="/archives/">查看全部 {{ len (where .Site.RegularPages "Section" "posts") }} 篇文章 &rarr;</a>
     </div>
   </section>
 </main>
