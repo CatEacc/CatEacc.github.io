@@ -30,25 +30,26 @@ cover: "/cover-fiber.jpg"
 
 ## OpenWRT 安装与实战配置（以 qBittorrent 为例）
 
-新版 OpenWRT 官方软件源已经直接收录了 `natmap` 和 LuCI 界面：
+OpenWRT 24.10 及官方软件源已经直接收录了 `natmap` 和 LuCI 界面（如果你刷的是较新的 OpenWRT 25.x / Snapshot，把 `opkg install` 换成 `apk add` 即可）：
 
 ```bash
 opkg update
 opkg install natmap luci-app-natmap
 ```
 
-装完如果你习惯命令行，也可以直接跑一条验证测试（把内网 `192.168.1.10` 的 `51413` 端口通过 STUN 打洞映射出来）：
+装完推荐直接在网页后台 **服务 -> NATMap** 里新建实例配置（比手敲命令行直观得多，也方便开机自启）：
+- **协议**：TCP（用于 BT/PT 监听或网页；WireGuard 选 UDP）
+- **绑定接口**：`wan`
+- **STUN 服务器**：`turn.cloudflare.com`（端口 `3478`，国内也可以换 `stun.miwifi.com` 或 `stun.chat.bilibili.com`）
+- **HTTP 保活服务器**：`cp.cloudflare.com` 或 `www.qq.com`（TCP 模式必填）
+- **转发目标**：填入内网 NAS 的 IP 与 qBittorrent 端口（例如 `192.168.1.10:51413`）
+- **通知脚本**：`/root/update_qb.sh`（每次公网映射端口变化时自动触发，脚本会收到 `$1` 公网 IP 和 `$2` 公网端口）
+
+如果想先在 SSH 里用命令行直接测试通不通，也可以手跑一行（不同版本 `natmap` 参数略有差异，以 `natmap -h` 为准）：
 
 ```bash
-natmap -s turn.cloudflare.com -h qq.com -b 51413 -t 192.168.1.10 -p 51413 -e /root/update_qb.sh
+natmap -s turn.cloudflare.com -h cp.cloudflare.com -b 51413 -t 192.168.1.10 -p 51413 -e /root/update_qb.sh
 ```
-
-几个核心参数说明：
-- `-s turn.cloudflare.com`：指定 STUN 服务器（也可以换国内延迟更低的 `stun.miwifi.com` 或 `stun.chat.bilibili.com`）。
-- `-h qq.com`：TCP 模式下用来保活的 HTTP Keep-Alive 目标，选一个国内响应快、支持持久连接的大站即可。
-- `-b 51413`：路由器本地绑定的出口端口。
-- `-t 192.168.1.10 -p 51413`：把打洞进来的公网流量转发给内网 NAS 的对应 IP 和端口。
-- `-e /root/update_qb.sh`：每次公网映射端口变化时自动执行的脚本，脚本会收到 `$1`（公网 IP）和 `$2`（公网端口）。
 
 ### 自动把打洞端口同步给 qBittorrent
 
