@@ -92,7 +92,7 @@
     <div class="home-sub">猫猫的技术 &amp; 生活日记 · 农村人喜欢去城里玩<span class="home-caret" aria-hidden="true"></span></div>
 
     <div class="home-bio">
-      <p>Hi👋，我是 猫e/acc (CatEacc)，也可以称呼为猫猫🌟。</p>
+      <p>Hi👋，我是 猫e/acc (CatEacc)，也可以称呼为猫猫🐈。</p>
       <p>我主要聚焦在 Linux Kernel Tuning、BGP &amp; Cross-Border Routing、Dual-ISP IP Profiling 以及 Zero-Leak Sandbox 相关的基础设施，偶尔折腾一下 Homelab。对设计、艺术和交互很感兴趣，但没有系统研究过。</p>
       <p>热爱开源社区，但是长期以来总是在折腾自己无人问津的项目👀，最近才开始为开源项目做出贡献😶。</p>
       <p>喜欢在空闲的时间造点有趣的东西，想法很多💡，但基本都是挖坑不填🕳，您可以在 <a href="/projects/">这里</a> 找到我的完整项目列表，新手也可以直接看 <a href="/start.html">30 秒上手指南</a>。</p>
@@ -109,14 +109,16 @@
 
     <div class="zk-list">
       {{ range $i, $p := first 2 (where .Site.RegularPages "Section" "posts") }}
+      {{- $firstTag := "" }}
+      {{- with $p.Params.tags }}{{ $firstTag = index . 0 }}{{ end }}
       {{- $cover := "/cover-fiber.jpg" }}
-      {{- if in $p.Params.tags "AI防封" }}{{ $cover = "/cover-prism.png" }}
-      {{- else if in $p.Params.tags "一键脚本" }}{{ $cover = "/cover-scripts.png" }}
+      {{- if eq $firstTag "AI防封" }}{{ $cover = "/cover-prism.png" }}
+      {{- else if or (eq $firstTag "一键脚本") (eq $firstTag "Xray") (eq $firstTag "sing-box") }}{{ $cover = "/cover-scripts.png" }}
       {{- end }}
       <a class="zk-card{{ if eq (mod $i 2) 1 }} rev{{ end }}" href="{{ $p.RelPermalink }}">
         <div class="zk-sum">
           <span class="zk-sum-lbl">&equiv; 摘要</span>
-          <p>{{ with $p.Description }}{{ . }}{{ else }}{{ $p.Summary | plainify }}{{ end }}</p>
+          <p>{{ with $p.Params.tagline }}{{ . }}{{ else }}{{ with $p.Description }}{{ . }}{{ else }}{{ $p.Summary | plainify }}{{ end }}{{ end }}</p>
         </div>
         <div class="zk-media">
           <img src="{{ $cover }}" alt="{{ $p.Title }}" loading="lazy" />
