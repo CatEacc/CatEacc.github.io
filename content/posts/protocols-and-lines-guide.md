@@ -5,7 +5,7 @@ categories: ["技术科普"]
 tags: ["网络协议", "线路", "代理搭建"]
 description: "一文分清直连、公网中转与 IPLC/IEPL 专线（拆穿低价假专线），对比 SS2022 / VLESS-REALITY / XHTTP / VLESS Encryption 后量子加密 / Hysteria 2 适用场景与选 SNI 避坑。"
 tagline: "一张表理清直连、中转、专线以及 REALITY 与 Hysteria 2 的真实差别。"
-cover: "/cover-fiber.jpg"
+cover: "/covers/beach.jpg"
 ---
 
 挑代理线路或自己搭 VPS 时，满屏都是 IPLC、IEPL、REALITY、XHTTP、VLESS Encryption、Hysteria 2 这些词。把“走什么路”和“用什么协议”两件事拆开看，基本就不会被营销话术绕进去。

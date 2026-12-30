@@ -6,7 +6,7 @@ tags: ["代理搭建"]
 description: "零基础纯小白逐屏实拍 Xray 一键搭建教程：含 SSH 登录防坑、脚本交互、v2rayN/v2rayNG 下载红框指引、四端防漏分流规则 3 连拍与 3x-ui 面板 6 连拍。"
 aliases: ["/posts/xray-script/"]
 tagline: "从买鸡、SSH 登录到四端防漏分流与 3x-ui 面板，零基础逐屏实拍搭建。"
-cover: "/cover-scripts.png"
+cover: "/covers/summer.jpg"
 ---
 
 **先用 3 句大白话看懂我们在干嘛（不用记任何英文术语）：**

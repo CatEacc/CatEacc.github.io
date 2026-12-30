@@ -5,7 +5,7 @@ categories: ["技术科普"]
 tags: ["家宽", "AI防封"]
 description: "用一栋 254 户居民楼讲透 Google 与 Meta 私有库按 /24 网段连坐送中的底层原理，并算清真住宅宽带成本账，拆穿几美元廉价 SOCKS5 伪家宽的端口切分陷阱。"
 tagline: "拆解 /24 网段连坐导致美国家宽被“送中”的原理，顺手避开廉价 SOCKS5 伪家宽。"
-cover: "/cover-prism.png"
+cover: "/covers/autumn.jpg"
 ---
 
 很多人买完美国住宅 IP 后会遇到两件百思不得其解的事：明明 MaxMind、IPinfo 全显示在美国，偏偏打开 Gemini 提示地区不可用、或者 Facebook / Instagram 直接被“送中”；还有人花了几美元买了号称“独享静态 SOCKS5 美国家宽”，结果刚登两天账号就废了。这两件事背后其实都有非常直白的工程原因。
