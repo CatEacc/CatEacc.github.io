@@ -1,8 +1,8 @@
 ---
-title: "为什么买了美国节点用 Claude / ChatGPT 还是封号？8 个隐形漏流坑"
+title: "Claude / ChatGPT 封号排查：8 个隐形漏流坑"
 date: 2026-11-23T16:12:00+08:00
 categories: ["技术科普"]
-tags: ["AI防封", "Claude", "防漏"]
+tags: ["AI防封", "安全隔离"]
 description: "明明买了美国节点甚至家宽，用 Claude Code / ChatGPT 依然封号或降智？盘点 8 个最容易忽略的本地、App 与链路漏流坑。"
 ---
 

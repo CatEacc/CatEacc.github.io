@@ -1,8 +1,8 @@
 ---
-title: "无公网 IPv4 怎么办？OpenWRT 用 STUN + natmap 打洞实战"
+title: "无公网 IPv4 用 OpenWRT 打洞实战"
 date: 2026-12-29T14:20:00+08:00
 categories: ["折腾实战"]
-tags: ["折腾", "OpenWRT", "NAT打洞", "STUN", "宽带"]
+tags: ["宽带路由", "Homelab"]
 tagline: "家里被运营商关进 CGNAT 大内网，只要是全锥形 NAT，用 natmap 照样能给 BT 和内网服务打通公网端口。"
 description: "实操在 OpenWRT 软路由上用 natmap 配合 STUN 穿透运营商 CGNAT（NAT1），无需公网 IPv4 即可为 qBittorrent、WireGuard 或内网网页服务拿到直连公网端口。"
 cover: "/cover-fiber.jpg"

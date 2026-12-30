@@ -1,8 +1,8 @@
 ---
-title: "线路与协议扫盲：直连 / 中转 / 专线、VLESS-REALITY / VLESS Encryption / Hysteria 2 怎么选？"
+title: "常见代理协议与线路扫盲"
 date: 2026-12-14T22:07:00+08:00
 categories: ["技术科普"]
-tags: ["科普", "协议", "线路避坑", "Xray", "sing-box"]
+tags: ["网络协议", "线路", "代理搭建"]
 description: "一文分清直连、公网中转与 IPLC/IEPL 专线（拆穿低价假专线），对比 SS2022 / VLESS-REALITY / XHTTP / VLESS Encryption 后量子加密 / Hysteria 2 适用场景与选 SNI 避坑。"
 ---
 

@@ -1,8 +1,8 @@
 ---
-title: "Hysteria 2 深度拆解：Brutal 拥塞控制、QUIC 0-RTT 与端口跳跃反 QoS"
+title: "Hysteria 2 原理与反 QoS 拆解"
 date: 2026-12-09T16:42:00+08:00
 categories: ["技术科普"]
-tags: ["科普", "Hysteria2", "sing-box", "协议"]
+tags: ["网络协议", "代理搭建"]
 description: "拆解 Hysteria 2 在高丢包跨境线路下依然能跑满带宽的三大底层机制：Brutal 固定速率拥塞控制、QUIC 0-RTT 连接迁移与端口跳跃反 QoS，并给出实操部署与局限说明。"
 ---
 
