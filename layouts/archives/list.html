@@ -1,32 +1,52 @@
 {{ define "main" }}
-<div class="single-wrap">
-  <section class="card">
-    <div class="border-beam"></div>
-    {{ $tags := .Site.Taxonomies.tags }}
-    <div class="card-title">标签索引（共 {{ len $tags }} 个）</div>
-    <div class="card-body">
-      <div class="tag-cloud">
-        {{ range $name, $taxonomy := $tags }}
-          <a href="{{ "/tags/" | relLangURL }}{{ $name | urlize }}/">{{ $name }} ({{ len $taxonomy }})</a>
-        {{ end }}
-      </div>
-    </div>
-  </section>
+{{- $posts := where .Site.RegularPages "Section" "posts" }}
+{{- $tags := .Site.Taxonomies.tags }}
+<style>
+  .arc-wrap{max-width:780px;margin:0 auto;padding:48px 28px 64px}
+  .arc-summary{font-size:13.5px;color:var(--muted);margin-bottom:32px}
+  .arc-tags{display:flex;flex-wrap:wrap;gap:10px 14px;margin-bottom:38px;font-size:13.5px}
+  .arc-tags a{color:var(--accent)}
+  .arc-tags a:hover{background:linear-gradient(transparent 60%,var(--accent-hover) 60%)}
+  .arc-year{font:400 20px/1.3 var(--mono);color:var(--title);margin:28px 0 12px}
+  .arc-row{
+    display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+    padding:9px 10px;margin:0 -10px;border-radius:5px;transition:background .16s ease;
+  }
+  .arc-row:hover{background:var(--hover-mist)}
+  .arc-row-l{display:flex;align-items:baseline;gap:16px;min-width:0}
+  .arc-date{font:12.5px/1 var(--mono);color:var(--muted);flex-shrink:0}
+  .arc-title{font-size:15.5px;font-weight:400;color:var(--title)}
+  .arc-words{font:12px/1 var(--mono);color:var(--muted);flex-shrink:0}
+  @media(max-width:640px){
+    .arc-wrap{padding:28px 18px 48px}
+    .arc-words{display:none}
+  }
+</style>
 
-  <section class="card no-tilt">
-    {{ $posts := where .Site.RegularPages "Section" "posts" }}
-    <div class="card-title">文章归档（共 {{ len $posts }} 篇）</div>
-    <div class="card-body">
-      {{ range $posts.GroupByDate "2006" }}
-        <h3 style="font-size:17px;font-weight:700;color:var(--ink);margin:8px 0 8px;font-family:var(--mono)">{{ .Key }}</h3>
-        {{ range .Pages }}
-        <div class="post-item">
-          <span class="post-date">{{ .Date.Format "01-02" }}</span>
-          <a class="post-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
-        </div>
-        {{ end }}
-      {{ end }}
-    </div>
-  </section>
-</div>
+<main class="arc-wrap">
+  <div class="ixk-sec-hd">
+    <h2>文章归档</h2>
+    <span>{{ len $posts }} 篇文章 · {{ len $tags }} 个标签</span>
+  </div>
+  <p class="arc-summary">按标签与时间线浏览全站实战笔记与脚本教程。</p>
+
+  <div class="arc-tags">
+    {{ range $name, $taxonomy := $tags }}
+      <a href="{{ "/tags/" | relLangURL }}{{ $name | urlize }}/">#{{ $name }} ({{ len $taxonomy }})</a>
+    {{ end }}
+  </div>
+
+  {{ range $posts.GroupByDate "2006" }}
+    <h3 class="arc-year">{{ .Key }}</h3>
+    {{ range .Pages }}
+    <a class="arc-row" href="{{ .RelPermalink }}">
+      <span class="arc-row-l">
+        <span class="arc-date">{{ .Date.Format "01-02" }}</span>
+        <span class="arc-title">{{ .Title }}</span>
+      </span>
+      <span class="arc-words">+ {{ .WordCount }} 字</span>
+    </a>
+    {{ end }}
+  {{ end }}
+</main>
 {{ end }}
