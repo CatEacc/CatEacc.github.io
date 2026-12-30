@@ -1,6 +1,6 @@
 ---
 title: "Windows Sandbox 隔离国产软件指南"
-date: 2026-12-28T17:15:00+08:00
+date: 2023-07-05T17:30:00+08:00
 categories: ["折腾实战"]
 tags: ["安全隔离"]
 tagline: "不想让某些刚需软件在宿主机后台扫盘驻留？用 Windows 自带沙箱写一份 .wsb 配置，关窗即毁。"

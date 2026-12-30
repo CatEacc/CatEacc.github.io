@@ -5,6 +5,7 @@ categories: ["技术科普"]
 tags: ["家宽", "AI防封"]
 tagline: "看清大厂真实风控库，6 条硬规则教你一眼辨真假家宽。"
 description: "梳理挑真双 ISP 住宅家宽的 6 条硬规则：先分清 IDC 机房与真家宽分工，看清大厂真正使用的风控数据库（MaxMind / IP2Location / BGP-RPKI / 滥用率），打假 NTT 骨干网与中文站伪纯净度评分。"
+cover: "/cover-fiber.jpg"
 ---
 
 做 Claude、ChatGPT、TikTok 或跨境电商的人，最容易交的智商税就是买到“贴牌假家宽”。把大厂真实风控逻辑和挑真家宽的硬标准讲透，几分钟就能自己辨真假。

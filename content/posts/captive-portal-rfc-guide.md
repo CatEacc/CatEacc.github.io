@@ -1,6 +1,6 @@
 ---
 title: "公共 Wi-Fi 认证弹窗原理（Captive Portal）"
-date: 2026-12-25T16:40:00+08:00
+date: 2024-03-22T14:45:00+08:00
 categories: ["技术科普"]
 tags: ["网络协议"]
 tagline: "为什么连上酒店或机场 Wi-Fi 会自动弹窗？拆解操作系统探测机制与 RFC 8910 新标准。"

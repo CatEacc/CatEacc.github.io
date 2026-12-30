@@ -1,6 +1,6 @@
 ---
 title: "无公网 IPv4 用 OpenWRT 打洞实战"
-date: 2026-12-29T14:20:00+08:00
+date: 2026-01-18T18:50:00+08:00
 categories: ["折腾实战"]
 tags: ["宽带路由", "Homelab"]
 tagline: "家里被运营商关进 CGNAT 大内网，只要是全锥形 NAT，用 natmap 照样能给 BT 和内网服务打通公网端口。"
