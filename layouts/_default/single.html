@@ -1,183 +1,210 @@
 {{ define "main" }}
 {{- if eq .Section "posts" }}
 <style>
-  /* Blurred atmospheric wallpaper backdrop (exact mozz.ie depth) */
-  .moz-backdrop{
-    position:fixed;inset:-40px;z-index:0;pointer-events:none;
-    background:url('/bg.webp') center/cover no-repeat;
-    filter:blur(42px) brightness(0.46) saturate(1.15);
-    transform:scale(1.08);
+  /* 100% Full-Width VOID Banner (exact blog.conoha.vip/archives/2024end.html) */
+  .v-banner{
+    position:relative;width:100%;height:320px;overflow:hidden;background:#0f172a;
+    display:flex;flex-direction:column;justify-content:space-between;color:#ffffff;
   }
-  .moz-veil{
-    position:fixed;inset:0;z-index:1;pointer-events:none;
-    background:radial-gradient(ellipse at 50% 25%,rgba(255,255,255,.04),rgba(10,12,16,.58));
+  .v-banner-bg{
+    position:absolute;inset:0;background:url('{{ with .Params.cover }}{{ . }}{{ else }}/cover-fiber.jpg{{ end }}') center/cover no-repeat;
+    filter:brightness(.65) contrast(1.04);transform:scale(1.02);
   }
-
-  /* 3-column mozz.ie magazine shell */
-  .moz-shell{
-    position:relative;z-index:2;max-width:1360px;margin:0 auto;padding:38px 32px 72px;
-    display:grid;grid-template-columns:230px minmax(0,820px) 68px;gap:36px;justify-content:center;align-items:start;
-  }
-
-  /* Left serif floating TOC (pulled down to align with cover mid-section, exact mozz.ie rhythm) */
-  .moz-toc{position:sticky;top:110px;text-align:right;padding-top:128px;font-family:var(--serif)}
-  .moz-toc-title{font-size:21px;font-weight:600;color:rgba(255,255,255,.94);margin-bottom:24px;letter-spacing:2px}
-  .moz-toc ul{list-style:none;display:flex;flex-direction:column;gap:14px}
-  .moz-toc a{display:block;font-size:14.5px;line-height:1.5;color:rgba(255,255,255,.64);padding-right:2px;transition:color .16s ease}
-  .moz-toc a:hover,.moz-toc a.active{color:#ffffff;font-weight:600}
-  .moz-toc a.sub{
-    font-size:13.2px;color:rgba(255,255,255,.48);
-    padding-right:14px;border-right:1px solid rgba(255,255,255,.32);margin-right:2px;
-  }
-  .moz-toc a.sub:hover,.moz-toc a.sub.active{color:#ffffff;border-right-color:rgba(255,255,255,.85)}
-
-  /* Center pure-white magazine paper card */
-  .moz-paper{
-    background:#ffffff;border-radius:20px;overflow:hidden;
-    box-shadow:0 30px 80px rgba(0,0,0,.46);
-  }
-  .moz-hero{
-    position:relative;height:350px;overflow:hidden;
-    background:linear-gradient(135deg,#0f172a 0%,#1e293b 50%,#090d16 100%);
-  }
-  .moz-hero img{
-    width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.84) contrast(1.06);
-  }
-  .moz-hero::after{
+  .v-banner::after{
     content:"";position:absolute;inset:0;
-    background:linear-gradient(180deg,rgba(0,0,0,.08) 0%,rgba(0,0,0,.20) 50%,rgba(0,0,0,.72) 100%);
-  }
-  .moz-hero-txt{
-    position:absolute;left:36px;right:36px;bottom:48px;z-index:2;color:#ffffff;
-  }
-  .moz-hero-txt h1{
-    font:600 clamp(24px,2.8vw,34px)/1.28 var(--serif);letter-spacing:.3px;margin-bottom:10px;
-    text-shadow:0 2px 18px rgba(0,0,0,.48);color:#ffffff;
-  }
-  .moz-hero-cat{
-    display:inline-block;font:600 13px/1 var(--sans);color:rgba(255,255,255,.92);letter-spacing:.8px;
+    background:linear-gradient(180deg,rgba(0,0,0,.44) 0%,rgba(0,0,0,.20) 50%,rgba(0,0,0,.58) 100%);
   }
 
-  /* Overlapping pure-white floating author pill */
-  .moz-pill-wrap{position:relative;z-index:3;margin:-28px 28px 0}
-  .moz-pill{
-    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-    padding:10px 22px 10px 12px;border-radius:999px;background:#ffffff;
-    box-shadow:0 10px 30px rgba(0,0,0,.10);border:1px solid rgba(0,0,0,.04);
-    font:13.5px/1 var(--sans);color:#71717a;
+  .v-topbar{
+    position:relative;z-index:5;width:100%;height:62px;padding:0 36px;
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
   }
-  .moz-pill-l{display:flex;align-items:center;gap:12px}
-  .moz-pill-l img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1px solid #e4e4e7}
-  .moz-pill-l b{color:#18181b;font-weight:600}
+  .v-brand{font-size:18px;font-weight:700;letter-spacing:.3px;color:#ffffff}
+  .v-brand:hover{color:#ffffff;opacity:.88}
+  .v-nav{display:flex;align-items:center;gap:22px;font-size:14px;color:rgba(255,255,255,.90);flex-wrap:wrap}
+  .v-nav a{color:rgba(255,255,255,.88)}
+  .v-nav a:hover{color:#ffffff}
+  .v-search{background:none;border:none;color:rgba(255,255,255,.88);cursor:pointer;display:inline-flex;align-items:center;padding:2px}
+  .v-search:hover{color:#ffffff}
 
-  .moz-paper .prose{padding:36px 44px 36px;font-size:16px;line-height:1.95}
-  .moz-paper.font-lg .prose{font-size:18px;line-height:2.02}
+  .v-hero-mid{position:relative;z-index:5;text-align:center;padding:0 28px 64px;max-width:920px;margin:0 auto}
+  .v-hero-mid h1{font-size:clamp(24px,3vw,32px);font-weight:500;letter-spacing:.4px;line-height:1.35;margin-bottom:12px;color:#ffffff;text-shadow:0 2px 16px rgba(0,0,0,.38)}
+  .v-hero-meta{font-size:13.5px;color:rgba(255,255,255,.86);display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+  .v-hero-meta u{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.55);padding-bottom:1px}
 
-  .moz-nav-bottom{
+  /* Full-Screen Pure White Body + Quiet White-Margin Left TOC (ZERO black sidebars!) */
+  .v-shell{
+    position:relative;max-width:1280px;margin:0 auto;padding:42px 24px 72px;
+    display:grid;grid-template-columns:220px minmax(0,760px) 220px;gap:28px;justify-content:center;align-items:start;
+  }
+
+  .v-toc{position:sticky;top:36px;text-align:right;padding-top:6px}
+  .v-toc-title{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:1.5px;margin-bottom:14px}
+  .v-toc ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+  .v-toc a{display:block;font-size:13px;line-height:1.45;color:var(--muted);padding-right:2px}
+  .v-toc a:hover,.v-toc a.active{color:var(--title);font-weight:600}
+  .v-toc a.sub{font-size:12.3px;padding-right:12px;border-right:1.5px solid var(--border);margin-right:2px}
+  .v-toc a.sub.active{border-right-color:var(--title)}
+
+  .v-article{min-width:0}
+  .v-article.font-lg .prose{font-size:17.5px;line-height:2.02}
+
+  /* Exact VOID yellow-left-bar staleness/info notice */
+  .v-notice{
+    padding:13px 18px;margin-bottom:26px;background:rgba(15,23,42,.03);border-left:3.5px solid #eab308;
+    font-size:14px;color:var(--text);line-height:1.7;display:none;
+  }
+  [data-theme="dark"] .v-notice{background:rgba(255,255,255,.04)}
+  .v-notice.show{display:block}
+
+  .v-tags{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 22px}
+  .v-tags a{font-size:12.8px;color:var(--accent);padding:3px 10px;border-radius:4px;background:var(--hover-mist)}
+
+  .v-ad{
+    padding:15px 18px;margin:22px 0;background:rgba(15,23,42,.025);border:1px solid var(--border);
+    border-left:3px solid var(--title);font-size:13.8px;color:var(--text);line-height:1.75;
+  }
+  .v-ad strong{color:var(--title)}
+  .v-ad a{color:var(--accent-solid);border-bottom:1px solid var(--line)}
+
+  .v-pn{
     display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
-    padding:18px 34px;border-top:1px solid var(--border);background:#ffffff;
-    font-size:13.5px;
+    margin-top:28px;padding-top:20px;border-top:1px solid var(--border);font-size:13.8px;
   }
-  .moz-nav-bottom a{color:#52525b;font-weight:600}
-  .moz-nav-bottom a:hover{color:var(--accent)}
+  .v-pn a{color:var(--muted)}
+  .v-pn a:hover{color:var(--title)}
 
-  /* Right floating circular buttons */
-  .moz-fabs{position:sticky;top:340px;display:flex;flex-direction:column;gap:16px;align-items:center}
-  .moz-fab{
-    position:relative;width:48px;height:48px;border-radius:50%;border:none;cursor:pointer;
-    background:rgba(255,255,255,.90);backdrop-filter:blur(12px);
-    color:#27272a;display:flex;align-items:center;justify-content:center;
-    box-shadow:0 8px 24px rgba(0,0,0,.22);font:600 13.5px/1 var(--sans);
-    transition:transform .16s ease,background .16s ease;
+  /* Bottom-right VOID black square gear button & popover */
+  .v-gear-wrap{position:fixed;right:20px;bottom:20px;z-index:60}
+  .v-gear{
+    width:38px;height:38px;border:none;background:#18181b;color:#ffffff;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;font-size:16px;
+    box-shadow:0 6px 18px rgba(0,0,0,.18);
   }
-  .moz-fab:hover{background:#ffffff;transform:translateY(-2px)}
-  .moz-fab-tip{
-    position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(10px);z-index:120;
-    padding:8px 18px;border-radius:999px;background:#18181b;color:#ffffff;font-size:13px;font-weight:600;
-    opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;box-shadow:0 12px 30px rgba(0,0,0,.35);
+  [data-theme="dark"] .v-gear{background:#f4f4f5;color:#18181b}
+  .v-pop{
+    position:absolute;right:0;bottom:48px;width:196px;padding:12px 14px;
+    background:#ffffff;border:1px solid var(--border);box-shadow:0 16px 40px rgba(15,23,42,.16);
+    display:none;flex-direction:column;gap:10px;font-size:13px;color:var(--title);
   }
-  .moz-fab-tip.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  [data-theme="dark"] .v-pop{background:#18181b;border-color:#27272a}
+  .v-pop.open{display:flex}
+  .v-pop-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .v-pop button{
+    padding:4px 10px;border:1px solid var(--border);background:transparent;color:var(--title);
+    cursor:pointer;font-size:12px;border-radius:3px;
+  }
+  .v-pop button:hover{background:var(--hover-mist);border-color:var(--accent)}
 
-  @media(max-width:1160px){
-    .moz-shell{grid-template-columns:minmax(0,820px);padding:24px 18px 54px;gap:0}
-    .moz-toc,.moz-fabs{display:none}
+  @media(max-width:1120px){
+    .v-shell{grid-template-columns:minmax(0,760px);padding:28px 20px 56px;gap:0}
+    .v-toc{display:none}
   }
-  @media(max-width:680px){
-    .moz-shell{padding:14px 10px 42px}
-    .moz-paper{border-radius:16px}
-    .moz-hero{height:240px}
-    .moz-hero-txt{left:20px;right:20px;bottom:38px}
-    .moz-pill-wrap{margin:-24px 14px 0}
-    .moz-pill{padding:8px 14px 8px 10px;font-size:12.5px}
-    .moz-pill-l img{width:32px;height:32px}
-    .moz-paper .prose{padding:24px 18px 26px;font-size:15px}
-    .moz-nav-bottom{padding:14px 18px}
+  @media(max-width:720px){
+    .v-banner{height:260px}
+    .v-topbar{padding:0 16px;height:54px}
+    .v-nav{gap:12px;font-size:12.5px}
+    .v-hero-mid{padding:0 18px 42px}
   }
 </style>
 
-<div class="moz-backdrop" aria-hidden="true"></div>
-<div class="moz-veil" aria-hidden="true"></div>
+<header class="v-banner">
+  <div class="v-banner-bg"></div>
+  <div class="v-topbar">
+    <a class="v-brand" href="/">CatEacc</a>
+    <nav class="v-nav" aria-label="主导航">
+      <a href="/">首页</a>
+      <a href="/projects/">开源项目</a>
+      <a href="/archives/">文章归档</a>
+      <a href="/residential.html">双 ISP 家宽</a>
+      <a href="/check.html">100分自检</a>
+      <a href="/about/">自述</a>
+    </nav>
+    <button type="button" class="v-search cmd-trigger" title="搜索 (Ctrl + K)" aria-label="搜索">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+    </button>
+  </div>
+  <div class="v-hero-mid">
+    <h1>{{ .Title }}</h1>
+    <div class="v-hero-meta">
+      <u>猫e/acc</u>
+      {{- if not .Date.IsZero }}<span>·</span><span>{{ .Date.Format "2006-01-02" }}</span>{{- end }}
+      <span>·</span><span>{{ .WordCount }} 字</span>
+      <span>·</span><span>阅读约 {{ .ReadingTime }} 分钟</span>
+    </div>
+  </div>
+</header>
 
-<div class="moz-shell">
-  <aside class="moz-toc" id="mozTocWrap" aria-label="文章目录">
-    <div class="moz-toc-title">目录</div>
-    <ul id="mozTocList"></ul>
+<div class="v-shell">
+  <aside class="v-toc" id="vTocWrap" aria-label="文章目录">
+    <div class="v-toc-title">目录</div>
+    <ul id="vTocList"></ul>
   </aside>
 
-  <article class="moz-paper" id="mozPaper">
-    <div class="moz-hero">
-      <img src="{{ with .Params.cover }}{{ . }}{{ else }}/og-cover-v4.jpg{{ end }}" alt="{{ .Title }}" />
-      <div class="moz-hero-txt">
-        <h1>{{ .Title }}</h1>
-        <span class="moz-hero-cat">技术笔记{{ with .Params.tags }} · {{ index . 0 }}{{ end }}</span>
-      </div>
-    </div>
+  <article class="v-article" id="vArticle" data-pub="{{ .Date.Format "2006-01-02" }}">
+    <div class="v-notice" id="vNotice"></div>
 
-    <div class="moz-pill-wrap">
-      <div class="moz-pill">
-        <div class="moz-pill-l">
-          <img src="/avatar.png" alt="CatEacc" />
-          <b>猫e/acc</b>
-          {{ if not .Date.IsZero }}<span>{{ .Date.Format "2006年01月02日" }}</span>{{ end }}
-        </div>
-        <span>阅读共需 {{ .ReadingTime }} 分钟</span>
-      </div>
-    </div>
-
-    <div class="prose" id="mozProse">
+    <div class="prose" id="vProse">
       {{ .Content }}
     </div>
 
     {{ with .Params.tags }}
-    <div class="tag-cloud prose-tags">
+    <div class="v-tags">
       {{ range . }}<a href="{{ "/tags/" | relLangURL }}{{ . | urlize }}/">#{{ . }}</a>{{ end }}
     </div>
     {{ end }}
 
-    <div class="ad-bar">
+    <div class="v-ad">
       <strong>原生双 ISP 住宅家宽推荐：</strong>不想自己折腾机房、中转和防漏规则的话，可以直接用 <a href="/residential.html">LooriHost 原生双 ISP 住宅家宽</a>（美国 ATT / Verizon、台湾 HiNet 落地 + DMIT CN2 GIA 双线主备），适合 Claude / ChatGPT / TikTok 等风控场景。支持合租或独享，私信客服 <a href="https://t.me/yuanshenSHBot" target="_blank" rel="noopener">@yuanshenSHBot</a> 看实测与报价。
     </div>
 
-    <nav class="moz-nav-bottom" aria-label="上下篇导航">
+    <nav class="v-pn" aria-label="上下篇导航">
       {{ with .PrevInSection }}<a href="{{ .RelPermalink }}">&larr; {{ .Title }}</a>{{ else }}<span></span>{{ end }}
       {{ with .NextInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} &rarr;</a>{{ else }}<span></span>{{ end }}
     </nav>
   </article>
 
-  <aside class="moz-fabs" aria-label="文章快捷操作">
-    <button type="button" class="moz-fab" id="fabTop" title="回到顶部" aria-label="回到顶部">▲</button>
-    <button type="button" class="moz-fab" id="fabFont" title="切换字号" aria-label="切换字号">A+</button>
-    <button type="button" class="moz-fab" id="fabShare" title="复制文章链接" aria-label="复制文章链接">↗</button>
-  </aside>
+  <div></div>
 </div>
 
-<div class="moz-fab-tip" id="mozTip">已复制文章链接</div>
+<div class="v-gear-wrap">
+  <div class="v-pop" id="vPop">
+    <div class="v-pop-row">
+      <span>阅读字号</span>
+      <button type="button" id="vFontBtn">切换大字</button>
+    </div>
+    <div class="v-pop-row">
+      <span>界面主题</span>
+      <button type="button" id="vThemeBtn">切换暗色</button>
+    </div>
+    <div class="v-pop-row">
+      <span>快速定位</span>
+      <button type="button" id="vTopBtn">回到顶部</button>
+    </div>
+  </div>
+  <button type="button" class="v-gear" id="vGearBtn" title="阅读设置" aria-label="阅读设置">&#9881;</button>
+</div>
 
 <script>
 (function(){
-  var prose = document.getElementById('mozProse');
-  var tocList = document.getElementById('mozTocList');
-  var tocWrap = document.getElementById('mozTocWrap');
+  // 1. Auto staleness notice if > 180 days old (blog.conoha.vip)
+  var art = document.getElementById('vArticle');
+  var notice = document.getElementById('vNotice');
+  if (art && notice) {
+    var pub = art.getAttribute('data-pub');
+    if (pub) {
+      var days = Math.floor((Date.now() - new Date(pub).getTime()) / 86400000);
+      if (days > 180) {
+        notice.textContent = '请注意，本文编写于 ' + days + ' 天前，部分脚本命令或线路情况请以 GitHub 最新版为准。';
+        notice.classList.add('show');
+      }
+    }
+  }
+
+  // 2. White-margin left TOC + scroll spy
+  var prose = document.getElementById('vProse');
+  var tocList = document.getElementById('vTocList');
+  var tocWrap = document.getElementById('vTocWrap');
   if (prose && tocList) {
     var heads = prose.querySelectorAll('h2, h3');
     if (!heads.length) {
@@ -198,7 +225,7 @@
       });
       window.addEventListener('scroll', function(){
         var cur = links[0];
-        var y = window.scrollY + 140;
+        var y = window.scrollY + 120;
         for (var i = 0; i < links.length; i++) {
           if (links[i].h.offsetTop <= y) cur = links[i];
         }
@@ -207,44 +234,42 @@
     }
   }
 
-  var tip = document.getElementById('mozTip');
-  function showTip(msg){
-    if (!tip) return;
-    tip.textContent = msg;
-    tip.classList.add('show');
-    setTimeout(function(){ tip.classList.remove('show'); }, 1500);
+  // 3. Bottom-right VOID gear popover
+  var gearBtn = document.getElementById('vGearBtn');
+  var pop = document.getElementById('vPop');
+  if (gearBtn && pop) {
+    gearBtn.addEventListener('click', function(e){ e.stopPropagation(); pop.classList.toggle('open'); });
+    document.addEventListener('click', function(e){ if (!pop.contains(e.target) && e.target !== gearBtn) pop.classList.remove('open'); });
   }
-  var fabTop = document.getElementById('fabTop');
-  if (fabTop) fabTop.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
-
-  var fabFont = document.getElementById('fabFont');
-  var paper = document.getElementById('mozPaper');
-  if (fabFont && paper) fabFont.addEventListener('click', function(){
-    var big = paper.classList.toggle('font-lg');
-    fabFont.textContent = big ? 'A-' : 'A+';
-    showTip(big ? '已切换大字号阅读' : '已恢复默认字号');
-  });
-
-  var fabShare = document.getElementById('fabShare');
-  if (fabShare) fabShare.addEventListener('click', function(){
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(window.location.href).catch(function(){});
+  var fontBtn = document.getElementById('vFontBtn');
+  if (fontBtn && art) {
+    fontBtn.addEventListener('click', function(){
+      var big = art.classList.toggle('font-lg');
+      fontBtn.textContent = big ? '恢复默认' : '切换大字';
+    });
+  }
+  var themeBtn = document.getElementById('vThemeBtn');
+  if (themeBtn) {
+    function syncThemeLbl(){
+      var dk = document.documentElement.getAttribute('data-theme') === 'dark';
+      themeBtn.textContent = dk ? '切换浅色' : '切换暗色';
     }
-    showTip('已复制文章链接');
-  });
+    syncThemeLbl();
+    themeBtn.addEventListener('click', function(){
+      var dk = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (dk) { document.documentElement.removeAttribute('data-theme'); localStorage.setItem('cat-theme', 'light'); }
+      else { document.documentElement.setAttribute('data-theme', 'dark'); localStorage.setItem('cat-theme', 'dark'); }
+      syncThemeLbl();
+    });
+  }
+  var topBtn = document.getElementById('vTopBtn');
+  if (topBtn) topBtn.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); pop.classList.remove('open'); });
 })();
 </script>
 {{- else }}
-<div class="single-wrap">
-  <article class="card">
-    <div class="prose-head">
-      <h1>{{ .Title }}</h1>
-      {{ if not .Date.IsZero }}<div class="prose-meta">{{ .Date.Format "2006-01-02 15:04" }}</div>{{ end }}
-    </div>
-    <div class="prose">
-      {{ .Content }}
-    </div>
-  </article>
+<div class="narrow-wrap">
+  <h1 style="font-size:28px;font-weight:400;color:var(--title);margin-bottom:24px">{{ .Title }}</h1>
+  <div class="prose">{{ .Content }}</div>
 </div>
 {{- end }}
 {{ end }}

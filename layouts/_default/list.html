@@ -1,18 +1,18 @@
 {{ define "main" }}
-<div class="single-wrap">
-  <section class="card">
-    <div class="card-title" style="font-size:20px">{{ if eq .Kind "term" }}{{ .Title }}{{ else }}{{ .Title }}{{ end }}</div>
-    <div class="card-body">
-      {{ range .Pages }}
-      <div class="post-item">
-        {{ if not .Date.IsZero }}<span class="post-date">{{ .Date.Format "2006-01-02" }}</span>{{ end }}
-        <a class="post-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
-      </div>
-      {{ end }}
-      <div style="margin-top:16px;font-size:14px">
-        <a href="/archives/">&larr; 返回全部文章归档</a>
-      </div>
+<main class="narrow-wrap">
+  <div class="ixk-sec-hd">
+    <h2># {{ .Title }}</h2>
+    <a href="/archives/">&larr; 返回全部归档</a>
+  </div>
+  {{ range .Pages }}
+  <a class="ixk-post" href="{{ .RelPermalink }}">
+    <h3>{{ .Title }}</h3>
+    {{ with .Description }}<p>{{ . }}</p>{{ end }}
+    <div class="ixk-post-meta">
+      {{ if not .Date.IsZero }}<span>{{ .Date.Format "2006/01/02" }}</span><i></i>{{ end }}
+      <span>{{ .WordCount }} 字</span>
     </div>
-  </section>
-</div>
+  </a>
+  {{ end }}
+</main>
 {{ end }}
