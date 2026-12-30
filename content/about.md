@@ -32,19 +32,6 @@ Hi，远方的朋友，很高兴能和你在这片小天地相遇。
 - **准准前端折腾玩家**，技术栈：Hugo、HTML、CSS、JavaScript、TypeScript。
 - **准准准 UI/UX 设计师**，技术栈：N/A。
 
-## Digital Products
-
-- Lenovo ThinkStation P340 Tiny × 2（Homelab Compute Cluster）
-- Dual x86 Mini PCs（Soft Router / Edge Services）
-- QNAP 4-Bay NAS（Primary Storage & Backup）
-- UGREEN NASync 4-Bay NAS（Media & Secondary Storage）
-- GL.iNet Wi-Fi 7 Router（Beryl / Slate Series）
-- Huawei OptiXstar B610 & Enterprise ONT（Optical Network Terminal）
-- DOTX DX-1009N（8 × 1G + 1 × 10G SFP+ Switch）
-- MERCURY SE109（9-Port 2.5G Ethernet Switch）
-- Standalone LCD UPS（Rack Power Backup）
-- OnePlus Ace 3 Keqing Custom Edition（原神刻晴定制机）
-
 ## Blog
 
 - 关于小站，是我在互联网上的一片小天地。
@@ -60,7 +47,20 @@ Hi，远方的朋友，很高兴能和你在这片小天地相遇。
 - Telegram 交流群：[@loorigroup](https://t.me/loorigroup)
 - 私信联系：[@yuanshenSHBot](https://t.me/yuanshenSHBot)（本人亲自回复，聊折腾或看家宽实测都可以）
 
-## Support
+## Digital Products
+
+- Lenovo ThinkStation P340 Tiny × 2（Homelab Compute Cluster）
+- Dual x86 Mini PCs（Soft Router / Edge Services）
+- QNAP 4-Bay NAS（Primary Storage & Backup）
+- UGREEN NASync 4-Bay NAS（Media & Secondary Storage）
+- GL.iNet Wi-Fi 7 Router（Beryl / Slate Series）
+- Huawei OptiXstar B610 & Enterprise ONT（Optical Network Terminal）
+- DOTX DX-1009N（8 × 1G + 1 × 10G SFP+ Switch）
+- MERCURY SE109（9-Port 2.5G Ethernet Switch）
+- Standalone LCD UPS（Rack Power Backup）
+- OnePlus Ace 3 Keqing Custom Edition（原神刻晴定制机）
+
+## Donate
 
 救救快要破产的测试机博主吧 (/ω＼)（逃。
 

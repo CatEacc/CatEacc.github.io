@@ -53,16 +53,20 @@
 
   .about-right{position:sticky;top:52px}
   .about-toc{
-    display:flex;flex-direction:column;gap:9px;
-    padding-left:14px;border-left:1px dashed var(--line);
+    display:flex;flex-direction:column;gap:10px;
   }
   .about-toc a{
-    font-size:13.2px;line-height:1.5;color:var(--muted);
-    transition:color .15s ease;display:block;
+    font-size:14px;line-height:1.5;color:var(--muted);
+    display:flex;align-items:baseline;gap:6px;width:fit-content;
+    transition:color .25s ease;
   }
-  .about-toc a::before{content:"- ";opacity:.55}
-  .about-toc a:hover,.about-toc a.active{color:var(--accent)}
-  .about-toc a.active{font-weight:500}
+  .about-toc a::before{content:"-";color:var(--muted);opacity:.65}
+  .about-toc a span{
+    background-image:linear-gradient(to right,transparent,transparent),linear-gradient(to right,var(--accent-hover),var(--accent-hover));
+    background-size:100% 42%,0 42%;background-position:100% 100%,0 100%;background-repeat:no-repeat;
+    transition:background-size .3s ease,color .25s ease;padding:0 2px;
+  }
+  .about-toc a:hover span,.about-toc a.active span{background-size:0 42%,100% 42%;color:var(--text)}
 
   @media(max-width:1060px){
     .about-grid{grid-template-columns:210px minmax(0,1fr);gap:40px}
@@ -91,7 +95,6 @@
       {{ .Content }}
 
       <section class="about-comments" id="comments">
-        <h2 id="guestbook">留言板</h2>
         <div class="giscus-wrap" id="giscus-wrap"></div>
       </section>
     </div>
@@ -125,7 +128,14 @@ document.querySelectorAll('.about-prose code').forEach(function(el){
     if(!h.id)h.id='sec-'+h.textContent.trim().toLowerCase().replace(/[^a-z0-9\u4e00-\u9fa5]+/g,'-');
     var a=document.createElement('a');
     a.href='#'+h.id;
-    a.textContent=h.textContent.trim();
+    var sp=document.createElement('span');
+    sp.textContent=h.textContent.trim();
+    a.appendChild(sp);
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      h.scrollIntoView({behavior:'smooth',block:'start'});
+      if(history.replaceState)history.replaceState(null,'','#'+h.id);
+    });
     toc.appendChild(a);
     return a;
   });
