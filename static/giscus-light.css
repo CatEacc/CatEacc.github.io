@@ -1,0 +1,84 @@
+/*! CatEacc Minimal Light Giscus Theme */
+main {
+  --color-prettylights-syntax-comment: #6e7781;
+  --color-prettylights-syntax-constant: #0550ae;
+  --color-prettylights-syntax-entity: #6639ba;
+  --color-prettylights-syntax-storage-modifier-import: #24292f;
+  --color-prettylights-syntax-entity-tag: #116329;
+  --color-prettylights-syntax-keyword: #cf222e;
+  --color-prettylights-syntax-string: #0a3069;
+  --color-btn-text: #27272a;
+  --color-btn-bg: rgba(255, 255, 255, 0.85);
+  --color-btn-border: rgba(15, 23, 42, 0.12);
+  --color-btn-shadow: none;
+  --color-btn-inset-shadow: none;
+  --color-btn-hover-bg: #f4f4f5;
+  --color-btn-hover-border: rgba(79, 70, 229, 0.35);
+  --color-btn-active-bg: #e4e4e7;
+  --color-btn-active-border: rgba(79, 70, 229, 0.45);
+  --color-btn-primary-text: #ffffff;
+  --color-btn-primary-bg: #4f46e5;
+  --color-btn-primary-border: transparent;
+  --color-btn-primary-shadow: none;
+  --color-btn-primary-inset-shadow: none;
+  --color-btn-primary-hover-bg: #4338ca;
+  --color-btn-primary-hover-border: transparent;
+  --color-btn-primary-selected-bg: #3730a3;
+  --color-btn-primary-selected-shadow: none;
+  --color-btn-primary-disabled-text: rgba(255, 255, 255, 0.75);
+  --color-btn-primary-disabled-bg: rgba(79, 70, 229, 0.5);
+  --color-btn-primary-disabled-border: transparent;
+  --color-fg-default: rgba(0, 7, 20, 0.78);
+  --color-fg-muted: rgba(0, 7, 27, 0.50);
+  --color-fg-subtle: rgba(0, 7, 27, 0.42);
+  --color-canvas-default: transparent;
+  --color-canvas-overlay: #ffffff;
+  --color-canvas-inset: rgba(255, 255, 255, 0.92);
+  --color-canvas-subtle: rgba(255, 255, 255, 0.65);
+  --color-border-default: rgba(15, 23, 42, 0.10);
+  --color-border-muted: rgba(15, 23, 42, 0.07);
+  --color-neutral-muted: rgba(79, 70, 229, 0.06);
+  --color-accent-fg: #4f46e5;
+  --color-accent-emphasis: #4f46e5;
+  --color-accent-muted: rgba(79, 70, 229, 0.25);
+  --color-accent-subtle: rgba(79, 70, 229, 0.07);
+  --color-danger-fg: #dc2626;
+  --color-primer-shadow-focus: 0 0 0 3px rgba(79, 70, 229, 0.18);
+}
+
+main .gsc-comment-box {
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(15, 23, 42, 0.09);
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.03);
+}
+
+main .gsc-comment-box-tabs {
+  background: transparent;
+  border-bottom: 1px dashed rgba(54, 0, 255, 0.12);
+}
+
+main .gsc-comment-box-textarea {
+  background: transparent;
+  border-color: transparent;
+  font-size: 14.5px;
+}
+
+main .gsc-comment-box-textarea:focus {
+  border-color: rgba(79, 70, 229, 0.28);
+  box-shadow: none;
+}
+
+main .gsc-comment > div {
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+main .gsc-comment-header {
+  background: transparent;
+}
+
+main .gsc-reactions {
+  display: none;
+}
