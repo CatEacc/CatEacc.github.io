@@ -7,7 +7,7 @@
 */
 (function(){
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var bgMode = localStorage.getItem('cat-bg') || 'coline';
+  var bgMode = localStorage.getItem('cat-bg') || 'clean';
 
   function getTheme(){
     return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
