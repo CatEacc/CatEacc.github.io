@@ -69,19 +69,22 @@
 
 <script>
 (function(){
-  var btns = document.querySelectorAll('#arcFilter .arc-tag-btn');
+  var btns = Array.from(document.querySelectorAll('#arcFilter .arc-tag-btn'));
   var cards = document.querySelectorAll('#voidGrid .void-card');
-  btns.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var t = btn.getAttribute('data-tag');
-      btns.forEach(function(b){ b.classList.toggle('active', b === btn); });
-      cards.forEach(function(c){
-        if (t === 'all') { c.classList.remove('hidden'); return; }
-        var list = (c.getAttribute('data-tags') || '').split(',');
-        c.classList.toggle('hidden', list.indexOf(t) === -1);
-      });
+  function applyTag(t){
+    var target = (t || 'all').toLowerCase();
+    btns.forEach(function(b){ b.classList.toggle('active', (b.getAttribute('data-tag') || '').toLowerCase() === target); });
+    cards.forEach(function(c){
+      if (target === 'all') { c.classList.remove('hidden'); return; }
+      var list = (c.getAttribute('data-tags') || '').toLowerCase().split(',');
+      c.classList.toggle('hidden', list.indexOf(target) === -1);
     });
+  }
+  btns.forEach(function(btn){
+    btn.addEventListener('click', function(){ applyTag(btn.getAttribute('data-tag')); });
   });
+  var initTag = new URLSearchParams(window.location.search).get('tag');
+  if (initTag) applyTag(initTag);
 })();
 </script>
 {{ end }}
