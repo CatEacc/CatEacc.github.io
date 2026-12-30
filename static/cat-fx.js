@@ -1,13 +1,16 @@
 /* CatEacc Lively Editorial Interactions Suite
    1. Unified Light/Dark Theme & Giscus Sync
    2. Switchable Canvas Background (Coline Geometric Hairlines / Drifting Sakura / Clean)
-   3. Bottom-Right Floating Control Panel + Scroll-Progress Back-to-Top
-   4. Bottom-Left Collapsible Ambient BGM Drawer (Zero-dependency Web Audio pure-tone player)
-   5. Soft Click Ripple + Scroll Reveal + Global Ctrl+K Command Palette
+   3. Cyber Candy Ribbon Trail (Pink #ff1e7a -> Electric Blue #00a8ff, toggleable in panel)
+   4. 3D Card Tilt + Cursor Spotlight + Magnetic Buttons
+   5. Bottom-Right Control Panel + Scroll-Progress Back-to-Top + BGM Drawer
+   6. Soft Click Ripple + Scroll Reveal + Click-to-Copy + Global Ctrl+K Command Palette
 */
 (function(){
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var isTouchNarrow = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || ('ontouchstart' in window && window.innerWidth < 900);
   var bgMode = localStorage.getItem('cat-bg') || 'clean';
+  var trailOn = localStorage.getItem('cat-trail') !== 'off';
 
   function getTheme(){
     return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
@@ -213,6 +216,10 @@
     if (panelChips.bg) {
       panelChips.bg.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-val') === bgMode); });
     }
+    if (panelChips.trail) {
+      var tv = trailOn ? 'on' : 'off';
+      panelChips.trail.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-val') === tv); });
+    }
   }
 
   if (!document.body.classList.contains('post-void')) {
@@ -231,6 +238,11 @@
           '<button type="button" class="cat-chip" data-kind="bg" data-val="sakura">樱花</button>' +
           '<button type="button" class="cat-chip" data-kind="bg" data-val="clean">纯净</button>' +
         '</div>' +
+        '<div class="cat-panel-ttl">鼠标拖尾</div>' +
+        '<div class="cat-panel-row last">' +
+          '<button type="button" class="cat-chip" data-kind="trail" data-val="on">开启</button>' +
+          '<button type="button" class="cat-chip" data-kind="trail" data-val="off">关闭</button>' +
+        '</div>' +
       '</div>' +
       '<button type="button" class="cat-fab-btn cat-fab-top" id="catTopBtn" title="回到顶部" aria-label="回到顶部">' +
         '<svg class="ring" viewBox="0 0 42 42"><circle id="catRing" cx="21" cy="21" r="19" stroke-dasharray="119.38" stroke-dashoffset="119.38"/></svg>' +
@@ -247,6 +259,7 @@
     var ring = document.getElementById('catRing');
     panelChips.theme = Array.from(panel.querySelectorAll('[data-kind="theme"]'));
     panelChips.bg = Array.from(panel.querySelectorAll('[data-kind="bg"]'));
+    panelChips.trail = Array.from(panel.querySelectorAll('[data-kind="trail"]'));
     syncPanelUI();
 
     panelBtn.addEventListener('click', function(e){
@@ -264,6 +277,13 @@
         bgMode = b.getAttribute('data-val');
         localStorage.setItem('cat-bg', bgMode);
         if (window._catRenderBg) window._catRenderBg(false);
+        syncPanelUI();
+      });
+    });
+    panelChips.trail.forEach(function(b){
+      b.addEventListener('click', function(){
+        trailOn = b.getAttribute('data-val') === 'on';
+        localStorage.setItem('cat-trail', trailOn ? 'on' : 'off');
         syncPanelUI();
       });
     });
@@ -400,7 +420,7 @@
     });
   })();
 
-  // 4. Soft Click Ripple + Scroll Reveal
+  // 4. Soft Click Ripple + Scroll Reveal + Cyber Candy Ribbon Trail + 3D Tilt & Spotlight + Magnetic Buttons
   if (!reduced) {
     document.addEventListener('pointerdown', function(e){
       if (e.button !== 0) return;
@@ -418,6 +438,7 @@
         entries.forEach(function(en){
           if (en.isIntersecting) {
             en.target.classList.add('shown');
+            setTimeout(function(){ en.target.classList.add('tilt-ready'); }, 500);
             io.unobserve(en.target);
           }
         });
@@ -426,6 +447,99 @@
         el.classList.add('cat-reveal');
         el.style.transitionDelay = Math.min(i * 45, 220) + 'ms';
         io.observe(el);
+      });
+    }
+
+    if (!isTouchNarrow) {
+      // 4.1 Cyber Candy Cursor Ribbon Trail (Electric Blue -> Cat-Eye Pink)
+      var tcv = document.createElement('canvas');
+      tcv.setAttribute('aria-hidden', 'true');
+      tcv.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999;';
+      document.body.appendChild(tcv);
+      var tctx = tcv.getContext('2d');
+      var tdpr = Math.min(window.devicePixelRatio || 1, 2);
+      function resizeTrail(){
+        tcv.width = Math.floor(window.innerWidth * tdpr);
+        tcv.height = Math.floor(window.innerHeight * tdpr);
+        tctx.setTransform(tdpr, 0, 0, tdpr, 0, 0);
+      }
+      resizeTrail();
+      window.addEventListener('resize', resizeTrail, { passive: true });
+
+      var pts = [];
+      var MAX_PTS = 22;
+      window.addEventListener('pointermove', function(e){
+        if (!trailOn) return;
+        pts.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+        if (pts.length > MAX_PTS) pts.shift();
+      }, { passive: true });
+
+      function drawRibbon(){
+        tctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        if (trailOn) {
+          var now = performance.now();
+          while (pts.length && now - pts[0].t > 280) pts.shift();
+          if (pts.length > 2) {
+            for (var i = 1; i < pts.length; i++) {
+              var p0 = pts[i - 1], p1 = pts[i];
+              var ratio = i / pts.length;
+              // Interpolate from Electric Blue (0,168,255) at tail to Cat-Eye Pink (255,30,122) at head
+              var cr = Math.round(0 + 255 * ratio);
+              var cg = Math.round(168 + (30 - 168) * ratio);
+              var cb = Math.round(255 + (122 - 255) * ratio);
+              var alpha = ratio * 0.72;
+              tctx.beginPath();
+              tctx.moveTo(p0.x, p0.y);
+              tctx.lineTo(p1.x, p1.y);
+              tctx.strokeStyle = 'rgba(' + cr + ',' + cg + ',' + cb + ',' + alpha.toFixed(3) + ')';
+              tctx.lineWidth = Math.max(0.8, ratio * 2.8);
+              tctx.lineCap = 'round';
+              tctx.stroke();
+            }
+          }
+        } else if (pts.length) {
+          pts.length = 0;
+        }
+        requestAnimationFrame(drawRibbon);
+      }
+      requestAnimationFrame(drawRibbon);
+
+      // 4.2 Subtle 3D Card Tilt + Cursor Spotlight (<= 3.8 deg)
+      var spotCards = document.querySelectorAll('.cat-spot');
+      spotCards.forEach(function(el){
+        el.addEventListener('pointermove', function(e){
+          if (el.classList.contains('cat-reveal') && !el.classList.contains('tilt-ready')) return;
+          var r = el.getBoundingClientRect();
+          var x = e.clientX - r.left, y = e.clientY - r.top;
+          el.style.setProperty('--mx', x.toFixed(1) + 'px');
+          el.style.setProperty('--my', y.toFixed(1) + 'px');
+          var nx = (x / r.width) - 0.5;
+          var ny = (y / r.height) - 0.5;
+          var maxDeg = el.classList.contains('proj-item') ? 2.6 : 3.8;
+          var rx = ny * -maxDeg * 2;
+          var ry = nx * maxDeg * 2;
+          el.style.transition = 'transform 100ms cubic-bezier(.22,1,.36,1), box-shadow 220ms ease, border-color 220ms ease';
+          el.style.transform = 'perspective(1100px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-3px)';
+        });
+        el.addEventListener('pointerleave', function(){
+          if (el.classList.contains('cat-reveal') && !el.classList.contains('tilt-ready')) return;
+          el.style.transition = 'transform 380ms cubic-bezier(.22,1,.36,1), box-shadow 220ms ease, border-color 220ms ease';
+          el.style.transform = '';
+        });
+      });
+
+      // 4.3 Magnetic Buttons
+      var magBtns = document.querySelectorAll('.cmd-trigger, .theme-trigger, .cat-fab-btn, .arc-cat-btn, .proj-copy');
+      magBtns.forEach(function(b){
+        b.addEventListener('pointermove', function(e){
+          var r = b.getBoundingClientRect();
+          var dx = Math.max(-4, Math.min(4, (e.clientX - (r.left + r.width / 2)) * 0.22));
+          var dy = Math.max(-4, Math.min(4, (e.clientY - (r.top + r.height / 2)) * 0.22));
+          b.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0)';
+        });
+        b.addEventListener('pointerleave', function(){
+          b.style.transform = '';
+        });
       });
     }
   }
