@@ -50,46 +50,65 @@
   .proj-foot span{transition:transform .2s ease,color .2s ease}
   .proj-item:hover .proj-foot span{color:var(--accent-solid);transform:translateX(2px)}
 
-  /* Elevated Frosted Modal (Mounted on body, clean single-line scrollable commands) */
+  /* Hover Floating Preview Card (Desktop) */
+  .proj-preview-pop{
+    position:fixed;z-index:200;width:360px;padding:8px;border-radius:14px;pointer-events:none;
+    background:rgba(255,255,255,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border:1px solid rgba(79,70,229,.22);box-shadow:0 22px 54px rgba(15,23,42,.18);
+    opacity:0;transform:translateY(8px) scale(.96);transition:opacity .18s ease,transform .18s cubic-bezier(.22,1,.36,1);
+  }
+  [data-theme="dark"] .proj-preview-pop{background:rgba(24,24,27,.96);border-color:rgba(129,140,248,.28);box-shadow:0 22px 54px rgba(0,0,0,.55)}
+  .proj-preview-pop.show{opacity:1;transform:translateY(0) scale(1)}
+  .proj-preview-pop img{width:100%;height:auto;display:block;border-radius:9px;background:#0b0e17}
+  .proj-preview-cap{font:11.5px/1.4 var(--mono);color:var(--muted);text-align:center;padding-top:6px}
+  @media(max-width:960px){.proj-preview-pop{display:none}}
+
+  /* Elevated Frosted Modal (Mounted on body, zero ugly scrollbars, inline preview image) */
   .m-bg{
     position:fixed;inset:0;z-index:260;display:flex;align-items:center;justify-content:center;padding:20px;
-    background:rgba(15,23,42,.48);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    background:rgba(15,23,42,.52);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
     opacity:0;pointer-events:none;transition:opacity .2s ease;
   }
   .m-bg.open{opacity:1;pointer-events:auto}
   .m-box{
-    width:100%;max-width:680px;border-radius:18px;padding:28px 30px;
-    background:rgba(255,255,255,.97);border:1px solid rgba(79,70,229,.16);
-    box-shadow:0 32px 80px rgba(15,23,42,.24);max-height:88vh;overflow-y:auto;
+    width:100%;max-width:760px;border-radius:18px;padding:26px 28px;
+    background:rgba(255,255,255,.98);border:1px solid rgba(79,70,229,.16);
+    box-shadow:0 32px 80px rgba(15,23,42,.26);max-height:90vh;overflow-y:auto;
     transform:scale(.95) translateY(8px);transition:transform .22s cubic-bezier(.22,1,.36,1);
+    scrollbar-width:thin;
   }
   .m-bg.open .m-box{transform:scale(1) translateY(0)}
-  [data-theme="dark"] .m-box{background:rgba(24,24,27,.97);border-color:rgba(129,140,248,.22);box-shadow:0 32px 80px rgba(0,0,0,.6)}
-  .m-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;padding-bottom:14px;border-bottom:1px dashed var(--line)}
-  .m-hd h2{font-size:21px;font-weight:700;color:var(--title);letter-spacing:-.2px}
+  [data-theme="dark"] .m-box{background:rgba(24,24,27,.98);border-color:rgba(129,140,248,.22);box-shadow:0 32px 80px rgba(0,0,0,.6)}
+  .m-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px dashed var(--line)}
+  .m-hd h2{font-size:20px;font-weight:700;color:var(--title);letter-spacing:-.2px}
   .m-close{
     width:32px;height:32px;border-radius:8px;background:transparent;border:1px solid transparent;
     font-size:20px;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
     transition:all .15s ease;
   }
   .m-close:hover{background:var(--hover-mist);border-color:var(--border);color:var(--title)}
-  .m-desc{font-size:14.2px;color:var(--text);line-height:1.8;margin-bottom:14px}
-  .m-list{margin:0 0 18px 20px;font-size:13.8px;color:var(--text);line-height:1.8}
-  .m-list li{margin-bottom:6px}
-  .m-clabel{font-size:12.5px;font-weight:600;color:var(--muted);margin:12px 0 6px}
-  .m-cbox{
-    display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;border-radius:10px;
-    background:#14161f;border:1px solid rgba(255,255,255,.08);color:#e2e8f0;
-    font:12.5px/1.5 var(--mono);margin-bottom:8px;
+  .m-shot{
+    width:100%;max-height:300px;object-fit:cover;object-position:top center;display:block;
+    border-radius:12px;border:1px solid var(--border);margin-bottom:16px;background:#0b0e17;cursor:zoom-in;
   }
-  .m-cbox code{white-space:nowrap;overflow-x:auto;flex:1;min-width:0;padding-bottom:2px;scrollbar-width:thin}
+  .m-desc{font-size:14px;color:var(--text);line-height:1.75;margin-bottom:12px}
+  .m-list{margin:0 0 16px 20px;font-size:13.6px;color:var(--text);line-height:1.75}
+  .m-list li{margin-bottom:5px}
+  .m-clabel{font-size:12.4px;font-weight:600;color:var(--muted);margin:12px 0 6px}
+  .m-cbox{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:10px;
+    background:#14161f;border:1px solid rgba(255,255,255,.08);color:#e2e8f0;
+    font:12px/1.5 var(--mono);margin-bottom:8px;
+  }
+  .m-cbox code{white-space:nowrap;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none;-ms-overflow-style:none}
+  .m-cbox code::-webkit-scrollbar{display:none}
   .m-cbox button{
     border:1px solid rgba(129,140,248,.35);background:rgba(99,102,241,.18);color:#e0e7ff;
     padding:5px 12px;border-radius:7px;cursor:pointer;font:600 12px/1 var(--sans);flex-shrink:0;
     transition:all .15s ease;
   }
   .m-cbox button:hover{background:#4f46e5;color:#ffffff;border-color:#4f46e5}
-  .m-foot{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--border-soft);font-size:13.5px}
+  .m-foot{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid var(--border-soft);font-size:13.5px}
   .m-foot a{
     padding:8px 18px;border-radius:9px;border:1px solid var(--border);color:var(--title);font-weight:500;
     transition:all .16s ease;
@@ -167,11 +186,17 @@
 <div class="m-bg" id="projModal" aria-hidden="true">
   <div class="m-box" role="dialog" aria-modal="true">
     <div class="m-hd"><h2 id="pmTitle"></h2><button type="button" class="m-close" id="pmClose">&times;</button></div>
+    <img class="m-shot" id="pmShot" src="" alt="项目运行预览" />
     <p class="m-desc" id="pmDesc"></p>
     <ul class="m-list" id="pmList"></ul>
     <div id="pmCmds"></div>
     <div class="m-foot" id="pmFoot"></div>
   </div>
+</div>
+
+<div class="proj-preview-pop" id="projPreviewPop" aria-hidden="true">
+  <img id="projPreviewImg" src="" alt="实时预览" />
+  <div class="proj-preview-cap" id="projPreviewCap"></div>
 </div>
 
 <script>
@@ -198,19 +223,44 @@
   });
 
   var DATA = {
-    xray: { title: 'vps-xray-runbook (v1.4.0)', desc: 'Xray & 3x-ui 生产级一键安装与管理脚本，提供 25MB 无面板纯 JSON 与 3x-ui 双模式。', points: ['支持 VLESS-REALITY、XHTTP 与后量子 VLESS Encryption (X25519 + ML-KEM-768)', '内置 48 站非 CF 优选 SNI 每日自动测速池', '默认封禁出站 TCP 25，支持家宽链式分流与 WARP 解锁'], cmds: [{ l: '无面板纯 JSON 版（推荐，~25MB）', c: 'bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/pure.sh)' }, { l: '3x-ui 面板版（默认锁 127.0.0.1）', c: 'bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/setup.sh)' }], p: { t: 'GitHub 仓库', u: 'https://github.com/CatEacc/vps-xray-runbook', e: true }, s: { t: '小白图文教程', u: '/posts/xray-beginner-guide/' } },
-    singbox: { title: 'vps-singbox-runbook (v1.3.4)', desc: '256M 小鸡专用 sing-box 极简脚本，常驻约 20MB 内存。', points: ['一键部署 VLESS-REALITY + Hysteria 2（含端口跳跃与 Salamander 混淆）', '内置优选非 CF SNI 自动测速与出站 TCP 25 防护', '输出 v2rayN / Mihomo / Shadowrocket 通用导入配置'], cmds: [{ l: '一键安装与管理脚本', c: 'bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-singbox-runbook/main/singbox.sh)' }], p: { t: 'GitHub 仓库', u: 'https://github.com/CatEacc/vps-singbox-runbook', e: true }, s: { t: '256M 图文教程', u: '/posts/singbox-beginner-guide/' } },
-    zeroleak: { title: 'ZeroLeak (v1.1.3)', desc: 'Claude / ChatGPT / Codex 三档防封隔离工作台。', points: ['模式 A：108KB 免 Docker 单文件原生隔离', '模式 B/C：Docker 双容器物理断网锁，断线 0 字节回退国内宽带', '内置双引擎家宽体检与一键验收脚本'], cmds: [{ l: 'Windows 一键总控菜单', c: 'irm https://raw.githubusercontent.com/CatEacc/ZeroLeak/main/install.ps1 | iex' }, { l: 'macOS / Linux 一键总控菜单', c: 'bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/ZeroLeak/main/install.sh)' }], p: { t: 'GitHub 仓库', u: 'https://github.com/CatEacc/ZeroLeak', e: true }, s: { t: '下载最新 Release', u: 'https://github.com/CatEacc/ZeroLeak/releases/latest', e: true } },
-    check: { title: 'vps-ip-check (v1.2.0)', desc: '真双 ISP 住宅家宽多库验真脚本，配套四端 AI 防漏分流规则。', points: ['交叉验证双 ISP、/24 网段、Claude 地区与国内 IPv6 前缀', '附带 v2rayN / 小火箭 / Mihomo 四端 AI 防漏规则', '配套 100 分网页在线自检'], cmds: [{ l: 'Linux / VPS 端', c: 'bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/check.sh)' }, { l: 'Windows PowerShell 端', c: 'irm https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/check.ps1 | iex' }], p: { t: '进入 100 分在线自检', u: '/check.html' }, s: { t: 'GitHub 仓库', u: 'https://github.com/CatEacc/vps-ip-check', e: true } },
-    tuning: { title: 'vps-linux-tuning (v1.1.2)', desc: 'Linux VPS 内核 BBR + fq 调优与出站 TCP 25 防护脚本。', points: ['按物理内存自动分档防 OOM', '默认开启 BBRv1 + fq 跨洋抗丢包队列', '修改前自动备份 sysctl，支持一键回滚'], cmds: [{ l: 'Linux 一键调优', c: 'bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/tune.sh)' }], p: { t: 'GitHub 仓库', u: 'https://github.com/CatEacc/vps-linux-tuning', e: true }, s: { t: '三网线路科普', u: '/posts/three-network-routes/' } },
-    clash: { title: 'vps-clash-runbook (v1.0.4)', desc: 'Mihomo / FlClash 零 DNS 泄露与家宽链式代理覆写脚本。', points: ['内置零泄露 Fake-IP + DoH/DoT 加密解析', '原生支持 dialer-proxy 中转 + 住宅家宽链式代理', '全量切换 MetaCubeX 官方 mrs 二进制规则集'], cmds: [{ l: '一键配置脚本', c: 'bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-clash-runbook/main/clash.sh)' }], p: { t: 'GitHub 仓库', u: 'https://github.com/CatEacc/vps-clash-runbook', e: true }, s: { t: '链式家宽教程', u: '/posts/relay-residential-zero-drift/' } }
+    xray: { title: 'vps-xray-runbook (v1.4.0)', img: 'https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/xray_pure_menu.png', desc: 'Xray & 3x-ui 生产级一键安装与管理脚本，提供 25MB 无面板纯 JSON 与 3x-ui 双模式。', points: ['支持 VLESS-REALITY、XHTTP 与后量子 VLESS Encryption (X25519 + ML-KEM-768)', '内置 48 站非 CF 优选 SNI 每日自动测速池', '默认封禁出站 TCP 25，支持家宽链式分流与 WARP 解锁'], cmds: [{ l: '无面板纯 JSON 版（推荐，~25MB）', c: 'bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/pure.sh)' }, { l: '3x-ui 面板版（默认锁 127.0.0.1）', c: 'bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/setup.sh)' }], p: { t: 'GitHub 仓库', u: 'https://github.com/CatEacc/vps-xray-runbook', e: true }, s: { t: '小白图文教程', u: '/posts/xray-beginner-guide/' } },
+    singbox: { title: 'vps-singbox-runbook (v1.3.4)', img: 'https://raw.githubusercontent.com/CatEacc/vps-singbox-runbook/main/docs/singbox_menu.png', desc: '256M 小鸡专用 sing-box 极简脚本，常驻约 20MB 内存。', points: ['一键部署 VLESS-REALITY + Hysteria 2（含端口跳跃与 Salamander 混淆）', '内置优选非 CF SNI 自动测速与出站 TCP 25 防护', '输出 v2rayN / Mihomo / Shadowrocket 通用导入配置'], cmds: [{ l: '一键安装与管理脚本', c: 'bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-singbox-runbook/main/singbox.sh)' }], p: { t: 'GitHub 仓库', u: 'https://github.com/CatEacc/vps-singbox-runbook', e: true }, s: { t: '256M 图文教程', u: '/posts/singbox-beginner-guide/' } },
+    zeroleak: { title: 'ZeroLeak (v1.1.3)', img: 'https://raw.githubusercontent.com/CatEacc/ZeroLeak/main/docs/zeroleak_preview.png', desc: 'Claude / ChatGPT / Codex 三档防封隔离工作台。', points: ['模式 A：108KB 免 Docker 单文件原生隔离', '模式 B/C：Docker 双容器物理断网锁，断线 0 字节回退国内宽带', '内置双引擎家宽体检与一键验收脚本'], cmds: [{ l: 'Windows 一键总控菜单', c: 'irm https://raw.githubusercontent.com/CatEacc/ZeroLeak/main/install.ps1 | iex' }, { l: 'macOS / Linux 一键总控菜单', c: 'bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/ZeroLeak/main/install.sh)' }], p: { t: 'GitHub 仓库', u: 'https://github.com/CatEacc/ZeroLeak', e: true }, s: { t: '下载最新 Release', u: 'https://github.com/CatEacc/ZeroLeak/releases/latest', e: true } },
+    check: { title: 'vps-ip-check (v1.2.0)', img: 'https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/docs/ip_check_preview.png', desc: '真双 ISP 住宅家宽多库验真脚本，配套四端 AI 防漏分流规则。', points: ['交叉验证双 ISP、/24 网段、Claude 地区与国内 IPv6 前缀', '附带 v2rayN / 小火箭 / Mihomo 四端 AI 防漏规则', '配套 100 分网页在线自检'], cmds: [{ l: 'Linux / VPS 端', c: 'bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/check.sh)' }, { l: 'Windows PowerShell 端', c: 'irm https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/check.ps1 | iex' }], p: { t: '进入 100 分在线自检', u: '/check.html' }, s: { t: 'GitHub 仓库', u: 'https://github.com/CatEacc/vps-ip-check', e: true } },
+    tuning: { title: 'vps-linux-tuning (v1.1.2)', img: 'https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/docs/tuning_preview.png', desc: 'Linux VPS 内核 BBR + fq 调优与出站 TCP 25 防护脚本。', points: ['按物理内存自动分档防 OOM', '默认开启 BBRv1 + fq 跨洋抗丢包队列', '修改前自动备份 sysctl，支持一键回滚'], cmds: [{ l: 'Linux 一键调优', c: 'bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-linux-tuning/main/tune.sh)' }], p: { t: 'GitHub 仓库', u: 'https://github.com/CatEacc/vps-linux-tuning', e: true }, s: { t: '三网线路科普', u: '/posts/three-network-routes/' } },
+    clash: { title: 'vps-clash-runbook (v1.0.4)', img: 'https://raw.githubusercontent.com/CatEacc/vps-clash-runbook/main/docs/clash_preview.png', desc: 'Mihomo / FlClash 零 DNS 泄露与家宽链式代理覆写脚本。', points: ['内置零泄露 Fake-IP + DoH/DoT 加密解析', '原生支持 dialer-proxy 中转 + 住宅家宽链式代理', '全量切换 MetaCubeX 官方 mrs 二进制规则集'], cmds: [{ l: '一键配置脚本', c: 'bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-clash-runbook/main/clash.sh)' }], p: { t: 'GitHub 仓库', u: 'https://github.com/CatEacc/vps-clash-runbook', e: true }, s: { t: '链式家宽教程', u: '/posts/relay-residential-zero-drift/' } }
   };
 
   var bg = document.getElementById('projModal');
+  var pop = document.getElementById('projPreviewPop');
+  var popImg = document.getElementById('projPreviewImg');
+  var popCap = document.getElementById('projPreviewCap');
   if (bg && bg.parentNode !== document.body) document.body.appendChild(bg);
+  if (pop && pop.parentNode !== document.body) document.body.appendChild(pop);
+
+  function hidePop(){ if (pop) pop.classList.remove('show'); }
+  function showPop(k, ev){
+    var d = DATA[k]; if (!d || !d.img || !pop) return;
+    if (popImg.src !== d.img) popImg.src = d.img;
+    popCap.textContent = d.title + ' · 点击查看完整命令';
+    var pw = 360, ph = 250;
+    var x = ev.clientX + 20;
+    var y = ev.clientY - 40;
+    if (x + pw > window.innerWidth - 16) x = ev.clientX - pw - 20;
+    if (y + ph > window.innerHeight - 16) y = window.innerHeight - ph - 16;
+    if (y < 68) y = 68;
+    pop.style.left = Math.max(16, x) + 'px';
+    pop.style.top = y + 'px';
+    pop.classList.add('show');
+  }
+
   function openM(k){
+    hidePop();
     var d = DATA[k]; if (!d) return;
     document.getElementById('pmTitle').textContent = d.title;
+    var shot = document.getElementById('pmShot');
+    if (shot && d.img) { shot.src = d.img; shot.style.display = 'block'; shot.onclick = function(){ window.open(d.img, '_blank', 'noopener'); }; }
+    else if (shot) { shot.style.display = 'none'; }
     document.getElementById('pmDesc').textContent = d.desc;
     document.getElementById('pmList').innerHTML = d.points.map(function(x){ return '<li>' + x + '</li>'; }).join('');
     document.getElementById('pmCmds').innerHTML = d.cmds.map(function(c, i){
@@ -225,7 +275,13 @@
     bg.classList.add('open'); bg.setAttribute('aria-hidden', 'false');
   }
   function closeM(){ bg.classList.remove('open'); bg.setAttribute('aria-hidden', 'true'); }
-  document.querySelectorAll('[data-modal]').forEach(function(el){ el.addEventListener('click', function(){ openM(el.getAttribute('data-modal')); }); });
+  document.querySelectorAll('[data-modal]').forEach(function(el){
+    var k = el.getAttribute('data-modal');
+    el.addEventListener('click', function(){ openM(k); });
+    el.addEventListener('mouseenter', function(e){ if (!bg.classList.contains('open')) showPop(k, e); });
+    el.addEventListener('mousemove', function(e){ if (!bg.classList.contains('open') && pop.classList.contains('show')) showPop(k, e); });
+    el.addEventListener('mouseleave', hidePop);
+  });
   document.getElementById('pmClose').addEventListener('click', closeM);
   bg.addEventListener('click', function(e){ if (e.target === bg) closeM(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && bg.classList.contains('open')) closeM(); });
