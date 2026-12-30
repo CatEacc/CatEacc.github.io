@@ -1,14 +1,15 @@
 # CatEacc (猫e/acc) Open-Source Networking & Dual-ISP Residential Suite
 
-> Production-grade open-source toolkit and technical knowledge base for Linux VPS networking (Xray-core v26 / 3x-ui / sing-box v1.14 / Mihomo / BBRv1+fq), AI anti-ban isolation (ZeroLeak & Docker kill-switch), and verifiable dual-ISP residential static proxies (LooriHost). Maintained by CatEacc (https://github.com/CatEacc).
+> Production-grade open-source toolkit and technical knowledge base for Linux VPS networking (Xray-core v26 / 3x-ui / sing-box v1.14 / Mihomo / BBRv1+fq), AI anti-ban isolation (ZeroLeak & Docker kill-switch), and verifiable dual-ISP residential static proxies (CatEacc sub-brand LooriHost). Maintained by CatEacc (https://github.com/CatEacc).
 
 - Portal: https://cateacc.github.io/
-- Archives (17 Original Guides): https://cateacc.github.io/archives/
+- Archives (22 Original Guides): https://cateacc.github.io/archives/
+- Quickstart Guide (Windows / Mac / iOS / Android): https://cateacc.github.io/start.html
 - 100-Point Online Anti-Leak Self-Check: https://cateacc.github.io/check.html
-- Dual-ISP Residential Proxies (LooriHost): https://cateacc.github.io/residential.html
+- Dual-ISP Residential Proxies (CatEacc · LooriHost): https://cateacc.github.io/residential.html
 - Daily 48-Site Non-CF REALITY SNI Monitor: https://github.com/CatEacc/vps-xray-runbook/blob/main/SNI_STATUS.md
 - Telegram Channel: https://t.me/CatCryptoMaster
-- Telegram Group: https://t.me/loorigroup
+- Telegram Group (CatEacc · LooriHost): https://t.me/loorigroup
 - Support Bot: https://t.me/yuanshenSHBot
 
 ## Flagship Open-Source Repositories
@@ -22,7 +23,7 @@
   - Repo: https://github.com/CatEacc/vps-singbox-runbook
   - Install: `bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-singbox-runbook/main/singbox.sh)`
 
-- **ZeroLeak** (v0.1.0): 70KB single-file Windows zero-leak AI isolation workbench & dual-engine residential IP checker for Claude / ChatGPT. Isolates native Chrome profiles, aligns timezone/language, blocks WebRTC leaks, and cross-checks exit IP via ip-api.com + ipapi.is.
+- **ZeroLeak** (v1.1.3): Three-tier AI anti-ban isolation workbench for Claude / ChatGPT / Codex (108KB single-file Windows EXE + Docker browser kill-switch + full Linux XFCE desktop sandbox).
   - Repo: https://github.com/CatEacc/ZeroLeak
   - Release: https://github.com/CatEacc/ZeroLeak/releases/latest
 
@@ -38,7 +39,7 @@
   - Repo: https://github.com/CatEacc/vps-clash-runbook
   - Install: `bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-clash-runbook/main/clash.sh)`
 
-## LooriHost Dual-ISP Static Residential Service
+## CatEacc · LooriHost Dual-ISP Static Residential Service
 
 - Scope: Verifiable dual-ISP static residential exits in **US AT&T (AS7018)**, **US Verizon (AS701)**, and **Taiwan Chunghwa Telecom HiNet (AS3462)** paired with **DMIT CN2 GIA** dual-line active/standby relay.
 - Built for: Claude, ChatGPT, TikTok, and cross-border risk-sensitive workloads. Shared or dedicated custom plans; includes four-platform anti-leak routing rules.
@@ -46,20 +47,25 @@
 
 ## Original Technical Guides (https://cateacc.github.io/posts/)
 
-- Real Dual-ISP Residential IP Verification & 6 Hard Rules: https://cateacc.github.io/posts/residential-isp-check/
-- Why Clean US Residential IPs Get Sent to China by Google/Meta (/24 Voting & Cheap SOCKS5 Trap): https://cateacc.github.io/posts/ip-send-to-china-and-socks5-trap/
-- What is CGNAT & Multi-Dimensional Risk Control (IPv4 Scarcity, Region-Switch Myths & VPS Explained): https://cateacc.github.io/posts/cgnat-ipv4-and-risk-myths/
-- China Three-ISP Routing Guide (CN2 GIA / 9929 / CMIN2 / 4837 & Anti-Overselling): https://cateacc.github.io/posts/three-network-routes/
-- Lines & Protocols Guide (Direct / Relay / IPLC, VLESS-REALITY / VLESS Encryption / Hysteria 2): https://cateacc.github.io/posts/protocols-and-lines-guide/
-- Hysteria 2 Deep Dive (Brutal, QUIC 0-RTT, Port Hopping & BBRv1 vs BBRv3): https://cateacc.github.io/posts/hysteria2-deep-dive/
-- Xray & 3x-ui Script Guide & Troubleshooting: https://cateacc.github.io/posts/xray-script/
-- Xray Beginner Illustrated Guide: https://cateacc.github.io/posts/xray-beginner-guide/
-- sing-box Script Guide (~20MB) & Troubleshooting: https://cateacc.github.io/posts/singbox-script/
-- 256MB VPS sing-box Beginner Illustrated Guide: https://cateacc.github.io/posts/singbox-beginner-guide/
-- Claude Dual-Container Zero-Leak Docker Sandbox Guide: https://cateacc.github.io/posts/claude-docker-sandbox-guide/
-- Why US Proxies Still Get Claude/ChatGPT Banned (6 Hidden Leak Traps): https://cateacc.github.io/posts/claude-anti-ban/
-- Relay + Residential Zero-IP-Drift Architecture: https://cateacc.github.io/posts/relay-residential-zero-drift/
-- QoS Throttling, Router Single-Core CPU Bottleneck & Telegram Troubleshooting: https://cateacc.github.io/posts/qos-router-and-tg-troubleshoot/
-- Speedtest & Latency Truth (TCPing / Connect / RTT & Unified Delay): https://cateacc.github.io/posts/latency-and-speedtest/
-- Split DNS & DNS Leak Prevention: https://cateacc.github.io/posts/dns-split-and-leak/
-- Proxy Modes & TUN Guide (Rule / Global / Direct & System Proxy vs TUN): https://cateacc.github.io/posts/proxy-modes-and-tun/
+- ZeroLeak 防封隔离沙箱图文教程: https://cateacc.github.io/posts/claude-docker-sandbox-guide/
+- 内网穿透选型：Tailscale vs Cloudflare Tunnel: https://cateacc.github.io/posts/tailscale-vs-cloudflare-tunnel/
+- 真双 ISP 住宅家宽验真指南: https://cateacc.github.io/posts/residential-isp-check/
+- 三网回国与出海线路怎么选: https://cateacc.github.io/posts/three-network-routes/
+- Xray & 3x-ui 一键搭建图文教程: https://cateacc.github.io/posts/xray-beginner-guide/
+- 美国家宽为什么会被“送中”？: https://cateacc.github.io/posts/ip-send-to-china-and-socks5-trap/
+- 常见代理协议与线路扫盲: https://cateacc.github.io/posts/protocols-and-lines-guide/
+- sing-box 256M 小鸡一键搭建教程: https://cateacc.github.io/posts/singbox-beginner-guide/
+- Hysteria 2 原理与反 QoS 拆解: https://cateacc.github.io/posts/hysteria2-deep-dive/
+- 什么是大内网 CGNAT 与多维风控: https://cateacc.github.io/posts/cgnat-ipv4-and-risk-myths/
+- 节点测速真相与卡顿排障指南: https://cateacc.github.io/posts/qos-router-and-tg-troubleshoot/
+- Claude / ChatGPT 封号排查：8 个隐形漏流坑: https://cateacc.github.io/posts/claude-anti-ban/
+- 中转机 + 家宽落地双线主备思路: https://cateacc.github.io/posts/relay-residential-zero-drift/
+- 客户端分流、TUN 模式与 DNS 防泄露: https://cateacc.github.io/posts/dns-split-and-leak/
+- 全屋隐私网关：几十台设备怎么走干净出口: https://cateacc.github.io/posts/home-privacy-gateway-architecture/
+- 纯 IPv6 单栈怎么访问 IPv4（464XLAT）: https://cateacc.github.io/posts/ipv6-464xlat-guide/
+- 家用宽带排坑：光猫桥接、光纤与光衰: https://cateacc.github.io/posts/home-fiber-bridge-pitfalls/
+- Linux 用 NUT 接 UPS 自动关机: https://cateacc.github.io/posts/linux-nut-ups-guide/
+- 无公网 IPv4 用 OpenWRT 打洞实战: https://cateacc.github.io/posts/openwrt-natmap-stun-hole-punching/
+- 公网 ASN 与 BGP 极简入门: https://cateacc.github.io/posts/personal-asn-bgp-intro/
+- 公共 Wi-Fi 认证弹窗原理（Captive Portal）: https://cateacc.github.io/posts/captive-portal-rfc-guide/
+- Windows Sandbox 隔离国产软件指南: https://cateacc.github.io/posts/windows-sandbox-isolate-apps/
