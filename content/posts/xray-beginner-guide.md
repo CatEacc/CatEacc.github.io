@@ -1,9 +1,10 @@
 ---
-title: "Xray 一键搭建保姆图文教程（纯小白逐屏实拍版）"
+title: "Xray & 3x-ui 一键搭建图文教程"
 date: 2026-12-17T15:20:00+08:00
 categories: ["折腾实战"]
-tags: ["Xray", "图文教程", "新手搭建", "教程"]
+tags: ["代理搭建"]
 description: "零基础纯小白逐屏实拍 Xray 一键搭建教程：含 SSH 登录防坑、脚本交互、v2rayN/v2rayNG 下载红框指引、四端防漏分流规则 3 连拍与 3x-ui 面板 6 连拍。"
+aliases: ["/posts/xray-script/"]
 ---
 
 **先用 3 句大白话看懂我们在干嘛（不用记任何英文术语）：**

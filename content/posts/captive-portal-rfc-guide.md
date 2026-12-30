@@ -1,8 +1,8 @@
 ---
-title: "连公共 Wi-Fi 时认证页是怎么弹出来的？Captive Portal 原理拆解"
+title: "公共 Wi-Fi 认证弹窗原理（Captive Portal）"
 date: 2026-12-25T16:40:00+08:00
 categories: ["技术科普"]
-tags: ["科普", "网络协议", "Wi-Fi", "RFC"]
+tags: ["网络协议"]
 tagline: "为什么连上酒店或机场 Wi-Fi 会自动弹窗？拆解操作系统探测机制与 RFC 8910 新标准。"
 description: "从老式 HTTP 302 劫持讲到 RFC 8910 / RFC 8908 现代认证门户协议，附带手机连上公共 Wi-Fi 却死活弹不出登录页时的快速自救办法。"
 cover: "/cover-prism.png"

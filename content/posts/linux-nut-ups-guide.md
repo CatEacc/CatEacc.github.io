@@ -1,8 +1,8 @@
 ---
-title: "NAS 与服务器防断电：Linux 下用 NUT 接 UPS 自动关机实战"
+title: "Linux 用 NUT 接 UPS 自动关机"
 date: 2026-12-27T18:20:00+08:00
 categories: ["折腾实战"]
-tags: ["折腾", "Linux", "UPS", "NAS", "Homelab"]
+tags: ["Homelab"]
 tagline: "家里突然跳闸最怕机械硬盘掉盘坏阵列，用 NUT 给 Debian / PVE 接上 UPS 实现自动安全关机。"
 description: "实操在 Debian / Proxmox VE 上部署 NUT（Network UPS Tools）监控带 USB 通信口的 UPS，实现停电自动优雅关机与多台内网机器联动下电。"
 cover: "/cover-scripts.png"

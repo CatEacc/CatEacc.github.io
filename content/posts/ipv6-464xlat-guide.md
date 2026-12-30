@@ -1,8 +1,8 @@
 ---
-title: "纯 IPv6 网络怎么访问 IPv4？464XLAT 原理与单栈排坑"
+title: "纯 IPv6 单栈怎么访问 IPv4（464XLAT）"
 date: 2026-12-25T11:20:00+08:00
 categories: ["技术科普"]
-tags: ["科普", "IPv6", "网络协议", "464XLAT"]
+tags: ["网络协议", "宽带路由"]
 tagline: "搞懂 CLAT、PLAT 与 DNS64，纯 IPv6 单栈环境照样丝滑访问老旧 IPv4 服务。"
 description: "拆解 464XLAT（RFC 6877）如何在纯 IPv6 单栈网络里兼容传统 IPv4 应用与硬编码 IP，附带 Linux、OpenWRT 与移动端的实际排坑经验。"
 cover: "/cover-fiber.jpg"

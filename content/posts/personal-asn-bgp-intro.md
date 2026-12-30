@@ -1,8 +1,8 @@
 ---
-title: "公网 ASN 与 BGP 极简入门：个人怎么玩转公网路由"
+title: "公网 ASN 与 BGP 极简入门"
 date: 2026-12-26T10:15:00+08:00
 categories: ["技术科普"]
-tags: ["科普", "BGP", "ASN", "网络协议"]
+tags: ["网络协议", "线路"]
 tagline: "搞清 ASN 与 BGP 路由的基本逻辑，以及个人申请公网 IPv6 段的真实成本。"
 description: "给想入坑公网路由的运维和网络爱好者一份不绕弯的入门指南：讲清怎么申请 ASN 和 IP 段，如何建立 BGP 会话，以及 1C1G 小鸡怎么用 FRRouting 或 BIRD2 跑动态路由。"
 cover: "/cover-scripts.png"
