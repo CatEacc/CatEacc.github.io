@@ -3,10 +3,10 @@
 <style>
   html{scroll-behavior:smooth}
 
-  /* Top 3px live reading progress bar (zankyo.cc #fa7289) */
+  /* Top 3px live reading progress bar (Cyber Candy gradient) */
   .v-progress{
     position:fixed;top:0;left:0;width:0;height:3px;z-index:90;
-    background:#fa7289;
+    background:var(--candy);
     transition:width 60ms linear;
   }
 
@@ -84,7 +84,7 @@
   }
   .v-toc-sec>a:hover{color:var(--accent-solid);background:var(--hover-mist)}
   .v-toc-sec.open>a,.v-toc-sec>a.active{
-    color:var(--title);font-weight:600;border-left-color:#fa7289;background:var(--hover-mist);
+    color:var(--title);font-weight:600;border-left-color:var(--pink);background:var(--hover-mist);
   }
   .v-toc-subs{
     list-style:none;margin:0;padding:0 0 0 14px;overflow:hidden;
@@ -96,7 +96,7 @@
     padding:3.5px 8px;border-left:1.5px solid var(--border);
     transition:color .16s ease,border-color .16s ease;
   }
-  .v-toc-subs a:hover,.v-toc-subs a.active{color:#fa7289;border-left-color:#fa7289;font-weight:600}
+  .v-toc-subs a:hover,.v-toc-subs a.active{color:var(--pink);border-left-color:var(--pink);font-weight:600}
 
   .v-article{min-width:0}
   .v-article.font-lg .prose{font-size:17.5px;line-height:2.02}
@@ -109,7 +109,12 @@
   .v-notice.show{display:block}
 
   .v-tags{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 22px}
-  .v-tags a{font-size:12.8px;color:var(--accent);padding:3px 10px;border-radius:4px;background:var(--hover-mist)}
+  .v-tags a{font-size:12.5px;font-weight:500;padding:3px 10px;border-radius:6px;color:var(--pink);background:rgba(224,16,106,.08)}
+  .v-tags a:nth-child(3n+2){color:var(--cyan);background:rgba(6,182,212,.10)}
+  .v-tags a:nth-child(3n+3){color:var(--blue);background:rgba(0,132,255,.09)}
+  [data-theme="dark"] .v-tags a{background:rgba(255,92,158,.14)}
+  [data-theme="dark"] .v-tags a:nth-child(3n+2){background:rgba(34,211,238,.14)}
+  [data-theme="dark"] .v-tags a:nth-child(3n+3){background:rgba(56,189,248,.14)}
 
   .v-ad{
     padding:15px 18px;margin:22px 0;background:rgba(15,23,42,.025);border:1px solid var(--border);

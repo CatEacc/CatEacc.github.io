@@ -17,17 +17,17 @@
     font-size:13.6px;font-weight:400;color:var(--muted);margin-bottom:16px;
   }
   .home-caret{
-    display:inline-block;width:2px;height:13px;background:var(--accent-solid);
-    margin-left:5px;vertical-align:-2px;border-radius:1px;
+    display:inline-block;width:2.5px;height:13px;background:linear-gradient(180deg,#ff1e7a,#00a8ff);
+    margin-left:5px;vertical-align:-2px;border-radius:2px;
     animation:cat-blink 1.1s steps(1) infinite;
   }
-  @keyframes cat-blink{0%,55%{opacity:.85}56%,100%{opacity:0}}
+  @keyframes cat-blink{0%,55%{opacity:.92}56%,100%{opacity:0}}
   .home-bio p{
     font-size:14.4px;line-height:1.78;color:var(--text);margin-bottom:11px;font-weight:400;
   }
   .home-bio p:last-child{margin-bottom:0}
-  .home-bio a{color:var(--accent)}
-  .home-bio a:hover{background:linear-gradient(transparent 60%,var(--accent-hover) 60%)}
+  .home-bio a{color:var(--pink);border-bottom:1.5px solid rgba(224,16,106,.28);padding-bottom:1px;font-weight:500}
+  .home-bio a:hover{color:var(--blue);border-bottom-color:var(--blue);background:linear-gradient(transparent 62%,var(--accent-hover) 62%)}
 
   .home-right{min-width:0}
   .home-right .ixk-sec-hd{margin-bottom:18px}
@@ -46,12 +46,14 @@
   .zk-card.rev .zk-media{order:1}
   .zk-card.rev .zk-sum{order:2}
 
-  .zk-sum{padding:18px 16px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+  .zk-sum{padding:16px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;overflow:hidden;position:relative;z-index:2}
+  .zk-sum-top{display:flex;flex-direction:column;gap:7px;overflow:hidden}
   .zk-sum-lbl{font-size:11.8px;color:var(--muted);letter-spacing:.4px}
   .zk-sum p{
-    font-size:13.2px;line-height:1.74;color:var(--text);
-    display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;
+    font-size:13.2px;line-height:1.72;color:var(--text);
+    display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;
   }
+  .zk-tags{display:flex;flex-wrap:wrap;gap:6px}
 
   .zk-media{position:relative;overflow:hidden;background:#18181b}
   .zk-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s cubic-bezier(.22,1,.36,1)}
@@ -75,6 +77,8 @@
   }
 
   .home-more{margin-top:18px;text-align:center;font-size:14px}
+  .home-more a{color:var(--blue);font-weight:500}
+  .home-more a:hover{color:var(--pink)}
 
   @media(max-width:960px){
     .home-split{grid-template-columns:1fr;gap:34px;padding:24px 18px 44px;max-width:740px}
@@ -119,10 +123,17 @@
         {{- else if or (eq $firstTag "一键脚本") (eq $firstTag "Xray") (eq $firstTag "sing-box") }}{{ $cover = "/cover-scripts.png" }}
         {{- end }}
       {{- end }}
-      <a class="zk-card{{ if eq (mod $i 2) 1 }} rev{{ end }}" href="{{ $p.RelPermalink }}">
+      <a class="zk-card cat-spot cat-beam{{ if eq (mod $i 2) 1 }} rev{{ end }}" href="{{ $p.RelPermalink }}">
         <div class="zk-sum">
-          <span class="zk-sum-lbl">&equiv; 摘要</span>
-          <p>{{ with $p.Params.tagline }}{{ . }}{{ else }}{{ with $p.Description }}{{ . }}{{ else }}{{ $p.Summary | plainify }}{{ end }}{{ end }}</p>
+          <div class="zk-sum-top">
+            <span class="zk-sum-lbl">&equiv; 摘要</span>
+            <p>{{ with $p.Params.tagline }}{{ . }}{{ else }}{{ with $p.Description }}{{ . }}{{ else }}{{ $p.Summary | plainify }}{{ end }}{{ end }}</p>
+          </div>
+          {{- with $p.Params.tags }}
+          <div class="zk-tags">
+            {{- range first 2 . }}<span class="candy-tag">#{{ . }}</span>{{ end }}
+          </div>
+          {{- end }}
         </div>
         <div class="zk-media">
           <img src="{{ $cover }}" alt="{{ $p.Title }}" loading="lazy" />

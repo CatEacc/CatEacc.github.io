@@ -105,20 +105,25 @@
 </script>
 {{- end }}
 <style>
+  @property --beam-angle { syntax:'<angle>'; initial-value:0deg; inherits:false; }
   *{box-sizing:border-box;margin:0;padding:0}
   :root{
-    --bg:#f6f7f9;
-    --title:#18181b;
-    --text:#3f3f46;
-    --muted:#71717a;
-    --accent:#18181b;
-    --accent-solid:#18181b;
-    --skin:#fa7289;
-    --accent-hover:rgba(250,114,137,.16);
-    --hover-mist:rgba(0,0,0,.04);
-    --line:rgba(0,0,0,.12);
-    --border:#e4e4e7;
-    --border-soft:#ededf0;
+    --bg:#f2f2f4;
+    --title:#0b0b0f;
+    --text:#4b4b55;
+    --muted:#7a7a87;
+    --pink:#e0106a;
+    --blue:#0084ff;
+    --cyan:#0891b2;
+    --candy:linear-gradient(90deg,#ff1e7a,#00a8ff);
+    --accent:#e0106a;
+    --accent-solid:#e0106a;
+    --skin:#ff1e7a;
+    --accent-hover:rgba(255,30,122,.14);
+    --hover-mist:rgba(11,11,15,.04);
+    --line:rgba(11,11,15,.13);
+    --border:#e2e2e7;
+    --border-soft:#ebebef;
     --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","PingFang SC","Microsoft YaHei UI",Georgia,serif;
     --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
     --mono:"Cascadia Mono","Fira Code",ui-monospace,Consolas,monospace;
@@ -129,10 +134,14 @@
     --title:#f4f4f5;
     --text:#d4d4d8;
     --muted:#a1a1aa;
-    --accent:#e4e4e7;
-    --accent-solid:#f4f4f5;
-    --skin:#fa7289;
-    --accent-hover:rgba(250,114,137,.22);
+    --pink:#ff5c9e;
+    --blue:#38bdf8;
+    --cyan:#22d3ee;
+    --candy:linear-gradient(90deg,#ff4d94,#38bdf8);
+    --accent:#ff5c9e;
+    --accent-solid:#ff5c9e;
+    --skin:#ff4d94;
+    --accent-hover:rgba(255,92,158,.22);
     --hover-mist:rgba(255,255,255,.07);
     --line:rgba(255,255,255,.14);
     --border:rgba(255,255,255,.11);
@@ -159,8 +168,8 @@
   /* Intuitive Frosted Sticky Topbar (zankyo.cc rhythm, light editorial glass) */
   .topbar{
     position:sticky;top:0;z-index:40;width:100%;
-    background:rgba(244,245,248,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    border-bottom:1px solid rgba(15,23,42,.06);
+    background:rgba(242,242,244,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(11,11,15,.07);
   }
   [data-theme="dark"] .topbar{background:rgba(18,19,24,.84);border-bottom-color:rgba(255,255,255,.07)}
   .topbar-inner{
@@ -181,7 +190,7 @@
   .nav-link:hover svg,.nav-item:hover>.nav-link svg{transform:translateY(-2px) rotate(-4deg) scale(1.12)}
   .nav-link::after{
     content:"";position:absolute;left:8px;right:8px;bottom:2px;height:2.5px;border-radius:3px;
-    background:#fa7289;transform:scaleX(0);transform-origin:center;transition:transform .22s ease;
+    background:var(--candy);transform:scaleX(0);transform-origin:center;transition:transform .22s ease;
   }
   .nav-link:hover,.nav-link.active,.nav-item:hover>.nav-link,.nav-item.drop-open>.nav-link{color:#18181b}
   [data-theme="dark"] .nav-link:hover,[data-theme="dark"] .nav-link.active,[data-theme="dark"] .nav-item:hover>.nav-link{color:#ffffff}
@@ -224,12 +233,13 @@
     display:flex;align-items:baseline;justify-content:space-between;gap:12px;
   }
   .ixk-sec-hd::after{
-    content:"";position:absolute;left:0;bottom:-1.5px;width:32px;height:2.5px;border-radius:2px;
-    background:var(--accent);box-shadow:0 1px 4px rgba(36,0,183,.32);
+    content:"";position:absolute;left:0;bottom:-1.5px;width:38px;height:3px;border-radius:3px;
+    background:var(--candy);box-shadow:0 2px 8px rgba(255,30,122,.28);
   }
-  .ixk-sec-hd h2{font-size:18px;font-weight:400;color:var(--title)}
+  .ixk-sec-hd h2{font-size:18px;font-weight:500;color:var(--title)}
   .ixk-sec-hd span,.ixk-sec-hd a{font-size:13px;color:var(--muted)}
-  .ixk-sec-hd a:hover{color:var(--accent)}
+  .ixk-sec-hd a{color:var(--pink);font-weight:500}
+  .ixk-sec-hd a:hover{color:var(--blue)}
 
   /* Frameless Post Row (blog.ixk.me) */
   .ixk-post{display:block;padding:15px 16px;margin:0 -16px 6px;border-radius:6px;transition:background .16s ease}
@@ -250,9 +260,9 @@
   .prose ul,.prose ol{margin:0 0 18px 22px;color:var(--text)}
   .prose li{margin-bottom:7px}
   .prose strong{color:var(--title);font-weight:700}
-  .prose a{color:var(--title);border-bottom:1px solid rgba(0,0,0,.28);padding-bottom:1px;overflow-wrap:anywhere}
-  [data-theme="dark"] .prose a{border-bottom-color:rgba(255,255,255,.32)}
-  .prose a:hover{color:#fa7289;border-bottom-color:#fa7289}
+  .prose a{color:var(--pink);border-bottom:1px solid rgba(224,16,106,.30);padding-bottom:1px;overflow-wrap:anywhere}
+  [data-theme="dark"] .prose a{border-bottom-color:rgba(255,92,158,.36)}
+  .prose a:hover{color:var(--blue);border-bottom-color:var(--blue)}
   .prose code{
     font-family:var(--mono);font-size:13px;background:#ebeded;color:#27272a;
     padding:1.5px 6px;border-radius:4px;overflow-wrap:anywhere;word-break:break-word;
@@ -330,14 +340,52 @@
   .site-footer a{color:var(--muted);margin:0 7px}
   .site-footer a:hover{color:var(--accent)}
 
-  /* Soft Click Ripple */
+  /* Soft Click Ripple (Cyber Candy Pink) */
   .cat-ripple{
     position:fixed;width:12px;height:12px;border-radius:50%;pointer-events:none;z-index:999;
-    border:1.5px solid rgba(99,102,241,.48);background:rgba(99,102,241,.08);
+    border:1.5px solid rgba(255,30,122,.52);background:rgba(0,168,255,.08);
     transform:translate(-50%,-50%) scale(.4);opacity:.9;
     animation:cat-rip .52s cubic-bezier(.16,1,.3,1) forwards;
   }
   @keyframes cat-rip{to{transform:translate(-50%,-50%) scale(3.4);opacity:0}}
+
+  /* Cyber Candy Spotlight & Flowing Border Beam (Cards) */
+  .cat-spot{
+    position:relative;
+    --mx:50%;--my:50%;
+    will-change:transform;
+  }
+  .cat-spot::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;
+    opacity:0;transition:opacity .24s ease;
+    background:radial-gradient(280px circle at var(--mx) var(--my),rgba(255,30,122,.09),rgba(0,168,255,.06) 45%,transparent 75%);
+  }
+  [data-theme="dark"] .cat-spot::before{
+    background:radial-gradient(280px circle at var(--mx) var(--my),rgba(255,77,148,.14),rgba(56,189,248,.10) 45%,transparent 75%);
+  }
+  .cat-spot:hover::before{opacity:1}
+
+  .cat-beam::after{
+    content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:2;
+    background:conic-gradient(from var(--beam-angle),transparent 0deg,transparent 245deg,#ff1e7a 295deg,#00a8ff 335deg,transparent 360deg);
+    -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;
+    opacity:0;transition:opacity .28s ease;
+    animation:cat-beam-spin 5.5s linear infinite;
+  }
+  .cat-beam:hover::after{opacity:1}
+  @keyframes cat-beam-spin{to{--beam-angle:360deg}}
+
+  /* Candy Multi-Tone Tag Pills */
+  .candy-tag{
+    display:inline-block;font-size:11.5px;font-weight:500;padding:2px 8px;border-radius:6px;line-height:1.55;
+    color:var(--pink);background:rgba(224,16,106,.08);
+  }
+  .candy-tag:nth-child(3n+2){color:var(--cyan);background:rgba(6,182,212,.10)}
+  .candy-tag:nth-child(3n+3){color:var(--blue);background:rgba(0,132,255,.09)}
+  [data-theme="dark"] .candy-tag{background:rgba(255,92,158,.14)}
+  [data-theme="dark"] .candy-tag:nth-child(3n+2){background:rgba(34,211,238,.14)}
+  [data-theme="dark"] .candy-tag:nth-child(3n+3){background:rgba(56,189,248,.14)}
 
   /* Scroll Reveal */
   .cat-reveal{opacity:0;transform:translateY(14px);transition:opacity .48s ease,transform .48s cubic-bezier(.22,1,.36,1)}
@@ -356,11 +404,11 @@
     transition:transform .2s ease,color .18s ease,opacity .22s ease,border-color .18s ease;
   }
   [data-theme="dark"] .cat-fab-btn{background:rgba(30,32,40,.92);color:#e4e4e7;border-color:rgba(255,255,255,.16);box-shadow:0 8px 24px rgba(0,0,0,.4)}
-  .cat-fab-btn:hover{transform:translateY(-2px);color:var(--accent-solid);border-color:rgba(79,70,229,.35)}
+  .cat-fab-btn:hover{transform:translateY(-2px);color:var(--pink);border-color:rgba(255,30,122,.35)}
   .cat-fab-top{opacity:0;pointer-events:none;transform:translateY(8px)}
   .cat-fab-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
   .cat-fab-top svg.ring{position:absolute;inset:0;width:42px;height:42px;transform:rotate(-90deg)}
-  .cat-fab-top circle{fill:none;stroke:var(--accent-solid);stroke-width:2;stroke-linecap:round;opacity:.55}
+  .cat-fab-top circle{fill:none;stroke:var(--pink);stroke-width:2;stroke-linecap:round;opacity:.72}
 
   .cat-panel{
     position:absolute;right:52px;bottom:0;width:214px;padding:14px;border-radius:14px;
@@ -373,14 +421,16 @@
   .cat-panel.open{opacity:1;visibility:visible;transform:translateX(0);pointer-events:auto}
   .cat-panel-ttl{font-size:11.5px;color:var(--muted);margin-bottom:8px;letter-spacing:.4px}
   .cat-panel-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
-  .cat-panel-row.tri{grid-template-columns:repeat(3,1fr);margin-bottom:0}
+  .cat-panel-row.tri{grid-template-columns:repeat(3,1fr);margin-bottom:12px}
+  .cat-panel-row.last{margin-bottom:0}
   .cat-chip{
     border:1px solid var(--border);background:transparent;color:var(--text);
     border-radius:8px;padding:6px 4px;font:12px/1.2 var(--sans);cursor:pointer;
     transition:all .16s ease;text-align:center;
   }
-  .cat-chip:hover{border-color:rgba(79,70,229,.4);color:var(--accent-solid)}
-  .cat-chip.active{background:var(--accent-solid);color:#fff;border-color:var(--accent-solid)}
+  .cat-chip:hover{border-color:rgba(255,30,122,.42);color:var(--pink)}
+  .cat-chip.active{background:#18181b;color:#fff;border-color:#18181b}
+  [data-theme="dark"] .cat-chip.active{background:#f4f4f5;color:#18181b;border-color:#f4f4f5}
 
   /* Bottom-Left Collapsible BGM Music Drawer */
   .cat-bgm{

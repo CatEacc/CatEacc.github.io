@@ -25,8 +25,8 @@
   }
   .about-prose h2:first-child{margin-top:0}
   .about-prose h2::after{
-    content:"";position:absolute;left:0;bottom:-1.5px;width:32px;height:2.5px;border-radius:2px;
-    background:var(--accent);box-shadow:0 1px 4px rgba(36,0,183,.28);
+    content:"";position:absolute;left:0;bottom:-1.5px;width:38px;height:3px;border-radius:3px;
+    background:var(--candy);box-shadow:0 2px 8px rgba(255,30,122,.28);
   }
   .about-prose ul{list-style:disc;margin:0 0 24px;padding-left:32px;font-size:15.5px;line-height:1.9;color:var(--text)}
   .about-prose li{margin:8px 0;padding:0;border-bottom:none}
@@ -40,11 +40,12 @@
   .about-prose a:hover,.about-prose a:focus{background-size:0 40%,100% 40%}
   .about-prose code{
     font-family:var(--mono);font-size:13.2px;color:var(--title);
-    background:rgba(79,70,229,.06);border:1px solid rgba(79,70,229,.16);
+    background:#f4f5f7;border:1px solid var(--border);
     padding:4px 10px;border-radius:5px;word-break:break-all;cursor:pointer;
     transition:background .15s ease,border-color .15s ease;display:inline-block;margin-top:6px;
   }
-  .about-prose code:hover{background:rgba(79,70,229,.12);border-color:rgba(79,70,229,.35)}
+  [data-theme="dark"] .about-prose code{background:rgba(255,255,255,.06)}
+  .about-prose code:hover{border-color:var(--pink);background:rgba(224,16,106,.05)}
   .about-prose code.copied{background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.4);color:#047857}
   [data-theme="dark"] .about-prose code.copied{color:#34d399}
 
