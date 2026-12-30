@@ -3,11 +3,10 @@
 <style>
   html{scroll-behavior:smooth}
 
-  /* Top 3px live gradient reading progress bar (milkfish.site + zankyo.cc) */
+  /* Top 3px live reading progress bar (zankyo.cc #fa7289) */
   .v-progress{
     position:fixed;top:0;left:0;width:0;height:3px;z-index:90;
-    background:linear-gradient(90deg,#6366f1,#a855f7,#ec4899);
-    box-shadow:0 0 10px rgba(168,85,247,.42);
+    background:#fa7289;
     transition:width 60ms linear;
   }
 
@@ -85,7 +84,7 @@
   }
   .v-toc-sec>a:hover{color:var(--accent-solid);background:var(--hover-mist)}
   .v-toc-sec.open>a,.v-toc-sec>a.active{
-    color:var(--accent-solid);font-weight:600;border-left-color:#ec4899;background:rgba(99,102,241,.06);
+    color:var(--title);font-weight:600;border-left-color:#fa7289;background:var(--hover-mist);
   }
   .v-toc-subs{
     list-style:none;margin:0;padding:0 0 0 14px;overflow:hidden;
@@ -97,7 +96,7 @@
     padding:3.5px 8px;border-left:1.5px solid var(--border);
     transition:color .16s ease,border-color .16s ease;
   }
-  .v-toc-subs a:hover,.v-toc-subs a.active{color:#ec4899;border-left-color:#ec4899;font-weight:600}
+  .v-toc-subs a:hover,.v-toc-subs a.active{color:#fa7289;border-left-color:#fa7289;font-weight:600}
 
   .v-article{min-width:0}
   .v-article.font-lg .prose{font-size:17.5px;line-height:2.02}
