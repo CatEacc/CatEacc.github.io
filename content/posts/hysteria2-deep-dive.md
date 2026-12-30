@@ -5,7 +5,7 @@ categories: ["技术科普"]
 tags: ["网络协议", "代理搭建"]
 description: "拆解 Hysteria 2 在高丢包跨境线路下依然能跑满带宽的三大底层机制：Brutal 固定速率拥塞控制、QUIC 0-RTT 连接迁移与端口跳跃反 QoS，并给出实操部署与局限说明。"
 tagline: "拆解 Hysteria 2 的 Brutal 拥塞控制、QUIC 0-RTT 与端口跳跃抗丢包原理。"
-cover: "/cover-prism.png"
+cover: "/covers/overpass.jpg"
 ---
 
 如果说 VLESS-REALITY 是靠隐蔽和规范吃饭的稳健主力，那 **Hysteria 2（Hy2）** 就是专治晚高峰高丢包烂网的暴力工具。很多线路在晚高峰丢包 15%~20% 时，传统 TCP 协议已经卡成幻灯片，Hy2 却还能把 4K 视频拉满。它背后靠的是三个硬核设计。

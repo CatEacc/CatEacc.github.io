@@ -5,7 +5,7 @@ categories: ["折腾实战"]
 tags: ["安全隔离"]
 tagline: "不想让某些刚需软件在宿主机后台扫盘驻留？用 Windows 自带沙箱写一份 .wsb 配置，关窗即毁。"
 description: "利用 Windows 10/11 专业版内置的 Windows Sandbox，通过 .wsb 配置文件实现目录只读映射、开机自动启动与彻底阅后即焚，避免宿主机被后台进程和注册表垃圾污染。"
-cover: "/cover-prism.png"
+cover: "/covers/autumn.jpg"
 ---
 
 用 Windows 办公和日常娱乐，最头疼的一件事是绕不开某些刚需软件（比如特定网盘客户端或者银行安全控件）。装进宿主机吧，后台偷偷常驻三四个自启服务，还往注册表和 C 盘塞满缓存；不装吧，文件又下不下来、活没法干。

@@ -5,7 +5,7 @@ categories: ["折腾实战"]
 tags: ["AI防封", "安全隔离"]
 tagline: "一行命令跑通三档防封隔离，从单文件 EXE 到全能桌面。"
 description: "手把手从一行 PowerShell 总控菜单开始，实拍模式 A 轻量单文件 EXE（一键同步时区）、模式 B Docker 轻量纯浏览器物理断网锁，以及模式 C 全能 Linux 桌面（官方 Chrome + 官方 Claude Desktop + Claude Code）。"
-cover: "/cover-prism.png"
+cover: "/covers/overpass.jpg"
 ---
 
 > 本地沙箱负责 0 泄露与不串号，但如果出口 IP 本身是机房段仍可能被风控。需要原生双 ISP 静态住宅出口可看 [LooriHost 双 ISP 家宽](/residential.html)（美国 ATT / Verizon & 台湾 HiNet，私信 [`@yuanshenSHBot`](https://t.me/yuanshenSHBot)）。
