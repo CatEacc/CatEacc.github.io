@@ -43,6 +43,35 @@
     });
   }
 
+  // Mobile / Touch Tap-to-Open Dropdowns (first tap opens menu, second tap navigates, outside tap closes)
+  (function(){
+    var dropItems = Array.from(document.querySelectorAll('.nav-item')).filter(function(item){
+      return !!item.querySelector('.nav-drop');
+    });
+    if (!dropItems.length) return;
+    function closeAll(except){
+      dropItems.forEach(function(it){ if (it !== except) it.classList.remove('drop-open'); });
+    }
+    var lastPointerType = 'mouse';
+    document.addEventListener('pointerdown', function(e){ lastPointerType = e.pointerType || 'mouse'; }, { passive: true });
+    dropItems.forEach(function(item){
+      var link = item.querySelector('.nav-link');
+      if (!link) return;
+      link.addEventListener('click', function(e){
+        var isTouch = lastPointerType === 'touch' || (window.matchMedia && window.matchMedia('(hover: none)').matches);
+        if (!isTouch) return;
+        if (!item.classList.contains('drop-open')) {
+          e.preventDefault();
+          closeAll(item);
+          item.classList.add('drop-open');
+        }
+      });
+    });
+    document.addEventListener('click', function(e){
+      if (!e.target.closest || !e.target.closest('.nav-item')) closeAll(null);
+    });
+  })();
+
   // 1. Switchable Background Canvas (Coline / Sakura / Clean)
   var mesh = document.getElementById('coline-mesh');
   if (mesh && !document.body.classList.contains('post-void')) {
