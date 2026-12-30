@@ -137,6 +137,10 @@ document.querySelectorAll('.about-prose code').forEach(function(el){
       h.scrollIntoView({behavior:'smooth',block:'start'});
       if(history.replaceState)history.replaceState(null,'','#'+h.id);
     });
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      h.scrollIntoView({behavior:'smooth',block:'start'});
+    });
     toc.appendChild(a);
     return a;
   });
