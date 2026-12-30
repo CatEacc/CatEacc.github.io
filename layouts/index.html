@@ -9,7 +9,7 @@
     display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:84px;align-items:start;
   }
 
-  .home-left{position:sticky;top:72px;max-width:440px}
+  .home-left{position:sticky;top:72px;max-width:450px}
   .home-avatar{
     width:92px;height:92px;border-radius:50%;object-fit:cover;display:block;margin-bottom:18px;
     box-shadow:0 6px 22px rgba(0,0,0,.07);
@@ -18,17 +18,17 @@
     font:600 42px/1.15 "Caveat",Georgia,serif;color:var(--title);letter-spacing:.03em;margin-bottom:6px;
   }
   .home-sub{
-    font-size:14px;font-weight:400;color:var(--muted);margin-bottom:26px;
+    font-size:14px;font-weight:400;color:var(--muted);margin-bottom:24px;
   }
   .home-bio p{
-    font-size:15px;line-height:1.92;color:var(--text);margin-bottom:16px;font-weight:400;
+    font-size:15px;line-height:1.9;color:var(--text);margin-bottom:15px;font-weight:400;
   }
   .home-bio a{color:var(--accent)}
   .home-bio a:hover{background:linear-gradient(transparent 60%,var(--accent-hover) 60%)}
 
   .home-right{min-width:0}
   .home-right .ixk-post{padding:16px 16px;margin:0 -16px 14px}
-  .home-more{margin-top:18px;font-size:13.5px}
+  .home-more{margin-top:26px;text-align:center;font-size:14px}
 
   @media(max-width:920px){
     .home-split{grid-template-columns:1fr;gap:44px;padding:34px 20px 44px;max-width:720px}
@@ -40,13 +40,15 @@
   <section class="home-left">
     <img class="avatar home-avatar" src="/avatar.png" alt="CatEacc" />
     <h1 class="home-name">CatEacc</h1>
-    <div class="home-sub">猫猫的技术 &amp; 生活日记 · 农村人喜欢去城里玩。</div>
+    <div class="home-sub">猫猫的技术 &amp; 生活日记 · 农村人喜欢去城里玩</div>
 
     <div class="home-bio">
-      <p>Hi，我是猫e（CatEacc），平时主要折腾底层网络、VPS 调优、软路由和 Homelab，顺手倒腾点本地大模型。</p>
-      <p>最早只是给自己写点懒人脚本省事，后来陆续把 Xray、sing-box、家宽验真和 ZeroLeak 整理开源了出来，你可以在 <a href="/projects/">这里</a> 找到我的完整项目列表。</p>
-      <p>写脚本和挑线路都只认实测延迟和吞吐数据，平时也自营 <a href="/residential.html">LooriHost 双 ISP 家宽</a>，实测笔记会随手发在 <a href="https://t.me/CatCryptoMaster" target="_blank" rel="noopener">Telegram 频道</a>。</p>
-      <p>这个小站就当成互联网上的一块自留地，记点踩过的坑。想了解更多？请看我的 <a href="/about/">自述</a>。</p>
+      <p>Hi👋，我是 猫e/acc (CatEacc)，也可以称呼为猫猫🌟。</p>
+      <p>我主要聚焦在 Linux Kernel Tuning、BGP &amp; Cross-Border Routing、Dual-ISP IP Profiling 以及 Zero-Leak Sandbox 相关的基础设施，偶尔玩玩 Homelab 和 Local LLM 推理。对设计、艺术和交互很感兴趣，但没有系统研究过。</p>
+      <p>热爱开源社区，但是长期以来总是在折腾自己无人问津的项目👀，最近才开始为开源项目做出贡献😶。</p>
+      <p>喜欢在空闲的时间造点有趣的东西，想法很多💡，但基本都是挖坑不填🕳，您可以在 <a href="/projects/">这里</a> 找到我的完整项目列表。</p>
+      <p>除了折腾网络之外，记录、阅读、写文章也是我的爱好📝。博客逐渐成了我在互联网上的一块小天地☁️。这些年来写博客的朋友们越来越少了，或许我的博客也会在未来的某一天从互联网上消失吧⏳。</p>
+      <p>想了解更多？请看我的 <a href="/about/">自述</a>。</p>
     </div>
   </section>
 
@@ -56,7 +58,7 @@
       <a href="/archives/">全部归档</a>
     </div>
 
-    {{ range first 6 (where .Site.RegularPages "Section" "posts") }}
+    {{ range first 3 (where .Site.RegularPages "Section" "posts") }}
     <a class="ixk-post" href="{{ .RelPermalink }}">
       <h3>{{ .Title }}</h3>
       {{ with .Description }}<p>{{ . }}</p>{{ end }}
@@ -73,7 +75,7 @@
     {{ end }}
 
     <div class="home-more">
-      <a href="/archives/">查看全部 {{ len (where .Site.RegularPages "Section" "posts") }} 篇文章 &rarr;</a>
+      <a href="/archives/">&raquo; 还有更多 &laquo;</a>
     </div>
   </section>
 </main>

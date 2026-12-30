@@ -1,29 +1,51 @@
 ---
-title: "关于猫e"
+title: "自述"
 layout: "about"
-description: "猫e的技术 & 生活日记 · 折腾底层网络、VPS、软路由与双 ISP 住宅家宽"
+description: "关于 CatEacc (猫e/acc) · 猫猫的技术与生活日记"
 ---
 
-我是猫e，农村人喜欢去城里玩。平时主要折腾底层网络与服务器性能，是一个重度 <mark class="sky">VPS、软路由与 Homelab 爱好者</mark>。
+Hi，远方的朋友，很高兴能和你在这片小天地相遇。我是 **CatEacc**，这个名字是我一拍脑门想出来的 🤣，所以一般不会用于比较正式的场合，大家也可以用 **猫猫** 或 **猫e** 称呼我。农村人喜欢去城里玩。
 
-这个网站记录我的技术折腾与生活日记：长期专注 <mark class="mint">双 ISP 住宅 VPS 静态本地画像</mark>、三网国际出口路由，以及开源自动化脚本。
+## Me
 
-写脚本和挑线路我都只认一条：<mark class="pink">看实测延迟和吞吐数据说话</mark>，拒绝云评测和玄学，帮大家 <mark class="amber">少踩机房风控和 IP 漂移的坑</mark>。
+- 😶 内向 & 社恐，喜欢宅，不擅长主动交际，天生局外人，习惯了旁观而不是加入世间的烟火。内心还是渴望交流的，如果能找到共同话题，会变得很话痨。
+- 😑 少言 & 游离，不太擅长组织语言，比较喜欢用文字来表达想法。平时总是在角落里神游，实际上是在琢磨昨晚突发的灵感。
+- 🦋 调停者，听很多人说，对很少人讲。想法很多，一直在努力把脑子里的点子一点点变成现实。
+- 🤔 专注，会为了热衷的事物废寝忘食，一台服务器或一个脚本不调顺手绝不罢休。
+- ⚪️ 简洁，尽可能追求简单，不喜欢臃肿的黑盒工具，也不喜欢混乱的环境。
+- 🚲 独行，通常情况下喜欢独自一个人，喜欢自由和无拘无束。
+- 🐈 夜猫子，夜晚是灵感爆发和改代码的黄金时间。
+- 🌈 半二次元，偶尔看番追漫。
+- 📈 间歇性踌躇满志，📉 持续性混吃等死。
+- 🐛 主业折腾网络与写 Bug，副业 Debug 与重做网站 UI。
+- 🎹 喜欢纯音和日系音乐。
+- 🍻 朋友很少，但相信在未来会越来越多。
 
-<p class="sub">目前在 GitHub（github.com/CatEacc）开源维护着核心脚本与防漏工具矩阵，全部明文可审计；同时也自营 LooriHost 原生双 ISP 住宅家宽（美国 ATT / Verizon、台湾 HiNet 落地 + DMIT CN2 GIA 双线主备中转），欢迎来 Telegram 频道一起交流。</p>
+## Stack
 
-## 维护中的开源项目
+- **底层网络与代理栈**：Linux Kernel Tuning、BGP & Cross-Border Routing、Xray、sing-box、Mihomo、nftables、BBR + fq
+- **自动化与防漏隔离**：Shell / PowerShell、Docker、GitHub Actions、Cloudflare Workers、Dual-ISP IP Profiling、Zero-Leak Sandbox
+- **准本地 AI 玩家**：Local LLM（本地大模型推理）、LM Studio、Open WebUI、Telegram Bot
+- **准准准 UI/UX 设计师**：Hugo、HTML / CSS（长期处于“看别人博客真好看 -> 推倒重做自己网站”的循环里）
 
-- [vps-xray-runbook](https://github.com/CatEacc/vps-xray-runbook) — Xray & 3x-ui 生产级一键安装与管理脚本（后量子加密 / 48 站非 CF SNI）
-- [vps-singbox-runbook](https://github.com/CatEacc/vps-singbox-runbook) — 256M 小鸡专用 sing-box 轻量脚本（常驻约 20MB / Hy2 端口跳跃）
-- [ZeroLeak](https://github.com/CatEacc/ZeroLeak) — Claude / ChatGPT 隔离沙箱与家宽体检工具（108KB 免 Docker 单文件 + Docker 断网锁）
-- [vps-ip-check](https://github.com/CatEacc/vps-ip-check) — 真双 ISP 住宅家宽多库验真脚本与四端 AI 防漏规则
-- [vps-linux-tuning](https://github.com/CatEacc/vps-linux-tuning) — Linux VPS 内核 BBR + fq 调优与出站 TCP 25 防护脚本
-- [vps-clash-runbook](https://github.com/CatEacc/vps-clash-runbook) — Mihomo / FlClash 零 DNS 泄露与家宽链式代理覆写模板
+## Blog
 
-## 联系与自营家宽
+- 关于小站，是我在互联网上的一片小天地。
+- 建立博客其实大部分是为了自己，留一份实测数据和踩坑记录，免得过半年连自己都忘了。
+- 博客当然不止分享技术，偶尔也吐点槽、写点小心情。
+- 这里没有删帖（崩溃没备份也没办法 🤣），没有封号（就我一个人 😏）。
+- 不过写博客的朋友们感觉越来越少了，或许本站也会在未来的某一天从互联网上消失吧。
 
-- 原生双 ISP 住宅家宽方案与实测：[查看 LooriHost 方案](/residential.html)
-- 私信客服看实测与报价：[`@yuanshenSHBot`](https://t.me/yuanshenSHBot)
-- Telegram 频道：[`@CatCryptoMaster`](https://t.me/CatCryptoMaster)
-- Telegram 交流群：[`@loorigroup`](https://t.me/loorigroup)
+## Contact
+
+- GitHub：[@CatEacc](https://github.com/CatEacc)（项目问题或功能建议欢迎直接提 Issue）
+- Telegram 频道：[@CatCryptoMaster](https://t.me/CatCryptoMaster)
+- Telegram 交流群：[@loorigroup](https://t.me/loorigroup)
+- 私信联系：[@yuanshenSHBot](https://t.me/yuanshenSHBot)（本人亲自回复，聊折腾或看家宽实测都可以）
+
+## Support
+
+救救快要破产的测试机博主吧 (/ω＼)（逃。
+
+- 欢迎顺手给我的 [GitHub 仓库](https://github.com/CatEacc) 点个 Star；
+- 如果正好需要干净的海外环境，也可以支持一下我自营的 [LooriHost 原生双 ISP 住宅家宽](/residential.html)（美国 ATT / Verizon、台湾 HiNet + DMIT CN2 GIA 双线主备中转）。
