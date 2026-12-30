@@ -135,7 +135,33 @@
   function render(){
     var visible = 0;
     catBtns.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-cat') === curCat); });
-    tagBtns.forEach(function(b){ b.classList.toggle('active', (b.getAttribute('data-tag') || '').toLowerCase() === curTag.toLowerCase()); });
+
+    // Dynamically recompute tag counts for the currently selected category
+    var catCards = cards.filter(function(c){
+      return (curCat === 'all') || (c.getAttribute('data-cat') === curCat);
+    });
+    var tagCounts = {};
+    catCards.forEach(function(c){
+      (c.getAttribute('data-tags') || '').split(',').forEach(function(t){
+        var k = t.trim().toLowerCase();
+        if (k) tagCounts[k] = (tagCounts[k] || 0) + 1;
+      });
+    });
+    tagBtns.forEach(function(b){
+      var raw = b.getAttribute('data-tag') || '';
+      var low = raw.toLowerCase();
+      if (low === 'all') {
+        b.style.display = '';
+        b.textContent = '全部标签 (' + catCards.length + ')';
+      } else {
+        var n = tagCounts[low] || 0;
+        b.style.display = n > 0 ? '' : 'none';
+        b.textContent = '#' + raw + ' (' + n + ')';
+        if (n === 0 && curTag.toLowerCase() === low) curTag = 'all';
+      }
+      b.classList.toggle('active', low === curTag.toLowerCase());
+    });
+
     cards.forEach(function(c){
       var okCat = (curCat === 'all') || (c.getAttribute('data-cat') === curCat);
       var okTag = (curTag === 'all') || ((c.getAttribute('data-tags') || '').toLowerCase().split(',').indexOf(curTag.toLowerCase()) !== -1);
