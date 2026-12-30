@@ -403,6 +403,7 @@
 
   // 5. Global Ctrl + K Command Palette
   var CMD_ITEMS = [
+    { t: '30 秒客户端上手指南 (Windows / Mac / iOS / Android)', d: '选设备照着点：v2rayN / 小火箭 / v2rayNG 导入与 AI 防漏规则', u: '/start.html', k: 'start guide v2rayn v2rayng shadowrocket 小火箭 上手 导入 教程' },
     { t: '开源项目矩阵 (6 Core Repos)', d: 'Xray / sing-box / ZeroLeak / IP 体检 / 调优 / Clash 一键命令', u: '/projects/', k: 'projects 项目 脚本 仓库' },
     { t: '原生双 ISP 住宅家宽 (ATT / Verizon / HiNet)', d: 'LooriHost 自营 · 实测与方案', u: '/residential.html', k: 'loori isp att verizon hinet 家宽' },
     { t: '关于猫e (自述)', d: '猫e的技术 & 生活日记 · 个人自述', u: '/about/', k: 'about 关于 猫e 自述' },
