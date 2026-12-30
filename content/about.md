@@ -63,5 +63,7 @@ Hi，远方的朋友，很高兴能和你在这片小天地相遇。
 
 救救快要破产的测试机博主吧 (/ω＼)（逃。
 
+- **EVM 赞赏地址**（支持 USDT / USDC / ETH，兼容 Ethereum / Arbitrum / Optimism / Base / BSC / Polygon）：
+  `0x429D8750C75F86B8E36B59c6549299ED2A5fE4fb`
 - 欢迎顺手给我的 [GitHub 仓库](https://github.com/CatEacc) 点个 Star；
 - 如果正好需要干净的海外环境，也可以支持一下我自营的 [LooriHost 原生双 ISP 住宅家宽](/residential.html)（美国 ATT / Verizon、台湾 HiNet + DMIT CN2 GIA 双线主备中转）。

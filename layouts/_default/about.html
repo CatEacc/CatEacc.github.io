@@ -9,6 +9,15 @@
   .about-prose li{padding:6px 0;border-bottom:1px solid var(--border-soft)}
   .about-prose li:last-child{border-bottom:none}
   .about-prose li a{color:var(--accent)}
+  .about-prose code{
+    font-family:var(--mono);font-size:13px;color:var(--title);
+    background:rgba(79,70,229,.06);border:1px solid rgba(79,70,229,.16);
+    padding:3px 8px;border-radius:5px;word-break:break-all;cursor:pointer;
+    transition:background .15s ease,border-color .15s ease;display:inline-block;margin-top:4px;
+  }
+  .about-prose code:hover{background:rgba(79,70,229,.12);border-color:rgba(79,70,229,.35)}
+  .about-prose code.copied{background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.4);color:#047857}
+  [data-theme="dark"] .about-prose code.copied{color:#34d399}
 
   .about-portrait{
     border-radius:10px;overflow:hidden;border:1px solid var(--border);
@@ -44,4 +53,20 @@
     </aside>
   </section>
 </main>
+<script>
+document.querySelectorAll('.about-prose code').forEach(function(el){
+  el.title='点击复制地址';
+  el.addEventListener('click',function(){
+    var raw=el.dataset.raw||el.textContent.trim();
+    el.dataset.raw=raw;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(raw).then(function(){
+        el.classList.add('copied');
+        el.textContent=raw+' (已复制)';
+        setTimeout(function(){el.classList.remove('copied');el.textContent=raw;},1600);
+      });
+    }
+  });
+});
+</script>
 {{ end }}
