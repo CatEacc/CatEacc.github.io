@@ -1,22 +1,36 @@
 {{ define "main" }}
 <style>
-  .about-page{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:56px 32px 84px}
-  .about-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:76px;align-items:start}
+  .about-page{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:52px 28px 84px}
+  .about-grid{display:grid;grid-template-columns:220px minmax(0,1fr) 156px;gap:48px;align-items:start}
+
+  .about-left{position:sticky;top:48px}
+  .about-portrait{
+    border-radius:12px;overflow:hidden;border:1px solid var(--border);
+    background:#ffffff;box-shadow:0 10px 28px rgba(0,0,0,.055);
+  }
+  [data-theme="dark"] .about-portrait{background:#18181b}
+  .about-portrait img{width:100%;display:block;aspect-ratio:1/1;object-fit:cover}
+  .about-portrait-cap{
+    padding:11px 13px;font:12px/1.5 var(--sans);color:var(--muted);
+    display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border-soft);
+  }
+  .about-portrait-cap b{color:var(--title);font-family:var(--mono);font-size:12.5px}
+
   .about-prose{min-width:0}
-  .about-prose p{font-size:15.8px;line-height:2;color:var(--text);margin-bottom:20px;font-weight:400}
-  .about-prose p.sub{font-size:14.5px;line-height:1.9;color:var(--muted);margin-bottom:16px}
+  .about-prose p{font-size:15.5px;line-height:1.95;color:var(--text);margin-bottom:18px;font-weight:400}
   .about-prose h2{
-    position:relative;font-size:20px;font-weight:500;color:var(--title);
-    margin:42px 0 18px;padding-bottom:10px;border-bottom:1px dashed var(--line);
+    position:relative;font-size:23px;font-weight:400;color:var(--title);
+    margin:36px 0 14px;padding-bottom:6px;border-bottom:1px dashed var(--line);
     scroll-margin-top:32px;
   }
+  .about-prose h2:first-child{margin-top:0}
   .about-prose h2::after{
-    content:"";position:absolute;left:0;bottom:-1.5px;width:28px;height:2.5px;border-radius:2px;
+    content:"";position:absolute;left:0;bottom:-1.5px;width:32px;height:2.5px;border-radius:2px;
     background:var(--accent);box-shadow:0 1px 4px rgba(36,0,183,.28);
   }
-  .about-prose ul{list-style:disc;margin:0 0 26px;padding-left:24px;font-size:15px;line-height:1.9;color:var(--text)}
-  .about-prose li{margin:7px 0;padding:0;border-bottom:none}
-  .about-prose li::marker{color:var(--muted)}
+  .about-prose ul{list-style:disc;margin:0 0 24px;padding-left:32px;font-size:15.5px;line-height:1.9;color:var(--text)}
+  .about-prose li{margin:8px 0;padding:0;border-bottom:none}
+  .about-prose li::marker{color:var(--text)}
   .about-prose a{
     color:var(--accent);text-decoration:none;
     background-image:linear-gradient(to right,transparent,transparent),linear-gradient(to right,var(--accent-hover),var(--accent-hover));
@@ -24,8 +38,6 @@
     transition:background-size .3s ease,color .2s ease;
   }
   .about-prose a:hover,.about-prose a:focus{background-size:0 40%,100% 40%}
-  .about-comments{margin-top:46px}
-  .giscus-wrap{margin-top:18px}
   .about-prose code{
     font-family:var(--mono);font-size:13.2px;color:var(--title);
     background:rgba(79,70,229,.06);border:1px solid rgba(79,70,229,.16);
@@ -36,40 +48,45 @@
   .about-prose code.copied{background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.4);color:#047857}
   [data-theme="dark"] .about-prose code.copied{color:#34d399}
 
-  .about-side{position:sticky;top:48px}
-  .about-portrait{
-    border-radius:12px;overflow:hidden;border:1px solid var(--border);
-    background:#ffffff;box-shadow:0 14px 36px rgba(0,0,0,.06);
-  }
-  [data-theme="dark"] .about-portrait{background:#18181b}
-  .about-portrait img{width:100%;display:block;aspect-ratio:1/1;object-fit:cover}
-  .about-portrait-cap{
-    padding:13px 16px;font:12.5px/1.6 var(--sans);color:var(--muted);
-    display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border-soft);
-  }
-  .about-portrait-cap b{color:var(--title);font-family:var(--mono)}
+  .about-comments{margin-top:42px}
+  .giscus-wrap{margin-top:18px}
 
+  .about-right{position:sticky;top:52px}
   .about-toc{
-    margin-top:24px;padding:14px 4px 0 14px;border-left:1px dashed var(--line);
-    display:flex;flex-direction:column;gap:8px;
+    display:flex;flex-direction:column;gap:9px;
+    padding-left:14px;border-left:1px dashed var(--line);
   }
   .about-toc a{
     font-size:13.2px;line-height:1.5;color:var(--muted);
-    transition:color .15s ease,transform .15s ease;display:block;
+    transition:color .15s ease;display:block;
   }
+  .about-toc a::before{content:"- ";opacity:.55}
   .about-toc a:hover,.about-toc a.active{color:var(--accent)}
   .about-toc a.active{font-weight:500}
 
-  @media(max-width:860px){
-    .about-page{padding:32px 20px 56px}
-    .about-grid{grid-template-columns:1fr;gap:32px}
-    .about-side{position:static;max-width:280px}
-    .about-toc{display:none}
+  @media(max-width:1060px){
+    .about-grid{grid-template-columns:210px minmax(0,1fr);gap:40px}
+    .about-right{display:none}
+  }
+  @media(max-width:760px){
+    .about-page{padding:28px 18px 56px}
+    .about-grid{grid-template-columns:1fr;gap:28px}
+    .about-left{position:static;max-width:210px}
   }
 </style>
 
 <main class="about-page">
   <section class="about-grid">
+    <aside class="about-left">
+      <div class="about-portrait">
+        <img src="/avatar.png" alt="CatEacc" />
+        <div class="about-portrait-cap">
+          <b>@CatEacc</b>
+          <span>400+ Stars</span>
+        </div>
+      </div>
+    </aside>
+
     <div class="about-prose">
       {{ .Content }}
 
@@ -79,14 +96,7 @@
       </section>
     </div>
 
-    <aside class="about-side">
-      <div class="about-portrait">
-        <img src="/avatar.png" alt="CatEacc" />
-        <div class="about-portrait-cap">
-          <b>@CatEacc</b>
-          <span>400+ Stars · 6 Repos</span>
-        </div>
-      </div>
+    <aside class="about-right">
       <nav class="about-toc" id="about-toc" aria-label="页面目录"></nav>
     </aside>
   </section>
@@ -122,7 +132,10 @@ document.querySelectorAll('.about-prose code').forEach(function(el){
   function sync(){
     var cur=0;
     for(var i=0;i<headings.length;i++){
-      if(headings[i].getBoundingClientRect().top<=140)cur=i;
+      if(headings[i].getBoundingClientRect().top<=180)cur=i;
+    }
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-24){
+      cur=headings.length-1;
     }
     links.forEach(function(a,idx){a.classList.toggle('active',idx===cur);});
   }
@@ -133,7 +146,10 @@ document.querySelectorAll('.about-prose code').forEach(function(el){
 (function(){
   var wrap=document.getElementById('giscus-wrap');
   if(!wrap)return;
-  var theme=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';
+  var isDark=document.documentElement.getAttribute('data-theme')==='dark';
+  var themeUrl=isDark
+    ?'https://cateacc.github.io/giscus-dark.css'
+    :'https://cateacc.github.io/giscus-light.css';
   var s=document.createElement('script');
   s.src='https://giscus.app/client.js';
   s.setAttribute('data-repo','CatEacc/CatEacc.github.io');
@@ -142,10 +158,10 @@ document.querySelectorAll('.about-prose code').forEach(function(el){
   s.setAttribute('data-category-id','DIC_kwDOWIBJg84DOupa');
   s.setAttribute('data-mapping','pathname');
   s.setAttribute('data-strict','0');
-  s.setAttribute('data-reactions-enabled','1');
+  s.setAttribute('data-reactions-enabled','0');
   s.setAttribute('data-emit-metadata','0');
   s.setAttribute('data-input-position','top');
-  s.setAttribute('data-theme',theme);
+  s.setAttribute('data-theme',themeUrl);
   s.setAttribute('data-lang','zh-CN');
   s.setAttribute('data-loading','lazy');
   s.crossOrigin='anonymous';
