@@ -5,7 +5,7 @@ categories: ["折腾实战"]
 tags: ["Homelab"]
 tagline: "家里突然跳闸最怕机械硬盘掉盘坏阵列，用 NUT 给 Debian / PVE 接上 UPS 实现自动安全关机。"
 description: "实操在 Debian / Proxmox VE 上部署 NUT（Network UPS Tools）监控带 USB 通信口的 UPS，实现停电自动优雅关机与多台内网机器联动下电。"
-cover: "/covers/seaside-train.jpg"
+cover: "/covers/beach.jpg"
 ---
 
 在家组 Homelab 或 NAS，最让人头疼的隐患是某个夏天晚上空调跳闸或者小区临时检修，正在狂写的机械硬盘和 ZFS 阵列瞬间断电。运气好只是丢几条日志，运气差直接文件系统损坏甚至磁头划伤盘片。

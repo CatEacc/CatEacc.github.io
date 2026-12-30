@@ -6,7 +6,7 @@ tags: ["AI防封", "安全隔离", "代理搭建"]
 aliases: ["/posts/proxy-modes-and-tun/"]
 tagline: "搞清 Rule/Global、系统代理与 TUN 的区别，配好国内外 DNS 分流避免国内 App 变慢和海外漏流。"
 description: "讲清客户端 Rule / Global / Direct 模式与 TUN 虚拟网卡怎么配合，拆解开启代理后国内网站变慢和 DNS 泄露的原因，附 10 秒三路出口验收法。"
-cover: "/covers/autumn.jpg"
+cover: "/covers/tokyo.jpg"
 ---
 
 刚接触代理客户端（FlClash、Clash Party、v2rayN、Shadowrocket）时，最容易踩的两个坑就是胡乱开全局模式，以及 DNS 没分流好——结果 YouTube 秒开，刷淘宝微信反而转圈，或者 CLI 终端压根没走代理直接裸奔。把出站模式、TUN 和 DNS 分流这三件事配对，80% 的莫名卡顿和风控都能直接避开。
