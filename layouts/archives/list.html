@@ -78,11 +78,14 @@
 
   <div class="arc-filter" id="arcFilter">
     <button type="button" class="arc-tag-btn active" data-tag="all">全部标签</button>
-    {{ range $name, $taxonomy := $tags }}
-      {{ if ge (len $taxonomy) 2 }}
-      <button type="button" class="arc-tag-btn" data-tag="{{ $name }}">#{{ $name }} ({{ len $taxonomy }})</button>
-      {{ end }}
-    {{ end }}
+    {{- $coreTags := slice "AI防封" "宽带路由" "网络协议" "代理搭建" "安全隔离" "线路" "家宽" "Homelab" }}
+    {{- range $t := $coreTags }}
+      {{- $cnt := 0 }}
+      {{- range $posts }}{{- if in (.Params.tags | default slice) $t }}{{ $cnt = add $cnt 1 }}{{- end }}{{- end }}
+      {{- if gt $cnt 0 }}
+      <button type="button" class="arc-tag-btn" data-tag="{{ $t }}">#{{ $t }} ({{ $cnt }})</button>
+      {{- end }}
+    {{- end }}
   </div>
 
   <section class="void-grid" id="voidGrid">
