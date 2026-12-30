@@ -19,12 +19,9 @@
 <meta name="twitter:title" content="{{ if .IsHome }}{{ .Site.Title }} - 猫猫的技术 &amp; 生活日记{{ else }}{{ .Title }} - {{ .Site.Title }}{{ end }}" />
 <meta name="twitter:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}" />
 <meta name="twitter:image" content="https://cateacc.github.io/og-cover-v4.jpg" />
-<link rel="icon" type="image/png" href="/favicon.png?v=2" />
+<link rel="icon" type="image/png" href="/favicon.png?v=3" />
 <link rel="shortcut icon" href="/favicon.ico?v=2" />
-<link rel="apple-touch-icon" href="/favicon.png?v=2" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Noto+Serif+SC:wght@500;600&display=swap" />
+<link rel="apple-touch-icon" href="/favicon.png?v=3" />
 {{- if .IsHome }}
 <script type="application/ld+json">
 {
@@ -105,6 +102,7 @@
 </script>
 {{- end }}
 <style>
+  @font-face{font-family:"Caveat";font-style:normal;font-weight:600;font-display:swap;src:url("/fonts/caveat-600.woff2") format("woff2")}
   @property --beam-angle { syntax:'<angle>'; initial-value:0deg; inherits:false; }
   *{box-sizing:border-box;margin:0;padding:0}
   :root{
