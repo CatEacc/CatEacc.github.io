@@ -1,6 +1,7 @@
 ---
 title: "代理模式与 TUN 简明指南：Rule / Global / Direct 怎么选，系统代理和 TUN 什么区别？"
 date: 2026-10-24T11:15:00+08:00
+categories: ["折腾实战"]
 tags: ["科普", "分流", "教程"]
 description: "讲清 FlClash、Clash Party、Shadowrocket 等客户端的 Rule / Global / Direct 模式区别，System Proxy 与 TUN 虚拟网卡怎么配合，以及切节点后地图定位还在原地的原因。"
 ---

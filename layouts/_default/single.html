@@ -3,10 +3,12 @@
 <style>
   html{scroll-behavior:smooth}
 
-  /* Top 2.5px live reading progress bar (zankyo.cc) */
+  /* Top 3px live gradient reading progress bar (milkfish.site + zankyo.cc) */
   .v-progress{
-    position:fixed;top:0;left:0;width:0;height:2.5px;z-index:90;
-    background:linear-gradient(90deg,#6366f1,#4f46e5);transition:width 60ms linear;
+    position:fixed;top:0;left:0;width:0;height:3px;z-index:90;
+    background:linear-gradient(90deg,#6366f1,#a855f7,#ec4899);
+    box-shadow:0 0 10px rgba(168,85,247,.42);
+    transition:width 60ms linear;
   }
 
   /* Sticky glass mini-header that slides down smoothly once scrolled past banner */
@@ -56,19 +58,46 @@
   .v-hero-meta{font-size:13.5px;color:rgba(255,255,255,.86);display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
   .v-hero-meta u{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.55);padding-bottom:1px}
 
-  /* Full-Screen Pure White Body + Quiet White-Margin Left TOC */
+  /* Full-Screen Pure White Body + Right-Side Floating Auto-Expanding TOC (milkfish.site inspired) */
   .v-shell{
     position:relative;max-width:1280px;margin:0 auto;padding:42px 24px 72px;
-    display:grid;grid-template-columns:220px minmax(0,760px) 220px;gap:28px;justify-content:center;align-items:start;
+    display:grid;grid-template-columns:160px minmax(0,760px) 244px;gap:28px;justify-content:center;align-items:start;
   }
 
-  .v-toc{position:sticky;top:74px;text-align:right;padding-top:6px}
-  .v-toc-title{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:1.5px;margin-bottom:14px}
-  .v-toc ul{list-style:none;display:flex;flex-direction:column;gap:9px}
-  .v-toc a{display:block;font-size:13px;line-height:1.45;color:var(--muted);padding-right:2px;transition:color .16s ease,transform .16s ease}
-  .v-toc a:hover,.v-toc a.active{color:var(--accent-solid);font-weight:600;transform:translateX(-2px)}
-  .v-toc a.sub{font-size:12.3px;padding-right:12px;border-right:1.5px solid var(--border);margin-right:2px}
-  .v-toc a.sub.active{border-right-color:var(--accent-solid)}
+  .v-toc{
+    position:sticky;top:76px;text-align:left;padding:16px 16px 14px;border-radius:14px;
+    background:rgba(255,255,255,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border:1px solid var(--border);box-shadow:0 10px 28px rgba(15,23,42,.05);
+    max-height:calc(100vh - 110px);overflow-y:auto;
+  }
+  [data-theme="dark"] .v-toc{background:rgba(24,24,27,.86);border-color:rgba(255,255,255,.10);box-shadow:0 10px 28px rgba(0,0,0,.35)}
+  .v-toc-title{
+    font-size:12px;font-weight:700;color:var(--muted);letter-spacing:1.4px;
+    margin-bottom:12px;padding-bottom:8px;border-bottom:1px dashed var(--line);
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .v-toc-pct{font-family:var(--mono);font-size:11.5px;color:var(--accent-solid);font-weight:600}
+  .v-toc ul{list-style:none;display:flex;flex-direction:column;gap:4px}
+  .v-toc-sec>a{
+    display:block;font-size:13px;line-height:1.48;color:var(--text);
+    padding:5px 8px 5px 11px;border-left:2.5px solid transparent;border-radius:0 6px 6px 0;
+    transition:color .16s ease,border-color .16s ease,background .16s ease;
+  }
+  .v-toc-sec>a:hover{color:var(--accent-solid);background:var(--hover-mist)}
+  .v-toc-sec.open>a,.v-toc-sec>a.active{
+    color:var(--accent-solid);font-weight:600;border-left-color:#ec4899;background:rgba(99,102,241,.06);
+  }
+  .v-toc-subs{
+    list-style:none;margin:0;padding:0 0 0 14px;overflow:hidden;
+    max-height:0;opacity:0;transition:max-height .28s cubic-bezier(.22,1,.36,1),opacity .22s ease,margin .22s ease;
+  }
+  .v-toc-sec.open .v-toc-subs{max-height:420px;opacity:1;margin:4px 0 6px}
+  .v-toc-subs a{
+    display:block;font-size:12.2px;line-height:1.45;color:var(--muted);
+    padding:3.5px 8px;border-left:1.5px solid var(--border);
+    transition:color .16s ease,border-color .16s ease;
+  }
+  .v-toc-subs a:hover,.v-toc-subs a.active{color:#ec4899;border-left-color:#ec4899;font-weight:600}
 
   .v-article{min-width:0}
   .v-article.font-lg .prose{font-size:17.5px;line-height:2.02}
@@ -199,10 +228,7 @@
 </header>
 
 <div class="v-shell">
-  <aside class="v-toc" id="vTocWrap" aria-label="文章目录">
-    <div class="v-toc-title">目录</div>
-    <ul id="vTocList"></ul>
-  </aside>
+  <div></div>
 
   <article class="v-article" id="vArticle" data-pub="{{ .Date.Format "2006-01-02" }}">
     <div class="v-notice" id="vNotice"></div>
@@ -231,7 +257,10 @@
     </nav>
   </article>
 
-  <div></div>
+  <aside class="v-toc" id="vTocWrap" aria-label="文章目录">
+    <div class="v-toc-title"><span>目录导航</span><span class="v-toc-pct" id="vTocPct">0%</span></div>
+    <ul id="vTocList"></ul>
+  </aside>
 </div>
 
 <div class="v-tools">
@@ -269,24 +298,45 @@
   var prose = document.getElementById('vProse');
   var tocList = document.getElementById('vTocList');
   var tocWrap = document.getElementById('vTocWrap');
+  var tocPctEl = document.getElementById('vTocPct');
   var links = [];
+  var secItems = [];
   if (prose && tocList) {
     var heads = prose.querySelectorAll('h2, h3');
     if (!heads.length) {
-      if (tocWrap) tocWrap.style.visibility = 'hidden';
+      if (tocWrap) tocWrap.style.display = 'none';
     } else {
+      var curSec = null;
       heads.forEach(function(h, idx){
         if (!h.id) h.id = 'sec-' + idx;
-        var li = document.createElement('li');
-        var a = document.createElement('a');
-        a.href = '#' + h.id;
-        a.textContent = h.textContent.trim();
-        if (h.tagName === 'H3') a.className = 'sub';
-        if (idx === 0) a.classList.add('active');
-        li.appendChild(a);
-        tocList.appendChild(li);
-        links.push({ h: h, a: a });
+        if (h.tagName === 'H2' || !curSec) {
+          var li = document.createElement('li');
+          li.className = 'v-toc-sec';
+          var a = document.createElement('a');
+          a.href = '#' + h.id;
+          a.textContent = h.textContent.trim();
+          li.appendChild(a);
+          var subUl = document.createElement('ul');
+          subUl.className = 'v-toc-subs';
+          li.appendChild(subUl);
+          tocList.appendChild(li);
+          curSec = { li: li, a: a, subUl: subUl };
+          secItems.push(curSec);
+          links.push({ h: h, a: a, sec: curSec });
+        } else {
+          var subLi = document.createElement('li');
+          var subA = document.createElement('a');
+          subA.href = '#' + h.id;
+          subA.textContent = h.textContent.trim();
+          subLi.appendChild(subA);
+          curSec.subUl.appendChild(subLi);
+          links.push({ h: h, a: subA, sec: curSec });
+        }
       });
+      if (secItems.length) {
+        secItems[0].li.classList.add('open');
+        links[0].a.classList.add('active');
+      }
     }
   }
 
@@ -302,6 +352,7 @@
     var pct = Math.round(ratio * 100);
     if (prog) prog.style.width = pct + '%';
     if (pctEl) pctEl.textContent = pct + '%';
+    if (tocPctEl) tocPctEl.textContent = pct + '%';
     if (sticky) sticky.classList.toggle('show', st > 290);
     if (topRing) {
       topRing.classList.toggle('show', st > 240);
@@ -309,11 +360,12 @@
     }
     if (links.length) {
       var cur = links[0];
-      var y = st + 130;
+      var y = st + 140;
       for (var i = 0; i < links.length; i++) {
         if (links[i].h.offsetTop <= y) cur = links[i];
       }
       links.forEach(function(it){ it.a.classList.toggle('active', it === cur); });
+      secItems.forEach(function(s){ s.li.classList.toggle('open', s === cur.sec); });
     }
   }
   window.addEventListener('scroll', onScroll, { passive: true });
