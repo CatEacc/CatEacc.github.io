@@ -42,15 +42,15 @@
         pts.push([Math.random() * (W + 200) - 100, Math.random() * (H + 200) - 100]);
       }
       var maxDist = Math.min(W, H) / 2;
-      ctx.lineWidth = 0.65;
+      ctx.lineWidth = 0.35;
 
       function drawVertex(i) {
         for (var j = i + 1; j < pts.length; j++) {
           var dx = pts[i][0] - pts[j][0];
           var dy = pts[i][1] - pts[j][1];
           if (Math.hypot(dx, dy) < maxDist && Math.random() > 0.5) {
-            var alpha = (0.11 + Math.random() * 0.14).toFixed(3);
-            ctx.strokeStyle = 'rgba(24,24,27,' + alpha + ')';
+            var alpha = (0.09 + Math.random() * 0.13).toFixed(3);
+            ctx.strokeStyle = 'rgba(0,0,0,' + alpha + ')';
             ctx.beginPath();
             ctx.moveTo(pts[i][0], pts[i][1]);
             ctx.lineTo(pts[j][0], pts[j][1]);

@@ -102,18 +102,18 @@
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   :root{
-    --bg:#fafafa;
-    --surface:rgba(255,255,255,.90);
+    --bg:#ffffff;
+    --surface:rgba(255,255,255,.58);
     --surface-solid:#ffffff;
     --ink:#18181b;
     --text:#27272a;
     --muted:#52525b;
     --subtle:#71717a;
-    --border:#e4e4e7;
-    --border-soft:#f1f1f4;
+    --border:rgba(24,24,27,.09);
+    --border-soft:rgba(24,24,27,.055);
     --accent:#4f46e5;
-    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",Georgia,serif;
-    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
     --mono:ui-monospace,"Cascadia Mono","SFMono-Regular",Consolas,monospace;
   }
 
@@ -131,12 +131,12 @@
   mark.mint{background:#dcfce7}
   mark.amber{background:#fef3c7}
 
-  /* Light Frosted Topbar */
+  /* Light Airy Frosted Topbar */
   .topbar{
     position:sticky;top:0;z-index:40;height:60px;
-    background:rgba(250,250,250,.84);
-    backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);
-    border-bottom:1px solid var(--border);
+    background:rgba(255,255,255,.68);
+    backdrop-filter:blur(12px) saturate(130%);-webkit-backdrop-filter:blur(12px) saturate(130%);
+    border-bottom:1px solid var(--border-soft);
   }
   .topbar-inner{max-width:1120px;margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;justify-content:space-between;gap:14px}
   .brand{display:inline-flex;align-items:center;gap:9px;color:var(--ink) !important;font-size:16px;font-weight:800;letter-spacing:-.3px}
@@ -190,13 +190,13 @@
   .page-main{position:relative;z-index:1;flex:1;width:100%}
   .single-wrap{max-width:960px;margin:28px auto 52px;padding:0 22px}
 
-  /* Clean Light Editorial Card */
+  /* Ultra-Light Translucent Editorial Card (lets Coline lines breathe through) */
   .card{
-    position:relative;border-radius:18px;margin-bottom:20px;overflow:hidden;
+    position:relative;border-radius:16px;margin-bottom:20px;overflow:hidden;
     background:var(--surface);
-    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
     border:1px solid var(--border);
-    box-shadow:0 8px 28px rgba(15,23,42,.045);
+    box-shadow:0 4px 20px rgba(15,23,42,.03);
   }
   .card-title{font-size:16.5px;font-weight:700;color:var(--ink);padding:18px 26px;border-bottom:1px solid var(--border-soft);position:relative;z-index:3}
   .card-body{padding:20px 26px 24px;position:relative;z-index:3}
