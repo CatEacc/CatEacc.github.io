@@ -20,6 +20,12 @@
   .home-sub{
     font-size:14px;font-weight:400;color:var(--muted);margin-bottom:24px;
   }
+  .home-caret{
+    display:inline-block;width:2px;height:14px;background:var(--accent-solid);
+    margin-left:5px;vertical-align:-2px;border-radius:1px;
+    animation:cat-blink 1.1s steps(1) infinite;
+  }
+  @keyframes cat-blink{0%,55%{opacity:.85}56%,100%{opacity:0}}
   .home-bio p{
     font-size:15px;line-height:1.9;color:var(--text);margin-bottom:15px;font-weight:400;
   }
@@ -40,7 +46,7 @@
   <section class="home-left">
     <img class="avatar home-avatar" src="/avatar.png" alt="CatEacc" />
     <h1 class="home-name">CatEacc</h1>
-    <div class="home-sub">猫猫的技术 &amp; 生活日记 · 农村人喜欢去城里玩</div>
+    <div class="home-sub">猫猫的技术 &amp; 生活日记 · 农村人喜欢去城里玩<span class="home-caret" aria-hidden="true"></span></div>
 
     <div class="home-bio">
       <p>Hi👋，我是 猫e/acc (CatEacc)，也可以称呼为猫猫🌟。</p>

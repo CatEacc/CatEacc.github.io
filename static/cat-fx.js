@@ -1,35 +1,75 @@
-/* CatEacc Light Editorial Interactions Suite
-   1. Saved Theme Sync
-   2. Coline Architectural Geometric Hairline Canvas (blog.ixk.me exact 60-vertex progressive draw)
-   3. Global Ctrl+K Command Palette
+/* CatEacc Lively Editorial Interactions Suite
+   1. Unified Light/Dark Theme & Giscus Sync
+   2. Switchable Canvas Background (Coline Geometric Hairlines / Drifting Sakura / Clean)
+   3. Bottom-Right Floating Control Panel + Scroll-Progress Back-to-Top
+   4. Bottom-Left Collapsible Ambient BGM Drawer (Zero-dependency Web Audio pure-tone player)
+   5. Soft Click Ripple + Scroll Reveal + Global Ctrl+K Command Palette
 */
 (function(){
-  if (localStorage.getItem('cat-theme') === 'dark') {
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bgMode = localStorage.getItem('cat-bg') || 'coline';
+
+  function getTheme(){
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+  function setTheme(next){
+    if (next === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    else document.documentElement.removeAttribute('data-theme');
+    localStorage.setItem('cat-theme', next);
+    var f = document.querySelector('iframe.giscus-frame');
+    if (f && f.contentWindow) {
+      f.contentWindow.postMessage({
+        giscus: {
+          setConfig: {
+            theme: next === 'dark'
+              ? 'https://cateacc.github.io/giscus-dark.css'
+              : 'https://cateacc.github.io/giscus-light.css'
+          }
+        }
+      }, 'https://giscus.app');
+    }
+    if (window._catRenderBg) window._catRenderBg(true);
+    syncPanelUI();
+  }
+
+  if (localStorage.getItem('cat-theme') === 'dark' || localStorage.getItem('cat_theme') === 'dark') {
     document.documentElement.setAttribute('data-theme', 'dark');
   }
-  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 1. Coline Architectural Geometric Hairline Canvas (exact blog.ixk.me module 55856 rhythm)
+  var navThemeBtn = document.getElementById('navThemeBtn');
+  if (navThemeBtn) {
+    navThemeBtn.addEventListener('click', function(){
+      setTheme(getTheme() === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  // 1. Switchable Background Canvas (Coline / Sakura / Clean)
   var mesh = document.getElementById('coline-mesh');
   if (mesh && !document.body.classList.contains('post-void')) {
     var ctx = mesh.getContext('2d');
     var rafId = 0;
 
-    function drawColine(instant) {
-      if (rafId) cancelAnimationFrame(rafId);
-      var W = window.innerWidth;
-      var H = window.innerHeight;
+    function stopBg(){
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    }
+
+    function setupCanvas(){
+      var W = window.innerWidth, H = window.innerHeight;
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
       mesh.width = Math.floor(W * dpr);
       mesh.height = Math.floor(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
+      return { W: W, H: H };
+    }
 
-      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    function drawColine(instant){
+      stopBg();
+      var sz = setupCanvas();
+      var isDark = getTheme() === 'dark';
       var rgb = isDark ? '255,255,255' : '0,0,0';
-      // Stratified 10x6 grid jitter so 60 vertices always cover the entire viewport evenly (never clumping in one corner)
       var cols = 10, rows = 6;
-      var cw = (W + 200) / cols, ch = (H + 200) / rows;
+      var cw = (sz.W + 200) / cols, ch = (sz.H + 200) / rows;
       var pts = [];
       for (var r = 0; r < rows; r++) {
         for (var c = 0; c < cols; c++) {
@@ -39,10 +79,10 @@
           ]);
         }
       }
-      var maxDist = Math.min(W, H) * 0.42;
+      var maxDist = Math.min(sz.W, sz.H) * 0.42;
       ctx.lineWidth = 0.30;
 
-      function drawVertex(i) {
+      function drawVertex(i){
         for (var j = i + 1; j < pts.length; j++) {
           var dx = pts[i][0] - pts[j][0];
           var dy = pts[i][1] - pts[j][1];
@@ -61,9 +101,8 @@
         for (var k = 0; k < pts.length; k++) drawVertex(k);
         return;
       }
-
       var tick = 0;
-      function step() {
+      function step(){
         if (tick % 2 === 0) {
           var idx = tick / 2;
           if (idx < pts.length) drawVertex(idx);
@@ -75,15 +114,294 @@
       rafId = requestAnimationFrame(step);
     }
 
-    drawColine(false);
+    function drawSakura(){
+      stopBg();
+      var sz = setupCanvas();
+      var count = Math.min(28, Math.max(14, Math.floor(sz.W / 55)));
+      var petals = [];
+      for (var i = 0; i < count; i++) {
+        petals.push({
+          x: Math.random() * sz.W,
+          y: Math.random() * sz.H,
+          s: 6 + Math.random() * 7,
+          vx: -0.35 - Math.random() * 0.55,
+          vy: 0.45 + Math.random() * 0.7,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.025,
+          sway: Math.random() * Math.PI * 2,
+          op: 0.28 + Math.random() * 0.34
+        });
+      }
+      function frame(){
+        ctx.clearRect(0, 0, sz.W, sz.H);
+        var isDark = getTheme() === 'dark';
+        var fill = isDark ? 'rgba(244,114,182,' : 'rgba(244,143,177,';
+        for (var i = 0; i < petals.length; i++) {
+          var p = petals[i];
+          p.sway += 0.015;
+          p.x += p.vx + Math.sin(p.sway) * 0.35;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          if (p.y > sz.H + 20) { p.y = -15; p.x = Math.random() * (sz.W + 120); }
+          if (p.x < -20) { p.x = sz.W + 15; }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = fill + p.op.toFixed(2) + ')';
+          ctx.beginPath();
+          ctx.moveTo(0, -p.s * 0.6);
+          ctx.bezierCurveTo(p.s * 0.65, -p.s * 0.5, p.s * 0.6, p.s * 0.55, 0, p.s * 0.75);
+          ctx.bezierCurveTo(-p.s * 0.6, p.s * 0.55, -p.s * 0.65, -p.s * 0.5, 0, -p.s * 0.6);
+          ctx.fill();
+          ctx.restore();
+        }
+        if (!reduced) rafId = requestAnimationFrame(frame);
+      }
+      frame();
+    }
+
+    window._catRenderBg = function(instant){
+      if (bgMode === 'clean') { stopBg(); setupCanvas(); }
+      else if (bgMode === 'sakura') { drawSakura(); }
+      else { drawColine(instant); }
+    };
+
+    window._catRenderBg(false);
     var resizeTimer = 0;
     window.addEventListener('resize', function(){
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(function(){ drawColine(true); }, 220);
+      resizeTimer = setTimeout(function(){ window._catRenderBg(true); }, 220);
     }, { passive: true });
   }
 
-  // 2. Global Ctrl + K Command Palette
+  // 2. Bottom-Right Floating Control Panel (skip on VOID post pages which have their own gear)
+  var panelChips = {};
+  function syncPanelUI(){
+    var t = getTheme();
+    if (panelChips.theme) {
+      panelChips.theme.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-val') === t); });
+    }
+    if (panelChips.bg) {
+      panelChips.bg.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-val') === bgMode); });
+    }
+  }
+
+  if (!document.body.classList.contains('post-void')) {
+    var fab = document.createElement('div');
+    fab.className = 'cat-fab';
+    fab.innerHTML =
+      '<div class="cat-panel" id="catPanel" role="dialog" aria-label="控制面板">' +
+        '<div class="cat-panel-ttl">主题模式</div>' +
+        '<div class="cat-panel-row">' +
+          '<button type="button" class="cat-chip" data-kind="theme" data-val="light">浅色</button>' +
+          '<button type="button" class="cat-chip" data-kind="theme" data-val="dark">暗色</button>' +
+        '</div>' +
+        '<div class="cat-panel-ttl">背景底纹</div>' +
+        '<div class="cat-panel-row tri">' +
+          '<button type="button" class="cat-chip" data-kind="bg" data-val="coline">细线</button>' +
+          '<button type="button" class="cat-chip" data-kind="bg" data-val="sakura">樱花</button>' +
+          '<button type="button" class="cat-chip" data-kind="bg" data-val="clean">纯净</button>' +
+        '</div>' +
+      '</div>' +
+      '<button type="button" class="cat-fab-btn cat-fab-top" id="catTopBtn" title="回到顶部" aria-label="回到顶部">' +
+        '<svg class="ring" viewBox="0 0 42 42"><circle id="catRing" cx="21" cy="21" r="19" stroke-dasharray="119.38" stroke-dashoffset="119.38"/></svg>' +
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>' +
+      '</button>' +
+      '<button type="button" class="cat-fab-btn" id="catPanelBtn" title="控制面板" aria-label="控制面板">' +
+        '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>' +
+      '</button>';
+    document.body.appendChild(fab);
+
+    var panel = document.getElementById('catPanel');
+    var panelBtn = document.getElementById('catPanelBtn');
+    var topBtn = document.getElementById('catTopBtn');
+    var ring = document.getElementById('catRing');
+    panelChips.theme = Array.from(panel.querySelectorAll('[data-kind="theme"]'));
+    panelChips.bg = Array.from(panel.querySelectorAll('[data-kind="bg"]'));
+    syncPanelUI();
+
+    panelBtn.addEventListener('click', function(e){
+      e.stopPropagation();
+      panel.classList.toggle('open');
+    });
+    document.addEventListener('click', function(e){
+      if (!fab.contains(e.target)) panel.classList.remove('open');
+    });
+    panelChips.theme.forEach(function(b){
+      b.addEventListener('click', function(){ setTheme(b.getAttribute('data-val')); });
+    });
+    panelChips.bg.forEach(function(b){
+      b.addEventListener('click', function(){
+        bgMode = b.getAttribute('data-val');
+        localStorage.setItem('cat-bg', bgMode);
+        if (window._catRenderBg) window._catRenderBg(false);
+        syncPanelUI();
+      });
+    });
+    topBtn.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    function onScrollFab(){
+      var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      var pct = Math.min(1, Math.max(0, window.scrollY / max));
+      topBtn.classList.toggle('show', window.scrollY > 180);
+      if (ring) ring.style.strokeDashoffset = (119.38 * (1 - pct)).toFixed(2);
+    }
+    window.addEventListener('scroll', onScrollFab, { passive: true });
+    onScrollFab();
+  }
+
+  // 3. Bottom-Left Collapsible Ambient BGM Drawer (Zero-dependency Web Audio pure-tone music box)
+  (function(){
+    var TRACKS = [
+      { name: '青空之蓝 · Music Box', sub: '日系八音盒纯音', bpm: 108, wave: 'sine', notes: [523.25,659.25,783.99,987.77,783.99,659.25,587.33,739.99,880.00,739.99,523.25,659.25,783.99,1046.50,880.00,783.99] },
+      { name: '星夜电台 · Rainy Piano', sub: '柔和电钢慢板', bpm: 84, wave: 'triangle', notes: [261.63,329.63,392.00,493.88,440.00,392.00,329.63,293.66,349.23,440.00,523.25,493.88,392.00,329.63,293.66,261.63] },
+      { name: '深夜机房 · Lo-Fi Drift', sub: '低饱和治愈和弦', bpm: 76, wave: 'sine', notes: [220.00,261.63,329.63,392.00,293.66,349.23,440.00,523.25,246.94,293.66,392.00,493.88,261.63,329.63,392.00,440.00] }
+    ];
+    var idx = 0, playing = false, audioCtx = null, master = null, timer = 0, step = 0, vol = 0.35;
+
+    var bgm = document.createElement('div');
+    bgm.className = 'cat-bgm';
+    bgm.innerHTML =
+      '<div class="cat-bgm-body">' +
+        '<div class="cat-bgm-head">' +
+          '<div><div class="cat-bgm-name" id="bgmName"></div><div class="cat-bgm-sub" id="bgmSub"></div></div>' +
+          '<div class="cat-bgm-eq" aria-hidden="true"><i></i><i></i><i></i></div>' +
+        '</div>' +
+        '<div class="cat-bgm-ctrl">' +
+          '<button type="button" class="cat-bgm-btn" id="bgmPrev" title="上一曲" aria-label="上一曲">&#9664;</button>' +
+          '<button type="button" class="cat-bgm-btn play" id="bgmPlay" title="播放/暂停" aria-label="播放或暂停">&#9654;</button>' +
+          '<button type="button" class="cat-bgm-btn" id="bgmNext" title="下一曲" aria-label="下一曲">&#9654;&#9654;</button>' +
+          '<input type="range" class="cat-bgm-vol" id="bgmVol" min="0" max="1" step="0.05" value="0.35" aria-label="音量" />' +
+        '</div>' +
+      '</div>' +
+      '<button type="button" class="cat-bgm-tab" id="bgmTab" title="展开/收起轻音乐" aria-label="展开或收起轻音乐">' +
+        '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>' +
+      '</button>';
+    document.body.appendChild(bgm);
+
+    var nameEl = document.getElementById('bgmName');
+    var subEl = document.getElementById('bgmSub');
+    var playBtn = document.getElementById('bgmPlay');
+    var tabBtn = document.getElementById('bgmTab');
+    var volEl = document.getElementById('bgmVol');
+
+    function renderTrack(){
+      nameEl.textContent = TRACKS[idx].name;
+      subEl.textContent = TRACKS[idx].sub;
+    }
+    renderTrack();
+
+    function ensureAudio(){
+      if (!audioCtx) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return false;
+        audioCtx = new AC();
+        master = audioCtx.createGain();
+        master.gain.value = vol * 0.22;
+        master.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return true;
+    }
+
+    function playNote(){
+      if (!playing || !audioCtx) return;
+      var tr = TRACKS[idx];
+      var freq = tr.notes[step % tr.notes.length];
+      step++;
+      var now = audioCtx.currentTime;
+      var osc = audioCtx.createOscillator();
+      var g = audioCtx.createGain();
+      osc.type = tr.wave;
+      osc.frequency.setValueAtTime(freq, now);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.exponentialRampToValueAtTime(0.45, now + 0.04);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 1.35);
+      osc.connect(g);
+      g.connect(master);
+      osc.start(now);
+      osc.stop(now + 1.4);
+
+      if (step % 4 === 1) {
+        var bass = audioCtx.createOscillator();
+        var bg = audioCtx.createGain();
+        bass.type = 'sine';
+        bass.frequency.setValueAtTime(freq * 0.5, now);
+        bg.gain.setValueAtTime(0.0001, now);
+        bg.gain.exponentialRampToValueAtTime(0.24, now + 0.08);
+        bg.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+        bass.connect(bg);
+        bg.connect(master);
+        bass.start(now);
+        bass.stop(now + 2.25);
+      }
+      timer = setTimeout(playNote, Math.round(60000 / tr.bpm));
+    }
+
+    function setPlaying(next){
+      if (next) {
+        if (!ensureAudio()) return;
+        playing = true;
+        bgm.classList.add('playing');
+        playBtn.innerHTML = '&#10074;&#10074;';
+        clearTimeout(timer);
+        playNote();
+      } else {
+        playing = false;
+        bgm.classList.remove('playing');
+        playBtn.innerHTML = '&#9654;';
+        clearTimeout(timer);
+      }
+    }
+
+    tabBtn.addEventListener('click', function(){ bgm.classList.toggle('open'); });
+    playBtn.addEventListener('click', function(){ setPlaying(!playing); });
+    document.getElementById('bgmPrev').addEventListener('click', function(){
+      idx = (idx - 1 + TRACKS.length) % TRACKS.length; step = 0; renderTrack();
+      if (playing) { clearTimeout(timer); playNote(); }
+    });
+    document.getElementById('bgmNext').addEventListener('click', function(){
+      idx = (idx + 1) % TRACKS.length; step = 0; renderTrack();
+      if (playing) { clearTimeout(timer); playNote(); }
+    });
+    volEl.addEventListener('input', function(){
+      vol = parseFloat(volEl.value);
+      if (master && audioCtx) master.gain.setTargetAtTime(vol * 0.22, audioCtx.currentTime, 0.05);
+    });
+  })();
+
+  // 4. Soft Click Ripple + Scroll Reveal
+  if (!reduced) {
+    document.addEventListener('pointerdown', function(e){
+      if (e.button !== 0) return;
+      var r = document.createElement('span');
+      r.className = 'cat-ripple';
+      r.style.left = e.clientX + 'px';
+      r.style.top = e.clientY + 'px';
+      document.body.appendChild(r);
+      setTimeout(function(){ r.remove(); }, 540);
+    }, { passive: true });
+
+    var targets = document.querySelectorAll('.ixk-post, .void-card, .proj-card');
+    if (targets.length && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if (en.isIntersecting) {
+            en.target.classList.add('shown');
+            io.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+      targets.forEach(function(el, i){
+        el.classList.add('cat-reveal');
+        el.style.transitionDelay = Math.min(i * 45, 220) + 'ms';
+        io.observe(el);
+      });
+    }
+  }
+
+  // 5. Global Ctrl + K Command Palette
   var CMD_ITEMS = [
     { t: '开源项目矩阵 (6 Core Repos)', d: 'Xray / sing-box / ZeroLeak / IP 体检 / 调优 / Clash 一键命令', u: '/projects/', k: 'projects 项目 脚本 仓库' },
     { t: '原生双 ISP 住宅家宽 (ATT / Verizon / HiNet)', d: 'LooriHost 自营 · 实测与方案', u: '/residential.html', k: 'loori isp att verizon hinet 家宽' },
@@ -105,7 +423,7 @@
   backdrop.innerHTML =
     '<div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="快捷命令面板">' +
       '<div class="cmd-head">' +
-        '<input type="text" class="cmd-input" placeholder="搜索脚本、文章、家宽或工具... (Esc 关闭)" autocomplete="off" />' +
+        '<input type="text" class="cmd-input" placeholder="想要找点什么呢？输入脚本、文章或工具... (Esc 关闭)" autocomplete="off" />' +
         '<span class="cmd-kbd">ESC</span>' +
       '</div>' +
       '<div class="cmd-list"></div>' +
