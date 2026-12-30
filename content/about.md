@@ -4,7 +4,9 @@ layout: "about"
 description: "关于 CatEacc (猫e/acc) · 猫猫的技术与生活日记"
 ---
 
-Hi，远方的朋友，很高兴能和你在这片小天地相遇。我是 **CatEacc**，这个名字是我一拍脑门想出来的 🤣，所以一般不会用于比较正式的场合，大家也可以用 **猫猫** 或 **猫e** 称呼我。农村人喜欢去城里玩。
+Hi，远方的朋友，很高兴能和你在这片小天地相遇。
+
+猫e的技术 & 生活日记 · 农村人喜欢去城里玩。我是 **CatEacc**，这个名字是我一拍脑门想出来的 🤣，所以一般不会用于比较正式的场合，大家也可以用 **猫猫** 或 **猫e** 称呼我。
 
 ## Me
 
@@ -15,7 +17,7 @@ Hi，远方的朋友，很高兴能和你在这片小天地相遇。我是 **Cat
 - ⚪️ 简洁，尽可能追求简单，不喜欢臃肿的黑盒工具，也不喜欢混乱的环境。
 - 🚲 独行，通常情况下喜欢独自一个人，喜欢自由和无拘无束。
 - 🐈 夜猫子，夜晚是灵感爆发和改代码的黄金时间。
-- 🌈 半二次元，偶尔看番追漫。
+- 🌈 半二次元，偶尔看番追漫，机架上摆满手办。
 - 📈 间歇性踌躇满志，📉 持续性混吃等死。
 - 🐛 主业折腾网络与写 Bug，副业 Debug 与重做网站 UI。
 - 🎹 喜欢纯音和日系音乐。
@@ -27,6 +29,20 @@ Hi，远方的朋友，很高兴能和你在这片小天地相遇。我是 **Cat
 - **自动化与防漏隔离**：Shell / PowerShell、Docker、GitHub Actions、Cloudflare Workers、Dual-ISP IP Profiling、Zero-Leak Sandbox
 - **准本地 AI 玩家**：Local LLM（本地大模型推理）、LM Studio、Open WebUI、Telegram Bot
 - **准准准 UI/UX 设计师**：Hugo、HTML / CSS（长期处于“看别人博客真好看 -> 推倒重做自己网站”的循环里）
+
+## Homelab & Digital Products
+
+- **Lenovo ThinkStation P340 Tiny × 2**（Homelab Compute Cluster）
+- **Dual x86 Mini PCs**（Soft Router / Edge Services）
+- **QNAP 4-Bay NAS**（Primary Storage & Backup）
+- **UGREEN NASync 4-Bay NAS**（Media & Secondary Storage）
+- **GL.iNet Wi-Fi 7 Router**（Beryl / Slate Series）
+- **Huawei OptiXstar B610 & Enterprise ONT**（Dual-ISP Fiber: China Telecom + China Unicom）
+- **DOTX DX-1009N**（8 × 1G + 1 × 10G SFP+ Switch）
+- **MERCURY SE109**（9-Port 2.5G Ethernet Switch）
+- **Standalone LCD UPS**（Rack Power Backup）
+- **RTX 5060 Workstation**（Local 35B LLM Inference）
+- **OnePlus Ace 3 Keqing Custom Edition**（原神刻晴定制机）
 
 ## Blog
 
