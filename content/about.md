@@ -25,24 +25,23 @@ Hi，远方的朋友，很高兴能和你在这片小天地相遇。
 
 ## Stack
 
-- **底层网络与代理栈**：Linux Kernel Tuning、BGP & Cross-Border Routing、Xray、sing-box、Mihomo、nftables、BBR + fq
-- **自动化与防漏隔离**：Shell / PowerShell、Docker、GitHub Actions、Cloudflare Workers、Dual-ISP IP Profiling、Zero-Leak Sandbox
-- **准本地 AI 玩家**：Local LLM（本地大模型推理）、LM Studio、Open WebUI、Telegram Bot
-- **准准准 UI/UX 设计师**：Hugo、HTML / CSS（长期处于“看别人博客真好看 -> 推倒重做自己网站”的循环里）
+- 底层网络与代理开发者，技术栈：Linux、Xray、sing-box、Mihomo、nftables、BGP & Cross-Border Routing、Dual-ISP IP Profiling。
+- 准运维与自动化工程师，技术栈：Shell、PowerShell、Docker、GitHub Actions、CI/CD、Cloudflare Workers、Nginx / Caddy。
+- 准准前端折腾玩家，技术栈：Hugo、HTML、CSS、JavaScript、TypeScript。
+- 准准准 UI/UX 设计师，技术栈：N/A。
 
 ## Homelab & Digital Products
 
-- **Lenovo ThinkStation P340 Tiny × 2**（Homelab Compute Cluster）
-- **Dual x86 Mini PCs**（Soft Router / Edge Services）
-- **QNAP 4-Bay NAS**（Primary Storage & Backup）
-- **UGREEN NASync 4-Bay NAS**（Media & Secondary Storage）
-- **GL.iNet Wi-Fi 7 Router**（Beryl / Slate Series）
-- **Huawei OptiXstar B610 & Enterprise ONT**（Dual-ISP Fiber: China Telecom + China Unicom）
-- **DOTX DX-1009N**（8 × 1G + 1 × 10G SFP+ Switch）
-- **MERCURY SE109**（9-Port 2.5G Ethernet Switch）
-- **Standalone LCD UPS**（Rack Power Backup）
-- **RTX 5060 Workstation**（Local 35B LLM Inference）
-- **OnePlus Ace 3 Keqing Custom Edition**（原神刻晴定制机）
+- Lenovo ThinkStation P340 Tiny × 2（Homelab Compute Cluster）
+- Dual x86 Mini PCs（Soft Router / Edge Services）
+- QNAP 4-Bay NAS（Primary Storage & Backup）
+- UGREEN NASync 4-Bay NAS（Media & Secondary Storage）
+- GL.iNet Wi-Fi 7 Router（Beryl / Slate Series）
+- Huawei OptiXstar B610 & Enterprise ONT（Optical Network Terminal）
+- DOTX DX-1009N（8 × 1G + 1 × 10G SFP+ Switch）
+- MERCURY SE109（9-Port 2.5G Ethernet Switch）
+- Standalone LCD UPS（Rack Power Backup）
+- OnePlus Ace 3 Keqing Custom Edition（原神刻晴定制机）
 
 ## Blog
 
