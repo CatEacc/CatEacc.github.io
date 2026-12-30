@@ -1,0 +1,93 @@
+{{ define "main" }}
+{{- $notes := .Site.Data.notes | default slice -}}
+<style>
+  .notes-wrap{max-width:780px;margin:0 auto;padding:38px 24px 72px}
+  .notes-hd{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:16px;margin-bottom:30px;border-bottom:1px solid var(--line)}
+  .notes-hd h1{margin:0;font-size:26px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+  .notes-hd p{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
+  .notes-count{font-family:var(--mono);font-size:12.5px;color:var(--muted);white-space:nowrap}
+
+  .notes-stream{position:relative;display:flex;flex-direction:column;gap:22px;padding-left:26px}
+  .notes-stream::before{
+    content:"";position:absolute;left:7px;top:14px;bottom:14px;width:2px;
+    background:linear-gradient(180deg,var(--accent,#0047ff) 0%,var(--accent-2,#06b6d4) 55%,var(--line) 100%);
+    opacity:.35;border-radius:2px
+  }
+
+  .note-item{position:relative}
+  .note-dot{
+    position:absolute;left:-25px;top:24px;width:14px;height:14px;border-radius:50%;
+    background:var(--bg);border:2.5px solid var(--accent,#0047ff);
+    box-shadow:0 0 0 4px var(--bg);z-index:2
+  }
+  .note-card{
+    position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:22px 26px;box-shadow:var(--shadow,0 4px 20px rgba(0,0,0,.04));
+    transition:border-color .22s ease,box-shadow .22s ease
+  }
+  .note-card:hover{border-color:color-mix(in srgb,var(--accent,#0047ff) 38%,var(--line))}
+
+  .note-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .note-author{display:flex;align-items:center;gap:10px}
+  .note-avatar{width:30px;height:30px;border-radius:50%;object-fit:cover;border:1.5px solid var(--line)}
+  .note-name{font-size:14px;font-weight:600;color:var(--ink)}
+  .note-date{font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .note-tag{
+    font-size:12px;font-weight:500;padding:3px 10px;border-radius:999px;
+    color:var(--accent,#0047ff);
+    background:color-mix(in srgb,var(--accent,#0047ff) 10%,transparent);
+    border:1px solid color-mix(in srgb,var(--accent,#0047ff) 22%,transparent)
+  }
+
+  .note-body{font-size:15.5px;line-height:1.88;color:var(--ink);word-break:break-word}
+  .note-body p{margin:0 0 12px}
+  .note-body p:last-child{margin-bottom:0}
+
+  .notes-empty{text-align:center;padding:64px 20px;color:var(--muted);font-size:14.5px}
+
+  @media (max-width:640px){
+    .notes-wrap{padding:26px 16px 56px}
+    .notes-hd{flex-direction:column;gap:6px}
+    .notes-stream{padding-left:18px}
+    .notes-stream::before{left:4px}
+    .note-dot{left:-19px;width:12px;height:12px;top:22px}
+    .note-card{padding:18px 18px}
+    .note-body{font-size:15px}
+  }
+</style>
+
+<main class="notes-wrap">
+  <header class="notes-hd">
+    <div>
+      <h1>日常碎念</h1>
+      <p>随时记下来的短想法、吐槽和碎片，不凑字数，不上首页。</p>
+    </div>
+    <span class="notes-count">共 {{ len $notes }} 条</span>
+  </header>
+
+  {{ if gt (len $notes) 0 }}
+  <section class="notes-stream" aria-label="碎碎念时间线">
+    {{ range $notes }}
+    <article class="note-item">
+      <span class="note-dot" aria-hidden="true"></span>
+      <div class="note-card cat-spot cat-beam">
+        <div class="note-meta">
+          <div class="note-author">
+            <img class="note-avatar" src="/images/avatar.png" alt="CatEacc" width="30" height="30" loading="lazy">
+            <span class="note-name">CatEacc</span>
+            <time class="note-date">{{ .date }}</time>
+          </div>
+          {{ with .tag }}<span class="note-tag">#{{ . }}</span>{{ end }}
+        </div>
+        <div class="note-body">
+          {{ .content | markdownify }}
+        </div>
+      </div>
+    </article>
+    {{ end }}
+  </section>
+  {{ else }}
+  <div class="notes-empty">还没有碎碎念，想到什么随时写下来。</div>
+  {{ end }}
+</main>
+{{ end }}
