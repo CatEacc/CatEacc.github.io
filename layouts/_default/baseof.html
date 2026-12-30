@@ -191,7 +191,11 @@
     display:flex;flex-direction:column;gap:2px;z-index:50;
   }
   [data-theme="dark"] .nav-drop{background:rgba(24,24,27,.96);border-color:rgba(255,255,255,.10);box-shadow:0 14px 36px rgba(0,0,0,.45)}
-  .nav-item:hover .nav-drop,.nav-item:focus-within .nav-drop{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+  .nav-item:hover .nav-drop,.nav-item:focus-within .nav-drop,.nav-item.drop-open .nav-drop{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+  .nav-item.drop-open>.nav-link{color:var(--accent-solid)}
+  .nav-item.drop-open>.nav-link::after{transform:scaleX(1)}
+  .nav-caret{font-size:10px;opacity:.55;margin-left:1px;transition:transform .2s ease}
+  .nav-item:hover .nav-caret,.nav-item.drop-open .nav-caret{transform:rotate(180deg);opacity:.9}
   .nav-drop a{
     display:block;padding:7px 12px;border-radius:6px;font-size:13px;color:var(--text);text-align:center;
     transition:background .14s ease,color .14s ease;white-space:nowrap;
@@ -413,7 +417,7 @@
         <div class="nav-item">
           <a class="nav-link{{ if eq .Section "archives" }} active{{ end }}" href="/archives/">
             <svg viewBox="0 0 24 24" fill="none"><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" fill="#f59e0b" fill-opacity=".18" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <span>归档</span>
+            <span>归档</span><i class="nav-caret" aria-hidden="true">▾</i>
           </a>
           <div class="nav-drop" role="menu">
             <a href="/archives/">全部文章</a>
@@ -429,7 +433,7 @@
         <div class="nav-item">
           <a class="nav-link" href="https://t.me/CatCryptoMaster" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none"><path d="M22 2L15 22l-4-9-9-4 20-7z" fill="#0ea5e9" fill-opacity=".18" stroke="#0ea5e9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 2L11 13" stroke="#0ea5e9" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <span>频道</span>
+            <span>频道</span><i class="nav-caret" aria-hidden="true">▾</i>
           </a>
           <div class="nav-drop" role="menu">
             <a href="https://t.me/CatCryptoMaster" target="_blank" rel="noopener">TG 频道</a>
