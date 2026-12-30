@@ -55,11 +55,7 @@ MODE=netserver
     desc = "Home Rack UPS"
 ```
 
-写完立刻测试驱动能不能跟 UPS 正常握手：
-
-```bash
-sudo upsdrvctl start
-```
+写完别直接手动 `upsdrvctl start`（在 Debian 12/13 的 NUT 2.8+ 下，手启容易和 systemd 托管进程抢占 USB 句柄），等后面配完账号直接交给 `systemd` 统一拉起。
 
 ### 3. 设置监听与账号（`/etc/nut/upsd.conf` 与 `upsd.users`）
 
@@ -94,10 +90,10 @@ SHUTDOWNCMD "/sbin/shutdown -h +0"
 POWERDOWNFLAG /etc/killpower
 ```
 
-重启服务并查一眼实时数据：
+通过 systemd 按顺序重启驱动与监控服务，再查一眼实时数据：
 
 ```bash
-sudo systemctl restart nut-server nut-client
+sudo systemctl restart nut-driver.target nut-server nut-client
 upsc myups@localhost
 ```
 
