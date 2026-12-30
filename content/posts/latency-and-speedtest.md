@@ -1,6 +1,7 @@
 ---
 title: "节点测速与延迟真相：TCPing / Connect / RTT 怎么选，为什么 150ms 美国比 40ms 香港更顺？"
 date: 2026-11-19T14:26:00+08:00
+categories: ["折腾实战"]
 tags: ["科普", "测速", "延迟", "教程"]
 description: "讲清 TCPing、URL Connect、RTT、ICMP 四种测速原理，中转与直连节点的正确测法，Clash 系必开统一延迟，以及为什么看 4K 视频该看带宽吞吐而非盲目追 30ms。"
 ---

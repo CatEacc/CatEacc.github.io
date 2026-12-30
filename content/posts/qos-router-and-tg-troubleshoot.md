@@ -1,6 +1,7 @@
 ---
 title: "为什么测速 500M 看视频却转圈？QoS 限速、路由器 CPU 瓶颈与 Telegram 转圈排障"
 date: 2026-11-28T20:51:00+08:00
+categories: ["折腾实战"]
 tags: ["科普", "排障", "QoS", "教程"]
 description: "排查代理日常四大疑难杂症：运营商晚高峰 QoS 优待测速包、深夜潮汐效应、家用路由器单核加密瓶颈、Telegram 图片转圈设置与 Downdetector 宕机判别。"
 ---

@@ -2,30 +2,58 @@
 {{- $posts := where .Site.RegularPages "Section" "posts" }}
 {{- $tags := .Site.Taxonomies.tags }}
 <style>
-  /* blog.conoha.vip (VOID) Sharp 2-Column Editorial Card Grid for Archives */
   .arc-wrap{max-width:1060px;margin:0 auto;padding:44px 28px 68px}
-  .arc-filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
-  .arc-tag-btn{
-    padding:5px 12px;border:1px solid var(--border);background:rgba(255,255,255,.72);
-    color:var(--text);font-size:12.8px;cursor:pointer;transition:all .16s ease;
+
+  /* Primary Category Tabs */
+  .arc-cats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px dashed var(--line)}
+  .arc-cat-btn{
+    padding:7px 16px;border-radius:999px;border:1px solid var(--border);
+    background:rgba(255,255,255,.78);color:var(--title);font:500 13.8px/1.2 var(--serif);
+    cursor:pointer;transition:all .18s ease;display:inline-flex;align-items:center;gap:6px;
   }
-  [data-theme="dark"] .arc-tag-btn{background:rgba(255,255,255,.04)}
+  [data-theme="dark"] .arc-cat-btn{background:rgba(255,255,255,.05)}
+  .arc-cat-btn em{font-style:normal;font:11.5px/1 var(--mono);opacity:.65}
+  .arc-cat-btn:hover{border-color:var(--accent-solid);color:var(--accent-solid)}
+  .arc-cat-btn.active{
+    background:linear-gradient(135deg,#4f46e5,#6366f1);color:#ffffff;border-color:transparent;
+    box-shadow:0 6px 16px rgba(79,70,229,.22);
+  }
+  .arc-cat-btn.active em{opacity:.9}
+
+  /* Secondary Fine-Grained Tag Pills */
+  .arc-filter{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:30px}
+  .arc-tag-btn{
+    padding:4px 11px;border-radius:6px;border:1px solid var(--border);background:rgba(255,255,255,.68);
+    color:var(--muted);font-size:12.4px;cursor:pointer;transition:all .16s ease;
+  }
+  [data-theme="dark"] .arc-tag-btn{background:rgba(255,255,255,.03)}
   .arc-tag-btn:hover,.arc-tag-btn.active{background:#18181b;color:#ffffff;border-color:#18181b}
   [data-theme="dark"] .arc-tag-btn.active{background:#f4f4f5;color:#18181b;border-color:#f4f4f5}
 
   .void-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
   .void-card{
     display:flex;flex-direction:column;justify-content:space-between;gap:12px;
-    padding:26px 28px;border:1px solid #27272a;background:rgba(255,255,255,.88);
-    transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s ease;
+    padding:24px 26px;border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,.90);
+    transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s ease,border-color .2s ease;
   }
-  [data-theme="dark"] .void-card{border-color:rgba(255,255,255,.18);background:rgba(24,24,27,.86)}
-  .void-card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(15,23,42,.08)}
+  [data-theme="dark"] .void-card{border-color:rgba(255,255,255,.12);background:rgba(24,24,27,.86)}
+  .void-card:hover{transform:translateY(-3px);border-color:rgba(79,70,229,.35);box-shadow:0 14px 34px rgba(15,23,42,.08)}
   .void-card.hidden{display:none}
-  .void-meta{font:12px/1 var(--mono);color:var(--muted);letter-spacing:.6px;text-transform:uppercase}
-  .void-card h3{font-size:19px;font-weight:700;color:var(--title);line-height:1.42}
+  .void-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font:12px/1 var(--mono);color:var(--muted);letter-spacing:.4px}
+  .void-cat-pill{
+    font:500 11.5px/1 var(--sans);padding:3px 8px;border-radius:999px;
+    background:rgba(79,70,229,.08);color:var(--accent-solid);
+  }
+  [data-theme="dark"] .void-cat-pill{background:rgba(129,140,248,.16);color:#a5b4fc}
+  .void-card h3{font-size:18.5px;font-weight:700;color:var(--title);line-height:1.45}
   .void-card p{font-size:13.8px;color:var(--text);line-height:1.75;flex:1}
   .void-tags{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--accent)}
+
+  .arc-empty{
+    display:none;grid-column:1/-1;text-align:center;padding:52px 20px;
+    border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:14.5px;line-height:1.9;
+  }
+  .arc-empty.show{display:block}
 
   @media(max-width:780px){
     .arc-wrap{padding:28px 18px 48px}
@@ -37,11 +65,19 @@
 <main class="arc-wrap">
   <div class="ixk-sec-hd">
     <h2>文章归档</h2>
-    <span>共 {{ len $posts }} 篇文章 · {{ len $tags }} 个标签</span>
+    <span id="arcSummary">共 {{ len $posts }} 篇文章 · 4 个栏目</span>
+  </div>
+
+  <div class="arc-cats" id="arcCats" role="tablist" aria-label="文章分类">
+    <button type="button" class="arc-cat-btn active" data-cat="all">全部文章 <em data-cnt="all">{{ len $posts }}</em></button>
+    <button type="button" class="arc-cat-btn" data-cat="技术科普">技术科普 <em data-cnt="技术科普">0</em></button>
+    <button type="button" class="arc-cat-btn" data-cat="折腾实战">折腾实战 <em data-cnt="折腾实战">0</em></button>
+    <button type="button" class="arc-cat-btn" data-cat="游记见闻">游记见闻 <em data-cnt="游记见闻">0</em></button>
+    <button type="button" class="arc-cat-btn" data-cat="日常碎念">日常碎念 <em data-cnt="日常碎念">0</em></button>
   </div>
 
   <div class="arc-filter" id="arcFilter">
-    <button type="button" class="arc-tag-btn active" data-tag="all">全部 ({{ len $posts }})</button>
+    <button type="button" class="arc-tag-btn active" data-tag="all">全部标签</button>
     {{ range $name, $taxonomy := $tags }}
       {{ if ge (len $taxonomy) 2 }}
       <button type="button" class="arc-tag-btn" data-tag="{{ $name }}">#{{ $name }} ({{ len $taxonomy }})</button>
@@ -53,10 +89,15 @@
     {{ range $posts }}
     {{- $tagStr := "" }}
     {{- with .Params.tags }}{{ $tagStr = delimit . "," }}{{ end }}
-    <a class="void-card" href="{{ .RelPermalink }}" data-tags="{{ $tagStr }}">
-      <div class="void-meta">{{ .Date.Format "Jan 02, 2006" }} &nbsp;+&nbsp; {{ .WordCount }} 字</div>
+    {{- $catName := "技术科普" }}
+    {{- with .Params.categories }}{{ $catName = index . 0 }}{{ end }}
+    <a class="void-card" href="{{ .RelPermalink }}" data-cat="{{ $catName }}" data-tags="{{ $tagStr }}">
+      <div class="void-meta">
+        <span>{{ .Date.Format "2006-01-02" }} · {{ .WordCount }} 字</span>
+        <span class="void-cat-pill">{{ $catName }}</span>
+      </div>
       <h3>{{ .Title }}</h3>
-      {{ with .Description }}<p>{{ . }}</p>{{ end }}
+      {{ with .Params.tagline }}<p>{{ . }}</p>{{ else }}{{ with .Description }}<p>{{ . }}</p>{{ end }}{{ end }}
       {{ with .Params.tags }}
       <div class="void-tags">
         {{ range first 3 . }}<span>#{{ . }}</span>{{ end }}
@@ -64,27 +105,62 @@
       {{ end }}
     </a>
     {{ end }}
+    <div class="arc-empty" id="arcEmpty">这个栏目还在路上，等攒够实拍照片和想说的话就补上来。</div>
   </section>
 </main>
 
 <script>
 (function(){
-  var btns = Array.from(document.querySelectorAll('#arcFilter .arc-tag-btn'));
-  var cards = document.querySelectorAll('#voidGrid .void-card');
-  function applyTag(t){
-    var target = (t || 'all').toLowerCase();
-    btns.forEach(function(b){ b.classList.toggle('active', (b.getAttribute('data-tag') || '').toLowerCase() === target); });
-    cards.forEach(function(c){
-      if (target === 'all') { c.classList.remove('hidden'); return; }
-      var list = (c.getAttribute('data-tags') || '').toLowerCase().split(',');
-      c.classList.toggle('hidden', list.indexOf(target) === -1);
-    });
-  }
-  btns.forEach(function(btn){
-    btn.addEventListener('click', function(){ applyTag(btn.getAttribute('data-tag')); });
+  var catBtns = Array.from(document.querySelectorAll('#arcCats .arc-cat-btn'));
+  var tagBtns = Array.from(document.querySelectorAll('#arcFilter .arc-tag-btn'));
+  var cards = Array.from(document.querySelectorAll('#voidGrid .void-card'));
+  var emptyEl = document.getElementById('arcEmpty');
+  var curCat = 'all';
+  var curTag = 'all';
+
+  // Count per category dynamically
+  var counts = { all: cards.length };
+  cards.forEach(function(c){
+    var ct = c.getAttribute('data-cat') || '技术科普';
+    counts[ct] = (counts[ct] || 0) + 1;
   });
-  var initTag = new URLSearchParams(window.location.search).get('tag');
-  if (initTag) applyTag(initTag);
+  document.querySelectorAll('#arcCats em[data-cnt]').forEach(function(em){
+    var k = em.getAttribute('data-cnt');
+    em.textContent = counts[k] || 0;
+  });
+
+  function render(){
+    var visible = 0;
+    catBtns.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-cat') === curCat); });
+    tagBtns.forEach(function(b){ b.classList.toggle('active', (b.getAttribute('data-tag') || '').toLowerCase() === curTag.toLowerCase()); });
+    cards.forEach(function(c){
+      var okCat = (curCat === 'all') || (c.getAttribute('data-cat') === curCat);
+      var okTag = (curTag === 'all') || ((c.getAttribute('data-tags') || '').toLowerCase().split(',').indexOf(curTag.toLowerCase()) !== -1);
+      var show = okCat && okTag;
+      c.classList.toggle('hidden', !show);
+      if (show) visible++;
+    });
+    if (emptyEl) emptyEl.classList.toggle('show', visible === 0);
+  }
+
+  catBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      curCat = btn.getAttribute('data-cat') || 'all';
+      curTag = 'all';
+      render();
+    });
+  });
+  tagBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      curTag = btn.getAttribute('data-tag') || 'all';
+      render();
+    });
+  });
+
+  var qs = new URLSearchParams(window.location.search);
+  if (qs.get('cat')) curCat = qs.get('cat');
+  if (qs.get('tag')) curTag = qs.get('tag');
+  render();
 })();
 </script>
 {{ end }}

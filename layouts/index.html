@@ -112,8 +112,12 @@
       {{- $firstTag := "" }}
       {{- with $p.Params.tags }}{{ $firstTag = index . 0 }}{{ end }}
       {{- $cover := "/cover-fiber.jpg" }}
-      {{- if eq $firstTag "AI防封" }}{{ $cover = "/cover-prism.png" }}
-      {{- else if or (eq $firstTag "一键脚本") (eq $firstTag "Xray") (eq $firstTag "sing-box") }}{{ $cover = "/cover-scripts.png" }}
+      {{- with $p.Params.cover }}
+        {{- $cover = . }}
+      {{- else }}
+        {{- if eq $firstTag "AI防封" }}{{ $cover = "/cover-prism.png" }}
+        {{- else if or (eq $firstTag "一键脚本") (eq $firstTag "Xray") (eq $firstTag "sing-box") }}{{ $cover = "/cover-scripts.png" }}
+        {{- end }}
       {{- end }}
       <a class="zk-card{{ if eq (mod $i 2) 1 }} rev{{ end }}" href="{{ $p.RelPermalink }}">
         <div class="zk-sum">

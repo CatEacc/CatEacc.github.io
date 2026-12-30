@@ -1,6 +1,7 @@
 ---
 title: "256M 小鸡 sing-box 一键搭建保姆图文教程（纯小白逐屏实拍版）"
 date: 2026-12-11T19:05:00+08:00
+categories: ["折腾实战"]
 tags: ["sing-box", "Hysteria2", "图文教程", "新手搭建", "教程"]
 description: "零基础纯小白逐屏实拍 256M 小鸡 sing-box 一键搭建教程：仅占 20MB 内存，含客户端下载红框指引、REALITY + Hy2 端口跳跃与四端防漏分流规则 3 连拍。"
 ---
