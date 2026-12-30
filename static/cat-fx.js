@@ -430,6 +430,31 @@
     }
   }
 
+  // 4.5 Click-to-Copy on all .prose pre code blocks
+  document.querySelectorAll('.prose pre').forEach(function(pre){
+    pre.title = '点击复制整段命令';
+    pre.addEventListener('click', function(){
+      var sel = window.getSelection && window.getSelection().toString();
+      if (sel) return;
+      var txt = (pre.querySelector('code') ? pre.querySelector('code').innerText : pre.innerText).trim();
+      if (!txt) return;
+      function done(){
+        pre.classList.add('copied');
+        clearTimeout(pre._cpTm);
+        pre._cpTm = setTimeout(function(){ pre.classList.remove('copied'); }, 1500);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(done).catch(done);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = txt; ta.style.cssText = 'position:fixed;opacity:0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        ta.remove(); done();
+      }
+    });
+  });
+
   // 5. Global Ctrl + K Command Palette (Static pages + Dynamic Hugo posts)
   var STATIC_CMD_ITEMS = [
     { t: '30 秒客户端上手指南 (Windows / Mac / iOS / Android)', d: '选设备照着点：v2rayN / 小火箭 / v2rayNG 导入与 AI 防漏规则', u: '/start.html', k: 'start guide v2rayn v2rayng shadowrocket 小火箭 上手 导入 教程' },
