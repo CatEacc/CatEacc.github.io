@@ -14,10 +14,18 @@
     content:"";position:absolute;left:0;bottom:-1.5px;width:28px;height:2.5px;border-radius:2px;
     background:var(--accent);box-shadow:0 1px 4px rgba(36,0,183,.28);
   }
-  .about-prose ul{list-style:none;margin:0 0 26px;font-size:15px;line-height:1.9;color:var(--text)}
-  .about-prose li{padding:9px 0;border-bottom:1px solid var(--border-soft)}
-  .about-prose li:last-child{border-bottom:none}
-  .about-prose li a{color:var(--accent)}
+  .about-prose ul{list-style:disc;margin:0 0 26px;padding-left:24px;font-size:15px;line-height:1.9;color:var(--text)}
+  .about-prose li{margin:7px 0;padding:0;border-bottom:none}
+  .about-prose li::marker{color:var(--muted)}
+  .about-prose a{
+    color:var(--accent);text-decoration:none;
+    background-image:linear-gradient(to right,transparent,transparent),linear-gradient(to right,var(--accent-hover),var(--accent-hover));
+    background-size:100% 40%,0 40%;background-position:100% 100%,0 100%;background-repeat:no-repeat;
+    transition:background-size .3s ease,color .2s ease;
+  }
+  .about-prose a:hover,.about-prose a:focus{background-size:0 40%,100% 40%}
+  .about-comments{margin-top:46px}
+  .giscus-wrap{margin-top:18px}
   .about-prose code{
     font-family:var(--mono);font-size:13.2px;color:var(--title);
     background:rgba(79,70,229,.06);border:1px solid rgba(79,70,229,.16);
@@ -64,6 +72,11 @@
   <section class="about-grid">
     <div class="about-prose">
       {{ .Content }}
+
+      <section class="about-comments" id="comments">
+        <h2 id="guestbook">留言板</h2>
+        <div class="giscus-wrap" id="giscus-wrap"></div>
+      </section>
     </div>
 
     <aside class="about-side">
@@ -115,6 +128,29 @@ document.querySelectorAll('.about-prose code').forEach(function(el){
   }
   window.addEventListener('scroll',sync,{passive:true});
   sync();
+})();
+
+(function(){
+  var wrap=document.getElementById('giscus-wrap');
+  if(!wrap)return;
+  var theme=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';
+  var s=document.createElement('script');
+  s.src='https://giscus.app/client.js';
+  s.setAttribute('data-repo','CatEacc/CatEacc.github.io');
+  s.setAttribute('data-repo-id','R_kgDOWIBJgw');
+  s.setAttribute('data-category','General');
+  s.setAttribute('data-category-id','DIC_kwDOWIBJg84DOupa');
+  s.setAttribute('data-mapping','pathname');
+  s.setAttribute('data-strict','0');
+  s.setAttribute('data-reactions-enabled','1');
+  s.setAttribute('data-emit-metadata','0');
+  s.setAttribute('data-input-position','top');
+  s.setAttribute('data-theme',theme);
+  s.setAttribute('data-lang','zh-CN');
+  s.setAttribute('data-loading','lazy');
+  s.crossOrigin='anonymous';
+  s.async=true;
+  wrap.appendChild(s);
 })();
 </script>
 {{ end }}

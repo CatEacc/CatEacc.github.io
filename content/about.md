@@ -25,12 +25,12 @@ Hi，远方的朋友，很高兴能和你在这片小天地相遇。
 
 ## Stack
 
-- 底层网络与代理开发者，技术栈：Linux、Xray、sing-box、Mihomo、nftables、BGP & Cross-Border Routing、Dual-ISP IP Profiling。
-- 准运维与自动化工程师，技术栈：Shell、PowerShell、Docker、GitHub Actions、CI/CD、Cloudflare Workers、Nginx / Caddy。
-- 准准前端折腾玩家，技术栈：Hugo、HTML、CSS、JavaScript、TypeScript。
-- 准准准 UI/UX 设计师，技术栈：N/A。
+- **底层网络与代理开发者**，技术栈：Linux、Xray、sing-box、Mihomo、nftables、BGP & Cross-Border Routing、Dual-ISP IP Profiling。
+- **准运维与自动化工程师**，技术栈：Shell、PowerShell、Docker、GitHub Actions、CI/CD、Cloudflare Workers、Nginx / Caddy。
+- **准准前端折腾玩家**，技术栈：Hugo、HTML、CSS、JavaScript、TypeScript。
+- **准准准 UI/UX 设计师**，技术栈：N/A。
 
-## Homelab & Digital Products
+## Digital Products
 
 - Lenovo ThinkStation P340 Tiny × 2（Homelab Compute Cluster）
 - Dual x86 Mini PCs（Soft Router / Edge Services）
