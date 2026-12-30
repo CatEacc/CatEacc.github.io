@@ -273,7 +273,7 @@
     function onScrollFab(){
       var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       var pct = Math.min(1, Math.max(0, window.scrollY / max));
-      topBtn.classList.toggle('show', window.scrollY > 180);
+      topBtn.classList.toggle('show', window.scrollY > 240);
       if (ring) ring.style.strokeDashoffset = (119.38 * (1 - pct)).toFixed(2);
     }
     window.addEventListener('scroll', onScrollFab, { passive: true });
@@ -430,23 +430,18 @@
     }
   }
 
-  // 5. Global Ctrl + K Command Palette
-  var CMD_ITEMS = [
+  // 5. Global Ctrl + K Command Palette (Static pages + Dynamic Hugo posts)
+  var STATIC_CMD_ITEMS = [
     { t: '30 秒客户端上手指南 (Windows / Mac / iOS / Android)', d: '选设备照着点：v2rayN / 小火箭 / v2rayNG 导入与 AI 防漏规则', u: '/start.html', k: 'start guide v2rayn v2rayng shadowrocket 小火箭 上手 导入 教程' },
     { t: '开源项目矩阵 (6 Core Repos)', d: 'Xray / sing-box / ZeroLeak / IP 体检 / 调优 / Clash 一键命令', u: '/projects/', k: 'projects 项目 脚本 仓库' },
     { t: '原生双 ISP 住宅家宽 (ATT / Verizon / HiNet)', d: 'LooriHost 自营 · 实测与方案', u: '/residential.html', k: 'loori isp att verizon hinet 家宽' },
     { t: '关于猫e (自述)', d: '猫e的技术 & 生活日记 · 个人自述', u: '/about/', k: 'about 关于 猫e 自述' },
     { t: '100 分网络防泄漏在线自检', d: '10 秒检测 IP 纯净度 / DNS / WebRTC / 时区', u: '/check.html', k: 'check 自检 防漏 ip webrtc dns' },
-    { t: 'Xray & 3x-ui 生产级一键脚本', d: '后量子加密 / 48 站优选非 CF SNI / 25MB 双模式', u: '/posts/xray-script/', k: 'xray 3x-ui reality 后量子 脚本' },
-    { t: 'sing-box 极简一键脚本（256M 小鸡专用）', d: '仅占 ~20MB / REALITY + Hy2 端口跳跃', u: '/posts/singbox-script/', k: 'sing-box singbox hy2 hysteria2 256m 脚本' },
-    { t: 'ZeroLeak · 108KB AI 零泄露隔离工作台', d: 'Claude / ChatGPT 独立进程防封 + 家宽体检', u: 'https://github.com/CatEacc/ZeroLeak', ext: true, k: 'zeroleak claude chatgpt 防封 沙箱' },
-    { t: '三网线路怎么选：CN2 GIA / 9929 / CMIN2 / 4837', d: '国内 VIP 高架与反超售实话', u: '/posts/three-network-routes/', k: 'cn2 gia 9929 cmin2 4837 三网 线路' },
-    { t: '真双 ISP 住宅家宽怎么验：6 条硬规则与打假 ping0', d: '大厂真实风控库、RDAP / PTR / IP2Location', u: '/posts/residential-isp-check/', k: '家宽 ntt ping0 ip2location scamalytics rdap ptr 假家宽' },
-    { t: '为什么买了美国节点用 Claude / ChatGPT 还是封号？', d: '6 个隐形漏流坑排查', u: '/posts/claude-anti-ban/', k: 'claude chatgpt 封号 漏流' },
-    { t: '文章归档与全部标签', d: '按时间与标签浏览全站文章', u: '/archives/', k: 'archives 归档 标签' },
+    { t: '文章归档与全部标签', d: '按五大分类与标签浏览全站文章', u: '/archives/', k: 'archives 归档 标签' },
     { t: '私信客服 (@yuanshenSHBot)', d: 'Telegram 客服机器人', u: 'https://t.me/yuanshenSHBot', ext: true, k: 'tg telegram 客服 购买' },
     { t: 'Telegram 频道 (@CatCryptoMaster)', d: '实测笔记与更新通知', u: 'https://t.me/CatCryptoMaster', ext: true, k: 'tg telegram 频道' }
   ];
+  var CMD_ITEMS = (Array.isArray(window.__CAT_POSTS__) ? window.__CAT_POSTS__ : []).concat(STATIC_CMD_ITEMS);
 
   var backdrop = document.createElement('div');
   backdrop.className = 'cmd-backdrop';
