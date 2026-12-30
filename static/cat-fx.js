@@ -483,10 +483,10 @@
             for (var i = 1; i < pts.length; i++) {
               var p0 = pts[i - 1], p1 = pts[i];
               var ratio = i / pts.length;
-              // Interpolate from Electric Blue (0,168,255) at tail to Cat-Eye Pink (255,30,122) at head
-              var cr = Math.round(0 + 255 * ratio);
-              var cg = Math.round(168 + (30 - 168) * ratio);
-              var cb = Math.round(255 + (122 - 255) * ratio);
+              // Interpolate from Ice Cyan (6,182,212) at tail to Klein Electric Blue (0,71,255) at head
+              var cr = Math.round(6 + (0 - 6) * ratio);
+              var cg = Math.round(182 + (71 - 182) * ratio);
+              var cb = Math.round(212 + (255 - 212) * ratio);
               var alpha = ratio * 0.72;
               tctx.beginPath();
               tctx.moveTo(p0.x, p0.y);
