@@ -399,17 +399,22 @@
 
   if (topRing) topRing.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
+  if (tocWrap) {
+    tocWrap.addEventListener('click', function(e){
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      e.preventDefault();
+      var target = document.getElementById(a.getAttribute('href').slice(1));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      tocWrap.classList.remove('mobile-open');
+      if (tocBtn) tocBtn.classList.remove('active');
+    });
+  }
   if (tocBtn && tocWrap) {
     tocBtn.addEventListener('click', function(e){
       e.stopPropagation();
       var opened = tocWrap.classList.toggle('mobile-open');
       tocBtn.classList.toggle('active', opened);
-    });
-    tocWrap.addEventListener('click', function(e){
-      if (e.target && e.target.tagName === 'A') {
-        tocWrap.classList.remove('mobile-open');
-        tocBtn.classList.remove('active');
-      }
     });
     document.addEventListener('click', function(e){
       if (tocWrap.classList.contains('mobile-open') && !tocWrap.contains(e.target) && e.target !== tocBtn && !tocBtn.contains(e.target)) {
