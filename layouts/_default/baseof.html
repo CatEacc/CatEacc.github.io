@@ -161,17 +161,10 @@
   [data-theme="dark"] .topbar{background:rgba(18,19,24,.84);border-bottom-color:rgba(255,255,255,.07)}
   .topbar-inner{
     max-width:1180px;margin:0 auto;height:58px;padding:0 28px;
-    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    display:flex;align-items:center;justify-content:center;gap:16px;
   }
-  .brand{
-    display:inline-flex;align-items:center;gap:10px;color:var(--title);
-    transition:opacity .16s ease;flex-shrink:0;
-  }
-  .brand:hover{opacity:.85}
-  .brand img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:1px solid rgba(15,23,42,.08);display:block}
-  .brand span{font:600 24px/1 "Caveat",Georgia,serif;letter-spacing:.03em;color:var(--title);transform:translateY(-1px)}
 
-  .nav-links{display:flex;align-items:center;gap:6px}
+  .nav-links{display:flex;align-items:center;gap:8px}
   .nav-item{position:relative;display:inline-flex;align-items:center}
   .nav-link{
     position:relative;display:inline-flex;align-items:center;gap:5px;
@@ -311,10 +304,6 @@
 
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="/" title="返回首页">
-        <img src="/avatar.png" alt="CatEacc" />
-        <span>CatEacc</span>
-      </a>
       <nav class="nav-links" aria-label="主导航">
         <div class="nav-item">
           <a class="nav-link{{ if .IsHome }} active{{ end }}" href="/">
@@ -336,6 +325,17 @@
             <a href="/archives/?tag=Xray">Xray</a>
             <a href="/archives/?tag=sing-box">sing-box</a>
             <a href="/archives/?tag=Hysteria2">Hysteria2</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a class="nav-link" href="https://t.me/CatCryptoMaster" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+            <span>频道</span>
+          </a>
+          <div class="nav-drop" role="menu">
+            <a href="https://t.me/CatCryptoMaster" target="_blank" rel="noopener">TG 频道</a>
+            <a href="https://t.me/loorigroup" target="_blank" rel="noopener">TG 交流群</a>
+            <a href="https://t.me/yuanshenSHBot" target="_blank" rel="noopener">私信机器人</a>
           </div>
         </div>
         <div class="nav-item">
