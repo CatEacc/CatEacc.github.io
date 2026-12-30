@@ -27,19 +27,27 @@
 
       var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       var rgb = isDark ? '255,255,255' : '0,0,0';
+      // Stratified 10x6 grid jitter so 60 vertices always cover the entire viewport evenly (never clumping in one corner)
+      var cols = 10, rows = 6;
+      var cw = (W + 200) / cols, ch = (H + 200) / rows;
       var pts = [];
-      for (var n = 0; n < 60; n++) {
-        pts.push([Math.random() * (W + 200) - 100, Math.random() * (H + 200) - 100]);
+      for (var r = 0; r < rows; r++) {
+        for (var c = 0; c < cols; c++) {
+          pts.push([
+            -100 + (c + 0.15 + Math.random() * 0.7) * cw,
+            -100 + (r + 0.15 + Math.random() * 0.7) * ch
+          ]);
+        }
       }
-      var maxDist = Math.min(W, H) / 2;
+      var maxDist = Math.min(W, H) * 0.42;
       ctx.lineWidth = 0.30;
 
       function drawVertex(i) {
         for (var j = i + 1; j < pts.length; j++) {
           var dx = pts[i][0] - pts[j][0];
           var dy = pts[i][1] - pts[j][1];
-          if (Math.hypot(dx, dy) < maxDist && Math.random() > 0.5) {
-            var alpha = (0.08 + Math.random() * 0.13).toFixed(3);
+          if (Math.hypot(dx, dy) < maxDist && Math.random() > 0.48) {
+            var alpha = (0.09 + Math.random() * 0.13).toFixed(3);
             ctx.strokeStyle = 'rgba(' + rgb + ',' + alpha + ')';
             ctx.beginPath();
             ctx.moveTo(pts[i][0], pts[i][1]);
