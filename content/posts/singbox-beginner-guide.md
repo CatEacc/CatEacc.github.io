@@ -23,7 +23,7 @@ cover: "/covers/autumn.jpg"
 
 ## 第 1 步：租一台海外云电脑，抄下 3 个数字
 
-稳定主力推荐 **[BandwagonHost 搬瓦工](https://bandwagonhost.com/aff.php?aff=86554)**（支持支付宝，后台 30 秒装系统）或 **[DMIT](https://www.dmit.io/aff.php?aff=27495)**（美西/亚太晚高峰极稳，链接含推广返佣、官网同价）。如果你手里已经有 256MB / 512MB 便宜小鸡，直接用就行。
+稳定主力推荐 **[BandwagonHost 搬瓦工](https://bwh81.net/aff.php?aff=86554)**（支持支付宝，后台 30 秒装系统）或 **[DMIT](https://www.dmit.io/aff.php?aff=27495)**（美西/亚太晚高峰极稳，链接含推广返佣、官网同价）。如果你手里已经有 256MB / 512MB 便宜小鸡，直接用就行。
 
 1. 后台装系统时选 **Debian 12（64 位）**（最省内存）；
 2. 在商家后台（搬瓦工在 `Client Area -> Services -> My Services -> KiwiVM Control Panel`）记下这 **3 个数字** 放到记事本里：
