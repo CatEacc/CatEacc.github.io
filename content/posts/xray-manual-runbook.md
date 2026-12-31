@@ -1,6 +1,6 @@
 ---
 title: "Xray-core & 3x-ui 底层手动运维手册（阶段零 ～ 阶段八）"
-date: 2026-12-31T18:05:00+08:00
+date: 2026-12-31T18:00:00+08:00
 categories: ["折腾实战"]
 tags: ["代理搭建", "排障指南"]
 description: "CatEacc/vps-xray-runbook 完整底层原理解析与纯手动配置参考：涵盖机房机与家宽架构决策、内核 BBR/Swap/TCP 25 防护、3x-ui v3.13.0 与 Xray v26.12.31 锁定、REALITY/CF XHTTP/Hy2 配置、家宽中转加固与生产排障。"
