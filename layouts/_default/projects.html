@@ -4,11 +4,15 @@
   .proj-head{text-align:center;margin-bottom:44px}
   .proj-head h1{font-size:28px;font-weight:400;color:var(--title);margin-bottom:8px}
   .proj-head p{font-size:13.5px;color:var(--muted)}
-  .proj-stats{
-    margin-top:14px;display:inline-flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;
-    font:12.5px/1 var(--mono);color:var(--muted);
+  .proj-stats-card{
+    display:block;max-width:580px;width:100%;margin:22px auto 0;border-radius:14px;overflow:hidden;
+    box-shadow:0 14px 36px rgba(15,23,42,.14);
+    transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s ease;
   }
-  .proj-stats b{color:var(--title);font-weight:600;margin-right:3px}
+  .proj-stats-card:hover{transform:translateY(-2px);box-shadow:0 20px 44px rgba(15,23,42,.22)}
+  [data-theme="dark"] .proj-stats-card{box-shadow:0 16px 40px rgba(0,0,0,.48)}
+  [data-theme="dark"] .proj-stats-card:hover{box-shadow:0 22px 48px rgba(0,0,0,.64)}
+  .proj-stats-card img{display:block;width:100%;height:auto}
 
   /* Clean Editorial 2-Column Project Cards with Crisp Hover Lift */
   .proj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}
@@ -148,12 +152,9 @@
   <header class="proj-head">
     <h1>开源项目</h1>
     <p>6 个核心开源仓库 · 100% 明文可审计 · 点击任意项目查看详情与安装命令</p>
-    <div class="proj-stats">
-      <span><b id="gh-stars">409</b>Stars</span>
-      <span><b id="gh-commits">1,398</b>Commits</span>
-      <span><b id="gh-prs">481</b>PRs</span>
-      <a href="https://github.com/CatEacc" target="_blank" rel="noopener">github.com/CatEacc &rarr;</a>
-    </div>
+    <a class="proj-stats-card" href="https://github.com/CatEacc" target="_blank" rel="noopener" title="查看 CatEacc GitHub 主页">
+      <img src="https://raw.githubusercontent.com/CatEacc/CatEacc/main/stats_card.svg" alt="CatEacc GitHub Stats" loading="eager" />
+    </a>
   </header>
 
   <section class="proj-grid">
@@ -213,15 +214,6 @@
 
 <script>
 (function(){
-  fetch('https://api.github.com/users/CatEacc/repos?per_page=100&type=owner')
-    .then(function(r){ return r.ok ? r.json() : null; })
-    .then(function(repos){
-      if (!Array.isArray(repos)) return;
-      var s = repos.reduce(function(a, b){ return a + (b.fork ? 0 : (b.stargazers_count || 0)); }, 0);
-      var el = document.getElementById('gh-stars');
-      if (el && s > 0) el.textContent = s.toLocaleString();
-    }).catch(function(){});
-
   function copyTxt(t, btn){
     if (navigator.clipboard) navigator.clipboard.writeText(t).catch(function(){});
     var o = btn.textContent; btn.textContent = '已复制';
