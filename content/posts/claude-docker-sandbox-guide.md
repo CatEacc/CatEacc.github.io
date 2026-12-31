@@ -18,7 +18,7 @@ cover: "/covers/overpass.jpg"
 
 ## 先选模式：模式 A、B、C 怎么选？
 
-- **模式 A（约 108KB 单文件 `ZeroLeak.exe`）**：适合日常多号、不想装 Docker 的人。自带独立黑猫盾徽图标，打开后跑完 6 项体检（双库家宽验真 + `claude.ai/cdn-cgi/trace` 实见 IP 比对 + 一键同步出口时区），直接拉起独立 Profile 原生 Chrome 或带 HTTP 代理的 `Claude Code` 终端。
+- **模式 A（约 108KB 单文件 `ZeroLeak.exe`）**：适合日常多号、不想装 Docker 的人。打开后跑完 6 项体检（双库家宽验真 + `claude.ai/cdn-cgi/trace` 实见 IP 比对 + 一键同步出口时区），直接拉起独立 Profile 原生 Chrome 或带 HTTP 代理的 `Claude Code` 终端。
 - **模式 B（Docker 轻量纯浏览器 · 端口 `3000`）**：适合 Claude Max 主号或高价值网页端账号。内置 `Xray-core` 和 `iptables OUTPUT DROP` 规则，把 Docker 内置 DNS `127.0.0.11` 一并封死，代理就算当场崩溃也 0 字节回退直连，镜像约 1 GB、内存占用轻。
 - **模式 C（Docker 全能 Linux 桌面 · 端口 `3001`）**：适合既要物理断网锁，又要在里面跑官方 Linux 版 Claude Desktop 和 Claude Code 写代码的重度用户。复用同一套 `proxy-gate` 物理断网锁，独立挂载 `workspace` 目录，镜像约 5~6 GB，**建议 16 GB 内存以上的电脑使用**。
 
@@ -48,7 +48,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/ZeroLeak/main/instal
 
 在总控菜单里输入 `1` 回车，脚本会自动把最新带暗夜黑猫图标的 `ZeroLeak.exe` 下载到桌面并启动（如果以后出新版本，再按一次 `1` 会自动关掉旧进程并覆盖更新）。
 
-打开后的工作台如下，桌面、窗口与托盘四处图标全部统一为暗夜黑猫盾徽：
+打开后的工作台如下：
 
 ![ZeroLeak v1.0.1 工作台界面实拍](/images/zeroleak/02_mode_a_ui.jpg)
 
