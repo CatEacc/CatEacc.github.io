@@ -133,3 +133,19 @@ Windows 版 Chrome 会忽略 `TZ` 环境变量，始终读取操作系统时区�
 - **升级内核 / 桌面**：总控菜单选 **`5`** 拉取最新镜像并保留登录态；模式 C 桌面里也可以直接双击 `Update Claude` 一键通过代理升级官方客户端与 CLI。
 - **一台电脑多开多个主号**：总控菜单选 **`7`**，脚本会自动复制一份独立文件夹 `claude-sandbox-2`，启动时换个不冲突的端口（如 `3002`）即可，容器与登录卷互相隔离。
 - **规则与自检联动**：搭配 [vps-ip-check 仓库](https://github.com/CatEacc/vps-ip-check) 的四端分流规则（把 Claude 相关域名与遥测域固定锁死到同一家宽节点，切勿拦截遥测）效果更稳。
+
+---
+
+## 补充：高频风控红线与故障安全恢复（2026-12 更新）
+
+1. **防封优先用网页版或 CLI，慎用官方 Claude Desktop 桌面端**：
+   - 社区逆向实测已披露，官方 Claude Desktop（Windows / macOS）内置设备检查模块（`umber-finch`），会采集 `MachineGuid`、TPM 公钥、主板/BIOS、本地监听端口（含 `7890` 等常见代理端口）、RDP 会话及虚拟机特征；纯 `Claude Code CLI` 实测不含该模块。
+   - 不要装任何第三方注入器或改包工具去伪造桌面端字段，反而容易触发防篡改检测。高价值号优先用**模式 A 原生 Chrome 跑网页版**，或放进**模式 B / C 物理断网锁**里跑网页版与 `Claude Code CLI`。
+2. **macOS 用户避坑与同机换号彻底清指纹**：
+   - macOS 宿主机直接跑 Claude 容易踩三个独有坑：合盖休眠唤醒触发重复重发或 `.oauth_refresh.lock` 死锁；忘关定位导致时区自动弹回国内；多代理软件抢系统代理时桌面端静默裸连。有条件直接上**模式 C（Docker 独立 Linux 桌面）**一次避开。
+   - 新版 Claude Code 会生成持久 ECDSA P-256 设备密钥，只执行 `/logout` 不会清除。换号必须新建独立环境目录（或删除旧环境里的 `.device-keys.json` 与 `.claude.json`）；在 macOS 宿主机跑过 CLI 的，还要去「钥匙串访问」手动删掉 `Claude Code-device-keys`。
+   - **不要装读取本地 Cookie / OAuth 的第三方用量监控插件**（如 CodexBar、OpenUsage、Orca 等），Anthropic 条款已明确禁止，查额度只用官方 `/usage` 或网页后台。
+   - 本地代理如果开了通用去广告规则，把 `withpersona.com`、`fpcdn.io`、`fptls.com` 和 `fpjs.io` 排在拦截规则之前走代理放行，避免触发 Persona 身份验证时误杀探针导致秒拒。
+3. **遇 401 / 429 掉登录严禁连点 `/login`**：
+   - 遇到刷新锁报错、Cloudflare 验证或被踢登出时，反复狂点重登极易撞上重放/接管风控。正确顺序是：**彻底关掉所有终端、VS Code 和桌面端 -> 运行 `claude update` 升级到最新版 -> 手动删掉残留的 `.oauth_refresh.lock` -> 只重新登录 1 次**。
+   - 个人日常开发建议同时保持 **1-3 路并发**（别超过 5 路），新号或刚换环境时避免 24 小时挂机连轴把 5 小时和周额度反复打满。
