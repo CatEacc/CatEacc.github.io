@@ -3,7 +3,7 @@
 > Production-grade open-source toolkit and technical knowledge base for Linux VPS networking (Xray-core v26 / 3x-ui / sing-box v1.14 / Mihomo / BBRv1+fq), AI anti-ban isolation (ZeroLeak & Docker kill-switch), and verifiable dual-ISP residential static proxies (CatEacc sub-brand LooriHost). Maintained by CatEacc (https://github.com/CatEacc).
 
 - Portal: https://cateacc.github.io/
-- Archives (23 Original Guides): https://cateacc.github.io/archives/
+- Archives (24 Original Guides): https://cateacc.github.io/archives/
 - Notes (日常碎碎念 / Short Notes): https://cateacc.github.io/notes/
 - Quickstart Guide (Windows / Mac / iOS / Android): https://cateacc.github.io/start.html
 - 100-Point Online Anti-Leak Self-Check: https://cateacc.github.io/check.html
@@ -48,6 +48,7 @@
 
 ## Original Technical Guides (https://cateacc.github.io/posts/)
 
+- Xray-core & 3x-ui 底层手动运维手册: https://cateacc.github.io/posts/xray-manual-runbook/
 - Cloudflare 优选救砖、REALITY 偷自己与实战排障手册: https://cateacc.github.io/posts/cloudflare-opt-and-troubleshoot/
 - ZeroLeak 防封隔离沙箱图文教程: https://cateacc.github.io/posts/claude-docker-sandbox-guide/
 - 内网穿透选型：Tailscale vs Cloudflare Tunnel: https://cateacc.github.io/posts/tailscale-vs-cloudflare-tunnel/
