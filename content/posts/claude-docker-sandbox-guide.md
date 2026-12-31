@@ -46,7 +46,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/ZeroLeak/main/instal
 
 ## 第 2 步：模式 A 实操（轻量单文件 EXE + 一键同步时区）
 
-在总控菜单里输入 `1` 回车，脚本会自动把最新带暗夜黑猫图标的 `ZeroLeak.exe` 下载到桌面并启动（如果以后出新版本，再按一次 `1` 会自动关掉旧进程并覆盖更新）。
+在总控菜单里输入 `1` 回车，脚本会自动把最新版的 `ZeroLeak.exe` 下载到桌面并启动（如果以后出新版本，再按一次 `1` 会自动关掉旧进程并覆盖更新）。
 
 打开后的工作台如下：
 
@@ -107,7 +107,7 @@ Windows 版 Chrome 会忽略 `TZ` 环境变量，始终读取操作系统时区�
 
 脚本会把模式 C 独立部署到 `%USERPROFILE%\ZeroLeak\claude-desktop`（默认端口 `3001`，与模式 B 互不冲突），首次构建需要拉取 Ubuntu XFCE 底座、官方 Google Chrome、Anthropic 官方 Linux APT 源的 `claude-desktop` 和 Node.js 22 / Claude Code，大约耗时 5~7 分钟，以后每次启动秒开。
 
-启动完成后，Windows 会自动以 Chrome / Edge 的独立无地址栏应用窗口弹出 `CatEacc ZeroLeak` 桌面，左下角自带 4 个快捷图标和独立挂载的 `workspace` 目录，右上角时间已锁死为美国当地时间：
+启动完成后，Windows 会自动以 Chrome / Edge 的独立无地址栏应用窗口弹出 ZeroLeak 独立桌面，并自动挂载本地 `workspace` 目录，右上角时间已锁死为美国当地时间：
 
 ![模式 C 独立 Linux 桌面实拍](/images/zeroleak/08_mode_c_desktop.jpg)
 
