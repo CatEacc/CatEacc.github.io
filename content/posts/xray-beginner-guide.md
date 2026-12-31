@@ -211,6 +211,6 @@ https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/rules/shadowrocket_a
 
 ## 延伸阅读与进阶实拍手册
 
-- **IP 被墙救砖（Cloudflare 小黄云优选 4 连拍）& 自有域名偷自己（2 连拍）& 一线深度排障**：[Cloudflare 优选与实战排障手册](https://github.com/CatEacc/vps-xray-runbook/wiki/Cloudflare%E4%BC%98%E9%80%89%E4%B8%8E%E5%AE%9E%E6%88%98%E6%8E%92%E9%9A%9C%E6%89%8B%E5%86%8C)
-- **用 Claude / ChatGPT / TikTok 防封与物理断网锁沙箱**：[ZeroLeak 与双容器零泄露教程](https://github.com/CatEacc/ZeroLeak/wiki/Claude%E4%B8%8EChatGPT%E9%98%B2%E5%B0%81%E9%9B%B6%E6%B3%84%E9%9C%B2%E6%95%99%E7%A8%8B) · [100 分在线防漏自检](https://cateacc.github.io/check.html)
+- **IP 被墙救砖（Cloudflare 小黄云优选 4 连拍）& 自有域名偷自己（2 连拍）& 一线深度排障**：[Cloudflare 优选救砖、REALITY 偷自己与实战排障手册](/posts/cloudflare-opt-and-troubleshoot/)
+- **用 Claude / ChatGPT / TikTok 防封与物理断网锁沙箱**：[ZeroLeak 防封隔离沙箱图文教程](/posts/claude-docker-sandbox-guide/) · [100 分在线防漏自检](https://cateacc.github.io/check.html)
 - **避坑科普专栏**：[三网线路怎么选](https://cateacc.github.io/posts/three-network-routes/) · [挑真家宽 6 条硬规则](https://cateacc.github.io/posts/residential-isp-check/) · [`/24` 连坐送中与 SOCKS5 避坑](https://cateacc.github.io/posts/ip-send-to-china-and-socks5-trap/)
