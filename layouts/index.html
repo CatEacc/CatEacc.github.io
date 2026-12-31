@@ -115,14 +115,8 @@
       {{ range $i, $p := first 2 (where .Site.RegularPages "Section" "posts") }}
       {{- $firstTag := "" }}
       {{- with $p.Params.tags }}{{ $firstTag = index . 0 }}{{ end }}
-      {{- $cover := "/cover-fiber.jpg" }}
-      {{- with $p.Params.cover }}
-        {{- $cover = . }}
-      {{- else }}
-        {{- if eq $firstTag "AI防封" }}{{ $cover = "/cover-prism.png" }}
-        {{- else if or (eq $firstTag "一键脚本") (eq $firstTag "Xray") (eq $firstTag "sing-box") }}{{ $cover = "/cover-scripts.png" }}
-        {{- end }}
-      {{- end }}
+      {{- $cover := "/covers/overpass.jpg" }}
+      {{- if eq $i 1 }}{{ $cover = "/covers/seaside-train.jpg" }}{{ end }}
       <a class="zk-card cat-spot cat-beam{{ if eq (mod $i 2) 1 }} rev{{ end }}" href="{{ $p.RelPermalink }}">
         <div class="zk-sum">
           <div class="zk-sum-top">
