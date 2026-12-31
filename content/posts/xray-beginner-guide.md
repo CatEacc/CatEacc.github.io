@@ -23,7 +23,7 @@ cover: "/covers/tokyo.jpg"
 
 ## 开始前：租一台海外云电脑，抄下 3 个数字
 
-新手直接买 **[BandwagonHost 搬瓦工](https://bandwagonhost.com/aff.php?aff=86554)**（支持支付宝，晚高峰稳，后台 30 秒一键装系统；预算充足或需要美西/亚太优化线路也可看 **[DMIT](https://www.dmit.io/aff.php?aff=27495)**，链接含推广返佣、官网同价）。
+新手直接买 **[BandwagonHost 搬瓦工](https://bwh81.net/aff.php?aff=86554)**（支持支付宝，晚高峰稳，后台 30 秒一键装系统；预算充足或需要美西/亚太优化线路也可看 **[DMIT](https://www.dmit.io/aff.php?aff=27495)**，链接含推广返佣、官网同价）。
 
 1. 买完后登录商家后台（搬瓦工点右上角 `Client Area -> Services -> My Services -> KiwiVM Control Panel`）；
 2. 系统推荐 **Debian 12（64 位）** 或 Ubuntu 22.04/24.04（搬瓦工在左侧 `Install new OS` 选 `debian-12-x86_64`，30 秒装完）；
