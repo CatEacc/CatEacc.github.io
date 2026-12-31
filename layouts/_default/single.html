@@ -196,10 +196,25 @@
     .v-toc.mobile-open{display:block}
   }
   @media(max-width:720px){
-    .v-banner{height:260px}
-    .v-topbar{padding:0 16px;height:54px}
-    .v-nav{gap:12px;font-size:12.5px}
-    .v-hero-mid{padding:0 18px 42px}
+    .v-banner{height:auto;min-height:248px}
+    .v-topbar{padding:12px 16px 8px;height:auto;flex-wrap:wrap;row-gap:10px}
+    .v-brand{order:1;font-size:16.5px}
+    .v-search{order:2}
+    .v-nav{
+      order:3;flex-basis:100%;gap:14px;font-size:13px;
+      flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;
+      scrollbar-width:none;padding-bottom:2px;
+      border-top:1px solid rgba(255,255,255,.14);padding-top:8px
+    }
+    .v-nav::-webkit-scrollbar{display:none}
+    .v-nav a{white-space:nowrap;flex-shrink:0}
+    .v-hero-mid{padding:18px 18px 34px}
+    .v-shell{padding:24px 16px 88px}
+    .v-tools{right:10px;bottom:14px;gap:8px;opacity:.82}
+    .v-tools:hover,.v-tools:focus-within{opacity:1}
+    .v-toc-btn,.v-top-ring,.v-gear{width:34px;height:34px;border-radius:8px}
+    .v-top-ring{border-radius:50%}
+    .v-top-ring::after{width:28px;height:28px;font-size:10px}
     .v-pn{grid-template-columns:1fr}
     .v-pn-card.next{text-align:left}
   }
@@ -227,10 +242,11 @@
     <a class="v-brand" href="/">CatEacc</a>
     <nav class="v-nav" aria-label="主导航">
       <a href="/">首页</a>
-      <a href="/projects/">开源项目</a>
-      <a href="/archives/">文章归档</a>
-      <a href="/residential.html">双 ISP 家宽</a>
-      <a href="/check.html">100分自检</a>
+      <a href="/archives/">归档</a>
+      <a href="/notes/">碎念</a>
+      <a href="/projects/">项目</a>
+      <a href="/residential.html">家宽</a>
+      <a href="/check.html">自检</a>
       <a href="/about/">自述</a>
     </nav>
     <button type="button" class="v-search cmd-trigger" title="搜索 (Ctrl + K)" aria-label="搜索">
