@@ -6,6 +6,7 @@
 <title>{{ if .IsHome }}{{ .Site.Title }} - 猫猫的技术 &amp; 生活日记{{ else }}{{ .Title }} - {{ .Site.Title }}{{ end }}</title>
 <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}" />
 <link rel="canonical" href="{{ .Permalink }}" />
+<link rel="alternate" type="application/rss+xml" title="CatEacc" href="/index.xml" />
 <meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}" />
 <meta property="og:site_name" content="CatEacc · 猫e/acc" />
 <meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }} - 猫猫的技术 &amp; 生活日记{{ else }}{{ .Title }} - {{ .Site.Title }}{{ end }}" />
