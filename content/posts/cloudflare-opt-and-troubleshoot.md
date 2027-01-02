@@ -20,13 +20,13 @@ VPS 公网 IP 被墙，或者廉价普通机房晚高峰丢包严重时，只要
 
 登录 Cloudflare 后台 -> 选中域名 -> 左侧点 `DNS` -> 添加一条 `A` 记录。名称填子域名（例如 `cf`），IPv4 地址填 VPS 公网 IP，**代理状态必须点亮橙色小黄云（已代理）**，点保存：
 
-![添加 A 记录并点亮橙色小黄云（已代理）](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/guide_cf_dns.png)
+![添加 A 记录并点亮橙色小黄云（已代理）](/images/guides/guide_cf_dns.png)
 
 ### 1.2 把 SSL/TLS 加密模式设为「完整（Full）」
 
 左侧点 `SSL/TLS` -> `概述`，把加密模式改为 **「完整（Full）」** 并保存。不要选「灵活（Flexible）」（会重定向死循环连不上），也不要选「完整（严格）」（脚本默认签发 10 年自签证书，选严格必报 526，除非你自己换了正规证书）：
 
-![SSL/TLS 加密模式选择「完整（Full）」并保存](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/guide_cf_ssl_full.png)
+![SSL/TLS 加密模式选择「完整（Full）」并保存](/images/guides/guide_cf_ssl_full.png)
 
 如果你用的是 **sing-box 方案 2（VLESS + WS + TLS）**，顺手点进左侧 `Network（网络）`，确认 **WebSockets** 开关处于开启状态。
 
@@ -34,11 +34,11 @@ VPS 公网 IP 被墙，或者廉价普通机房晚高峰丢包严重时，只要
 
 在 VPS 上跑 `setup.sh`（或 `pure.sh` / `singbox.sh`）-> 选 **`[2]` Cloudflare CDN 优选** -> 回源端口回车默认 `2053` -> 输入 `cf.你的域名.com`。脚本把优选入口错开在 4 个独立的 CF 企业 IP 段（`104.18.*` / `172.64.*` / `162.159.*` / `104.16.*`，也支持填 CloudflareST 自测 IP），直接回车选 `[1]` 即可：
 
-![脚本选模式 [2]，4 个独立 CF IP 段优选入口任选](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/guide_cf_opt_menu.png)
+![脚本选模式 [2]，4 个独立 CF IP 段优选入口任选](/images/guides/guide_cf_opt_menu.png)
 
 跑完后终端会打印主选优选二维码，同时附带 2 条跨 IP 段备用链接。全部导入客户端后本地一键测真连接延迟，哪个 IP 段在你家宽带最快就切哪个：
 
-![部署完成自动输出主选 + 2 条跨段备用链接](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/guide_cf_opt_3links.png)
+![部署完成自动输出主选 + 2 条跨段备用链接](/images/guides/guide_cf_opt_3links.png)
 
 ### Cloudflare 优选三条铁律
 
@@ -65,13 +65,13 @@ VPS 公网 IP 被墙，或者廉价普通机房晚高峰丢包严重时，只要
 
 在 Cloudflare 添加一条指向本机 IP 的 `A` 记录（如 `self`），代理状态**必须关掉小黄云**，保持灰色「仅 DNS」：
 
-![添加灰云（仅 DNS）A 记录，务必关闭小黄云](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/guide_self_steal_dns.png)
+![添加灰云（仅 DNS）A 记录，务必关闭小黄云](/images/guides/guide_self_steal_dns.png)
 
 ### 2.2 脚本 SNI 菜单选 `[5]` 偷自己域名
 
 跑 `setup.sh` 选模式 `[1]` -> 到 SNI 菜单时选 **`[5]` 偷自己域名** 并输入域名。脚本会自动装 Caddy、签发 Let's Encrypt TLS 1.3 证书、把回落指向 `127.0.0.1:8443`，并用独立 `nftables` 规则封锁外网直连 8443。部署完在浏览器打开 `https://你的域名`，看到正常网页就算验收通过：
 
-![REALITY SNI 菜单选 [5] 偷自己域名全自动部署](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/guide_self_steal_menu.png)
+![REALITY SNI 菜单选 [5] 偷自己域名全自动部署](/images/guides/guide_self_steal_menu.png)
 
 ---
 

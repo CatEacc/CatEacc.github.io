@@ -82,13 +82,13 @@ bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/mai
 2. 协议形态输入 **`2`** 回车（选 VLESS + raw + REALITY + Vision，全端客户端通吃）；
 3. 后面的「监听端口」「优选 SNI」「是否中转海外家宽」**全部直接按回车走默认**即可，脚本会自动并发测速挑出最快伪装域名。
 
-![实机运行 setup.sh 交互选择截图](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/real_shot1_interactive.png)
+![实机运行 setup.sh 交互选择截图](/images/guides/real_shot1_interactive.png)
 
 等待约 30 秒 ~ 1 分钟，屏幕上会依次输出面板信息、节点链接和终端二维码：
 
-![实机部署完成与 3x-ui SSH 隧道指引截图](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/real_shot2_complete.png)
+![实机部署完成与 3x-ui SSH 隧道指引截图](/images/guides/real_shot2_complete.png)
 
-![实机终端打印可直接扫码的二维码截图](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/real_shot3_qr.png)
+![实机终端打印可直接扫码的二维码截图](/images/guides/real_shot3_qr.png)
 
 > **立刻截图保存面板密码**：如果用的是 `setup.sh` 面板版，立刻把屏幕打印出来的面板用户名和随机密码存到备忘录（为防泄露，脚本不把明文密码写入硬盘）。
 
@@ -103,13 +103,13 @@ bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/mai
 2. 复制终端里的 `vless://...` 链接 -> 点一下 v2rayN 窗口按 **`Ctrl + V`** -> 选中刚出现的节点按 **回车** 设为活动服务器；
 3. 最底下一栏把「系统代理」改为 **「自动配置系统代理」**（如果桌面软件/命令行也要走代理，顺手开启底部 **「启用 Tun」**）。
 
-![v2rayN 官方下载版本红框指引](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/guide_dl_v2rayn.png)
+![v2rayN 官方下载版本红框指引](/images/start/guide_dl_v2rayn.png)
 
 ### 2. Android 安卓（推荐 `v2rayNG`）
 1. 打开 [v2rayNG 官方 Releases](https://github.com/2dust/v2rayNG/releases) -> 展开 `Assets`，绝大多数手机选 **`v2rayNG_x.x.x_arm64-v8a.apk`**（老机型装不上再选 `universal.apk`）；
 2. 点右上角 **`+`** -> **扫描二维码**（直接扫第 1 步电脑屏幕上的二维码，或选「从剪贴板导入」）-> 点一下新节点选中 -> 点右下角「V」按钮启动。
 
-![v2rayNG 官方下载版本红框指引](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/guide_dl_v2rayng.png)
+![v2rayNG 官方下载版本红框指引](/images/start/guide_dl_v2rayng.png)
 
 ### 3. iPhone / iPad（推荐 `Shadowrocket` 小火箭）
 1. App Store 登录外区 Apple ID 下载正版 Shadowrocket（务必更新到最新版本，老版本不兼容 Xray 新版后量子握手）；
@@ -134,11 +134,11 @@ bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/mai
 https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/rules/v2rayn_ai_antileak.json
 ```
 
-![v2rayN 防漏规则导入（1/3）：填别名、选 IPIfNonMatch、粘贴 JSON 链接、点顶部从订阅 Url 中导入](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/v2rayn_rule_01_fill.png)
+![v2rayN 防漏规则导入（1/3）：填别名、选 IPIfNonMatch、粘贴 JSON 链接、点顶部从订阅 Url 中导入](/images/start/v2rayn_rule_01_fill.png)
 
-![v2rayN 防漏规则导入（2/3）：弹窗提示追加或替换时，新建空规则集直接点「确定」](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/v2rayn_rule_02_confirm.png)
+![v2rayN 防漏规则导入（2/3）：弹窗提示追加或替换时，新建空规则集直接点「确定」](/images/start/v2rayn_rule_02_confirm.png)
 
-![v2rayN 防漏规则导入（3/3）：确认下方出现 AI 防漏与国内直连规则，点右下角「确定」保存，最后在主界面底部切换为该规则集](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/v2rayn_rule_03_save.png)
+![v2rayN 防漏规则导入（3/3）：确认下方出现 AI 防漏与国内直连规则，点右下角「确定」保存，最后在主界面底部切换为该规则集](/images/start/v2rayn_rule_03_save.png)
 
 > **切完防漏规则连不上就地排查**：
 > - **Mac 版日志报 `failed to open geoip.dat`**：先把底部临时切回「V4-全局」连上网 -> 点顶部「检查更新」-> 勾选 `GeoFiles` 点右下角 **「检查更新」**（别只点「仅检查」）-> 下完切回防漏规则点「重启服务」；
@@ -169,26 +169,26 @@ https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/rules/shadowrocket_a
 以下是 3x-ui 简体中文界面 6 张逐屏实拍（照红框点，零门槛上手）：
 
 ### 3.1 登录面板（右上角可一键切简体中文）
-![3x-ui 登录页实拍指引](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/xui_01_login.png)
+![3x-ui 登录页实拍指引](/images/guides/xui_01_login.png)
 
 ### 3.2 系统状态首页（一眼看 Xray 绿灯是否正常）
-![3x-ui 系统状态首页实拍指引](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/xui_02_dashboard.png)
+![3x-ui 系统状态首页实拍指引](/images/guides/xui_02_dashboard.png)
 
 ### 3.3 查看入站列表（切勿随便复制整条入站改端口）
-![3x-ui 入站列表实拍指引](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/xui_03_inbounds.png)
+![3x-ui 入站列表实拍指引](/images/guides/xui_03_inbounds.png)
 
 ### 3.4 查看节点二维码 / 一键复制链接
-![3x-ui 客户端二维码与复制链接实拍指引](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/xui_04_qrcode.png)
+![3x-ui 客户端二维码与复制链接实拍指引](/images/guides/xui_04_qrcode.png)
 
 ### 3.5 自己更换 REALITY 伪装域名（SNI）
 在「入站列表」点铅笔编辑 -> 顶部切到「安全」标签 -> 把「目标」改成 `新域名:443`、「SNI」同步改成同一个域名 -> 点保存，最后客户端同步改一下 `sni` 即可（健康非 CF 域名见 [48 站实时看板](https://github.com/CatEacc/vps-xray-runbook/blob/main/SNI_STATUS.md)）：
 
-![3x-ui 编辑入站修改 REALITY SNI 实拍指引](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/xui_05_edit_sni.png)
+![3x-ui 编辑入站修改 REALITY SNI 实拍指引](/images/guides/xui_05_edit_sni.png)
 
 ### 3.6 同端口给朋友新增子账号（支持限流量 / 限设备数 / 到期时间）
 点左侧「客户端」-> 左上角蓝色 `+` 号 -> 填好邮箱标识、流量上限、IP 限制和过期时间点「创建」即可（**千万不要复制整个入站去改端口**，同一端口本来就能挂几十个用户）：
 
-![3x-ui 添加客户端限流限设备实拍指引](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/xui_06_add_client.png)
+![3x-ui 添加客户端限流限设备实拍指引](/images/guides/xui_06_add_client.png)
 
 > **忘了 3x-ui 面板地址或密码？** SSH 连上 VPS 重新跑一遍 `setup.sh` 选模式 **`[6]`**（只读导出，零改动），屏幕上会直接显示用户名和一键重置密码命令。
 
