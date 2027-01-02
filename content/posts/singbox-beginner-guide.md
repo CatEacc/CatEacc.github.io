@@ -116,4 +116,4 @@ https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/rules/v2rayn_ai_anti
 - **国内 App 变慢 / Telegram 转圈**：确保客户端开的是 **Rule（规则模式）** 而非全局；TG 设置里关掉群组/频道「自动下载媒体」（详见 [QoS 与排障指南](https://cateacc.github.io/posts/qos-router-and-tg-troubleshoot/)）。
 - **底层细节**：脚本默认开启跨境高丢包实测吞吐更高的 **`BBRv1 + fq`**（不盲目换保守的 BBRv3）、双层封禁出站 **`TCP 25`** 防发信封机，并原生适配 `sing-box v1.14+` 零弃用语法。
 
-延伸阅读：[Hysteria 2 深度拆解](https://cateacc.github.io/posts/hysteria2-deep-dive/) · [三网线路怎么选](https://cateacc.github.io/posts/three-network-routes/) · [100 分网络防泄漏在线自检](https://cateacc.github.io/check.html) · [ZeroLeak 70KB 防封工作台](https://github.com/CatEacc/ZeroLeak) · [挑真家宽 6 条硬规则](https://cateacc.github.io/posts/residential-isp-check/)
+延伸阅读：[Hysteria 2 深度拆解](https://cateacc.github.io/posts/hysteria2-deep-dive/) · [三网线路怎么选](https://cateacc.github.io/posts/three-network-routes/) · [100 分网络防泄漏在线自检](https://cateacc.github.io/check.html) · [ZeroLeak 108KB 防封工作台](https://github.com/CatEacc/ZeroLeak) · [挑真家宽 6 条硬规则](https://cateacc.github.io/posts/residential-isp-check/)

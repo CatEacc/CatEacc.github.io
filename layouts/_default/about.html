@@ -111,12 +111,33 @@ document.querySelectorAll('.about-prose code').forEach(function(el){
   el.addEventListener('click',function(){
     var raw=el.dataset.raw||el.textContent.trim();
     el.dataset.raw=raw;
+    function fallbackCopy(t){
+      var ta=document.createElement('textarea');
+      ta.value=t;ta.setAttribute('readonly','');
+      ta.style.cssText='position:fixed;top:-9999px;left:-9999px;opacity:0';
+      document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);
+      var ok=false;try{ok=!!document.execCommand('copy');}catch(_){ok=false;}
+      ta.remove();return ok;
+    }
+    function markOk(){
+      el.classList.add('copied');
+      el.textContent=raw+' (已复制)';
+      clearTimeout(el._cpTm);
+      el._cpTm=setTimeout(function(){el.classList.remove('copied');el.textContent=raw;},1600);
+    }
+    function markFail(){
+      el.textContent=raw+' (复制失败，请手动复制)';
+      clearTimeout(el._cpTm);
+      el._cpTm=setTimeout(function(){el.textContent=raw;},2200);
+    }
     if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(raw).then(function(){
-        el.classList.add('copied');
-        el.textContent=raw+' (已复制)';
-        setTimeout(function(){el.classList.remove('copied');el.textContent=raw;},1600);
+      navigator.clipboard.writeText(raw).then(markOk,function(){
+        if(fallbackCopy(raw))markOk();else markFail();
       });
+    }else if(fallbackCopy(raw)){
+      markOk();
+    }else{
+      markFail();
     }
   });
 });
@@ -136,10 +157,6 @@ document.querySelectorAll('.about-prose code').forEach(function(el){
       e.preventDefault();
       h.scrollIntoView({behavior:'smooth',block:'start'});
       if(history.replaceState)history.replaceState(null,'','#'+h.id);
-    });
-    a.addEventListener('click',function(e){
-      e.preventDefault();
-      h.scrollIntoView({behavior:'smooth',block:'start'});
     });
     toc.appendChild(a);
     return a;
@@ -161,7 +178,9 @@ document.querySelectorAll('.about-prose code').forEach(function(el){
 (function(){
   var wrap=document.getElementById('giscus-wrap');
   if(!wrap)return;
-  var isDark=document.documentElement.getAttribute('data-theme')==='dark';
+  var savedDark=false;
+  try{savedDark=(localStorage.getItem('cat-theme')==='dark'||localStorage.getItem('cat_theme')==='dark');}catch(_){}
+  var isDark=document.documentElement.getAttribute('data-theme')==='dark'||savedDark;
   var themeUrl=isDark
     ?'https://cateacc.github.io/giscus-dark.css'
     :'https://cateacc.github.io/giscus-light.css';

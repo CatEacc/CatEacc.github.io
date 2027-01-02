@@ -29,9 +29,19 @@
       '@keyframes cat-beam-spin{to{--beam-angle:360deg}}' +
       '.cat-ripple{position:fixed;width:12px;height:12px;border-radius:50%;pointer-events:none;z-index:999;border:1.5px solid rgba(24,24,27,.30);background:rgba(24,24,27,.05);transform:translate(-50%,-50%) scale(.4);opacity:.9;animation:cat-rip .52s cubic-bezier(.16,1,.3,1) forwards}' +
       '[data-theme="dark"] .cat-ripple{border-color:rgba(244,244,245,.42);background:rgba(244,244,245,.07)}' +
+      '.prose pre.copy-failed::after{content:"复制失败，请手动复制";background:#dc2626;color:#ffffff;border-color:#dc2626}' +
       '@keyframes cat-rip{to{transform:translate(-50%,-50%) scale(3.4);opacity:0}}';
     document.head.appendChild(st);
   })();
+
+  function escHtml(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
 
   function getTheme(){
     return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
@@ -101,9 +111,12 @@
   if (mesh && !document.body.classList.contains('post-void')) {
     var ctx = mesh.getContext('2d');
     var rafId = 0;
+    var sakuraStepFn = null;
+    var lastSakuraTs = 0;
 
     function stopBg(){
       if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      sakuraStepFn = null;
     }
 
     function setupCanvas(){
@@ -185,16 +198,24 @@
           op: 0.28 + Math.random() * 0.34
         });
       }
-      function frame(){
+      lastSakuraTs = performance.now();
+      function frame(ts){
+        if (document.hidden) {
+          rafId = 0;
+          return;
+        }
+        var nowTs = typeof ts === 'number' ? ts : performance.now();
+        var dt = lastSakuraTs ? Math.min(2.2, Math.max(0.5, (nowTs - lastSakuraTs) / 16.67)) : 1;
+        lastSakuraTs = nowTs;
         ctx.clearRect(0, 0, sz.W, sz.H);
         var isDark = getTheme() === 'dark';
         var fill = isDark ? 'rgba(244,114,182,' : 'rgba(244,143,177,';
         for (var i = 0; i < petals.length; i++) {
           var p = petals[i];
-          p.sway += 0.015;
-          p.x += p.vx + Math.sin(p.sway) * 0.35;
-          p.y += p.vy;
-          p.rot += p.vrot;
+          p.sway += 0.015 * dt;
+          p.x += (p.vx + Math.sin(p.sway) * 0.35) * dt;
+          p.y += p.vy * dt;
+          p.rot += p.vrot * dt;
           if (p.y > sz.H + 20) { p.y = -15; p.x = Math.random() * (sz.W + 120); }
           if (p.x < -20) { p.x = sz.W + 15; }
           ctx.save();
@@ -208,10 +229,26 @@
           ctx.fill();
           ctx.restore();
         }
-        if (!reduced) rafId = requestAnimationFrame(frame);
+        if (!reduced && !document.hidden) rafId = requestAnimationFrame(frame);
+        else rafId = 0;
       }
-      frame();
+      sakuraStepFn = frame;
+      if (reduced) {
+        frame(lastSakuraTs);
+      } else if (!document.hidden) {
+        rafId = requestAnimationFrame(frame);
+      }
     }
+
+    document.addEventListener('visibilitychange', function(){
+      if (bgMode !== 'sakura' || reduced) return;
+      if (document.hidden) {
+        if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      } else if (sakuraStepFn && !rafId) {
+        lastSakuraTs = performance.now();
+        rafId = requestAnimationFrame(sakuraStepFn);
+      }
+    });
 
     window._catRenderBg = function(instant){
       if (bgMode === 'clean') { stopBg(); setupCanvas(); }
@@ -305,6 +342,7 @@
       b.addEventListener('click', function(){
         trailOn = b.getAttribute('data-val') === 'on';
         localStorage.setItem('cat-trail', trailOn ? 'on' : 'off');
+        if (!trailOn && window._catStopTrail) window._catStopTrail();
         syncPanelUI();
       });
     });
@@ -390,6 +428,10 @@
       g.gain.exponentialRampToValueAtTime(0.0001, now + 1.35);
       osc.connect(g);
       g.connect(master);
+      osc.onended = function(){
+        try { osc.disconnect(); } catch (_) {}
+        try { g.disconnect(); } catch (_) {}
+      };
       osc.start(now);
       osc.stop(now + 1.4);
 
@@ -403,6 +445,10 @@
         bg.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
         bass.connect(bg);
         bg.connect(master);
+        bass.onended = function(){
+          try { bass.disconnect(); } catch (_) {}
+          try { bg.disconnect(); } catch (_) {}
+        };
         bass.start(now);
         bass.stop(now + 2.25);
       }
@@ -492,40 +538,55 @@
 
       var pts = [];
       var MAX_PTS = 24;
+      var ribbonRunning = false;
+
+      function drawRibbon(){
+        tctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        if (!trailOn) {
+          pts.length = 0;
+          ribbonRunning = false;
+          return;
+        }
+        var now = performance.now();
+        while (pts.length && now - pts[0].t > 280) pts.shift();
+        if (pts.length === 0) {
+          ribbonRunning = false;
+          return;
+        }
+        if (pts.length > 2) {
+          var isDarkTrail = getTheme() === 'dark';
+          for (var i = 1; i < pts.length; i++) {
+            var p0 = pts[i - 1], p1 = pts[i];
+            var ratio = i / pts.length;
+            var alpha = isDarkTrail ? (ratio * 0.68) : (ratio * 0.34);
+            tctx.beginPath();
+            tctx.moveTo(p0.x, p0.y);
+            tctx.lineTo(p1.x, p1.y);
+            tctx.strokeStyle = isDarkTrail
+              ? ('rgba(244,244,245,' + alpha.toFixed(3) + ')')
+              : ('rgba(24,24,27,' + alpha.toFixed(3) + ')');
+            tctx.lineWidth = Math.max(0.7, ratio * 2.5);
+            tctx.lineCap = 'round';
+            tctx.stroke();
+          }
+        }
+        requestAnimationFrame(drawRibbon);
+      }
+
+      window._catStopTrail = function(){
+        pts.length = 0;
+        tctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      };
+
       window.addEventListener('pointermove', function(e){
         if (!trailOn) return;
         pts.push({ x: e.clientX, y: e.clientY, t: performance.now() });
         if (pts.length > MAX_PTS) pts.shift();
-      }, { passive: true });
-
-      function drawRibbon(){
-        tctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-        if (trailOn) {
-          var now = performance.now();
-          while (pts.length && now - pts[0].t > 280) pts.shift();
-          if (pts.length > 2) {
-            var isDarkTrail = getTheme() === 'dark';
-            for (var i = 1; i < pts.length; i++) {
-              var p0 = pts[i - 1], p1 = pts[i];
-              var ratio = i / pts.length;
-              var alpha = isDarkTrail ? (ratio * 0.68) : (ratio * 0.34);
-              tctx.beginPath();
-              tctx.moveTo(p0.x, p0.y);
-              tctx.lineTo(p1.x, p1.y);
-              tctx.strokeStyle = isDarkTrail
-                ? ('rgba(244,244,245,' + alpha.toFixed(3) + ')')
-                : ('rgba(24,24,27,' + alpha.toFixed(3) + ')');
-              tctx.lineWidth = Math.max(0.7, ratio * 2.5);
-              tctx.lineCap = 'round';
-              tctx.stroke();
-            }
-          }
-        } else if (pts.length) {
-          pts.length = 0;
+        if (!ribbonRunning && trailOn) {
+          ribbonRunning = true;
+          requestAnimationFrame(drawRibbon);
         }
-        requestAnimationFrame(drawRibbon);
-      }
-      requestAnimationFrame(drawRibbon);
+      }, { passive: true });
 
       // 4.2 Expressive 3D Card Tilt + Cursor Spotlight + Flowing Border Beam (site-wide)
       var tiltSel = '.cat-spot, .zk-card, .void-card, .proj-item, .about-portrait, .card, .step, .exit-box, .pipe-item, .v-pn-card, .v-ad';
@@ -579,6 +640,20 @@
   }
 
   // 4.5 Click-to-Copy on all .prose pre code blocks
+  function execCopyFallback(txt){
+    var ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, txt.length);
+    var ok = false;
+    try { ok = !!document.execCommand('copy'); } catch (_) { ok = false; }
+    ta.remove();
+    return ok;
+  }
+
   document.querySelectorAll('.prose pre').forEach(function(pre){
     pre.title = '点击复制整段命令';
     pre.addEventListener('click', function(){
@@ -587,18 +662,26 @@
       var txt = (pre.querySelector('code') ? pre.querySelector('code').innerText : pre.innerText).trim();
       if (!txt) return;
       function done(){
+        pre.classList.remove('copy-failed');
         pre.classList.add('copied');
         clearTimeout(pre._cpTm);
         pre._cpTm = setTimeout(function(){ pre.classList.remove('copied'); }, 1500);
       }
+      function fail(){
+        pre.classList.remove('copied');
+        pre.classList.add('copy-failed');
+        clearTimeout(pre._cpTm);
+        pre._cpTm = setTimeout(function(){ pre.classList.remove('copy-failed'); }, 2200);
+      }
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(done).catch(done);
+        navigator.clipboard.writeText(txt).then(done).catch(function(){
+          if (execCopyFallback(txt)) done();
+          else fail();
+        });
+      } else if (execCopyFallback(txt)) {
+        done();
       } else {
-        var ta = document.createElement('textarea');
-        ta.value = txt; ta.style.cssText = 'position:fixed;opacity:0';
-        document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); } catch (_) {}
-        ta.remove(); done();
+        fail();
       }
     });
   });
@@ -608,14 +691,20 @@
     { t: '30 秒客户端上手指南 (Windows / Mac / iOS / Android)', d: '选设备照着点：v2rayN / 小火箭 / v2rayNG 导入与 AI 防漏规则', u: '/start.html', k: 'start guide v2rayn v2rayng shadowrocket 小火箭 上手 导入 教程' },
     { t: '开源项目矩阵 (6 Core Repos)', d: 'Xray / sing-box / ZeroLeak / IP 体检 / 调优 / Clash 一键命令', u: '/projects/', k: 'projects 项目 脚本 仓库' },
     { t: '原生双 ISP 住宅家宽 (ATT / Verizon / HiNet)', d: 'LooriHost 自营 · 实测与方案', u: '/residential.html', k: 'loori isp att verizon hinet 家宽' },
+    { t: '日常碎碎念', d: '随时记下来的想法、吐槽和生活碎片', u: '/notes/', k: 'notes 碎碎念 日常 动态 生活' },
     { t: '关于猫e (自述)', d: '猫e的技术 & 生活日记 · 个人自述', u: '/about/', k: 'about 关于 猫e 自述' },
     { t: '100 分网络防泄漏在线自检', d: '10 秒检测 IP 纯净度 / DNS / WebRTC / 时区', u: '/check.html', k: 'check 自检 防漏 ip webrtc dns' },
-    { t: '文章归档与全部标签', d: '按五大分类与标签浏览全站文章', u: '/archives/', k: 'archives 归档 标签' },
+    { t: '文章归档与全部标签', d: '按三大栏目与标签浏览全站文章', u: '/archives/', k: 'archives 归档 标签 技术科普 折腾实战 游记见闻' },
     { t: '48 站非 CF 优选 SNI 实时看板', d: '每日自动测速筛选 · REALITY 优选域名', u: 'https://github.com/CatEacc/vps-xray-runbook/blob/main/SNI_STATUS.md', ext: true, k: 'sni 看板 reality 域名' },
     { t: '私信客服 (@yuanshenSHBot)', d: 'Telegram 客服机器人', u: 'https://t.me/yuanshenSHBot', ext: true, k: 'tg telegram 客服 购买' },
     { t: 'Telegram 频道 (@CatCryptoMaster)', d: '实测笔记与更新通知', u: 'https://t.me/CatCryptoMaster', ext: true, k: 'tg telegram 频道' }
   ];
-  var CMD_ITEMS = (Array.isArray(window.__CAT_POSTS__) ? window.__CAT_POSTS__ : []).concat(STATIC_CMD_ITEMS);
+  var CMD_ITEMS = [];
+  var postsFetchState = 0;
+  function rebuildCmdItems(){
+    CMD_ITEMS = (Array.isArray(window.__CAT_POSTS__) ? window.__CAT_POSTS__ : []).concat(STATIC_CMD_ITEMS);
+  }
+  rebuildCmdItems();
 
   var backdrop = document.createElement('div');
   backdrop.className = 'cmd-backdrop';
@@ -634,15 +723,27 @@
   var activeIdx = 0;
   var filtered = CMD_ITEMS.slice();
 
+  function applyCmdFilter(){
+    var q = input.value.trim().toLowerCase();
+    filtered = !q ? CMD_ITEMS.slice() : CMD_ITEMS.filter(function(it){
+      return ((it.t || '') + ' ' + (it.d || '') + ' ' + (it.k || '')).toLowerCase().indexOf(q) !== -1;
+    });
+    if (activeIdx >= filtered.length) activeIdx = 0;
+  }
+
   function renderCmd(){
     if (!filtered.length) {
       listEl.innerHTML = '<div class="cmd-empty">没有匹配结果，换个关键词试试</div>';
       return;
     }
     listEl.innerHTML = filtered.map(function(it, i){
-      return '<a class="cmd-row' + (i === activeIdx ? ' active' : '') + '" href="' + it.u + '"' +
-        (it.ext ? ' target="_blank" rel="noopener"' : '') + ' data-idx="' + i + '">' +
-        '<div><b>' + it.t + '</b><span>' + it.d + '</span></div>' +
+      var safeU = escHtml(it.u);
+      var safeT = escHtml(it.t);
+      var safeD = escHtml(it.d);
+      var safeK = escHtml(it.k);
+      return '<a class="cmd-row' + (i === activeIdx ? ' active' : '') + '" href="' + safeU + '"' +
+        (it.ext ? ' target="_blank" rel="noopener"' : '') + ' data-idx="' + i + '" data-kw="' + safeK + '">' +
+        '<div><b>' + safeT + '</b><span>' + safeD + '</span></div>' +
         '<em>' + (it.ext ? 'EXT ↗' : 'GO →') + '</em></a>';
     }).join('');
   }
@@ -650,19 +751,33 @@
   function openCmd(){
     backdrop.classList.add('open');
     input.value = '';
-    filtered = CMD_ITEMS.slice();
     activeIdx = 0;
+    applyCmdFilter();
     renderCmd();
+    if (!Array.isArray(window.__CAT_POSTS__) && postsFetchState === 0) {
+      postsFetchState = 1;
+      fetch('/search-index.json')
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(arr){
+          if (Array.isArray(arr)) {
+            window.__CAT_POSTS__ = arr;
+            postsFetchState = 2;
+            rebuildCmdItems();
+            applyCmdFilter();
+            renderCmd();
+          } else {
+            postsFetchState = 0;
+          }
+        })
+        .catch(function(){ postsFetchState = 0; });
+    }
     setTimeout(function(){ input.focus(); }, 30);
   }
   function closeCmd(){ backdrop.classList.remove('open'); }
 
   input.addEventListener('input', function(){
-    var q = input.value.trim().toLowerCase();
-    filtered = !q ? CMD_ITEMS.slice() : CMD_ITEMS.filter(function(it){
-      return (it.t + ' ' + it.d + ' ' + it.k).toLowerCase().indexOf(q) !== -1;
-    });
     activeIdx = 0;
+    applyCmdFilter();
     renderCmd();
   });
 

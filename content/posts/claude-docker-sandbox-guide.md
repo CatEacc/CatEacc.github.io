@@ -50,7 +50,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/ZeroLeak/main/instal
 
 打开后的工作台如下：
 
-![ZeroLeak v1.0.1 工作台界面实拍](/images/zeroleak/02_mode_a_ui.jpg)
+![ZeroLeak 模式 A 工作台界面实拍](/images/zeroleak/02_mode_a_ui.jpg)
 
 1. 点右上角 **新建环境**（或直接用默认的 `Claude 主号`），代理地址填你本地代理客户端的监听端口（例如 `socks5://127.0.0.1:10808`）。
 2. 点右上角 **6 项一键体检**。

@@ -22,3 +22,13 @@ enableRobotsTXT = false
   tgChannel = "https://t.me/CatCryptoMaster"
   tgGroup = "https://t.me/loorigroup"
   github = "https://github.com/CatEacc"
+
+[outputFormats]
+  [outputFormats.SearchIndex]
+    mediaType = "application/json"
+    baseName = "search-index"
+    isPlainText = true
+    notAlternative = true
+
+[outputs]
+  home = ["HTML", "RSS", "SearchIndex"]

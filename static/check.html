@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
+<script>try{var t=localStorage.getItem('cat-theme')||localStorage.getItem('cat_theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(_){}</script>
 <title>网络防泄漏在线自检 · CatEacc</title>
 <meta name="description" content="CatEacc 网络防泄漏在线自检：不经过本站服务器，检测在你的浏览器内完成（直连第三方 IP 查询接口），实测出口 IP 与 /24 网段、Claude 支持地区、Cloudflare PoP、WebRTC 与 DNS 泄露、精确时区小时差、中文字体与浏览器指纹。" />
 <link rel="canonical" href="https://cateacc.github.io/check.html" />
@@ -98,7 +99,7 @@
     background:var(--candy);transform:scaleX(0);transform-origin:center;transition:transform .22s ease;
   }
   .nav-link:hover,.nav-link.active,.nav-item:hover>.nav-link,.nav-item.drop-open>.nav-link{color:#18181b}
-  [data-theme="dark"] .nav-link:hover,[data-theme="dark"] .nav-link.active{color:#a5b4fc}
+  [data-theme="dark"] .nav-link:hover,[data-theme="dark"] .nav-link.active,[data-theme="dark"] .nav-item:hover>.nav-link{color:#ffffff}
   .nav-link:hover::after,.nav-link.active::after,.nav-item:hover>.nav-link::after,.nav-item.drop-open>.nav-link::after{transform:scaleX(1)}
   .nav-drop{
     position:absolute;top:100%;left:50%;transform:translateX(-50%) translateY(6px);
@@ -155,10 +156,12 @@
   [data-theme="dark"] .btn,[data-theme="dark"] .nav-btn{background:rgba(255,255,255,.06)}
   .btn:hover,.nav-btn:hover{border-color:rgba(79,70,229,.45);color:var(--accent-solid);background:var(--hover-mist)}
   .btn.primary{
-    background:#18181b;color:#ffffff !important;border-color:transparent;
-    box-shadow:0 6px 16px rgba(79,70,229,.22);
+    background:#18181b;color:#ffffff !important;border-color:#18181b;
+    box-shadow:0 6px 16px rgba(15,23,42,.14);
   }
-  .btn.primary:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(79,70,229,.32)}
+  .btn.primary:hover{background:#27272a;border-color:#27272a;transform:translateY(-1px);box-shadow:0 8px 20px rgba(15,23,42,.20)}
+  [data-theme="dark"] .btn.primary{background:#f4f4f5;color:#18181b !important;border-color:#f4f4f5;box-shadow:0 6px 18px rgba(0,0,0,.38)}
+  [data-theme="dark"] .btn.primary:hover{background:#e4e4e7;border-color:#e4e4e7}
 
   .gauge-wrap{display:flex;align-items:center;gap:18px;flex-shrink:0;flex-wrap:wrap}
   .gauge{position:relative;width:124px;height:124px;flex-shrink:0}
@@ -260,7 +263,7 @@
   .cat-fab-btn:hover{transform:translateY(-2px);color:var(--accent-solid);border-color:rgba(79,70,229,.35)}
   .cat-fab-top{opacity:0;pointer-events:none;transform:translateY(8px)}
   .cat-fab-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
-  .cat-fab-top svg.ring{position:absolute;inset:0;width:42px;height:42px;transform:rotate(-90deg)}
+  .cat-fab-top svg.ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
   .cat-fab-top circle{fill:none;stroke:var(--accent-solid);stroke-width:2;stroke-linecap:round;opacity:.55}
   .cat-panel{position:absolute;right:52px;bottom:0;width:214px;padding:14px;border-radius:14px;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border:1px solid rgba(15,23,42,.09);box-shadow:0 16px 40px rgba(15,23,42,.12);opacity:0;visibility:hidden;transform:translateX(8px);pointer-events:none;transition:opacity .2s ease,transform .2s ease,visibility .2s ease}
   [data-theme="dark"] .cat-panel{background:rgba(24,24,27,.95);border-color:rgba(255,255,255,.12)}
@@ -422,7 +425,7 @@
         <div class="hero-left">
           <div class="eyebrow"><i></i>ZERO-AD · ZERO-TELEMETRY · CLIENT-SIDE AUDIT</div>
           <h1>网络防泄漏在线自检 · 浏览器端 AI 与出口环境体检</h1>
-          <p class="sub">零广告、纯浏览器本地运行，不上传任何隐私数据。10 秒核验出口 IP 与 /24 网段、Claude 支持地区、Cloudflare PoP、WebRTC 泄露、精确时区小时差与中文字体指纹。</p>
+          <p class="sub">零广告、不经过本站服务器，所有检测由你的浏览器直连公开接口完成，历史记录仅保存在本地。10 秒核验出口 IP 与 /24 网段、Claude 支持地区、Cloudflare PoP、WebRTC 泄露、精确时区小时差与中文字体指纹。</p>
           <div class="actions">
             <button type="button" class="btn primary" id="recheckBtn">重新体检</button>
             <button type="button" class="btn glass-btn" id="copyReportBtn">复制报告</button>
@@ -620,6 +623,39 @@
   let maskMode = false;
   let lastSummary = {};
 
+  function escHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  async function fetchWithTimeout(url, opts = {}, timeoutMs = 4000) {
+    const ctrl = new AbortController();
+    const tm = setTimeout(() => ctrl.abort(), timeoutMs);
+    try {
+      return await fetch(url, Object.assign({ cache: 'no-store' }, opts, { signal: ctrl.signal }));
+    } finally {
+      clearTimeout(tm);
+    }
+  }
+
+  function fallbackCopyText(txt) {
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, txt.length);
+    let ok = false;
+    try { ok = !!document.execCommand('copy'); } catch (_) { ok = false; }
+    ta.remove();
+    return ok;
+  }
+
   function showToast(msg) {
     const t = $('toast');
     t.textContent = msg;
@@ -744,43 +780,49 @@
 
   async function fetchExitInfo() {
     try {
-      const r = await fetch('https://ipwho.is/', { cache: 'no-store' });
-      const d = await r.json();
-      if (d && d.success && d.ip) {
-        return {
-          ip: d.ip,
-          countryCode: (d.country_code || '').toUpperCase(),
-          geo: [d.country, d.region, d.city].filter(Boolean).join(' · '),
-          asn: d.connection ? ('AS' + d.connection.asn + ' ' + (d.connection.isp || d.connection.org || '')).trim() : '--',
-          tz: d.timezone ? d.timezone.id : ''
-        };
+      const r = await fetchWithTimeout('https://ipwho.is/', {}, 3800);
+      if (r.ok) {
+        const d = await r.json();
+        if (d && d.success && d.ip) {
+          return {
+            ip: d.ip,
+            countryCode: (d.country_code || '').toUpperCase(),
+            geo: [d.country, d.region, d.city].filter(Boolean).join(' · '),
+            asn: d.connection ? ('AS' + d.connection.asn + ' ' + (d.connection.isp || d.connection.org || '')).trim() : '--',
+            tz: d.timezone ? d.timezone.id : ''
+          };
+        }
       }
     } catch (_) {}
     try {
-      const r2 = await fetch('https://ipapi.co/json/', { cache: 'no-store' });
-      const d2 = await r2.json();
-      if (d2 && d2.ip) {
-        return {
-          ip: d2.ip,
-          countryCode: (d2.country_code || '').toUpperCase(),
-          geo: [d2.country_name, d2.region, d2.city].filter(Boolean).join(' · '),
-          asn: [d2.asn, d2.org].filter(Boolean).join(' '),
-          tz: d2.timezone || ''
-        };
+      const r2 = await fetchWithTimeout('https://ipapi.co/json/', {}, 3800);
+      if (r2.ok) {
+        const d2 = await r2.json();
+        if (d2 && d2.ip) {
+          return {
+            ip: d2.ip,
+            countryCode: (d2.country_code || '').toUpperCase(),
+            geo: [d2.country_name, d2.region, d2.city].filter(Boolean).join(' · '),
+            asn: [d2.asn, d2.org].filter(Boolean).join(' '),
+            tz: d2.timezone || ''
+          };
+        }
       }
     } catch (_) {}
     try {
-      const r3 = await fetch('https://api.ipify.org?format=json', { cache: 'no-store' });
-      const d3 = await r3.json();
-      return { ip: d3.ip || '获取失败', countryCode: '', geo: '未知', asn: '--', tz: '' };
-    } catch (_) {
-      return { ip: '获取失败', countryCode: '', geo: '网络受限', asn: '--', tz: '' };
-    }
+      const r3 = await fetchWithTimeout('https://api.ipify.org?format=json', {}, 3800);
+      if (r3.ok) {
+        const d3 = await r3.json();
+        return { ip: d3.ip || '获取失败', countryCode: '', geo: '未知', asn: '--', tz: '' };
+      }
+    } catch (_) {}
+    return { ip: '获取失败', countryCode: '', geo: '网络受限', asn: '--', tz: '' };
   }
 
   async function fetchCfTrace() {
     try {
-      const r = await fetch('https://1.1.1.1/cdn-cgi/trace', { cache: 'no-store' });
+      const r = await fetchWithTimeout('https://1.1.1.1/cdn-cgi/trace', {}, 3500);
+      if (!r.ok) return null;
       const txt = await r.text();
       const map = {};
       txt.split('\n').forEach((line) => {
@@ -837,9 +879,9 @@
   }
 
   async function probeDnsExit() {
-    const rand = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+    const rand32 = Array.from({ length: 32 }, () => Math.floor(Math.random() * 36).toString(36)).join('');
     try {
-      const r = await fetch('https://' + rand + '.ipv4.surfsharkdns.com/', { cache: 'no-store' });
+      const r = await fetchWithTimeout('https://' + rand32 + '.ipv4.surfsharkdns.com/', {}, 3500);
       if (r.ok) {
         const d = await r.json();
         const ips = Object.keys(d || {}).filter((k) => /^\d+\.\d+\.\d+\.\d+$/.test(k));
@@ -851,10 +893,12 @@
       }
     } catch (_) {}
     try {
-      const r2 = await fetch('https://' + rand + '.u.fastly-analytics.com/debug_resolver', { cache: 'no-store' });
+      const r2 = await fetchWithTimeout('https://' + rand32 + '.edns.ip-api.com/json', {}, 3500);
       if (r2.ok) {
         const d2 = await r2.json();
-        if (d2 && d2.resolver_ip) return d2.resolver_ip + (d2.resolver_as_name ? (' (' + d2.resolver_as_name + ')') : '');
+        if (d2 && d2.dns && d2.dns.ip) {
+          return d2.dns.ip + (d2.dns.geo ? (' (' + d2.dns.geo + ')') : '');
+        }
       }
     } catch (_) {}
     return '浏览器受限（点下方深检）';
@@ -930,7 +974,7 @@
     }
     box.innerHTML = arr.map((item) => {
       const shownIp = maskMode ? maskIpText(item.ip) : item.ip;
-      return '<div class="hist-row"><span>' + shownIp + ' · ' + item.cc + '</span><span>' + item.score + ' / 100</span><span class="muted">' + item.time + '</span></div>';
+      return '<div class="hist-row"><span>' + escHtml(shownIp) + ' · ' + escHtml(item.cc) + '</span><span>' + escHtml(item.score) + ' / 100</span><span class="muted">' + escHtml(item.time) + '</span></div>';
     }).join('');
   }
 
@@ -942,7 +986,8 @@
 
   async function runAudit() {
     $('recheckBtn').disabled = true;
-    $('totalScore').textContent = '--';
+    try {
+      $('totalScore').textContent = '--';
     $('verdictBadge').textContent = '检测中...';
     $('verdictText').textContent = '正在并行探测出口、Claude 地区、WebRTC 与本地指纹...';
     $('scoreArc').setAttribute('stroke-dasharray', '0 314.16');
@@ -1167,7 +1212,7 @@
     $('fixCount').textContent = fixes.length ? (fixes.length + ' 项建议') : '0 项异常';
     $('fixCount').className = 'score-pill ' + (fixes.length === 0 ? 'pass' : 'warn');
     $('fixList').innerHTML = fixes.length
-      ? fixes.map((f) => '<li class="fix-item"><span class="fix-tag ' + (f.lv === 'HIGH' ? '' : 'low') + '">' + f.lv + '</span><span>' + f.text + '</span></li>').join('')
+      ? fixes.map((f) => '<li class="fix-item"><span class="fix-tag ' + (f.lv === 'HIGH' ? '' : 'low') + '">' + escHtml(f.lv) + '</span><span>' + escHtml(f.text) + '</span></li>').join('')
       : '<li class="fix-item"><span class="fix-tag">PASS</span><span>全部检测项均表现优秀，无需额外修改。</span></li>';
 
     if (effectiveIp !== '获取失败') {
@@ -1176,7 +1221,9 @@
     }
 
     lastSummary = { total, effectiveIp, cidr: ipToCidr24(effectiveIp), cc, claudeOk, exit, trace, cnExit, ipv6, cnV6Isp, rtc, sysTz, deltaLabel, lang, fonts, fp, pClaude, pAnth, pOai, pGh, fixes };
-    $('recheckBtn').disabled = false;
+    } finally {
+      $('recheckBtn').disabled = false;
+    }
   }
 
   function buildReportText() {
@@ -1193,7 +1240,7 @@
       'WebRTC: ' + $('vRtcStatus').textContent,
       '时区: 本机 ' + s.sysTz + ' vs 出口 ' + (s.exit.tz || '--') + ' (' + s.deltaLabel + ')',
       '字体与指纹: ' + $('vFonts').textContent + ' | Canvas=' + s.fp.hash,
-      'AI 连通: claude.ai=' + $('vClaude').textContent + ', api.anthropic.com=' + $('vAnth').textContent
+      'AI 连通: claude.ai=' + $('vClaude').textContent + ', anthropic.com=' + $('vAnth').textContent
     ].join('\n');
   }
 
@@ -1202,7 +1249,13 @@
   $('copyReportBtn').addEventListener('click', async () => {
     const txt = buildReportText();
     if (!txt) return;
-    try { await navigator.clipboard.writeText(txt); showToast('体检报告已复制'); } catch (_) { showToast('复制失败'); }
+    try {
+      await navigator.clipboard.writeText(txt);
+      showToast('体检报告已复制');
+    } catch (_) {
+      if (fallbackCopyText(txt)) showToast('体检报告已复制');
+      else showToast('复制失败，请手动复制');
+    }
   });
 
   $('downloadTxtBtn').addEventListener('click', () => {
@@ -1220,14 +1273,20 @@
   $('copyAiBtn').addEventListener('click', async () => {
     const txt = buildReportText();
     if (!txt) return;
-    const prompt = '以下是我刚在 CatEacc 网络防泄漏在线自检页跑出的结果：\n\n' + txt + '\n\n请参考 https://github.com/CatEacc/vps-clash-runbook 帮我按优先级列出需要修改的客户端/系统设置清单，等我同意后再执行。';
-    try { await navigator.clipboard.writeText(prompt); showToast('AI 修复提示词已复制'); } catch (_) { showToast('复制失败'); }
+    const prompt = '以下是我刚在 CatEacc 网络防泄漏在线自检页跑出的结果：\n\n' + txt + '\n\n请参考 https://github.com/CatEacc/vps-ip-check（四端 AI 防漏分流规则主库）与 https://github.com/CatEacc/ZeroLeak（防漏隔离工作台）帮我按优先级列出需要修改的客户端/系统设置清单，等我同意后再执行。';
+    try {
+      await navigator.clipboard.writeText(prompt);
+      showToast('AI 修复提示词已复制');
+    } catch (_) {
+      if (fallbackCopyText(prompt)) showToast('AI 修复提示词已复制');
+      else showToast('复制失败，请手动复制');
+    }
   });
 
   renderHistory();
   runAudit();
 })();
 </script>
-  <script src="/cat-fx.js?v=20261230g" defer></script>
+  <script src="/cat-fx.js?v=20270102a" defer></script>
 </body>
 </html>

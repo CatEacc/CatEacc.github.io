@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
+<script>try{var t=localStorage.getItem('cat-theme')||localStorage.getItem('cat_theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(_){}</script>
 <title>30 秒上手指南 · 选设备照着点 · CatEacc</title>
 <meta name="description" content="CatEacc 四端上手指南：自动识别 Windows / Mac / iPhone / Android，只展示当前设备的 3 步导入、截图指引和常见报错排查。" />
 <link rel="canonical" href="https://cateacc.github.io/start.html" />
@@ -81,7 +82,7 @@
     background:var(--candy);transform:scaleX(0);transform-origin:center;transition:transform .22s ease;
   }
   .nav-link:hover,.nav-link.active,.nav-item:hover>.nav-link,.nav-item.drop-open>.nav-link{color:#18181b}
-  [data-theme="dark"] .nav-link:hover,[data-theme="dark"] .nav-link.active{color:#a5b4fc}
+  [data-theme="dark"] .nav-link:hover,[data-theme="dark"] .nav-link.active,[data-theme="dark"] .nav-item:hover>.nav-link{color:#ffffff}
   .nav-link:hover::after,.nav-link.active::after,.nav-item:hover>.nav-link::after,.nav-item.drop-open>.nav-link::after{transform:scaleX(1)}
   .nav-drop{
     position:absolute;top:100%;left:50%;transform:translateX(-50%) translateY(6px);
@@ -183,8 +184,10 @@
   }
   [data-theme="dark"] .btn{background:rgba(255,255,255,.06)}
   .btn:hover{border-color:rgba(79,70,229,.45);color:var(--accent-solid);background:var(--hover-mist)}
-  .btn.primary{background:var(--accent-solid);color:#ffffff !important;border-color:var(--accent-solid)}
-  .btn.primary:hover{background:#4338ca;border-color:#4338ca}
+  .btn.primary{background:#18181b;color:#ffffff !important;border-color:#18181b;box-shadow:0 6px 16px rgba(15,23,42,.14)}
+  .btn.primary:hover{background:#27272a;border-color:#27272a;transform:translateY(-1px);box-shadow:0 8px 20px rgba(15,23,42,.20)}
+  [data-theme="dark"] .btn.primary{background:#f4f4f5;color:#18181b !important;border-color:#f4f4f5;box-shadow:0 6px 18px rgba(0,0,0,.38)}
+  [data-theme="dark"] .btn.primary:hover{background:#e4e4e7;border-color:#e4e4e7}
 
   .copy-bar{
     display:flex;align-items:center;justify-content:space-between;gap:10px;
@@ -245,7 +248,7 @@
   .cat-fab-btn:hover{transform:translateY(-2px);color:var(--accent-solid);border-color:rgba(79,70,229,.35)}
   .cat-fab-top{opacity:0;pointer-events:none;transform:translateY(8px)}
   .cat-fab-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
-  .cat-fab-top svg.ring{position:absolute;inset:0;width:42px;height:42px;transform:rotate(-90deg)}
+  .cat-fab-top svg.ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
   .cat-fab-top circle{fill:none;stroke:var(--accent-solid);stroke-width:2;stroke-linecap:round;opacity:.55}
   .cat-panel{position:absolute;right:52px;bottom:0;width:214px;padding:14px;border-radius:14px;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border:1px solid rgba(15,23,42,.09);box-shadow:0 16px 40px rgba(15,23,42,.12);opacity:0;visibility:hidden;transform:translateX(8px);pointer-events:none;transition:opacity .2s ease,transform .2s ease,visibility .2s ease}
   [data-theme="dark"] .cat-panel{background:rgba(24,24,27,.95);border-color:rgba(255,255,255,.12)}
@@ -620,19 +623,46 @@
     else if (/Macintosh|Mac OS X/i.test(ua)) def = 'mac';
     selectTab(def);
 
+    function fallbackCopy(txt){
+      var ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, txt.length);
+      var ok = false;
+      try { ok = !!document.execCommand('copy'); } catch (_) { ok = false; }
+      ta.remove();
+      return ok;
+    }
+
     document.querySelectorAll('.copy-btn').forEach(function(btn){
       btn.addEventListener('click', function(){
         var txt = btn.getAttribute('data-copy') || '';
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(txt).catch(function(){});
+        var orig = btn.getAttribute('data-orig') || btn.textContent;
+        btn.setAttribute('data-orig', orig);
+        function show(msg, ms){
+          btn.textContent = msg;
+          clearTimeout(btn._cpTm);
+          btn._cpTm = setTimeout(function(){ btn.textContent = orig; }, ms);
         }
-        var orig = btn.textContent;
-        btn.textContent = '已复制';
-        setTimeout(function(){ btn.textContent = orig; }, 1600);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function(){
+            show('已复制', 1600);
+          }, function(){
+            if (fallbackCopy(txt)) show('已复制', 1600);
+            else show('复制失败，请手动复制', 2200);
+          });
+        } else if (fallbackCopy(txt)) {
+          show('已复制', 1600);
+        } else {
+          show('复制失败，请手动复制', 2200);
+        }
       });
     });
   })();
   </script>
-  <script src="/cat-fx.js?v=20261230g" defer></script>
+  <script src="/cat-fx.js?v=20270102a" defer></script>
 </body>
 </html>
