@@ -222,6 +222,8 @@
   .kv:last-child{border-bottom:none;padding-bottom:0}
   .kv span{color:var(--muted);white-space:nowrap}
   .kv code{font-family:var(--mono);font-size:12.2px;color:var(--title);text-align:right;word-break:break-all}
+  .kv code.text-fail{color:#dc2626;font-weight:700}
+  [data-theme="dark"] .kv code.text-fail{color:#f87171}
   .tip{font-size:12.5px;color:var(--muted);line-height:1.6;padding-top:8px;border-top:1px solid var(--border-soft)}
   .tip a{color:var(--accent-solid);text-decoration:underline}
   .tip b{color:var(--title)}
@@ -272,9 +274,10 @@
   .cat-panel-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
   .cat-panel-row.tri{grid-template-columns:repeat(3,1fr);margin-bottom:0}
   .cat-chip{border:1px solid var(--border);background:transparent;color:var(--text);border-radius:8px;padding:6px 4px;font:12px/1.2 var(--sans);cursor:pointer;transition:all .16s ease;text-align:center}
-  .cat-chip:hover{border-color:rgba(79,70,229,.4);color:var(--accent-solid)}
-  .cat-chip.active{background:var(--accent-solid);color:#fff;border-color:var(--accent-solid)}
-  .cat-bgm{position:fixed;left:0;bottom:26px;z-index:60;display:flex;align-items:center;transform:translateX(-244px);transition:transform .32s cubic-bezier(.22,1,.36,1)}
+  .cat-chip:hover{border-color:rgba(0,71,255,.42);color:var(--pink)}
+  .cat-chip.active{background:#18181b;color:#fff;border-color:#18181b}
+  [data-theme="dark"] .cat-chip.active{background:#f4f4f5;color:#18181b;border-color:#f4f4f5}
+  .cat-bgm{position:fixed;left:0;bottom:26px;z-index:60;display:flex;align-items:center;transform:translateX(-244px);transition:transform .32s cubic-bezier(.22,1,.36,1),bottom .25s ease}
   .cat-bgm.open{transform:translateX(0)}
   .cat-bgm-body{width:244px;padding:12px 14px;border-radius:0 14px 14px 0;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border:1px solid rgba(15,23,42,.09);border-left:none;box-shadow:0 12px 32px rgba(15,23,42,.09)}
   [data-theme="dark"] .cat-bgm-body{background:rgba(24,24,27,.94);border-color:rgba(255,255,255,.12)}
@@ -610,7 +613,7 @@
     <div>
       <a href="/">Home</a>·<a href="https://github.com/CatEacc" target="_blank" rel="noopener">GitHub</a>·<a href="https://t.me/CatCryptoMaster" target="_blank" rel="noopener">TG 频道</a>·<a href="https://t.me/loorigroup" target="_blank" rel="noopener">交流群</a>·<a href="https://t.me/yuanshenSHBot" target="_blank" rel="noopener">私信客服</a>·<a href="/residential.html">双 ISP 家宽</a>
     </div>
-    <div>Copyright &copy; 2026 CatEacc (猫e/acc) · 仅供 Linux 服务器调优与网络技术学习</div>
+    <div>Copyright &copy; 2026&ndash;2027 CatEacc (猫e/acc) · 仅供 Linux 服务器调优与网络技术学习</div>
   </footer>
 
   <div class="toast" id="toast">已复制</div>
@@ -664,11 +667,90 @@
     t._tm = setTimeout(() => t.classList.remove('show'), 2000);
   }
 
-  function maskIpText(str) {
-    if (!maskMode || !str) return str;
+  function isValidIpv4(s) {
+    if (!s || typeof s !== 'string') return false;
+    const m = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(s.trim());
+    if (!m) return false;
+    for (let i = 1; i <= 4; i++) {
+      const n = Number(m[i]);
+      if (n < 0 || n > 255 || (m[i].length > 1 && m[i][0] === '0')) return false;
+    }
+    return true;
+  }
+
+  function isValidIpv6(raw) {
+    if (!raw || typeof raw !== 'string') return false;
+    const s = raw.trim().replace(/^\[|\]$/g, '').split('%')[0];
+    if (!s.includes(':') || /:::/.test(s)) return false;
+    const dbl = s.match(/::/g);
+    if (dbl && dbl.length > 1) return false;
+    let work = s;
+    const lastColon = work.lastIndexOf(':');
+    if (lastColon !== -1 && work.slice(lastColon + 1).includes('.')) {
+      if (!isValidIpv4(work.slice(lastColon + 1))) return false;
+      work = work.slice(0, lastColon) + ':0:0';
+    }
+    const hasDouble = work.includes('::');
+    const halves = hasDouble ? work.split('::') : [work];
+    const left = halves[0] ? halves[0].split(':') : [];
+    const right = (hasDouble && halves[1]) ? halves[1].split(':') : [];
+    const hexRe = /^[0-9a-f]{1,4}$/i;
+    if (!left.every((g) => hexRe.test(g)) || !right.every((g) => hexRe.test(g))) return false;
+    return hasDouble ? (left.length + right.length < 8) : (left.length === 8);
+  }
+
+  function canonIp(raw) {
+    if (!raw || typeof raw !== 'string') return '';
+    const s = raw.trim().replace(/^\[|\]$/g, '').split('%')[0];
+    if (isValidIpv4(s)) return s;
+    if (!isValidIpv6(s)) return s.toLowerCase();
+    let work = s.toLowerCase();
+    const lastColon = work.lastIndexOf(':');
+    if (lastColon !== -1 && work.slice(lastColon + 1).includes('.')) {
+      const oct = work.slice(lastColon + 1).split('.').map(Number);
+      const hi = ((oct[0] << 8) | oct[1]).toString(16);
+      const lo = ((oct[2] << 8) | oct[3]).toString(16);
+      work = work.slice(0, lastColon) + ':' + hi + ':' + lo;
+    }
+    const hasDouble = work.includes('::');
+    const halves = hasDouble ? work.split('::') : [work];
+    const left = halves[0] ? halves[0].split(':') : [];
+    const right = (hasDouble && halves[1]) ? halves[1].split(':') : [];
+    const fill = hasDouble ? new Array(8 - left.length - right.length).fill('0') : [];
+    return left.concat(fill, right).map((g) => g.padStart(4, '0')).join(':');
+  }
+
+  function maskSingleIpv6Token(token) {
+    let rest = token;
+    let cidr = '';
+    const slashIdx = rest.indexOf('/');
+    if (slashIdx !== -1) {
+      cidr = rest.slice(slashIdx);
+      rest = rest.slice(0, slashIdx);
+    }
+    const addrOnly = rest.split('%')[0];
+    if (!isValidIpv6(addrOnly)) return null;
+    const firstSeg = addrOnly.split(':')[0];
+    return (firstSeg ? (firstSeg + ':*:*') : '::*') + cidr;
+  }
+
+  function maskIpText(str, force) {
+    if (!str || (!maskMode && !force)) return str;
     return String(str)
-      .replace(/\b(\d{1,3}\.\d{1,3})\.\d{1,3}\.\d{1,3}(\/\d+)?\b/g, '$1.*.*$2')
-      .replace(/\b([0-9a-f]{1,4}:[0-9a-f]{1,4}):[0-9a-f:]+/gi, '$1:*:*');
+      .replace(/(^|[^0-9a-zA-Z])((?:[0-9a-f]{1,4}:|::)[0-9a-f:.]*(?:%[0-9a-z_.-]+)?(?:\/\d{1,3})?)/gi, (full, pre, cand) => {
+        const direct = maskSingleIpv6Token(cand);
+        if (direct) return pre + direct;
+        const trimmed = cand.replace(/[.:]+$/, '');
+        if (trimmed && trimmed !== cand) {
+          const retry = maskSingleIpv6Token(trimmed);
+          if (retry) return pre + retry + cand.slice(trimmed.length);
+        }
+        return full;
+      })
+      .replace(/\b(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})(\/\d{1,2})?\b/g, (full, a, b, c, d, cidr) => {
+        if (!isValidIpv4(a + '.' + b + '.' + c + '.' + d)) return full;
+        return a + '.' + b + '.*.*' + (cidr || '');
+      });
   }
 
   function setMaskedCode(id, raw) {
@@ -856,10 +938,13 @@
 
   function detectCnIpv6Isp(v6) {
     if (!v6) return '';
-    const low = v6.toLowerCase();
+    const low = v6.trim().toLowerCase();
     if (low.startsWith('240e:')) return '中国电信 (240e:)';
     if (low.startsWith('2408:')) return '中国联通 (2408:)';
     if (low.startsWith('2409:')) return '中国移动 (2409:)';
+    if (low.startsWith('2001:da8:')) return '中国教育网 (2001:da8:)';
+    if (low.startsWith('2001:250:')) return '中国教育网 (2001:250:)';
+    if (low.startsWith('240c:')) return '中国宽带 (240c:)';
     return '';
   }
 
@@ -904,8 +989,34 @@
     return '浏览器受限（点下方深检）';
   }
 
-  function isPrivateIp(ip) {
-    return /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|127\.|169\.254\.|fc|fd|fe80)/i.test(ip);
+  function isLoopbackOrUnspecifiedIp(raw) {
+    const ip = String(raw || '').trim().replace(/^\[|\]$/g, '').split('%')[0];
+    if (isValidIpv4(ip)) return ip === '0.0.0.0' || /^127\./.test(ip);
+    if (isValidIpv6(ip)) {
+      const c = canonIp(ip);
+      return c === '0000:0000:0000:0000:0000:0000:0000:0000' || c === '0000:0000:0000:0000:0000:0000:0000:0001';
+    }
+    return false;
+  }
+
+  function isPrivateIp(raw) {
+    const ip = String(raw || '').trim().replace(/^\[|\]$/g, '').split('%')[0];
+    if (isValidIpv4(ip)) {
+      return /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|127\.|169\.254\.)/.test(ip);
+    }
+    if (isValidIpv6(ip)) {
+      const c = canonIp(ip);
+      if (c === '0000:0000:0000:0000:0000:0000:0000:0000' || c === '0000:0000:0000:0000:0000:0000:0000:0001') return true;
+      if (c.startsWith('0000:0000:0000:0000:0000:ffff:')) {
+        const w6 = parseInt(c.slice(30, 34), 16);
+        const w7 = parseInt(c.slice(35, 39), 16);
+        const v4 = ((w6 >> 8) & 255) + '.' + (w6 & 255) + '.' + ((w7 >> 8) & 255) + '.' + (w7 & 255);
+        return isLoopbackOrUnspecifiedIp(v4) || isPrivateIp(v4);
+      }
+      const w0 = parseInt(c.slice(0, 4), 16);
+      return (w0 & 0xffc0) === 0xfe80 || (w0 & 0xfe00) === 0xfc00;
+    }
+    return false;
   }
 
   function probeWebRTC() {
@@ -913,30 +1024,51 @@
       const RTCPeer = window.RTCPeerConnection || window.webkitRTCPeerConnection || window.mozRTCPeerConnection;
       if (!RTCPeer) { resolve({ supported: false, pub: [], priv: [], mdns: false }); return; }
       const pub = new Set(), priv = new Set();
-      let mdns = false, done = false, pc;
+      let mdns = false, done = false, pc, tm;
+      function finish() {
+        if (done) return;
+        done = true;
+        clearTimeout(tm);
+        try { if (pc) pc.close(); } catch (_) {}
+        resolve({ supported: true, pub: Array.from(pub), priv: Array.from(priv), mdns });
+      }
       try {
         pc = new RTCPeer({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun.cloudflare.com:3478' }] });
         pc.createDataChannel('chk');
         pc.onicecandidate = (e) => {
-          if (!e || !e.candidate || !e.candidate.candidate) return;
-          const c = e.candidate.candidate;
+          if (!e || !e.candidate) { finish(); return; }
+          const c = (e.candidate.candidate || '').trim();
+          if (!c) return;
           if (/\.local\b/i.test(c)) mdns = true;
-          const m = c.match(/\b((?:\d{1,3}\.){3}\d{1,3})\b/);
-          if (m) {
-            if (isPrivateIp(m[1])) priv.add(m[1]);
-            else if (m[1] !== '0.0.0.0') pub.add(m[1]);
+          const parts = c.trim().split(/\s+/);
+          const stdAddr = parts[4] || '';
+          const tokens = [stdAddr];
+          for (let i = 0; i < parts.length; i++) {
+            if (parts[i].toLowerCase() === 'raddr' && parts[i + 1]) tokens.push(parts[i + 1]);
+            else if (i !== 4) tokens.push(parts[i]);
           }
+          tokens.forEach((tok) => {
+            if (!tok) return;
+            const clean = tok.replace(/^\[|\]$/g, '').split('%')[0];
+            if (!clean || /\.local$/i.test(clean)) {
+              if (/\.local$/i.test(clean)) mdns = true;
+              return;
+            }
+            if (isValidIpv4(clean) || isValidIpv6(clean)) {
+              if (isLoopbackOrUnspecifiedIp(clean)) return;
+              if (isPrivateIp(clean)) priv.add(clean);
+              else pub.add(clean);
+            }
+          });
         };
-        pc.createOffer().then((o) => pc.setLocalDescription(o)).catch(() => {});
+        pc.onicegatheringstatechange = () => {
+          if (pc && pc.iceGatheringState === 'complete') finish();
+        };
+        pc.createOffer().then((o) => pc.setLocalDescription(o)).catch(() => finish());
       } catch (_) {
         resolve({ supported: false, pub: [], priv: [], mdns: false }); return;
       }
-      setTimeout(() => {
-        if (done) return;
-        done = true;
-        try { pc.close(); } catch (_) {}
-        resolve({ supported: true, pub: Array.from(pub), priv: Array.from(priv), mdns });
-      }, 3000);
+      tm = setTimeout(finish, 3000);
     });
   }
 
@@ -984,13 +1116,52 @@
     showToast('本地历史记录已清空');
   });
 
+  function resetAuditUi() {
+    $('totalScore').textContent = '--';
+    $('verdictBadge').textContent = '探测中...';
+    $('verdictBadge').className = 'verdict-badge';
+    $('verdictText').textContent = '正在并行探测出口、Claude 地区、WebRTC 与本地指纹...';
+    $('scoreArc').setAttribute('stroke-dasharray', '0 314.16');
+
+    [['pIp', 'dIp'], ['pRtc', 'dRtc'], ['pTz', 'dTz'], ['pFp', 'dFp'], ['pLang', 'dLang'], ['pNet', 'dNet']].forEach(([pid, did]) => {
+      $(pid).textContent = '探测中...';
+      $(did).className = 'pipe-dot';
+    });
+
+    $('sMultiExit').textContent = '探测中...';
+    $('sMultiExit').className = 'score-pill';
+    ['tagOver', 'tagCn', 'tagV6'].forEach((id) => {
+      $(id).textContent = '探测中';
+      $(id).className = 'exit-tag';
+    });
+    ['vExitOver', 'vExitCn', 'vExitV6', 'vIp', 'vStack', 'vCidr', 'vRtcPub', 'vRtcPriv', 'vDnsExit'].forEach((id) => {
+      const el = $(id);
+      el.dataset.raw = '';
+      el.textContent = '探测中...';
+      if (id === 'vRtcPub') el.className = '';
+    });
+    $('mExitOver').textContent = '等待海外节点响应...';
+    $('mExitCn').textContent = '检测是否存在分流直连国内宽带出口...';
+    $('mExitV6').textContent = '重点排查 240e / 2408 / 2409 / 2001:da8 国内前缀...';
+
+    [['sIp', '-- / 25'], ['sRtc', '-- / 25'], ['sTz', '-- / 15'], ['sFp', '-- / 10'], ['sNet', '-- / 25']].forEach(([id, txt]) => {
+      $(id).textContent = txt;
+      $(id).className = 'score-pill';
+    });
+    $('vRtcStatus').textContent = '探测中...';
+    $('vRtcStatus').className = '';
+    ['vGeo', 'vAsn', 'vClaudeReg', 'vCfTrace', 'vRtcMdns', 'vSysTz', 'vIpTz', 'vTzDelta', 'vFonts', 'vWebdriver', 'vWebgl', 'vCanvasHash', 'vLang', 'vClaude', 'vAnth', 'vOaiGh'].forEach((id) => {
+      $(id).textContent = '探测中...';
+    });
+    $('fixCount').textContent = '探测中...';
+    $('fixCount').className = 'score-pill';
+    $('fixList').innerHTML = '<li class="fix-item"><span class="fix-tag low">WAIT</span><span>正在重新探测当前节点环境，请稍候...</span></li>';
+  }
+
   async function runAudit() {
     $('recheckBtn').disabled = true;
     try {
-      $('totalScore').textContent = '--';
-    $('verdictBadge').textContent = '检测中...';
-    $('verdictText').textContent = '正在并行探测出口、Claude 地区、WebRTC 与本地指纹...';
-    $('scoreArc').setAttribute('stroke-dasharray', '0 314.16');
+      resetAuditUi();
 
     const fixes = [];
     const sysTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Unknown';
@@ -1107,23 +1278,45 @@
     setPipe('pIp', 'dIp', cc ? (claudeOk ? cc + ' 支持' : cc + ' 受限') : '异常', ipScore === 25 ? 'pass' : (ipScore >= 14 ? 'warn' : 'fail'));
 
     // 2. WebRTC (25)
-    const leakedPub = rtc.pub.filter((ip) => ip !== effectiveIp);
+    const canonEffective = effectiveIp !== '获取失败' ? canonIp(effectiveIp) : '';
+    const leakedPub = rtc.pub.filter((ip) => {
+      if (detectCnIpv6Isp(ip)) return true;
+      return !canonEffective || canonIp(ip) !== canonEffective;
+    });
+    const leakedCnV6 = leakedPub.map((ip) => detectCnIpv6Isp(ip)).filter(Boolean);
     setMaskedCode('vRtcPub', rtc.pub.length ? rtc.pub.join(', ') : '未暴露');
     setMaskedCode('vRtcPriv', rtc.priv.length ? rtc.priv.join(', ') : '未暴露');
     $('vRtcMdns').textContent = rtc.mdns ? '已启用 (.local)' : '未触发';
     let rtcScore = 25;
     if (!rtc.supported) {
       $('vRtcStatus').textContent = 'WebRTC 已禁用（安全）';
+      $('vRtcStatus').className = '';
+      $('vRtcPub').className = '';
     } else if (leakedPub.length > 0) {
       rtcScore = 0;
-      $('vRtcStatus').textContent = '发现异源公网 IP 泄露';
-      fixes.push({ w: 100, lv: 'HIGH', text: '最高优先级：WebRTC 暴露了真实公网 IP，请立即在 FlClash / Clash Party / v2rayN 开启虚拟网卡模式（TUN）或禁用浏览器 WebRTC。' });
+      const hasV6Leak = leakedPub.some((ip) => ip.includes(':'));
+      $('vRtcStatus').textContent = leakedCnV6.length
+        ? ('高危：暴露国内公网 IPv6 (' + leakedCnV6[0] + ')')
+        : (hasV6Leak ? '高危：发现异源公网 IPv6/IP 泄露' : '高危：发现异源公网 IP 泄露');
+      $('vRtcStatus').className = 'text-fail';
+      $('vRtcPub').className = 'text-fail';
+      fixes.push({
+        w: 100,
+        lv: 'HIGH',
+        text: leakedCnV6.length
+          ? ('最高优先级：WebRTC 暴露了国内公网 IPv6（' + leakedCnV6.join(' / ') + '），请立即关闭网卡 IPv6 并在代理客户端开启虚拟网卡模式（TUN）或禁用浏览器 WebRTC。')
+          : '最高优先级：WebRTC 暴露了与当前 HTTP 出口不一致的真实公网 IP，请立即在 FlClash / Clash Party / v2rayN 开启虚拟网卡模式（TUN）或禁用浏览器 WebRTC。'
+      });
     } else if (rtc.priv.length > 0) {
       rtcScore = 18;
       $('vRtcStatus').textContent = '暴露内网 IP（建议隐藏）';
+      $('vRtcStatus').className = '';
+      $('vRtcPub').className = '';
       fixes.push({ w: 50, lv: 'MID', text: 'WebRTC 暴露了局域网内网 IP，可在浏览器开启 mDNS 隐藏或开启客户端 TUN 模式。' });
     } else {
       $('vRtcStatus').textContent = '零泄露（通过）';
+      $('vRtcStatus').className = '';
+      $('vRtcPub').className = '';
     }
     setPill('sRtc', rtcScore, 25);
     setPipe('pRtc', 'dRtc', rtcScore === 25 ? '零泄露' : (rtcScore > 0 ? '内网暴露' : '公网泄露'), rtcScore === 25 ? 'pass' : (rtcScore > 0 ? 'warn' : 'fail'));
@@ -1198,12 +1391,15 @@
 
     if (total >= 90) {
       $('verdictBadge').textContent = 'PASS · 环境干净';
+      $('verdictBadge').className = 'verdict-badge pass';
       $('verdictText').textContent = '出口地区、防泄漏与海外 AI 连通性均已达标，可以放心使用。';
     } else if (total >= 75) {
       $('verdictBadge').textContent = 'GOOD · 日用无忧';
+      $('verdictBadge').className = 'verdict-badge warn';
       $('verdictText').textContent = '核心防泄漏已通过；如用于高风控业务可参考下方清单微调时区与语言。';
     } else {
       $('verdictBadge').textContent = 'ATTENTION · 建议修复';
+      $('verdictBadge').className = 'verdict-badge fail';
       $('verdictText').textContent = '检测到高危扣分项，请按下方修复清单从上往下处理。';
     }
 
@@ -1229,19 +1425,19 @@
   function buildReportText() {
     const s = lastSummary;
     if (!s.effectiveIp) return '';
-    const ipShow = maskMode ? maskIpText(s.effectiveIp) : s.effectiveIp;
-    const cidrShow = maskMode ? maskIpText(s.cidr) : s.cidr;
-    return [
+    const rtcPubRaw = s.rtc && s.rtc.pub && s.rtc.pub.length ? s.rtc.pub.join(', ') : '未暴露';
+    const rawReport = [
       'CatEacc 网络防泄漏在线自检报告 (https://cateacc.github.io/check.html)',
       '总分: ' + s.total + ' / 100',
-      '出口 IP: ' + ipShow + ' (网段 ' + cidrShow + ' | ' + (s.exit.geo || '--') + ' | ' + (s.exit.asn || '--') + ')',
-      '国内探针: ' + (s.cnExit && s.cnExit.ip ? ((maskMode ? maskIpText(s.cnExit.ip) : s.cnExit.ip) + ' (' + (s.cnExit.loc || '--') + ')') : '无国内泄露') + ' | IPv6: ' + (s.ipv6 ? ((maskMode ? maskIpText(s.ipv6) : s.ipv6) + (s.cnV6Isp ? (' [' + s.cnV6Isp + ']') : '')) : '无 IPv6 泄露'),
+      '出口 IP: ' + s.effectiveIp + ' (网段 ' + s.cidr + ' | ' + (s.exit.geo || '--') + ' | ' + (s.exit.asn || '--') + ')',
+      '国内探针: ' + (s.cnExit && s.cnExit.ip ? (s.cnExit.ip + ' (' + (s.cnExit.loc || '--') + ')') : '无国内泄露') + ' | IPv6: ' + (s.ipv6 ? (s.ipv6 + (s.cnV6Isp ? (' [' + s.cnV6Isp + ']') : '')) : '无 IPv6 泄露'),
       'Claude 支持地区: ' + $('vClaudeReg').textContent + ' | CF: ' + $('vCfTrace').textContent,
-      'WebRTC: ' + $('vRtcStatus').textContent,
+      'WebRTC: ' + $('vRtcStatus').textContent + ' (公网候选: ' + rtcPubRaw + ')',
       '时区: 本机 ' + s.sysTz + ' vs 出口 ' + (s.exit.tz || '--') + ' (' + s.deltaLabel + ')',
       '字体与指纹: ' + $('vFonts').textContent + ' | Canvas=' + s.fp.hash,
       'AI 连通: claude.ai=' + $('vClaude').textContent + ', anthropic.com=' + $('vAnth').textContent
     ].join('\n');
+    return maskMode ? maskIpText(rawReport, true) : rawReport;
   }
 
   $('recheckBtn').addEventListener('click', runAudit);
@@ -1287,6 +1483,6 @@
   runAudit();
 })();
 </script>
-  <script src="/cat-fx.js?v=20270102b" defer></script>
+  <script src="/cat-fx.js?v=20270103a" defer></script>
 </body>
 </html>

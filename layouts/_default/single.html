@@ -86,7 +86,7 @@
     list-style:none;margin:0;padding:0 0 0 14px;overflow:hidden;
     max-height:0;opacity:0;transition:max-height .28s cubic-bezier(.22,1,.36,1),opacity .22s ease,margin .22s ease;
   }
-  .v-toc-sec.open .v-toc-subs{max-height:420px;opacity:1;margin:4px 0 6px}
+  .v-toc-sec.open .v-toc-subs{max-height:none;overflow:visible;opacity:1;margin:4px 0 6px}
   .v-toc-subs a{
     display:block;font-size:12.2px;line-height:1.45;color:var(--muted);
     padding:3.5px 8px;border-left:1.5px solid var(--border);
@@ -225,12 +225,34 @@
   <div></div>
 
   <article class="v-article" id="vArticle" data-pub="{{ .Date.Format "2006-01-02" }}">
-    {{- $coverSrc := printf "/covers/posts/%s.jpg" .File.ContentBaseName }}
-    {{- with .Params.cover }}{{ $coverSrc = . }}{{ end }}
+    {{- $cover := "" -}}
+    {{- with .Params.cover }}{{ $cover = . }}{{ else }}{{ with .File }}{{ $cover = printf "/covers/posts/%s.jpg" .ContentBaseName }}{{ end }}{{ end -}}
+    {{- $hasCover := false -}}
+    {{- $cw := 1200 -}}
+    {{- $ch := 600 -}}
+    {{- if $cover -}}
+      {{- if hasPrefix $cover "http" -}}
+        {{- $hasCover = true -}}
+      {{- else -}}
+        {{- $relCover := cond (hasPrefix $cover "/") $cover (printf "/%s" $cover) -}}
+        {{- if os.FileExists (printf "static%s" $relCover) -}}
+          {{- $cover = $relCover -}}
+          {{- $hasCover = true -}}
+          {{- if not (strings.HasSuffix (lower $relCover) ".svg") -}}
+            {{- with (imageConfig (printf "static%s" $relCover)) -}}
+              {{- $cw = .Width -}}
+              {{- $ch = .Height -}}
+            {{- end -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end }}
     <header class="v-post-head">
+      {{- if $hasCover }}
       <figure class="v-cover-hero">
-        <img src="{{ $coverSrc }}" alt="{{ .Title }}" width="1200" height="600" decoding="async" fetchpriority="high" />
+        <img src="{{ $cover }}" alt="{{ .Title }}" width="{{ $cw }}" height="{{ $ch }}" decoding="async" fetchpriority="high" />
       </figure>
+      {{- end }}
       <div class="v-head-meta">
         {{- with .Params.categories }}<span class="v-cat-pill">{{ index . 0 }}</span>{{- end }}
         <span>猫e/acc</span>

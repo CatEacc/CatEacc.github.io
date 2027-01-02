@@ -14,14 +14,33 @@
 <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}" />
 <meta property="og:url" content="{{ .Permalink }}" />
 {{- $ogImg := "https://cateacc.github.io/og-cover-v4.jpg" -}}
+{{- $ogW := "1200" -}}
 {{- $ogH := "630" -}}
-{{- if and (eq .Section "posts") .Params.cover -}}
-  {{- $ogImg = (.Params.cover | absURL) -}}
-  {{- $ogH = "600" -}}
+{{- if eq .Section "posts" -}}
+  {{- $cover := "" -}}
+  {{- with .Params.cover }}{{ $cover = . }}{{ else }}{{ with .File }}{{ $cover = printf "/covers/posts/%s.jpg" .ContentBaseName }}{{ end }}{{ end -}}
+  {{- if $cover -}}
+    {{- if hasPrefix $cover "http" -}}
+      {{- $ogImg = $cover -}}
+      {{- $ogH = "600" -}}
+    {{- else -}}
+      {{- $relCover := cond (hasPrefix $cover "/") $cover (printf "/%s" $cover) -}}
+      {{- if os.FileExists (printf "static%s" $relCover) -}}
+        {{- $ogImg = ($relCover | absURL) -}}
+        {{- $ogH = "600" -}}
+        {{- if not (strings.HasSuffix (lower $relCover) ".svg") -}}
+          {{- with (imageConfig (printf "static%s" $relCover)) -}}
+            {{- $ogW = printf "%d" .Width -}}
+            {{- $ogH = printf "%d" .Height -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
 {{- end -}}
 <meta property="og:image" content="{{ $ogImg }}" />
 <meta property="og:image:type" content="image/jpeg" />
-<meta property="og:image:width" content="1200" />
+<meta property="og:image:width" content="{{ $ogW }}" />
 <meta property="og:image:height" content="{{ $ogH }}" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="{{ if .IsHome }}{{ .Site.Title }} - 猫猫的技术 &amp; 生活日记{{ else }}{{ .Title }} - {{ .Site.Title }}{{ end }}" />
@@ -65,8 +84,8 @@
   "@type": "TechArticle",
   "headline": {{ .Title | jsonify | safeJS }},
   "description": {{ $desc | jsonify | safeJS }},
-  "datePublished": "{{ .Date.Format "2006-01-02T15:04:05+08:00" }}",
-  "dateModified": "{{ .Lastmod.Format "2006-01-02T15:04:05+08:00" }}",
+  "datePublished": "{{ .Date.Format "2006-01-02T15:04:05-07:00" }}",
+  "dateModified": "{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" }}",
   "image": {{ $ogImg | jsonify | safeJS }},
   "mainEntityOfPage": {{ .Permalink | jsonify | safeJS }},
   "author": {
@@ -377,9 +396,10 @@
     -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
     -webkit-mask-composite:xor;mask-composite:exclude;
     opacity:0;transition:opacity .26s ease;
-    animation:cat-beam-spin 5s linear infinite;
+    animation:none;
   }
-  .cat-beam:hover::after{opacity:1}
+  .cat-beam:hover::after{opacity:1;animation:cat-beam-spin 5s linear infinite}
+  @media(prefers-reduced-motion:reduce){.cat-beam:hover::after{animation:none}}
   @keyframes cat-beam-spin{to{--beam-angle:360deg}}
 
   /* Klein Blue + Ice Cyan Tag Pills */
@@ -589,7 +609,7 @@
     <div>
       <a href="/">Home</a>·<a href="https://github.com/CatEacc" target="_blank" rel="noopener">GitHub</a>·<a href="https://t.me/CatCryptoMaster" target="_blank" rel="noopener">TG 频道</a>·<a href="https://t.me/loorigroup" target="_blank" rel="noopener">交流群</a>·<a href="https://t.me/yuanshenSHBot" target="_blank" rel="noopener">私信客服</a>·<a href="/residential.html">双 ISP 家宽</a>
     </div>
-    <div>Copyright &copy; 2026 CatEacc (猫e/acc) · 仅供 Linux 服务器调优与网络技术学习</div>
+    <div>Copyright &copy; 2026&ndash;2027 CatEacc (猫e/acc) · 仅供 Linux 服务器调优与网络技术学习</div>
   </footer>
   <script>
   window.__CAT_POSTS__ = [
@@ -599,6 +619,6 @@
     {{- end }}
   ];
   </script>
-  <script src="/cat-fx.js?v=20270102b" defer></script>
+  <script src="/cat-fx.js?v=20270103a" defer></script>
 </body>
 </html>

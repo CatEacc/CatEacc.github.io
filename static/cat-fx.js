@@ -7,10 +7,16 @@
    6. Soft Click Ripple + Scroll Reveal + Click-to-Copy + Global Ctrl+K Command Palette
 */
 (function(){
-  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (window.__CAT_FX_BOOTED__) return;
+  window.__CAT_FX_BOOTED__ = 1;
+
+  function sGet(k){ try { return localStorage.getItem(k); } catch (_) { return null; } }
+  function sSet(k, v){ try { localStorage.setItem(k, v); } catch (_) {} }
+
+  var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var isTouchNarrow = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || ('ontouchstart' in window && window.innerWidth < 900);
-  var bgMode = localStorage.getItem('cat-bg') || 'clean';
-  var trailOn = localStorage.getItem('cat-trail') !== 'off';
+  var bgMode = sGet('cat-bg') || 'clean';
+  var trailOn = sGet('cat-trail') !== 'off';
 
   // 0. Inject shared FX CSS so standalone static pages (start/residential/check) stay 100% in sync
   (function(){
@@ -20,12 +26,15 @@
     st.textContent =
       '@property --beam-angle{syntax:"<angle>";initial-value:0deg;inherits:false}' +
       '.cat-panel-row.tri{margin-bottom:12px !important}.cat-panel-row.last{margin-bottom:0 !important}' +
+      '.cat-chip.active{background:#18181b !important;color:#ffffff !important;border-color:#18181b !important}' +
+      '[data-theme="dark"] .cat-chip.active{background:#f4f4f5 !important;color:#18181b !important;border-color:#f4f4f5 !important}' +
       '.cat-spot{position:relative;--mx:50%;--my:50%;will-change:transform;transform-style:preserve-3d}' +
       '.cat-spot::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;opacity:0;transition:opacity .22s ease;background:radial-gradient(300px circle at var(--mx) var(--my),rgba(0,71,255,.13),rgba(6,182,212,.09) 46%,transparent 76%)}' +
       '[data-theme="dark"] .cat-spot::before{background:radial-gradient(300px circle at var(--mx) var(--my),rgba(59,130,246,.20),rgba(34,211,238,.13) 46%,transparent 76%)}' +
       '.cat-spot:hover::before{opacity:1}' +
-      '.cat-beam::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;z-index:4;background:conic-gradient(from var(--beam-angle),transparent 0deg,transparent 230deg,#0047ff 285deg,#06b6d4 335deg,transparent 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .26s ease;animation:cat-beam-spin 5s linear infinite}' +
-      '.cat-beam:hover::after{opacity:1}' +
+      '.cat-beam::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;z-index:4;background:conic-gradient(from var(--beam-angle),transparent 0deg,transparent 230deg,#0047ff 285deg,#06b6d4 335deg,transparent 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .26s ease;animation:none}' +
+      '.cat-beam:hover::after{opacity:1;animation:cat-beam-spin 5s linear infinite}' +
+      '@media(prefers-reduced-motion:reduce){.cat-beam:hover::after{animation:none}}' +
       '@keyframes cat-beam-spin{to{--beam-angle:360deg}}' +
       '.cat-ripple{position:fixed;width:12px;height:12px;border-radius:50%;pointer-events:none;z-index:999;border:1.5px solid rgba(24,24,27,.30);background:rgba(24,24,27,.05);transform:translate(-50%,-50%) scale(.4);opacity:.9;animation:cat-rip .52s cubic-bezier(.16,1,.3,1) forwards}' +
       '[data-theme="dark"] .cat-ripple{border-color:rgba(244,244,245,.42);background:rgba(244,244,245,.07)}' +
@@ -49,7 +58,7 @@
   function setTheme(next){
     if (next === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
     else document.documentElement.removeAttribute('data-theme');
-    localStorage.setItem('cat-theme', next);
+    sSet('cat-theme', next);
     var f = document.querySelector('iframe.giscus-frame');
     if (f && f.contentWindow) {
       f.contentWindow.postMessage({
@@ -70,7 +79,7 @@
   }
   window._catSetTheme = setTheme;
 
-  if (localStorage.getItem('cat-theme') === 'dark' || localStorage.getItem('cat_theme') === 'dark') {
+  if (sGet('cat-theme') === 'dark' || sGet('cat_theme') === 'dark') {
     document.documentElement.setAttribute('data-theme', 'dark');
   }
 
@@ -337,7 +346,7 @@
     panelChips.bg.forEach(function(b){
       b.addEventListener('click', function(){
         bgMode = b.getAttribute('data-val');
-        localStorage.setItem('cat-bg', bgMode);
+        sSet('cat-bg', bgMode);
         if (window._catRenderBg) window._catRenderBg(false);
         syncPanelUI();
       });
@@ -345,7 +354,7 @@
     panelChips.trail.forEach(function(b){
       b.addEventListener('click', function(){
         trailOn = b.getAttribute('data-val') === 'on';
-        localStorage.setItem('cat-trail', trailOn ? 'on' : 'off');
+        sSet('cat-trail', trailOn ? 'on' : 'off');
         if (!trailOn && window._catStopTrail) window._catStopTrail();
         syncPanelUI();
       });
@@ -821,14 +830,15 @@
     var mst = document.createElement('style');
     mst.id = 'cat-mascot-css';
     mst.textContent =
+      'body.cat-mascot-open .cat-bgm{bottom:238px !important}' +
       '.cat-mascot{position:fixed;left:10px;bottom:0;z-index:85;display:flex;flex-direction:column;align-items:flex-start;pointer-events:none;user-select:none}' +
       '.cat-mascot.collapsed .cat-m-stage{display:none}' +
       '.cat-mascot:not(.collapsed) .cat-m-pill{display:none}' +
       '.cat-m-stage{position:relative;display:flex;flex-direction:column;align-items:center;pointer-events:auto}' +
-      '.cat-m-bubble{position:absolute;left:8px;bottom:244px;max-width:228px;width:max-content;white-space:nowrap;padding:6.5px 12px;border-radius:11px;' +
+      '.cat-m-bubble{position:absolute;left:8px;bottom:244px;max-width:228px;width:max-content;white-space:normal;word-break:break-word;padding:7px 12px;border-radius:11px;' +
         'background:rgba(255,255,255,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);' +
         'border:1px solid rgba(244,114,182,.26);box-shadow:0 8px 22px rgba(15,23,42,.09);' +
-        'color:var(--title);font:500 12.2px/1.5 var(--sans);letter-spacing:.01em;' +
+        'color:var(--title);font:500 12.2px/1.52 var(--sans);letter-spacing:.01em;' +
         'opacity:0;transform:translateY(5px) scale(.97);pointer-events:none;' +
         'transition:opacity .22s ease,transform .22s cubic-bezier(.22,1,.36,1)}' +
       '.cat-m-bubble.show{opacity:1;transform:translateY(0) scale(1)}' +
@@ -858,7 +868,7 @@
       '[data-theme="dark"] .cat-m-pill{background:rgba(24,24,27,.92);border-color:rgba(255,255,255,.13);color:#e4e4e7;box-shadow:0 6px 18px rgba(0,0,0,.4)}' +
       '.cat-m-pill:hover{transform:translateY(-2px);border-color:#f472b6;color:#ec4899}' +
       '.cat-m-dot{width:6px;height:6px;border-radius:50%;background:#f472b6;box-shadow:0 0 7px rgba(244,114,182,.85)}' +
-      '@media(max-width:859px){.cat-m-pill{margin-bottom:10px;padding:5px 10px;font-size:11.2px}.cat-m-bubble{max-width:176px;bottom:212px}.cat-m-canvas-wrap,.cat-m-canvas{width:142px;height:204px}}';
+      '@media(max-width:859px){body.cat-mascot-open .cat-bgm{bottom:208px !important}.cat-m-pill{margin-bottom:10px;padding:5px 10px;font-size:11.2px}.cat-m-bubble{max-width:176px;bottom:212px}.cat-m-canvas-wrap,.cat-m-canvas{width:142px;height:204px}}';
     document.head.appendChild(mst);
 
     var QUOTES = [
@@ -873,9 +883,9 @@
     var qIdx = 0;
 
     var isNarrow = window.innerWidth < 860;
-    var saved = '';
-    try { saved = localStorage.getItem('cat-mascot') || ''; } catch (_) {}
+    var saved = sGet('cat-mascot') || '';
     var isOpen = isNarrow ? false : (saved !== 'collapsed');
+    var userForcedOpen = false;
 
     var root = document.createElement('div');
     root.id = 'catMascotRoot';
@@ -910,10 +920,43 @@
     var pill = document.getElementById('catMPill');
     var hideTm = 0;
 
+    var LW = 332, LH = 476;
+    function syncMascotDpr(){
+      var narrowNow = window.innerWidth < 860;
+      var cssW = narrowNow ? 142 : 166;
+      var cssH = narrowNow ? 204 : 238;
+      var dpr = Math.min(window.devicePixelRatio || 1, 3);
+      var pw = Math.round(cssW * dpr);
+      var ph = Math.round(cssH * dpr);
+      if (canvas.width !== pw || canvas.height !== ph) {
+        canvas.width = pw;
+        canvas.height = ph;
+      }
+      mctx.setTransform(pw / LW, 0, 0, ph / LH, 0, 0);
+      mctx.imageSmoothingEnabled = true;
+      if ('imageSmoothingQuality' in mctx) mctx.imageSmoothingQuality = 'high';
+    }
+    syncMascotDpr();
+
     function syncBodyFlag(){
       document.body.classList.toggle('cat-mascot-open', !root.classList.contains('collapsed'));
     }
     syncBodyFlag();
+
+    function stopLoop(){
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    }
+
+    function collapseMascot(persist){
+      bubble.classList.remove('show');
+      root.classList.add('collapsed');
+      syncBodyFlag();
+      stopLoop();
+      if (persist) sSet('cat-mascot', 'collapsed');
+    }
 
     function say(msg, holdMs){
       if (!bubble || root.classList.contains('collapsed')) return;
@@ -943,19 +986,20 @@
     }
 
     var sprites = { open: null, blink: null, happy: null };
-    var loaded = false, booting = false, rafId = 0;
+    var loaded = false, booting = false, rafId = 0, retrySeq = 0;
     var pointerNx = 0, pointerNy = 0, curTilt = 0, curShiftX = 0;
     var nextBlinkAt = performance.now() + 2400, blinkEndAt = 0, queuedDouble = false;
     var happyUntil = 0, bounceY = 0, bounceV = 0;
     var petals = [];
 
     window.addEventListener('pointermove', function(e){
-      if (root.classList.contains('collapsed')) return;
+      if (root.classList.contains('collapsed') || reduced) return;
       pointerNx = Math.max(-1, Math.min(1, (e.clientX - 110) / Math.max(300, window.innerWidth * 0.65)));
       pointerNy = Math.max(-1, Math.min(1, (e.clientY - (window.innerHeight - 130)) / Math.max(260, window.innerHeight * 0.65)));
     }, { passive: true });
 
     function spawnPetals(){
+      if (reduced) return;
       for (var i = 0; i < 5; i++) {
         petals.push({
           x: 110 + Math.random() * 115,
@@ -972,9 +1016,12 @@
     }
 
     function triggerHappy(){
-      happyUntil = performance.now() + 1850;
-      bounceV = -4.2;
-      spawnPetals();
+      happyUntil = performance.now() + (reduced ? 1200 : 1850);
+      if (!reduced) {
+        bounceV = -4.2;
+        spawnPetals();
+      }
+      startLoop();
     }
 
     function drawFrame(now){
@@ -982,12 +1029,12 @@
         rafId = 0;
         return;
       }
-      var CW = canvas.width, CH = canvas.height;
-      mctx.clearRect(0, 0, CW, CH);
+      mctx.setTransform(canvas.width / LW, 0, 0, canvas.height / LH, 0, 0);
+      mctx.clearRect(0, 0, LW, LH);
 
       if (sprites.open) {
         // Autonomous natural blinking (girl + black cat together)
-        if (now >= nextBlinkAt && now > happyUntil) {
+        if (!reduced && now >= nextBlinkAt && now > happyUntil) {
           blinkEndAt = now + 135;
           if (queuedDouble) {
             queuedDouble = false;
@@ -1002,26 +1049,34 @@
 
         var img = sprites.open;
         if (now < happyUntil && sprites.happy) img = sprites.happy;
-        else if (now < blinkEndAt && sprites.blink) img = sprites.blink;
+        else if (!reduced && now < blinkEndAt && sprites.blink) img = sprites.blink;
 
         // Spring bounce + 60fps breathing + cursor 2.5D lean
-        bounceY += bounceV;
-        bounceV += (0 - bounceY) * 0.18;
-        bounceV *= 0.76;
+        if (reduced) {
+          bounceY = 0;
+          bounceV = 0;
+          curTilt = 0;
+          curShiftX = 0;
+        } else {
+          bounceY += bounceV;
+          bounceV += (0 - bounceY) * 0.18;
+          bounceV *= 0.76;
+          if (Math.abs(bounceY) < 0.02 && Math.abs(bounceV) < 0.02) {
+            bounceY = 0;
+            bounceV = 0;
+          }
+          curTilt += ((pointerNx * 0.028) - curTilt) * 0.08;
+          curShiftX += ((pointerNx * 6.0) - curShiftX) * 0.08;
+        }
 
         var breath = reduced ? 0 : Math.sin(now * 0.0024);
-        var tgtTilt = reduced ? 0 : (pointerNx * 0.028);
-        var tgtShift = reduced ? 0 : (pointerNx * 6.0);
-        curTilt += (tgtTilt - curTilt) * 0.08;
-        curShiftX += (tgtShift - curShiftX) * 0.08;
-
-        var drawH = CH - 18;
+        var drawH = LH - 18;
         var drawW = img.width * (drawH / img.height);
         var scaleY = 1 + breath * 0.0075;
         var scaleX = 1 - breath * 0.003;
 
         mctx.save();
-        mctx.translate(CW * 0.5 + curShiftX, CH + bounceY);
+        mctx.translate(LW * 0.5 + curShiftX, LH + bounceY);
         mctx.rotate(curTilt);
         mctx.scale(scaleX, scaleY);
         mctx.drawImage(img, -drawW * 0.5, -drawH + breath * 2.2, drawW, drawH);
@@ -1050,6 +1105,12 @@
         mctx.restore();
       }
 
+      // Under prefers-reduced-motion, stop rAF immediately once static resting frame is painted
+      if (reduced && petals.length === 0 && bounceY === 0 && bounceV === 0 && now >= happyUntil) {
+        rafId = 0;
+        return;
+      }
+
       rafId = requestAnimationFrame(drawFrame);
     }
 
@@ -1060,35 +1121,65 @@
     }
 
     document.addEventListener('visibilitychange', function(){
-      if (!document.hidden) startLoop();
+      if (document.hidden) stopLoop();
+      else startLoop();
     });
 
-    function ensureMascot(){
-      if (loaded) { startLoop(); return; }
+    var mResizeTm = 0;
+    window.addEventListener('resize', function(){
+      clearTimeout(mResizeTm);
+      mResizeTm = setTimeout(function(){
+        syncMascotDpr();
+        if (window.innerWidth < 860 && !userForcedOpen && !root.classList.contains('collapsed')) {
+          collapseMascot(false);
+          return;
+        }
+        if (loaded && !root.classList.contains('collapsed')) startLoop();
+      }, 120);
+    }, { passive: true });
+
+    function ensureMascot(fromUserRetry){
+      if (loaded && sprites.open) {
+        syncMascotDpr();
+        startLoop();
+        return;
+      }
       if (booting) return;
       booting = true;
+      var bust = retrySeq > 0 ? ('?retry=' + retrySeq) : '';
       var keys = ['open', 'blink', 'happy'];
-      var doneCnt = 0;
       keys.forEach(function(k){
+        if (sprites[k]) return;
         var im = new Image();
         im.onload = function(){
           sprites[k] = im;
-          doneCnt++;
           if (k === 'open') {
+            booting = false;
             loaded = true;
+            if (fromUserRetry) {
+              root.classList.remove('collapsed');
+              syncBodyFlag();
+              sSet('cat-mascot', 'open');
+            }
+            syncMascotDpr();
             startLoop();
-            setTimeout(initialGreet, 360);
+            if (fromUserRetry) nextQuote();
+            else setTimeout(initialGreet, 360);
           }
         };
         im.onerror = function(){
-          doneCnt++;
-          if (doneCnt === keys.length && !sprites.open) booting = false;
+          if (k === 'open') {
+            booting = false;
+            loaded = false;
+            retrySeq++;
+            collapseMascot(false);
+          }
         };
-        im.src = '/mascot/cateacc_' + k + '.webp';
+        im.src = '/mascot/cateacc_' + k + '.webp' + bust;
       });
     }
 
-    if (isOpen) ensureMascot();
+    if (isOpen) ensureMascot(false);
 
     function nextQuote(){
       qIdx = (qIdx + 1) % QUOTES.length;
@@ -1110,20 +1201,24 @@
           triggerHappy();
           setTheme(getTheme() === 'dark' ? 'light' : 'dark');
         } else if (act === 'hide') {
-          bubble.classList.remove('show');
-          root.classList.add('collapsed');
-          syncBodyFlag();
-          try { localStorage.setItem('cat-mascot', 'collapsed'); } catch (_) {}
+          userForcedOpen = false;
+          collapseMascot(true);
         }
       });
     });
 
     pill.addEventListener('click', function(){
-      root.classList.remove('collapsed');
-      syncBodyFlag();
-      try { localStorage.setItem('cat-mascot', 'open'); } catch (_) {}
-      ensureMascot();
-      nextQuote();
+      userForcedOpen = true;
+      if (loaded && sprites.open) {
+        root.classList.remove('collapsed');
+        syncBodyFlag();
+        sSet('cat-mascot', 'open');
+        syncMascotDpr();
+        startLoop();
+        nextQuote();
+      } else {
+        ensureMascot(true);
+      }
     });
   })();
 })();

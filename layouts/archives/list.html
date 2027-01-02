@@ -108,10 +108,10 @@
   </div>
 
   <div class="arc-cats" id="arcCats" role="tablist" aria-label="文章分类">
-    <button type="button" class="arc-cat-btn active" data-cat="all">全部文章 <em data-cnt="all">{{ len $posts }}</em></button>
-    <button type="button" class="arc-cat-btn" data-cat="技术科普">技术科普 <em data-cnt="技术科普">0</em></button>
-    <button type="button" class="arc-cat-btn" data-cat="折腾实战">折腾实战 <em data-cnt="折腾实战">0</em></button>
-    <button type="button" class="arc-cat-btn" data-cat="游记见闻">游记见闻 <em data-cnt="游记见闻">0</em></button>
+    <button type="button" class="arc-cat-btn active" role="tab" aria-selected="true" data-cat="all">全部文章 <em data-cnt="all">{{ len $posts }}</em></button>
+    <button type="button" class="arc-cat-btn" role="tab" aria-selected="false" data-cat="技术科普">技术科普 <em data-cnt="技术科普">0</em></button>
+    <button type="button" class="arc-cat-btn" role="tab" aria-selected="false" data-cat="折腾实战">折腾实战 <em data-cnt="折腾实战">0</em></button>
+    <button type="button" class="arc-cat-btn" role="tab" aria-selected="false" data-cat="游记见闻">游记见闻 <em data-cnt="游记见闻">0</em></button>
   </div>
 
   <div class="arc-filter" id="arcFilter">
@@ -132,8 +132,28 @@
     {{- with .Params.tags }}{{ $tagStr = delimit . "," }}{{ end }}
     {{- $catName := "技术科普" }}
     {{- with .Params.categories }}{{ $catName = index . 0 }}{{ end }}
-    {{- $coverSrc := printf "/covers/posts/%s.jpg" .File.ContentBaseName }}
-    {{- with .Params.cover }}{{ $coverSrc = . }}{{ end }}
+    {{- $cover := "" }}
+    {{- with .Params.cover }}{{ $cover = . }}{{ else }}{{ with .File }}{{ $cover = printf "/covers/posts/%s.jpg" .ContentBaseName }}{{ end }}{{ end }}
+    {{- $hasCover := false }}
+    {{- $cw := 1200 }}
+    {{- $ch := 600 }}
+    {{- if $cover }}
+      {{- if hasPrefix $cover "http" }}
+        {{- $hasCover = true }}
+      {{- else }}
+        {{- $relCover := cond (hasPrefix $cover "/") $cover (printf "/%s" $cover) }}
+        {{- if os.FileExists (printf "static%s" $relCover) }}
+          {{- $cover = $relCover }}
+          {{- $hasCover = true }}
+          {{- if not (strings.HasSuffix (lower $relCover) ".svg") }}
+            {{- with (imageConfig (printf "static%s" $relCover)) }}
+              {{- $cw = .Width }}
+              {{- $ch = .Height }}
+            {{- end }}
+          {{- end }}
+        {{- end }}
+      {{- end }}
+    {{- end }}
     <a class="void-card no-tilt" href="{{ .RelPermalink }}" data-cat="{{ $catName }}" data-tags="{{ $tagStr }}">
       <div class="void-author-row">
         <div class="void-author-l">
@@ -145,9 +165,11 @@
       </div>
       <h3>{{ .Title }}</h3>
       {{ with .Params.tagline }}<p>{{ . }}</p>{{ else }}{{ with .Description }}<p>{{ . }}</p>{{ end }}{{ end }}
+      {{- if $hasCover }}
       <div class="void-cover">
-        <img src="{{ $coverSrc }}" alt="{{ .Title }}" width="1200" height="600" loading="lazy" decoding="async" />
+        <img src="{{ $cover }}" alt="{{ .Title }}" width="{{ $cw }}" height="{{ $ch }}" loading="lazy" decoding="async" />
       </div>
+      {{- end }}
       {{ with .Params.tags }}
       <div class="void-tags">
         {{ range first 4 . }}<span class="candy-tag">#{{ . }}</span>{{ end }}
@@ -181,7 +203,11 @@
 
   function render(){
     var visible = 0;
-    catBtns.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-cat') === curCat); });
+    catBtns.forEach(function(b){
+      var on = b.getAttribute('data-cat') === curCat;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
 
     // Dynamically recompute tag counts for the currently selected category
     var catCards = cards.filter(function(c){
