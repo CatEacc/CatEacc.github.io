@@ -786,8 +786,32 @@
   }
 
   function ipToCidr24(ip) {
-    const m = /^(\d{1,3}\.\d{1,3}\.\d{1,3})\.\d{1,3}$/.exec(ip || '');
-    return m ? (m[1] + '.0/24') : '--';
+    const clean = String(ip || '').trim().replace(/^\[|\]$/g, '').split('%')[0];
+    const m = /^(\d{1,3}\.\d{1,3}\.\d{1,3})\.\d{1,3}$/.exec(clean);
+    if (m && isValidIpv4(clean)) return m[1] + '.0/24';
+    if (isValidIpv6(clean)) {
+      const c = canonIp(clean);
+      const groups = c.split(':').slice(0, 4).map((g) => g.replace(/^0+/, '') || '0');
+      return groups.join(':') + '::/64';
+    }
+    return '--';
+  }
+
+  function buildAllowedWebRtcExits(ctx) {
+    const allowed = new Set();
+    const cnSplitCanon = (ctx && ctx.cnSplitDetected && ctx.cnExitIp && (isValidIpv4(ctx.cnExitIp) || isValidIpv6(ctx.cnExitIp)))
+      ? canonIp(ctx.cnExitIp)
+      : '';
+    [ctx && ctx.effectiveIp, ctx && ctx.ipv4, ctx && ctx.ipv6, ctx && ctx.traceIp].forEach((raw) => {
+      const ip = String(raw || '').trim().replace(/^\[|\]$/g, '').split('%')[0];
+      if (!ip || ip === '获取失败') return;
+      if (!isValidIpv4(ip) && !isValidIpv6(ip)) return;
+      if (detectCnIpv6Isp(ip)) return;
+      const c = canonIp(ip);
+      if (cnSplitCanon && c === cnSplitCanon) return;
+      allowed.add(c);
+    });
+    return allowed;
   }
 
   function getTzOffsetHours(tz) {
@@ -956,11 +980,29 @@
       clearTimeout(tm);
       if (!r.ok) return '';
       const t = (await r.text()).trim();
-      return t.includes(':') ? t : '';
+      return isValidIpv6(t) ? t : '';
     } catch (_) {
       clearTimeout(tm);
       return '';
     }
+  }
+
+  async function probeIpv4() {
+    for (const u of ['https://api4.ipify.org', 'https://ipv4.icanhazip.com/']) {
+      const ctrl = new AbortController();
+      const tm = setTimeout(() => ctrl.abort(), 3500);
+      try {
+        const r = await fetch(u, { cache: 'no-store', signal: ctrl.signal });
+        clearTimeout(tm);
+        if (r.ok) {
+          const t = (await r.text()).trim();
+          if (isValidIpv4(t)) return t;
+        }
+      } catch (_) {
+        clearTimeout(tm);
+      }
+    }
+    return '';
   }
 
   async function probeDnsExit() {
@@ -1177,9 +1219,10 @@
     $('vWebgl').textContent = fp.renderer;
     $('vCanvasHash').textContent = fp.hash;
 
-    const [exit, trace, ipv6, cnExit, dnsExit, rtc, pClaude, pAnth, pOai, pGh] = await Promise.all([
+    const [exit, trace, ipv4, ipv6, cnExit, dnsExit, rtc, pClaude, pAnth, pOai, pGh] = await Promise.all([
       fetchExitInfo(),
       fetchCfTrace(),
+      probeIpv4(),
       probeIpv6(),
       probeCnExit(),
       probeDnsExit(),
@@ -1191,7 +1234,9 @@
     ]);
 
     // 0. Multi-Exit Side-by-Side Comparison
-    const effectiveIp = (exit.ip && exit.ip !== '获取失败') ? exit.ip : (trace && trace.ip ? trace.ip : '获取失败');
+    const effectiveIp = (exit.ip && exit.ip !== '获取失败')
+      ? exit.ip
+      : (ipv4 || (trace && trace.ip ? trace.ip : (ipv6 || '获取失败')));
     setMaskedCode('vExitOver', effectiveIp);
     $('mExitOver').textContent = [exit.geo || '未知地区', exit.asn || ''].filter(Boolean).join(' | ');
     const ccPreview = exit.countryCode || (trace && trace.loc ? trace.loc.toUpperCase() : '');
@@ -1203,7 +1248,9 @@
     if (cnExit && cnExit.ip) {
       setMaskedCode('vExitCn', cnExit.ip);
       $('mExitCn').textContent = cnExit.loc || '已响应';
-      if (effectiveIp !== '获取失败' && cnExit.ip === effectiveIp) {
+      const sameAsProxyV4 = ipv4 && canonIp(cnExit.ip) === canonIp(ipv4);
+      const sameAsEffective = effectiveIp !== '获取失败' && canonIp(cnExit.ip) === canonIp(effectiveIp);
+      if (sameAsEffective || sameAsProxyV4) {
         $('tagCn').textContent = '纯净单出口';
         $('tagCn').className = 'exit-tag pass';
       } else {
@@ -1253,7 +1300,12 @@
 
     // 1. Exit IP & Claude Region (25)
     setMaskedCode('vIp', effectiveIp);
-    setMaskedCode('vStack', ipv6 ? ('双栈 · ' + ipv6) : 'IPv4 Only（干净）');
+    const stackLabel = ipv6
+      ? ((ipv4 || !effectiveIp.includes(':'))
+          ? ('双栈 · ' + (effectiveIp.includes(':') && ipv4 ? ('IPv4 ' + ipv4) : ipv6))
+          : ('IPv6 Only · ' + ipv6))
+      : 'IPv4 Only（干净）';
+    setMaskedCode('vStack', stackLabel);
     setMaskedCode('vDnsExit', dnsExit);
     setMaskedCode('vCidr', ipToCidr24(effectiveIp));
     $('vGeo').textContent = exit.geo || '--';
@@ -1278,10 +1330,17 @@
     setPipe('pIp', 'dIp', cc ? (claudeOk ? cc + ' 支持' : cc + ' 受限') : '异常', ipScore === 25 ? 'pass' : (ipScore >= 14 ? 'warn' : 'fail'));
 
     // 2. WebRTC (25)
-    const canonEffective = effectiveIp !== '获取失败' ? canonIp(effectiveIp) : '';
+    const allowedExits = buildAllowedWebRtcExits({
+      effectiveIp,
+      ipv4,
+      ipv6,
+      traceIp: trace && trace.ip ? trace.ip : '',
+      cnExitIp: cnExit && cnExit.ip ? cnExit.ip : '',
+      cnSplitDetected
+    });
     const leakedPub = rtc.pub.filter((ip) => {
       if (detectCnIpv6Isp(ip)) return true;
-      return !canonEffective || canonIp(ip) !== canonEffective;
+      return !allowedExits.size || !allowedExits.has(canonIp(ip));
     });
     const leakedCnV6 = leakedPub.map((ip) => detectCnIpv6Isp(ip)).filter(Boolean);
     setMaskedCode('vRtcPub', rtc.pub.length ? rtc.pub.join(', ') : '未暴露');
