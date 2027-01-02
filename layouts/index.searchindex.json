@@ -1,0 +1,6 @@
+[
+{{- range $i, $p := (where .Site.RegularPages "Section" "posts") -}}
+{{- if $i }},{{ end }}
+  {"t":{{ $p.Title | jsonify }},"d":{{ ($p.Params.tagline | default $p.Description) | jsonify }},"u":{{ $p.RelPermalink | jsonify }},"k":{{ (delimit ($p.Params.tags | default slice) " ") | jsonify }}}
+{{- end }}
+]

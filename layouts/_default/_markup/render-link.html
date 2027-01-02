@@ -1,4 +1,6 @@
 {{- $dest := .Destination -}}
-{{- $isExt := or (strings.HasPrefix $dest "http://") (strings.HasPrefix $dest "https://") -}}
+{{- $isHttp := or (strings.HasPrefix $dest "http://") (strings.HasPrefix $dest "https://") -}}
+{{- $isSelf := or (eq $dest "https://cateacc.github.io") (strings.HasPrefix $dest "https://cateacc.github.io/") -}}
+{{- $isExt := and $isHttp (not $isSelf) -}}
 {{- $isAff := and $isExt (or (in $dest "aff=") (in $dest "aff.php")) -}}
 <a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $isExt }} target="_blank" rel="{{ if $isAff }}sponsored noopener noreferrer{{ else }}noopener noreferrer{{ end }}"{{ end }}>{{ .Text | safeHTML }}</a>

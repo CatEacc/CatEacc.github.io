@@ -12,7 +12,7 @@ cover: "/covers/overpass.jpg"
 
 [`CatEacc/vps-linux-tuning`](https://github.com/CatEacc/vps-linux-tuning) 把生产环境里真正有用的底层调优、安全底线和无损回滚打包成了一个纯 Shell 脚本，适用 Debian 11/12/13 和 Ubuntu 20.04/22.04/24.04（AMD64 / ARM64），改前先留原厂快照，10 秒跑完。
 
-![vps-linux-tuning 底层内核调优菜单实拍](/images/tuning_preview.png)
+![vps-linux-tuning 底层内核调优菜单实拍](/previews/tuning_preview.png)
 
 ---
 

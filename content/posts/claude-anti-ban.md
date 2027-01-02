@@ -42,7 +42,7 @@ Claude Code / Codex 后台一直在发心跳和遥测（`statsig.com` / `statsig
 
 本地防漏做得再完美，如果出口 IP 本身是几百人共用的数据中心机房段（`is_datacenter: true`），依然挡不住批量风控。
 
-## 9. macOS 用户的 5 个独有坑（为什么 Mac 更容易中招）
+## 附 1：macOS 用户的 5 个独有坑（为什么 Mac 更容易中招）
 
 如果团队里 Windows 同事稳如老狗、Mac 同事却接连中招，先排除公司统一安全软件和共用分流规则，剩下的大概率是 macOS 独有的几处暴露点：
 
@@ -52,9 +52,9 @@ Claude Code / Codex 后台一直在发心跳和遥测（`statsig.com` / `statsig
 - **多代理切换静默裸连与 UDP 旁路**：macOS 难以像 Windows 防火墙那样按进程把浏览器 UDP/QUIC 彻底封死。多款代理软件或公司 VPN 抢走系统代理后，只认系统代理的 Claude 桌面端会直接静默裸连，TUN 未开严格路由时 `mDNSResponder` 也可能穿透漏出国内 DNS。
 - **菜单栏监控插件与 KYC 探针误杀**：Anthropic 在 2026-12-14 更新的条款中明确禁止第三方应用收集或中继本地 OAuth / Session Token，务必关闭 CodexBar / OpenUsage / Orca 等菜单栏监控工具的 Claude 联动，查额度只用官方 `/usage` 或网页后台。若本地叠加了去广告拦截规则，务必将 Persona KYC 相关域名（`withpersona.com` / `fpcdn.io` / `fptls.com` / `fpjs.io`）排在拦截规则前走代理放行，避免身份验证被反欺诈探针误杀秒拒。
 
-省心的做法是别在 macOS 宿主机裸跑，直接丢进 [ZeroLeak 模式 C 独立 Linux 桌面](https://github.com/CatEacc/ZeroLeak/blob/main/docker/claude-sandbox/README.md)，容器内没有 macOS 钥匙串，时区由环境变量写死，且自带 `iptables` 物理断网锁。
+省心的做法是别在 macOS 宿主机裸跑，直接丢进 [ZeroLeak 模式 C 独立 Linux 桌面](/posts/claude-docker-sandbox-guide/)，容器内没有 macOS 钥匙串，时区由环境变量写死，且自带 `iptables` 物理断网锁。
 
-## 10. 行为风控红线与遇 401 / 429 掉登录的安全恢复
+## 附 2：行为风控红线与遇 401 / 429 掉登录的安全恢复
 
 网络和环境都干净的情况下，以下两类操作依然容易把号送走：
 
@@ -63,6 +63,6 @@ Claude Code / Codex 后台一直在发心跳和遥测（`statsig.com` / `statsig
 
 ## 排查与防漏工具
 
-- 10 秒纯前端自检：[100 分网络防泄漏在线自检](/check.html)
+- 10 秒浏览器在线自检：[100 分网络防泄漏在线自检](/check.html)
 - 三档防封隔离沙箱：[ZeroLeak（轻量 EXE / Docker 浏览器 / 完整 Linux 桌面）](https://github.com/CatEacc/ZeroLeak)
 - 逐屏实拍保姆教程：[ZeroLeak Docker 物理断网锁保姆教程](/posts/claude-docker-sandbox-guide/)

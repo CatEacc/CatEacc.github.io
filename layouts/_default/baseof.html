@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
+<script>try{var t=localStorage.getItem('cat-theme')||localStorage.getItem('cat_theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(_){}</script>
 <title>{{ if .IsHome }}{{ .Site.Title }} - 猫猫的技术 &amp; 生活日记{{ else }}{{ .Title }} - {{ .Site.Title }}{{ end }}</title>
 <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}" />
 <link rel="canonical" href="{{ .Permalink }}" />
@@ -284,6 +285,7 @@
   }
   .prose pre:hover::after{background:#18181b;color:#ffffff;border-color:#18181b}
   .prose pre.copied::after{content:"已复制";background:#10b981;color:#ffffff;border-color:#10b981}
+  .prose pre.copy-failed::after{content:"复制失败，请手动复制";background:#dc2626;color:#ffffff;border-color:#dc2626}
   [data-theme="dark"] .prose pre::after{background:#27272a;color:#d4d4d8;border-color:rgba(255,255,255,.16)}
   [data-theme="dark"] .prose pre:hover::after{background:#f4f4f5;color:#18181b}
   .prose pre code{background:none;padding:0;color:inherit;overflow-wrap:normal;word-break:normal}
@@ -404,7 +406,7 @@
   .cat-fab-btn:hover{transform:translateY(-2px);color:var(--pink);border-color:rgba(0,71,255,.35)}
   .cat-fab-top{opacity:0;pointer-events:none;transform:translateY(8px)}
   .cat-fab-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
-  .cat-fab-top svg.ring{position:absolute;inset:0;width:42px;height:42px;transform:rotate(-90deg)}
+  .cat-fab-top svg.ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
   .cat-fab-top circle{fill:none;stroke:var(--pink);stroke-width:2;stroke-linecap:round;opacity:.72}
 
   .cat-panel{
@@ -474,8 +476,7 @@
   @media(max-width:760px){
     .cat-fab{right:10px;bottom:14px;opacity:.82}
     .cat-fab:hover,.cat-fab:focus-within{opacity:1}
-    .cat-fab-btn,.cat-top-ring{width:34px;height:34px}
-    .cat-top-ring::after{width:28px;height:28px;font-size:10px}
+    .cat-fab-btn{width:34px;height:34px}
     .cat-bgm{bottom:14px}
     .cat-bgm-tab{width:18px;height:40px;opacity:.72}
     .cat-bgm.open .cat-bgm-tab{opacity:1}
@@ -592,6 +593,6 @@
     {{- end }}
   ];
   </script>
-  <script src="/cat-fx.js?v=20261230h" defer></script>
+  <script src="/cat-fx.js?v=20270102a" defer></script>
 </body>
 </html>
