@@ -10,15 +10,15 @@
     transition:width 60ms linear;
   }
 
-  /* Sticky glass mini-header that slides down smoothly once scrolled past banner */
+  /* Sticky glass mini-header that slides down smoothly once scrolled past hero */
   .v-sticky{
-    position:fixed;top:0;left:0;right:0;z-index:75;height:52px;padding:0 28px;
-    background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    position:fixed;top:0;left:0;right:0;z-index:75;height:58px;padding:0 28px;
+    background:rgba(255,255,255,.90);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     border-bottom:1px solid var(--border);
     display:flex;align-items:center;justify-content:space-between;gap:16px;
     transform:translateY(-100%);opacity:0;transition:transform .24s cubic-bezier(.22,1,.36,1),opacity .2s ease;
   }
-  [data-theme="dark"] .v-sticky{background:rgba(18,19,24,.88)}
+  [data-theme="dark"] .v-sticky{background:rgba(18,19,24,.90)}
   .v-sticky.show{transform:translateY(0);opacity:1}
   .v-sticky-l{display:flex;align-items:center;gap:14px;min-width:0}
   .v-sticky-brand{font-weight:700;font-size:14.5px;color:var(--title);flex-shrink:0}
@@ -26,40 +26,36 @@
   .v-sticky-r{display:flex;align-items:center;gap:14px;font-size:12.5px;color:var(--muted);flex-shrink:0}
   .v-sticky-pct{font-family:var(--mono);color:var(--accent-solid);font-weight:600;min-width:34px;text-align:right}
 
-  /* 100% Full-Width VOID Banner */
-  .v-banner{
-    position:relative;width:100%;height:320px;overflow:hidden;background:#0f172a;
-    display:flex;flex-direction:column;justify-content:space-between;color:#ffffff;
+  /* Editorial 2:1 Technical Cover Hero Card + Clean Post Header */
+  .v-post-head{margin-bottom:28px;padding-bottom:22px;border-bottom:1px dashed var(--line)}
+  .v-cover-hero{
+    position:relative;width:100%;aspect-ratio:2 / 1;margin:0 0 22px;
+    border-radius:14px;overflow:hidden;background:var(--border-soft);
+    border:1px solid var(--border);box-shadow:0 14px 36px rgba(15,23,42,.08);
   }
-  .v-banner-bg{
-    position:absolute;inset:0;background:url('{{ with .Params.cover }}{{ . }}{{ else }}/cover-fiber.jpg{{ end }}') center/cover no-repeat;
-    filter:brightness(.65) contrast(1.04);transform:scale(1.02);
+  [data-theme="dark"] .v-cover-hero{border-color:rgba(255,255,255,.12);box-shadow:0 16px 40px rgba(0,0,0,.42)}
+  .v-cover-hero img{
+    width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in;
+    transition:transform .38s cubic-bezier(.22,1,.36,1);
   }
-  .v-banner::after{
-    content:"";position:absolute;inset:0;
-    background:linear-gradient(180deg,rgba(0,0,0,.44) 0%,rgba(0,0,0,.20) 50%,rgba(0,0,0,.58) 100%);
+  .v-cover-hero:hover img{transform:scale(1.012)}
+  .v-head-meta{
+    display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+    font-size:13px;color:var(--muted);margin-bottom:10px;
+  }
+  .v-cat-pill{
+    font:600 11.8px/1 var(--sans);padding:4px 10px;border-radius:999px;
+    color:var(--pink);background:rgba(0,71,255,.09);
+  }
+  [data-theme="dark"] .v-cat-pill{background:rgba(59,130,246,.18)}
+  .v-post-title{
+    font-size:clamp(23px,2.6vw,30px);font-weight:700;letter-spacing:.2px;
+    line-height:1.36;color:var(--title);
   }
 
-  .v-topbar{
-    position:relative;z-index:5;width:100%;height:62px;padding:0 36px;
-    display:flex;align-items:center;justify-content:space-between;gap:14px;
-  }
-  .v-brand{font-size:18px;font-weight:700;letter-spacing:.3px;color:#ffffff}
-  .v-brand:hover{color:#ffffff;opacity:.88}
-  .v-nav{display:flex;align-items:center;gap:22px;font-size:14px;color:rgba(255,255,255,.90);flex-wrap:wrap}
-  .v-nav a{color:rgba(255,255,255,.88)}
-  .v-nav a:hover{color:#ffffff}
-  .v-search{background:none;border:none;color:rgba(255,255,255,.88);cursor:pointer;display:inline-flex;align-items:center;padding:2px}
-  .v-search:hover{color:#ffffff}
-
-  .v-hero-mid{position:relative;z-index:5;text-align:center;padding:0 28px 64px;max-width:920px;margin:0 auto}
-  .v-hero-mid h1{font-size:clamp(24px,3vw,32px);font-weight:500;letter-spacing:.4px;line-height:1.35;margin-bottom:12px;color:#ffffff;text-shadow:0 2px 16px rgba(0,0,0,.38)}
-  .v-hero-meta{font-size:13.5px;color:rgba(255,255,255,.86);display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
-  .v-hero-meta u{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.55);padding-bottom:1px}
-
-  /* Full-Screen Pure White Body + Right-Side Floating Auto-Expanding TOC (milkfish.site inspired) */
+  /* Full-Screen Clean Body + Right-Side Floating Auto-Expanding TOC */
   .v-shell{
-    position:relative;max-width:1280px;margin:0 auto;padding:42px 24px 72px;
+    position:relative;max-width:1280px;margin:0 auto;padding:34px 24px 72px;
     display:grid;grid-template-columns:160px minmax(0,760px) 244px;gap:28px;justify-content:center;align-items:start;
   }
 
@@ -196,20 +192,9 @@
     .v-toc.mobile-open{display:block}
   }
   @media(max-width:720px){
-    .v-banner{height:auto;min-height:248px}
-    .v-topbar{padding:12px 16px 8px;height:auto;flex-wrap:wrap;row-gap:10px}
-    .v-brand{order:1;font-size:16.5px}
-    .v-search{order:2}
-    .v-nav{
-      order:3;flex-basis:100%;gap:14px;font-size:13px;
-      flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;
-      scrollbar-width:none;padding-bottom:2px;
-      border-top:1px solid rgba(255,255,255,.14);padding-top:8px
-    }
-    .v-nav::-webkit-scrollbar{display:none}
-    .v-nav a{white-space:nowrap;flex-shrink:0}
-    .v-hero-mid{padding:18px 18px 34px}
-    .v-shell{padding:24px 16px 88px}
+    .v-cover-hero{border-radius:10px;margin-bottom:16px}
+    .v-post-head{margin-bottom:22px;padding-bottom:18px}
+    .v-shell{padding:20px 16px 88px}
     .v-tools{right:10px;bottom:14px;gap:8px;opacity:.82}
     .v-tools:hover,.v-tools:focus-within{opacity:1}
     .v-toc-btn,.v-top-ring,.v-gear{width:34px;height:34px;border-radius:8px}
@@ -236,38 +221,26 @@
   </div>
 </div>
 
-<header class="v-banner">
-  <div class="v-banner-bg"></div>
-  <div class="v-topbar">
-    <a class="v-brand" href="/">CatEacc</a>
-    <nav class="v-nav" aria-label="主导航">
-      <a href="/">首页</a>
-      <a href="/archives/">归档</a>
-      <a href="/notes/">碎碎念</a>
-      <a href="/projects/">项目</a>
-      <a href="/residential.html">家宽</a>
-      <a href="/check.html">自检</a>
-      <a href="/about/">自述</a>
-    </nav>
-    <button type="button" class="v-search cmd-trigger" title="搜索 (Ctrl + K)" aria-label="搜索">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-    </button>
-  </div>
-  <div class="v-hero-mid">
-    <h1>{{ .Title }}</h1>
-    <div class="v-hero-meta">
-      <u>猫e/acc</u>
-      {{- if not .Date.IsZero }}<span>·</span><span>{{ .Date.Format "2006-01-02" }}</span>{{- end }}
-      <span>·</span><span>{{ .WordCount }} 字</span>
-      <span>·</span><span>阅读约 {{ .ReadingTime }} 分钟</span>
-    </div>
-  </div>
-</header>
-
 <div class="v-shell">
   <div></div>
 
   <article class="v-article" id="vArticle" data-pub="{{ .Date.Format "2006-01-02" }}">
+    {{- $coverSrc := printf "/covers/posts/%s.jpg" .File.ContentBaseName }}
+    {{- with .Params.cover }}{{ $coverSrc = . }}{{ end }}
+    <header class="v-post-head">
+      <figure class="v-cover-hero">
+        <img src="{{ $coverSrc }}" alt="{{ .Title }}" width="1200" height="600" decoding="async" fetchpriority="high" />
+      </figure>
+      <div class="v-head-meta">
+        {{- with .Params.categories }}<span class="v-cat-pill">{{ index . 0 }}</span>{{- end }}
+        <span>猫e/acc</span>
+        {{- if not .Date.IsZero }}<span>·</span><span>{{ .Date.Format "2006-01-02" }}</span>{{- end }}
+        <span>·</span><span>{{ .WordCount }} 字</span>
+        <span>·</span><span>阅读约 {{ .ReadingTime }} 分钟</span>
+      </div>
+      <h1 class="v-post-title">{{ .Title }}</h1>
+    </header>
+
     <div class="v-notice" id="vNotice"></div>
 
     <div class="prose" id="vProse">
@@ -462,15 +435,17 @@
     syncThemeLbl();
     themeBtn.addEventListener('click', function(){
       var dk = document.documentElement.getAttribute('data-theme') === 'dark';
-      if (dk) { document.documentElement.removeAttribute('data-theme'); localStorage.setItem('cat-theme', 'light'); }
+      var next = dk ? 'light' : 'dark';
+      if (window._catSetTheme) { window._catSetTheme(next); }
+      else if (dk) { document.documentElement.removeAttribute('data-theme'); localStorage.setItem('cat-theme', 'light'); }
       else { document.documentElement.setAttribute('data-theme', 'dark'); localStorage.setItem('cat-theme', 'dark'); }
       syncThemeLbl();
     });
   }
 
-  // Smooth Click-to-Zoom Lightbox for tutorial screenshots
+  // Smooth Click-to-Zoom Lightbox for cover hero & tutorial screenshots
   if (prose) {
-    var imgs = prose.querySelectorAll('img');
+    var imgs = document.querySelectorAll('.v-cover-hero img, #vProse img');
     if (imgs.length) {
       var lb = document.createElement('div');
       lb.style.cssText = 'position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(15,23,42,.78);backdrop-filter:blur(8px);cursor:zoom-out';

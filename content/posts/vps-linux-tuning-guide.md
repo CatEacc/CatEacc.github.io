@@ -5,7 +5,7 @@ categories: ["折腾实战"]
 tags: ["代理搭建", "运维基础"]
 description: "新买海外 Linux VPS 10 秒跑完的底层调优方案：按物理内存分档开启 BBR+fq 防 OOM、补 1GB Swap、持久化封禁出站 TCP 25、零重启防御 CVE-2026-157840（ConfusedTCP）、Hyper-V GRO 修复及改前快照无损回滚。"
 tagline: "拒绝无脑抄 64M 大缓冲模板，按内存分档调优，改前自动留快照支持随时回滚。"
-cover: "/covers/overpass.jpg"
+cover: "/covers/posts/vps-linux-tuning-guide.jpg"
 ---
 
 新买一台海外 VPS 后，很多人习惯在网上随便搜一段 BBR 优化脚本直接跑，结果 512M 小鸡套了 64M/128M 大缓冲直接 OOM 死机，或者重启后配置被云厂商默认文件覆盖，甚至连原厂参数长什么样都找不回来。

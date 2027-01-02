@@ -5,7 +5,7 @@ categories: ["折腾实战"]
 tags: ["代理搭建", "排障指南"]
 description: "CatEacc/vps-xray-runbook 完整底层原理解析与纯手动配置参考：涵盖机房机与家宽架构决策、内核 BBR/Swap/TCP 25 防护、3x-ui v3.13.0 与 Xray v26.12.31 锁定、REALITY/CF XHTTP/Hy2 配置、家宽中转加固与生产排障。"
 tagline: "不靠黑盒脚本，从系统底层内核、3x-ui 锁库到三大协议与生产排障全链路手搓。"
-cover: "/covers/tokyo.jpg"
+cover: "/covers/posts/xray-manual-runbook.jpg"
 ---
 
 > 本文档同步自 [`CatEacc/vps-xray-runbook`](https://github.com/CatEacc/vps-xray-runbook/blob/main/docs/MANUAL_RUNBOOK.md)，是完整的底层原理解析与纯手动配置参考。如果你只想快速部署，可以直接看站内 [Xray & 3x-ui 一键搭建图文教程](/posts/xray-beginner-guide/)，或运行一键脚本 `setup.sh` / `pure.sh`。

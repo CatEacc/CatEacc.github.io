@@ -5,7 +5,7 @@ categories: ["折腾实战"]
 tags: ["宽带路由", "安全隔离", "AI防封"]
 tagline: "家里设备动辄几十台，与其逐台装客户端，不如在网关层做好分流与主备隔离。"
 description: "梳理家庭全屋透明网关的设计思路：双机主备防断网、IoT 智能家居与主力办公设备 VLAN 隔离、DNS 防泄露以及高频踩坑排雷。"
-cover: "/covers/clouds.jpg"
+cover: "/covers/posts/home-privacy-gateway-architecture.jpg"
 ---
 
 前两年用代理，大家的习惯都是每台设备单独装一个客户端：电脑装 v2rayN，苹果手机装小火箭，安卓装 v2rayNG。设备少的时候挺顺手，可一旦家里东西多起来——电脑手机加上 Apple TV 和游戏机，外加二三十个天天往外发心跳的智能家居设备——每台单独配规则简直是灾难，而且电视盒子和游戏机压根装不了客户端。

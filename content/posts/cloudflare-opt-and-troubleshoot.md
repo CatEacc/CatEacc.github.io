@@ -5,7 +5,7 @@ categories: ["折腾实战"]
 tags: ["代理搭建", "排障指南"]
 description: "IP 被墙用 Cloudflare 小黄云优选救砖（4 连拍）、自有域名 REALITY 偷自己（2 连拍），以及 Oracle/AWS 放行端口、高频真实报错定位与客户端兼容排障速查。"
 tagline: "IP 被墙优选救砖、自有域名偷自己，以及生产环境高频故障 1 分钟定位。"
-cover: "/covers/clouds.jpg"
+cover: "/covers/posts/cloudflare-opt-and-troubleshoot.jpg"
 ---
 
 这篇手册汇总我们在大量实机部署和维护中碰到的高频故障，加上 **Cloudflare 小黄云优选救砖（4 连拍）**、**自有域名 REALITY 偷自己（2 连拍）**，以及 Oracle / AWS 放行端口和客户端兼容排障。同时适用 [Xray & 3x-ui 一键脚本](/posts/xray-beginner-guide/) 和 [sing-box 极简一键脚本](/posts/singbox-beginner-guide/)。

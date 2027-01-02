@@ -5,7 +5,7 @@ categories: ["技术科普"]
 tags: ["网络协议"]
 tagline: "为什么连上酒店或机场 Wi-Fi 会自动弹窗？拆解操作系统探测机制与 RFC 8910 新标准。"
 description: "从老式 HTTP 302 劫持讲到 RFC 8910 / RFC 8908 现代认证门户协议，附带手机连上公共 Wi-Fi 却死活弹不出登录页时的快速自救办法。"
-cover: "/covers/sakura-blade.jpg"
+cover: "/covers/posts/captive-portal-rfc-guide.jpg"
 ---
 
 住酒店、逛商场或者在机场连公共 Wi-Fi 时，经常会遇到这样一幕：刚点完连接，手机顶栏还没来得及亮起信号满格，屏幕就自动弹出一个网页让你输手机号或者点“同意上网”。

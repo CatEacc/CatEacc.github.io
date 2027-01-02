@@ -5,7 +5,7 @@ categories: ["折腾实战"]
 tags: ["家宽", "线路", "代理搭建"]
 tagline: "住宅家宽直连晚高峰丢包卡顿？用双优化中转接同一静态家宽，断线切换依然保持 0 IP 漂移。"
 description: "拆解前置优化中转 + 原生双 ISP 住宅家宽落地的链式架构，对比客户端 dialer-proxy 与服务端转发两种主备实现，确保切换线路时出口 IP 零变化。"
-cover: "/covers/bluebird-light.jpg"
+cover: "/covers/posts/relay-residential-zero-drift.jpg"
 ---
 
 纯正的美国 ATT / Verizon 或台湾 HiNet 住宅家宽，本来就是给当地居民日常上网用的普通宽带，根本没有针对中国大陆做回国路由优化。直接连上去，白天勉强能用，一到晚高峰丢包飙升、延迟跳到 400ms 以上非常常见，连网页对话都要等半天。

@@ -5,7 +5,7 @@ categories: ["折腾实战"]
 tags: ["代理搭建", "排障指南"]
 description: "CatEacc/vps-singbox-runbook 底层手动运维手册：涵盖 sing-box v1.14+ 零弃用语法、256M/512M LXC/NAT 容器防 OOM 调优、双层封禁 TCP 25、REALITY 与 Hysteria 2 端口跳跃共存及高频排障。"
 tagline: "适合 256M/512M 低配 LXC 与 NAT 容器的 sing-box v1.14+ 手动配置与避坑速查。"
-cover: "/covers/clouds.jpg"
+cover: "/covers/posts/singbox-manual-runbook.jpg"
 ---
 
 > 本文档同步自 [`CatEacc/vps-singbox-runbook`](https://github.com/CatEacc/vps-singbox-runbook/blob/main/docs/MANUAL_RUNBOOK.md)，适合想看懂底层配置、排查异常或在 256M/512M 低配 LXC/NAT 容器里手工维护 sing-box 的用户。想直接一键部署，可以直接看站内 [sing-box 256M 小鸡一键搭建教程](/posts/singbox-beginner-guide/)。
