@@ -63,7 +63,7 @@ ssh -p 端口 root@你的IP
 bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-singbox-runbook/main/singbox.sh)
 ```
 
-![sing-box 交互菜单实拍](https://raw.githubusercontent.com/CatEacc/vps-singbox-runbook/main/docs/singbox_menu.png)
+![sing-box 交互菜单实拍](/previews/singbox_menu.png)
 
 出现菜单后：
 1. **回国优化线路机**（搬瓦工 / DMIT / 9929 / CMIN2）：日常最稳选 **模式 `[1]` VLESS-REALITY**，后面端口与自动测速 SNI 一路回车用默认即可；
@@ -79,12 +79,12 @@ bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-singbox-runbook/
 ### 1. Windows 电脑（推荐 `v2rayN`）
 打开 [v2rayN 官方 Releases](https://github.com/2dust/v2rayN/releases) -> 展开 `Assets`，照红框下 **`v2rayN-windows-64.zip`**（或 `v2rayN-windows-64-With-Core.zip`）解压双击 `v2rayN.exe` -> 按 **`Ctrl + V`** 导入节点 -> 选中节点按回车 -> 底部开「自动配置系统代理」+「启用 Tun」。
 
-![v2rayN 官方下载版本红框指引](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/guide_dl_v2rayn.png)
+![v2rayN 官方下载版本红框指引](/images/start/guide_dl_v2rayn.png)
 
 ### 2. Android 手机（推荐 `v2rayNG`）
 打开 [v2rayNG 官方 Releases](https://github.com/2dust/v2rayNG/releases) -> 展开 `Assets`，选 **`v2rayNG_x.x.x_arm64-v8a.apk`** 安装 -> 点右上角 `+` 扫描二维码 -> 点右下角启动。
 
-![v2rayNG 官方下载版本红框指引](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/guide_dl_v2rayng.png)
+![v2rayNG 官方下载版本红框指引](/images/start/guide_dl_v2rayng.png)
 
 ### 3. Mac 电脑（推荐 `FlClash`）& iPhone / iPad（推荐 `Shadowrocket`）
 - **Mac (`FlClash`)**：去 [FlClash 下载页](https://github.com/chen08209/FlClash/releases) 下对应安装包（M 芯片 `arm64.dmg` / Intel `amd64.dmg`）-> 导入后保持 **Rule 规则模式 + 开启 TUN**，并在设置里打开 **「统一延迟」**；
@@ -98,11 +98,11 @@ bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-singbox-runbook/
 https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/rules/v2rayn_ai_antileak.json
 ```
 
-![v2rayN 防漏规则导入（1/3）：填别名、选 IPIfNonMatch、粘贴 JSON 链接、点顶部从订阅 Url 中导入](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/v2rayn_rule_01_fill.png)
+![v2rayN 防漏规则导入（1/3）：填别名、选 IPIfNonMatch、粘贴 JSON 链接、点顶部从订阅 Url 中导入](/images/start/v2rayn_rule_01_fill.png)
 
-![v2rayN 防漏规则导入（2/3）：弹窗提示追加或替换时，新建空规则集直接点「确定」](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/v2rayn_rule_02_confirm.png)
+![v2rayN 防漏规则导入（2/3）：弹窗提示追加或替换时，新建空规则集直接点「确定」](/images/start/v2rayn_rule_02_confirm.png)
 
-![v2rayN 防漏规则导入（3/3）：确认下方出现 AI 防漏与国内直连规则，点右下角「确定」保存，最后在主界面底部切换为该规则集](https://raw.githubusercontent.com/CatEacc/vps-xray-runbook/main/docs/images/v2rayn_rule_03_save.png)
+![v2rayN 防漏规则导入（3/3）：确认下方出现 AI 防漏与国内直连规则，点右下角「确定」保存，最后在主界面底部切换为该规则集](/images/start/v2rayn_rule_03_save.png)
 
 - **Shadowrocket（小火箭）**：底部 `配置` -> `+` 粘贴 `https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/rules/shadowrocket_ai_antileak.conf` 下载并选用。
 
