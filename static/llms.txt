@@ -24,7 +24,7 @@
   - Repo: https://github.com/CatEacc/vps-singbox-runbook
   - Install: `bash <(curl -Ls https://raw.githubusercontent.com/CatEacc/vps-singbox-runbook/main/singbox.sh)`
 
-- **ZeroLeak** (v1.1.5): Three-tier AI anti-ban isolation workbench for Claude / ChatGPT / Codex (122KB single-file Windows EXE + Docker browser kill-switch + full Linux XFCE desktop sandbox).
+- **ZeroLeak** (v1.1.6): Three-tier AI anti-ban isolation workbench for Claude / ChatGPT / Codex (130KB single-file Windows EXE + Docker browser kill-switch + full Linux XFCE desktop sandbox).
   - Repo: https://github.com/CatEacc/ZeroLeak
   - Release: https://github.com/CatEacc/ZeroLeak/releases/latest
 

@@ -86,6 +86,69 @@ jobs:
 
           chk = (pub / "check.html").read_text(encoding="utf-8")
           assert "isValidIpv6" in chk and "probeWebRTC" in chk, "Missing IPv6 WebRTC detection in check.html"
+          assert "probeIpv4" in chk and "buildAllowedWebRtcExits" in chk, "Missing dual-stack WebRTC allowlist in check.html"
+
+          # C20: Verify check.html JS syntax & run behavioral tests for overseas dual-stack WebRTC vs CN IPv6/split leak
+          import subprocess, tempfile
+          raw_chk = pathlib.Path("static/check.html").read_text(encoding="utf-8").replace("\r\n", "\n")
+          sc_blocks = re.findall(r"<script(?![^>]*application/ld\+json)[^>]*>([\s\S]*?)</script>", raw_chk, re.I)
+          assert sc_blocks, "Missing <script> block in static/check.html"
+          sc_body = "\n".join(sc_blocks)
+          with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as tf:
+              tf.write(sc_body)
+              js_p = tf.name
+          try:
+              subprocess.check_call(["node", "--check", js_p])
+          finally:
+              os.unlink(js_p)
+
+          def extract_js_fn(src, name):
+              m = re.search(rf"\bfunction\s+{name}\s*\(", src)
+              assert m, f"Could not find function {name} in static/check.html"
+              start = m.start()
+              brace_idx = src.index("{", m.end())
+              depth = 0
+              for idx in range(brace_idx, len(src)):
+                  ch = src[idx]
+                  if ch == "{":
+                      depth += 1
+                  elif ch == "}":
+                      depth -= 1
+                      if depth == 0:
+                          return src[start : idx + 1]
+              raise AssertionError(f"Unbalanced braces in {name}")
+
+          fn_names = ["isValidIpv4", "isValidIpv6", "canonIp", "detectCnIpv6Isp", "ipToCidr24", "buildAllowedWebRtcExits"]
+          extracted_fns = [extract_js_fn(sc_body, fn) for fn in fn_names]
+          node_test = "\n".join(extracted_fns) + """
+          const assert = require('assert');
+          assert.strictEqual(ipToCidr24('107.140.230.24'), '107.140.230.0/24');
+          assert.strictEqual(ipToCidr24('2600:1700:00ab:0c00::1'), '2600:1700:ab:c00::/64');
+          // Case 1: Overseas dual-stack proxy (HTTP used IPv6 while WebRTC saw both overseas IPv4 and IPv6) -> 0 leaks!
+          const allowDual = buildAllowedWebRtcExits({
+            effectiveIp: '2600:1700:ab:c00::1',
+            ipv4: '107.140.230.24',
+            ipv6: '2600:1700:ab:c00::1',
+            traceIp: '2600:1700:ab:c00::1',
+            cnExitIp: '',
+            cnSplitDetected: false
+          });
+          assert.strictEqual(allowDual.has(canonIp('107.140.230.24')), true);
+          assert.strictEqual(allowDual.has(canonIp('2600:1700:00ab:0c00:0000:0000:0000:0001')), true);
+          // Case 2: Domestic China Telecom IPv6 (240e::) & split-tunnel domestic IPv4 MUST NEVER be allowlisted!
+          const allowSplit = buildAllowedWebRtcExits({
+            effectiveIp: '107.140.230.24',
+            ipv4: '107.140.230.24',
+            ipv6: '240e:3b0:1234::8',
+            traceIp: '107.140.230.24',
+            cnExitIp: '113.88.12.34',
+            cnSplitDetected: true
+          });
+          assert.strictEqual(allowSplit.has(canonIp('107.140.230.24')), true);
+          assert.strictEqual(allowSplit.has(canonIp('240e:3b0:1234::8')), false);
+          assert.strictEqual(allowSplit.has(canonIp('113.88.12.34')), false);
+          """
+          subprocess.check_call(["node", "-e", node_test])
 
           missing_imgs = []
           script_re = re.compile(r"<script\b[^>]*>.*?</script>", re.I | re.S)

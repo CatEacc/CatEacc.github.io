@@ -79,6 +79,6 @@ Cloudflare、Google、Meta、TikTok、Stripe、PayPal 这些巨头压根不用�
 bash <(curl -fsSL https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/check.sh) --ip
 ```
 
-Windows 本地也可以直接双击运行 122KB 的 [`ZeroLeak`](https://github.com/CatEacc/ZeroLeak)（`v1.1.5`）工作台做双引擎家宽体检与浏览器防漏隔离；如果手头没装脚本，也可以直接把 [`AUDIT.md` AI 客观验货提示词](https://github.com/CatEacc/vps-ip-check/blob/main/AUDIT.md) 丢给任意联网 AI 自动生成中文验货单。
+Windows 本地也可以直接双击运行 130KB 的 [`ZeroLeak`](https://github.com/CatEacc/ZeroLeak)（`v1.1.6`）工作台做双引擎家宽体检与浏览器防漏隔离；如果手头没装脚本，也可以直接把 [`AUDIT.md` AI 客观验货提示词](https://github.com/CatEacc/vps-ip-check/blob/main/AUDIT.md) 丢给任意联网 AI 自动生成中文验货单。
 
 不想自己踩坑到处买机测 IP，可以直接看我们自营的 [LooriHost 原生双 ISP 住宅家宽](/residential.html)，只做真可查的 **美国 AT&T / Verizon 与台湾 HiNet** 静态住宅落地 + DMIT CN2 GIA 双线主备中转，购买前可直接私信 [@yuanshenSHBot](https://t.me/yuanshenSHBot) 看实时体检截图。
