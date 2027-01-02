@@ -13,14 +13,20 @@
 <meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }} - 猫猫的技术 &amp; 生活日记{{ else }}{{ .Title }} - {{ .Site.Title }}{{ end }}" />
 <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}" />
 <meta property="og:url" content="{{ .Permalink }}" />
-<meta property="og:image" content="https://cateacc.github.io/og-cover-v4.jpg" />
+{{- $ogImg := "https://cateacc.github.io/og-cover-v4.jpg" -}}
+{{- $ogH := "630" -}}
+{{- if and (eq .Section "posts") .Params.cover -}}
+  {{- $ogImg = (.Params.cover | absURL) -}}
+  {{- $ogH = "600" -}}
+{{- end -}}
+<meta property="og:image" content="{{ $ogImg }}" />
 <meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
+<meta property="og:image:height" content="{{ $ogH }}" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="{{ if .IsHome }}{{ .Site.Title }} - 猫猫的技术 &amp; 生活日记{{ else }}{{ .Title }} - {{ .Site.Title }}{{ end }}" />
 <meta name="twitter:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}" />
-<meta name="twitter:image" content="https://cateacc.github.io/og-cover-v4.jpg" />
+<meta name="twitter:image" content="{{ $ogImg }}" />
 <link rel="icon" type="image/png" href="/favicon.png?v=3" />
 <link rel="shortcut icon" href="/favicon.ico?v=2" />
 <link rel="apple-touch-icon" href="/favicon.png?v=3" />
@@ -61,7 +67,7 @@
   "description": {{ $desc | jsonify | safeJS }},
   "datePublished": "{{ .Date.Format "2006-01-02T15:04:05+08:00" }}",
   "dateModified": "{{ .Lastmod.Format "2006-01-02T15:04:05+08:00" }}",
-  "image": "https://cateacc.github.io/og-cover-v4.jpg",
+  "image": {{ $ogImg | jsonify | safeJS }},
   "mainEntityOfPage": {{ .Permalink | jsonify | safeJS }},
   "author": {
     "@type": "Person",
@@ -156,7 +162,6 @@
   body.post-void{background:#f4f5f8}
   [data-theme="dark"] body.post-void,body.post-void[data-theme="dark"]{background:#121318}
   body.post-void #coline-mesh{display:none}
-  body.post-void .topbar{display:none}
 
   /* Pastel Highlighter Marks */
   mark{padding:1px 5px;border-radius:3px;color:#18181b;font-weight:400;background:#fef3c7}
@@ -434,8 +439,9 @@
   /* Bottom-Left Collapsible BGM Music Drawer */
   .cat-bgm{
     position:fixed;left:0;bottom:26px;z-index:60;display:flex;align-items:center;
-    transform:translateX(-244px);transition:transform .32s cubic-bezier(.22,1,.36,1);
+    transform:translateX(-244px);transition:transform .32s cubic-bezier(.22,1,.36,1),bottom .25s ease;
   }
+  body.cat-mascot-open .cat-bgm{bottom:238px}
   .cat-bgm.open{transform:translateX(0)}
   .cat-bgm-body{
     width:244px;padding:12px 14px;border-radius:0 14px 14px 0;
@@ -593,6 +599,6 @@
     {{- end }}
   ];
   </script>
-  <script src="/cat-fx.js?v=20270102a" defer></script>
+  <script src="/cat-fx.js?v=20270102b" defer></script>
 </body>
 </html>

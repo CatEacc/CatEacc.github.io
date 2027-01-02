@@ -6,7 +6,7 @@ tags: ["代理搭建"]
 description: "零基础纯小白逐屏实拍 256M 小鸡 sing-box 一键搭建教程：仅占 20MB 内存，含客户端下载红框指引、REALITY + Hy2 端口跳跃与四端防漏分流规则 3 连拍。"
 aliases: ["/posts/singbox-script/"]
 tagline: "256M 极小内存 VPS 一键跑稳 sing-box，常驻仅 20MB 含 Hy2 端口跳跃。"
-cover: "/covers/autumn.jpg"
+cover: "/covers/posts/singbox-beginner-guide.jpg"
 ---
 
 **先用 3 句大白话看懂我们在干嘛（不用记任何英文术语）：**

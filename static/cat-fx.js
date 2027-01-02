@@ -64,7 +64,11 @@
     }
     if (window._catRenderBg) window._catRenderBg(true);
     syncPanelUI();
+    if (window._catMascotSay) {
+      window._catMascotSay(next === 'dark' ? '切到夜间模式啦，慢慢看~' : '切回日间模式啦，清清爽爽~', 3800);
+    }
   }
+  window._catSetTheme = setTheme;
 
   if (localStorage.getItem('cat-theme') === 'dark' || localStorage.getItem('cat_theme') === 'dark') {
     document.documentElement.setAttribute('data-theme', 'dark');
@@ -610,15 +614,16 @@
           var nx = (x / r.width) - 0.5;
           var ny = (y / r.height) - 0.5;
           var isProj = el.classList.contains('proj-item');
-          var mult = r.height > 620 ? 6 : (isProj ? 14 : (r.width > 640 ? 16 : 19));
+          var isVoid = el.classList.contains('void-card');
+          var mult = isVoid ? 7 : (r.height > 620 ? 6 : (isProj ? 14 : (r.width > 640 ? 16 : 19)));
           var rx = ny * -mult;
           var ry = nx * mult;
           el.style.transition = 'transform 80ms cubic-bezier(.22,1,.36,1), box-shadow 200ms ease, border-color 200ms ease';
-          el.style.transform = 'perspective(780px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-4px) scale(1.018)';
+          el.style.transform = 'perspective(1100px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-3px) scale(1.012)';
         });
         el.addEventListener('pointerleave', function(){
           el.style.transition = 'transform 360ms cubic-bezier(.22,1,.36,1), box-shadow 200ms ease, border-color 200ms ease';
-          el.style.transform = 'perspective(780px) rotateX(0deg) rotateY(0deg) translateY(0) scale(1)';
+          el.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg) translateY(0) scale(1)';
         });
       });
 
@@ -809,4 +814,316 @@
   document.querySelectorAll('.cmd-trigger').forEach(function(btn){
     btn.addEventListener('click', function(e){ e.preventDefault(); openCmd(); });
   });
+
+  // 6. 100% Bespoke CatEacc + Black Cat 2.5D Interactive Canvas Mascot (/mascot/cateacc_*.webp)
+  (function(){
+    if (document.getElementById('catMascotRoot')) return;
+    var mst = document.createElement('style');
+    mst.id = 'cat-mascot-css';
+    mst.textContent =
+      '.cat-mascot{position:fixed;left:10px;bottom:0;z-index:85;display:flex;flex-direction:column;align-items:flex-start;pointer-events:none;user-select:none}' +
+      '.cat-mascot.collapsed .cat-m-stage{display:none}' +
+      '.cat-mascot:not(.collapsed) .cat-m-pill{display:none}' +
+      '.cat-m-stage{position:relative;display:flex;flex-direction:column;align-items:center;pointer-events:auto}' +
+      '.cat-m-bubble{position:absolute;left:8px;bottom:244px;max-width:228px;width:max-content;white-space:nowrap;padding:6.5px 12px;border-radius:11px;' +
+        'background:rgba(255,255,255,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);' +
+        'border:1px solid rgba(244,114,182,.26);box-shadow:0 8px 22px rgba(15,23,42,.09);' +
+        'color:var(--title);font:500 12.2px/1.5 var(--sans);letter-spacing:.01em;' +
+        'opacity:0;transform:translateY(5px) scale(.97);pointer-events:none;' +
+        'transition:opacity .22s ease,transform .22s cubic-bezier(.22,1,.36,1)}' +
+      '.cat-m-bubble.show{opacity:1;transform:translateY(0) scale(1)}' +
+      '.cat-m-bubble::after{content:"";position:absolute;left:42px;bottom:-5px;width:9px;height:9px;' +
+        'background:inherit;border-right:1px solid rgba(244,114,182,.26);border-bottom:1px solid rgba(244,114,182,.26);' +
+        'transform:rotate(45deg)}' +
+      '[data-theme="dark"] .cat-m-bubble{background:rgba(20,20,25,.95);border-color:rgba(244,114,182,.32);box-shadow:0 10px 26px rgba(0,0,0,.5);color:#f4f4f5}' +
+      '[data-theme="dark"] .cat-m-bubble::after{border-right-color:rgba(244,114,182,.32);border-bottom-color:rgba(244,114,182,.32)}' +
+      '.cat-m-canvas-wrap{position:relative;width:166px;height:238px;display:flex;align-items:flex-end;justify-content:center}' +
+      '.cat-m-canvas{width:166px;height:238px;display:block;cursor:pointer;filter:drop-shadow(0 8px 18px rgba(15,23,42,.15))}' +
+      '[data-theme="dark"] .cat-m-canvas{filter:drop-shadow(0 8px 22px rgba(0,0,0,.55))}' +
+      '.cat-m-icons{position:absolute;right:-26px;bottom:10px;display:flex;flex-direction:column;align-items:center;gap:4px;' +
+        'opacity:.28;transition:opacity .2s ease}' +
+      '.cat-m-stage:hover .cat-m-icons,.cat-m-icons:focus-within{opacity:.96}' +
+      '.cat-m-ico{width:24px;height:24px;border-radius:7px;border:1px solid transparent;background:rgba(255,255,255,.72);' +
+        'backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);' +
+        'color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;' +
+        'transition:color .15s ease,background .15s ease,transform .15s ease,border-color .15s ease}' +
+      '[data-theme="dark"] .cat-m-ico{background:rgba(24,24,28,.75)}' +
+      '.cat-m-ico:hover{color:var(--title);border-color:var(--border);transform:translateX(1px)}' +
+      '.cat-m-ico svg{width:13.5px;height:13.5px}' +
+      '.cat-m-pill{pointer-events:auto;margin:0 0 12px 4px;display:inline-flex;align-items:center;gap:6px;' +
+        'padding:5.5px 11px;border-radius:999px;cursor:pointer;' +
+        'background:rgba(255,255,255,.90);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);' +
+        'border:1px solid rgba(15,23,42,.09);box-shadow:0 6px 18px rgba(15,23,42,.07);' +
+        'color:var(--title);font:500 11.8px/1 var(--sans);transition:transform .18s ease,border-color .18s ease,color .18s ease}' +
+      '[data-theme="dark"] .cat-m-pill{background:rgba(24,24,27,.92);border-color:rgba(255,255,255,.13);color:#e4e4e7;box-shadow:0 6px 18px rgba(0,0,0,.4)}' +
+      '.cat-m-pill:hover{transform:translateY(-2px);border-color:#f472b6;color:#ec4899}' +
+      '.cat-m-dot{width:6px;height:6px;border-radius:50%;background:#f472b6;box-shadow:0 0 7px rgba(244,114,182,.85)}' +
+      '@media(max-width:859px){.cat-m-pill{margin-bottom:10px;padding:5px 10px;font-size:11.2px}.cat-m-bubble{max-width:176px;bottom:212px}.cat-m-canvas-wrap,.cat-m-canvas{width:142px;height:204px}}';
+    document.head.appendChild(mst);
+
+    var QUOTES = [
+      '欢迎来到猫猫的小天地~',
+      '怀里这只黑猫也在陪你看文章~',
+      '点开归档慢慢翻吧~',
+      '按 Ctrl + K 可以秒搜脚本和文章~',
+      '深夜看屏幕记得切暗色护眼~',
+      '代码块点一下就能直接复制命令~',
+      '累了可以点上面音符听会儿八音盒~'
+    ];
+    var qIdx = 0;
+
+    var isNarrow = window.innerWidth < 860;
+    var saved = '';
+    try { saved = localStorage.getItem('cat-mascot') || ''; } catch (_) {}
+    var isOpen = isNarrow ? false : (saved !== 'collapsed');
+
+    var root = document.createElement('div');
+    root.id = 'catMascotRoot';
+    root.className = 'cat-mascot' + (isOpen ? '' : ' collapsed');
+    root.innerHTML =
+      '<div class="cat-m-stage">' +
+        '<div class="cat-m-bubble" id="catMBubble" role="status" aria-live="polite"></div>' +
+        '<div class="cat-m-canvas-wrap">' +
+          '<canvas id="catPersonaCanvas" class="cat-m-canvas" width="332" height="476" title="点猫猫打个招呼"></canvas>' +
+        '</div>' +
+        '<div class="cat-m-icons" role="toolbar" aria-label="猫猫看板工具">' +
+          '<button type="button" class="cat-m-ico" data-act="quote" title="换句话" aria-label="换句话">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>' +
+          '</button>' +
+          '<button type="button" class="cat-m-ico" data-act="theme" title="切换明暗主题" aria-label="切换明暗主题">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>' +
+          '</button>' +
+          '<button type="button" class="cat-m-ico" data-act="hide" title="收起猫猫" aria-label="收起猫猫">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>' +
+          '</button>' +
+        '</div>' +
+      '</div>' +
+      '<button type="button" class="cat-m-pill" id="catMPill" aria-label="唤出猫猫">' +
+        '<span class="cat-m-dot" aria-hidden="true"></span>' +
+        '<span>猫e</span>' +
+      '</button>';
+    document.body.appendChild(root);
+
+    var bubble = document.getElementById('catMBubble');
+    var canvas = document.getElementById('catPersonaCanvas');
+    var mctx = canvas.getContext('2d');
+    var pill = document.getElementById('catMPill');
+    var hideTm = 0;
+
+    function syncBodyFlag(){
+      document.body.classList.toggle('cat-mascot-open', !root.classList.contains('collapsed'));
+    }
+    syncBodyFlag();
+
+    function say(msg, holdMs){
+      if (!bubble || root.classList.contains('collapsed')) return;
+      bubble.textContent = msg;
+      bubble.classList.add('show');
+      clearTimeout(hideTm);
+      hideTm = setTimeout(function(){
+        bubble.classList.remove('show');
+      }, holdMs || 4200);
+    }
+    window._catMascotSay = say;
+
+    function initialGreet(){
+      var p = window.location.pathname || '/';
+      if (p.indexOf('/archives') === 0) {
+        say('点开归档慢慢翻吧~', 4600);
+      } else if (p.indexOf('/posts/') === 0) {
+        say('慢慢读，代码点一下就能复制~', 4600);
+      } else if (p.indexOf('/check') === 0) {
+        say('十秒本地体检，看看稳不稳~', 4600);
+      } else {
+        var hr = new Date().getHours();
+        if (hr >= 5 && hr < 12) say('早安，今天也要顺顺利利~', 4600);
+        else if (hr >= 12 && hr < 18) say('下午好，摸摸黑猫歇一会儿吧~', 4600);
+        else say('晚上好，今天过得怎么样？', 4600);
+      }
+    }
+
+    var sprites = { open: null, blink: null, happy: null };
+    var loaded = false, booting = false, rafId = 0;
+    var pointerNx = 0, pointerNy = 0, curTilt = 0, curShiftX = 0;
+    var nextBlinkAt = performance.now() + 2400, blinkEndAt = 0, queuedDouble = false;
+    var happyUntil = 0, bounceY = 0, bounceV = 0;
+    var petals = [];
+
+    window.addEventListener('pointermove', function(e){
+      if (root.classList.contains('collapsed')) return;
+      pointerNx = Math.max(-1, Math.min(1, (e.clientX - 110) / Math.max(300, window.innerWidth * 0.65)));
+      pointerNy = Math.max(-1, Math.min(1, (e.clientY - (window.innerHeight - 130)) / Math.max(260, window.innerHeight * 0.65)));
+    }, { passive: true });
+
+    function spawnPetals(){
+      for (var i = 0; i < 5; i++) {
+        petals.push({
+          x: 110 + Math.random() * 115,
+          y: 230 + Math.random() * 70,
+          vx: (Math.random() - 0.45) * 0.85,
+          vy: -0.9 - Math.random() * 0.85,
+          r: 3.5 + Math.random() * 3,
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.08,
+          life: 1.0,
+          pink: i % 2 === 0
+        });
+      }
+    }
+
+    function triggerHappy(){
+      happyUntil = performance.now() + 1850;
+      bounceV = -4.2;
+      spawnPetals();
+    }
+
+    function drawFrame(now){
+      if (root.classList.contains('collapsed') || document.hidden) {
+        rafId = 0;
+        return;
+      }
+      var CW = canvas.width, CH = canvas.height;
+      mctx.clearRect(0, 0, CW, CH);
+
+      if (sprites.open) {
+        // Autonomous natural blinking (girl + black cat together)
+        if (now >= nextBlinkAt && now > happyUntil) {
+          blinkEndAt = now + 135;
+          if (queuedDouble) {
+            queuedDouble = false;
+            nextBlinkAt = now + 2900 + Math.random() * 2600;
+          } else if (Math.random() < 0.28) {
+            queuedDouble = true;
+            nextBlinkAt = now + 275;
+          } else {
+            nextBlinkAt = now + 2800 + Math.random() * 2600;
+          }
+        }
+
+        var img = sprites.open;
+        if (now < happyUntil && sprites.happy) img = sprites.happy;
+        else if (now < blinkEndAt && sprites.blink) img = sprites.blink;
+
+        // Spring bounce + 60fps breathing + cursor 2.5D lean
+        bounceY += bounceV;
+        bounceV += (0 - bounceY) * 0.18;
+        bounceV *= 0.76;
+
+        var breath = reduced ? 0 : Math.sin(now * 0.0024);
+        var tgtTilt = reduced ? 0 : (pointerNx * 0.028);
+        var tgtShift = reduced ? 0 : (pointerNx * 6.0);
+        curTilt += (tgtTilt - curTilt) * 0.08;
+        curShiftX += (tgtShift - curShiftX) * 0.08;
+
+        var drawH = CH - 18;
+        var drawW = img.width * (drawH / img.height);
+        var scaleY = 1 + breath * 0.0075;
+        var scaleX = 1 - breath * 0.003;
+
+        mctx.save();
+        mctx.translate(CW * 0.5 + curShiftX, CH + bounceY);
+        mctx.rotate(curTilt);
+        mctx.scale(scaleX, scaleY);
+        mctx.drawImage(img, -drawW * 0.5, -drawH + breath * 2.2, drawW, drawH);
+        mctx.restore();
+      }
+
+      // Delicate sakura/lily petal particles on interaction
+      for (var i = petals.length - 1; i >= 0; i--) {
+        var pt = petals[i];
+        pt.x += pt.vx + Math.sin(now * 0.005 + i) * 0.25;
+        pt.y += pt.vy;
+        pt.rot += pt.vr;
+        pt.life -= 0.018;
+        if (pt.life <= 0) {
+          petals.splice(i, 1);
+          continue;
+        }
+        mctx.save();
+        mctx.translate(pt.x, pt.y);
+        mctx.rotate(pt.rot);
+        mctx.globalAlpha = Math.max(0, pt.life * 0.88);
+        mctx.fillStyle = pt.pink ? '#f472b6' : '#ffffff';
+        mctx.beginPath();
+        mctx.ellipse(0, 0, pt.r * 1.35, pt.r * 0.78, 0, 0, Math.PI * 2);
+        mctx.fill();
+        mctx.restore();
+      }
+
+      rafId = requestAnimationFrame(drawFrame);
+    }
+
+    function startLoop(){
+      if (!rafId && loaded && !root.classList.contains('collapsed') && !document.hidden) {
+        rafId = requestAnimationFrame(drawFrame);
+      }
+    }
+
+    document.addEventListener('visibilitychange', function(){
+      if (!document.hidden) startLoop();
+    });
+
+    function ensureMascot(){
+      if (loaded) { startLoop(); return; }
+      if (booting) return;
+      booting = true;
+      var keys = ['open', 'blink', 'happy'];
+      var doneCnt = 0;
+      keys.forEach(function(k){
+        var im = new Image();
+        im.onload = function(){
+          sprites[k] = im;
+          doneCnt++;
+          if (k === 'open') {
+            loaded = true;
+            startLoop();
+            setTimeout(initialGreet, 360);
+          }
+        };
+        im.onerror = function(){
+          doneCnt++;
+          if (doneCnt === keys.length && !sprites.open) booting = false;
+        };
+        im.src = '/mascot/cateacc_' + k + '.webp';
+      });
+    }
+
+    if (isOpen) ensureMascot();
+
+    function nextQuote(){
+      qIdx = (qIdx + 1) % QUOTES.length;
+      triggerHappy();
+      say(QUOTES[qIdx], 4200);
+    }
+
+    canvas.addEventListener('click', function(){
+      nextQuote();
+    });
+
+    root.querySelectorAll('.cat-m-ico').forEach(function(btn){
+      btn.addEventListener('click', function(e){
+        e.stopPropagation();
+        var act = btn.getAttribute('data-act');
+        if (act === 'quote') {
+          nextQuote();
+        } else if (act === 'theme') {
+          triggerHappy();
+          setTheme(getTheme() === 'dark' ? 'light' : 'dark');
+        } else if (act === 'hide') {
+          bubble.classList.remove('show');
+          root.classList.add('collapsed');
+          syncBodyFlag();
+          try { localStorage.setItem('cat-mascot', 'collapsed'); } catch (_) {}
+        }
+      });
+    });
+
+    pill.addEventListener('click', function(){
+      root.classList.remove('collapsed');
+      syncBodyFlag();
+      try { localStorage.setItem('cat-mascot', 'open'); } catch (_) {}
+      ensureMascot();
+      nextQuote();
+    });
+  })();
 })();

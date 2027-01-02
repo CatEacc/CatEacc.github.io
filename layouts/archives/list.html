@@ -2,13 +2,13 @@
 {{- $posts := where .Site.RegularPages "Section" "posts" }}
 {{- $tags := .Site.Taxonomies.tags }}
 <style>
-  .arc-wrap{max-width:1060px;margin:0 auto;padding:44px 28px 68px}
+  .arc-wrap{max-width:768px;margin:0 auto;padding:38px 24px 72px}
 
   /* Primary Category Tabs */
-  .arc-cats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px dashed var(--line)}
+  .arc-cats{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:16px;padding-bottom:15px;border-bottom:1px dashed var(--line)}
   .arc-cat-btn{
-    padding:7px 16px;border-radius:999px;border:1px solid var(--border);
-    background:rgba(255,255,255,.78);color:var(--title);font:500 13.8px/1.2 var(--serif);
+    padding:6.5px 15px;border-radius:999px;border:1px solid var(--border);
+    background:rgba(255,255,255,.82);color:var(--title);font:500 13.6px/1.2 var(--serif);
     cursor:pointer;transition:all .18s ease;display:inline-flex;align-items:center;gap:6px;
   }
   [data-theme="dark"] .arc-cat-btn{background:rgba(255,255,255,.05)}
@@ -21,44 +21,83 @@
   .arc-cat-btn.active em{opacity:.9}
 
   /* Secondary Fine-Grained Tag Pills */
-  .arc-filter{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:30px}
+  .arc-filter{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:26px}
   .arc-tag-btn{
-    padding:4px 11px;border-radius:6px;border:1px solid var(--border);background:rgba(255,255,255,.68);
-    color:var(--muted);font-size:12.4px;cursor:pointer;transition:all .16s ease;
+    padding:4px 11px;border-radius:6px;border:1px solid var(--border);background:rgba(255,255,255,.70);
+    color:var(--muted);font-size:12.3px;cursor:pointer;transition:all .16s ease;
   }
   [data-theme="dark"] .arc-tag-btn{background:rgba(255,255,255,.03)}
   .arc-tag-btn:hover,.arc-tag-btn.active{background:#18181b;color:#ffffff;border-color:#18181b}
   [data-theme="dark"] .arc-tag-btn.active{background:#f4f4f5;color:#18181b;border-color:#f4f4f5}
 
-  .void-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+  /* luotianyi.vc Single-Column Editorial Timeline Feed (One Post Per Row) */
+  .void-grid{display:flex;flex-direction:column;gap:20px}
   .void-card{
-    display:flex;flex-direction:column;justify-content:space-between;gap:12px;
-    padding:24px 26px;border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,.90);
-    transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s ease,border-color .2s ease;
+    display:flex;flex-direction:column;gap:12px;
+    padding:22px 26px 24px;border:1px solid var(--border);border-radius:16px;
+    background:rgba(255,255,255,.94);
+    box-shadow:0 8px 26px rgba(15,23,42,.045);
+    transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s ease,border-color .22s ease;
   }
-  [data-theme="dark"] .void-card{border-color:rgba(255,255,255,.12);background:rgba(24,24,27,.86)}
-  .void-card:hover{border-color:rgba(0,71,255,.32);box-shadow:0 16px 38px rgba(0,71,255,.10)}
+  [data-theme="dark"] .void-card{border-color:rgba(255,255,255,.11);background:rgba(24,24,27,.90);box-shadow:0 10px 28px rgba(0,0,0,.34)}
+  .void-card:hover{transform:translateY(-2px);border-color:rgba(0,71,255,.28);box-shadow:0 16px 38px rgba(15,23,42,.09)}
+  [data-theme="dark"] .void-card:hover{border-color:rgba(96,165,250,.34);box-shadow:0 18px 42px rgba(0,0,0,.52)}
   .void-card.hidden{display:none}
-  .void-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font:12px/1 var(--mono);color:var(--muted);letter-spacing:.4px}
+
+  .void-author-row{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  .void-author-l{
+    display:flex;align-items:center;gap:10px;min-width:0;flex-wrap:wrap;
+  }
+  .void-avatar{
+    width:36px;height:36px;border-radius:50%;object-fit:cover;flex-shrink:0;
+    border:1px solid rgba(15,23,42,.08);box-shadow:0 2px 8px rgba(0,0,0,.06);
+  }
+  [data-theme="dark"] .void-avatar{border-color:rgba(255,255,255,.14)}
+  .void-handle{font-size:14px;font-weight:600;color:var(--title);letter-spacing:.1px}
+  .void-dot-meta{font:12.4px/1 var(--mono);color:var(--muted);letter-spacing:.2px}
   .void-cat-pill{
-    font:500 11.5px/1 var(--sans);padding:3px 8px;border-radius:999px;
+    font:500 11.8px/1 var(--sans);padding:4px 10px;border-radius:999px;flex-shrink:0;
     background:#f4f4f5;color:#3f3f46;
   }
-  [data-theme="dark"] .void-cat-pill{background:rgba(255,255,255,.10);color:#d4d4d8}
-  .void-card h3{font-size:18.5px;font-weight:700;color:var(--title);line-height:1.45}
-  .void-card p{font-size:13.8px;color:var(--text);line-height:1.75;flex:1}
-  .void-tags{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}
+  [data-theme="dark"] .void-cat-pill{background:rgba(255,255,255,.09);color:#d4d4d8}
+
+  .void-card h3{
+    font-size:20.5px;font-weight:700;color:var(--title);line-height:1.42;
+    letter-spacing:.01em;margin-top:2px;transition:color .16s ease;
+  }
+  .void-card:hover h3{color:var(--accent-solid)}
+  .void-card p{
+    font-size:14.4px;color:var(--text);line-height:1.76;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+
+  .void-cover{
+    position:relative;width:100%;aspect-ratio:2 / 1;margin-top:2px;
+    border-radius:13px;overflow:hidden;background:var(--border-soft);
+    border:1px solid rgba(15,23,42,.07);
+  }
+  [data-theme="dark"] .void-cover{border-color:rgba(255,255,255,.09)}
+  .void-cover img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    transition:transform .44s cubic-bezier(.22,1,.36,1);
+  }
+  .void-card:hover .void-cover img{transform:scale(1.018)}
+
+  .void-tags{display:flex;flex-wrap:wrap;gap:7px;font-size:12px;padding-top:2px}
 
   .arc-empty{
-    display:none;grid-column:1/-1;text-align:center;padding:52px 20px;
-    border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:14.5px;line-height:1.9;
+    display:none;text-align:center;padding:52px 20px;
+    border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:14.5px;line-height:1.9;
   }
   .arc-empty.show{display:block}
 
   @media(max-width:780px){
-    .arc-wrap{padding:28px 18px 48px}
-    .void-grid{grid-template-columns:1fr;gap:16px}
-    .void-card{padding:20px 20px}
+    .arc-wrap{padding:24px 16px 48px}
+    .void-card{padding:18px 16px 20px;border-radius:14px;gap:10px}
+    .void-card h3{font-size:18px}
+    .void-cover{border-radius:10px}
   }
 </style>
 
@@ -93,16 +132,25 @@
     {{- with .Params.tags }}{{ $tagStr = delimit . "," }}{{ end }}
     {{- $catName := "技术科普" }}
     {{- with .Params.categories }}{{ $catName = index . 0 }}{{ end }}
-    <a class="void-card cat-spot cat-beam" href="{{ .RelPermalink }}" data-cat="{{ $catName }}" data-tags="{{ $tagStr }}">
-      <div class="void-meta">
-        <span>{{ .Date.Format "2006-01-02" }} · {{ .WordCount }} 字</span>
+    {{- $coverSrc := printf "/covers/posts/%s.jpg" .File.ContentBaseName }}
+    {{- with .Params.cover }}{{ $coverSrc = . }}{{ end }}
+    <a class="void-card no-tilt" href="{{ .RelPermalink }}" data-cat="{{ $catName }}" data-tags="{{ $tagStr }}">
+      <div class="void-author-row">
+        <div class="void-author-l">
+          <img class="void-avatar" src="/avatar.png" alt="CatEacc" width="36" height="36" loading="lazy" />
+          <span class="void-handle">@CatEacc</span>
+          <span class="void-dot-meta">· {{ .Date.Format "2006-01-02" }} · {{ .WordCount }} 字</span>
+        </div>
         <span class="void-cat-pill">{{ $catName }}</span>
       </div>
       <h3>{{ .Title }}</h3>
       {{ with .Params.tagline }}<p>{{ . }}</p>{{ else }}{{ with .Description }}<p>{{ . }}</p>{{ end }}{{ end }}
+      <div class="void-cover">
+        <img src="{{ $coverSrc }}" alt="{{ .Title }}" width="1200" height="600" loading="lazy" decoding="async" />
+      </div>
       {{ with .Params.tags }}
       <div class="void-tags">
-        {{ range first 3 . }}<span class="candy-tag">#{{ . }}</span>{{ end }}
+        {{ range first 4 . }}<span class="candy-tag">#{{ . }}</span>{{ end }}
       </div>
       {{ end }}
     </a>
