@@ -1,1 +1,14 @@
-<img src="{{ .Destination | safeURL }}" alt="{{ .Text | plainify }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async" />
+{{- $dest := .Destination -}}
+{{- $clean := replaceRE `[?#].*$` "" $dest -}}
+{{- $w := 0 -}}
+{{- $h := 0 -}}
+{{- if and (hasPrefix $clean "/") (not (hasPrefix $clean "//")) -}}
+  {{- $diskPath := printf "static%s" $clean -}}
+  {{- if and (os.FileExists $diskPath) (not (strings.HasSuffix (lower $clean) ".svg")) -}}
+    {{- with (imageConfig $diskPath) -}}
+      {{- $w = .Width -}}
+      {{- $h = .Height -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+<img src="{{ $dest | safeURL }}" alt="{{ .Text | plainify }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if and (gt $w 0) (gt $h 0) }} width="{{ $w }}" height="{{ $h }}"{{ end }} loading="lazy" decoding="async" />

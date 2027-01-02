@@ -10,7 +10,7 @@
     {{ with .Description }}<p>{{ . }}</p>{{ end }}
     <div class="ixk-post-meta">
       {{ if not .Date.IsZero }}<span>{{ .Date.Format "2006/01/02" }}</span><i></i>{{ end }}
-      <span>{{ .WordCount }} 字</span>
+      {{ if eq .Kind "term" }}<span>共 {{ len .Pages }} 篇文章</span>{{ else }}<span>{{ .WordCount }} 字</span>{{ end }}
     </div>
   </a>
   {{ end }}

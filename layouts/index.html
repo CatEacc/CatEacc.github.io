@@ -91,7 +91,7 @@
 
 <main class="home-split">
   <section class="home-left">
-    <img class="avatar home-avatar" src="/avatar.png" alt="CatEacc" />
+    <img class="avatar home-avatar" src="/avatar.png" alt="CatEacc" width="78" height="78" decoding="async" />
     <h1 class="home-name">CatEacc</h1>
     <div class="home-sub">猫猫的技术 &amp; 生活日记 · 农村人喜欢去城里玩<span class="home-caret" aria-hidden="true"></span></div>
 
@@ -116,7 +116,10 @@
       {{- $firstTag := "" }}
       {{- with $p.Params.tags }}{{ $firstTag = index . 0 }}{{ end }}
       {{- $cover := "/covers/overpass.jpg" }}
-      {{- if eq $i 1 }}{{ $cover = "/covers/seaside-train.jpg" }}{{ end }}
+      {{- $cw := 1440 }}
+      {{- $ch := 817 }}
+      {{- if eq $i 1 }}{{ $cover = "/covers/seaside-train.jpg" }}{{ $cw = 1440 }}{{ $ch = 810 }}{{ end }}
+      {{- with (imageConfig (printf "static%s" $cover)) }}{{ $cw = .Width }}{{ $ch = .Height }}{{ end }}
       <a class="zk-card cat-spot cat-beam{{ if eq (mod $i 2) 1 }} rev{{ end }}" href="{{ $p.RelPermalink }}">
         <div class="zk-sum">
           <div class="zk-sum-top">
@@ -130,7 +133,7 @@
           {{- end }}
         </div>
         <div class="zk-media">
-          <img src="{{ $cover }}" alt="{{ $p.Title }}" loading="lazy" />
+          <img src="{{ $cover }}" alt="{{ $p.Title }}" width="{{ $cw }}" height="{{ $ch }}" decoding="async" />
           <div class="zk-pills-l"><span class="zk-pill">发布于 {{ $p.Date.Format "2006-01-02" }}</span></div>
           <div class="zk-pills-r">
             <span class="zk-pill">{{ $p.WordCount }} 字</span>

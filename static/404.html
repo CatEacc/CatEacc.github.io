@@ -45,9 +45,10 @@
   [data-theme="dark"] nav a.primary{background:#f4f4f5;color:#18181b;border-color:#f4f4f5}
 </style>
 <script>
-  if (localStorage.getItem('cat-theme') === 'dark' || localStorage.getItem('cat_theme') === 'dark') {
-    document.documentElement.setAttribute('data-theme', 'dark');
-  }
+  try {
+    var t = localStorage.getItem('cat-theme') || localStorage.getItem('cat_theme');
+    if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  } catch (_) {}
 </script>
 </head>
 <body>

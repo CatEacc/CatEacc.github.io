@@ -257,9 +257,10 @@
   .cat-panel-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
   .cat-panel-row.tri{grid-template-columns:repeat(3,1fr);margin-bottom:0}
   .cat-chip{border:1px solid var(--border);background:transparent;color:var(--text);border-radius:8px;padding:6px 4px;font:12px/1.2 var(--sans);cursor:pointer;transition:all .16s ease;text-align:center}
-  .cat-chip:hover{border-color:rgba(79,70,229,.4);color:var(--accent-solid)}
-  .cat-chip.active{background:var(--accent-solid);color:#fff;border-color:var(--accent-solid)}
-  .cat-bgm{position:fixed;left:0;bottom:26px;z-index:60;display:flex;align-items:center;transform:translateX(-244px);transition:transform .32s cubic-bezier(.22,1,.36,1)}
+  .cat-chip:hover{border-color:rgba(0,71,255,.42);color:var(--pink)}
+  .cat-chip.active{background:#18181b;color:#fff;border-color:#18181b}
+  [data-theme="dark"] .cat-chip.active{background:#f4f4f5;color:#18181b;border-color:#f4f4f5}
+  .cat-bgm{position:fixed;left:0;bottom:26px;z-index:60;display:flex;align-items:center;transform:translateX(-244px);transition:transform .32s cubic-bezier(.22,1,.36,1),bottom .25s ease}
   .cat-bgm.open{transform:translateX(0)}
   .cat-bgm-body{width:244px;padding:12px 14px;border-radius:0 14px 14px 0;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border:1px solid rgba(15,23,42,.09);border-left:none;box-shadow:0 12px 32px rgba(15,23,42,.09)}
   [data-theme="dark"] .cat-bgm-body{background:rgba(24,24,27,.94);border-color:rgba(255,255,255,.12)}
@@ -396,22 +397,22 @@
       </div>
 
       <div class="dev-grid" role="tablist" aria-label="选择设备">
-        <button type="button" class="dev-btn" data-tab="win">Windows 电脑<small>v2rayN</small></button>
-        <button type="button" class="dev-btn" data-tab="mac">Mac 苹果电脑<small>v2rayN</small></button>
-        <button type="button" class="dev-btn" data-tab="ios">iPhone / iPad<small>小火箭</small></button>
-        <button type="button" class="dev-btn" data-tab="android">Android 手机<small>v2rayNG</small></button>
+        <button type="button" class="dev-btn" role="tab" aria-selected="true" aria-controls="panel-win" id="tab-win" data-tab="win">Windows 电脑<small>v2rayN</small></button>
+        <button type="button" class="dev-btn" role="tab" aria-selected="false" aria-controls="panel-mac" id="tab-mac" data-tab="mac">Mac 苹果电脑<small>v2rayN</small></button>
+        <button type="button" class="dev-btn" role="tab" aria-selected="false" aria-controls="panel-ios" id="tab-ios" data-tab="ios">iPhone / iPad<small>小火箭</small></button>
+        <button type="button" class="dev-btn" role="tab" aria-selected="false" aria-controls="panel-android" id="tab-android" data-tab="android">Android 手机<small>v2rayNG</small></button>
       </div>
     </section>
 
     <!-- Windows -->
-    <section class="card panel" id="panel-win">
+    <section class="card panel" id="panel-win" role="tabpanel" aria-labelledby="tab-win">
       <div class="step">
         <div class="step-head"><span class="step-num">1</span><h2>下载官方正版 v2rayN（别下错包）</h2></div>
         <p>点下面按钮进官方页面 -> 展开底部 <code>Assets</code> -> 照红框下 <strong><code>v2rayN-windows-64.zip</code></strong>（或带 <code>With-Core</code> 的包），下载后<strong>完整解压到文件夹</strong>，双击里面的 <code>v2rayN.exe</code>。</p>
         <div class="dl-row">
           <a class="btn primary" href="https://github.com/2dust/v2rayN/releases" target="_blank" rel="noopener">打开 v2rayN 官方下载页 &rarr;</a>
         </div>
-        <img class="shot" src="/images/start/guide_dl_v2rayn.png" alt="v2rayN 官方下载版本红框指引" loading="lazy" />
+        <img class="shot" src="/images/start/guide_dl_v2rayn.png" alt="v2rayN 官方下载版本红框指引" width="1024" height="839" loading="lazy" decoding="async" />
       </div>
 
       <div class="step">
@@ -425,8 +426,8 @@
           <li>底部开关：配合下面第 3 步我们的 <code>AI防漏</code> 分流使用时，请开启 <strong>「启用 Tun」</strong>、系统代理选 <strong>「清除系统代理」</strong>、路由切到 <strong>「AI防漏」</strong>（不开 Tun 仅浏览器使用时再选「自动配置系统代理」）。</li>
         </ol>
         <div class="shot-grid">
-          <img class="shot" src="/images/start/v2rayn_sub_01_add.png" alt="订阅分组设置：填别名、粘贴订阅链接、点确定" loading="lazy" />
-          <img class="shot" src="/images/start/v2rayn_sub_02_update.png" style="max-width:300px" alt="订阅分组 -> 更新当前订阅（不通过代理）" loading="lazy" />
+          <img class="shot" src="/images/start/v2rayn_sub_01_add.png" alt="订阅分组设置：填别名、粘贴订阅链接、点确定" width="874" height="695" loading="lazy" decoding="async" />
+          <img class="shot" src="/images/start/v2rayn_sub_02_update.png" style="max-width:300px" alt="订阅分组 -> 更新当前订阅（不通过代理）" width="252" height="96" loading="lazy" decoding="async" />
         </div>
         <div class="inline-tip">
           <b>为什么按 <code>Ctrl + V</code> 提示「未找到服务器配置」？</b><code>https://...</code> 是订阅链接，不能直接在主界面按 <code>Ctrl + V</code>（<code>Ctrl + V</code> 只用于单条 <code>vless://</code> 节点链接），必须按上面第 1-4 步从「订阅分组设置」里添加并更新。
@@ -441,9 +442,9 @@
           <button type="button" class="copy-btn" data-copy="https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/rules/v2rayn_ai_antileak.json">复制链接</button>
         </div>
         <div class="shot-grid">
-          <img class="shot" src="/images/start/v2rayn_rule_01_fill.png" alt="步骤1：填别名、选 IPIfNonMatch、粘链接、点顶部从订阅Url导入" loading="lazy" />
-          <img class="shot" src="/images/start/v2rayn_rule_02_confirm.png" alt="步骤2：弹窗点确定" loading="lazy" />
-          <img class="shot" src="/images/start/v2rayn_rule_03_save.png" alt="步骤3：看到底下刷出规则后点确定，并在底部切到该规则" loading="lazy" />
+          <img class="shot" src="/images/start/v2rayn_rule_01_fill.png" alt="步骤1：填别名、选 IPIfNonMatch、粘链接、点顶部从订阅Url导入" width="1024" height="670" loading="lazy" decoding="async" />
+          <img class="shot" src="/images/start/v2rayn_rule_02_confirm.png" alt="步骤2：弹窗点确定" width="1024" height="669" loading="lazy" decoding="async" />
+          <img class="shot" src="/images/start/v2rayn_rule_03_save.png" alt="步骤3：看到底下刷出规则后点确定，并在底部切到该规则" width="1024" height="674" loading="lazy" decoding="async" />
         </div>
         <div class="inline-tip">
           <b>Chrome 打开 Google 如果提示 <code>ERR_QUIC_PROTOCOL_ERROR</code>：</b>在 Chrome 地址栏输入 <code>chrome://flags/#enable-quic</code>，把第一项改成 <code>Disabled</code> 点右下角重启浏览器即永久解决。
@@ -452,7 +453,7 @@
     </section>
 
     <!-- macOS -->
-    <section class="card panel" id="panel-mac">
+    <section class="card panel" id="panel-mac" role="tabpanel" aria-labelledby="tab-mac">
       <div class="step">
         <div class="step-head"><span class="step-num">1</span><h2>下载官方正版 Mac 版 v2rayN</h2></div>
         <p>点下面按钮进官方页面 -> 展开底部 <code>Assets</code>：苹果 M 系列芯片选 <strong><code>v2rayN-macos-arm64.dmg</code></strong>，老 Intel 芯片选 <strong><code>v2rayN-macos-64.dmg</code></strong>，安装后打开。</p>
@@ -471,8 +472,8 @@
           <li>底部开关：配合下面第 3 步我们的 <code>AI防漏</code> 分流使用时，请开启 <strong>「启用 Tun」</strong>、系统代理选 <strong>「清除系统代理」</strong>、路由切到 <strong>「AI防漏」</strong>（不开 Tun 仅浏览器使用时再选「自动配置系统代理」）。</li>
         </ol>
         <div class="shot-grid">
-          <img class="shot" src="/images/start/v2rayn_sub_01_add.png" alt="Mac 版 v2rayN 订阅分组设置示意" loading="lazy" />
-          <img class="shot" src="/images/start/v2rayn_sub_02_update.png" style="max-width:300px" alt="更新当前订阅（不通过代理）" loading="lazy" />
+          <img class="shot" src="/images/start/v2rayn_sub_01_add.png" alt="Mac 版 v2rayN 订阅分组设置示意" width="874" height="695" loading="lazy" decoding="async" />
+          <img class="shot" src="/images/start/v2rayn_sub_02_update.png" style="max-width:300px" alt="更新当前订阅（不通过代理）" width="252" height="96" loading="lazy" decoding="async" />
         </div>
         <div class="inline-tip">
           <b>提示「未找到服务器配置」？</b><code>https://...</code> 订阅链接不能直接在主界面按 <code>Command + V</code>，必须从「订阅分组设置」添加并更新。<br/>
@@ -488,8 +489,8 @@
           <button type="button" class="copy-btn" data-copy="https://raw.githubusercontent.com/CatEacc/vps-ip-check/main/rules/v2rayn_ai_antileak.json">复制链接</button>
         </div>
         <div class="shot-grid">
-          <img class="shot" src="/images/start/v2rayn_rule_01_fill.png" alt="v2rayN 导入防漏规则 1/3" loading="lazy" />
-          <img class="shot" src="/images/start/v2rayn_rule_03_save.png" alt="v2rayN 导入防漏规则 3/3" loading="lazy" />
+          <img class="shot" src="/images/start/v2rayn_rule_01_fill.png" alt="v2rayN 导入防漏规则 1/3" width="1024" height="670" loading="lazy" decoding="async" />
+          <img class="shot" src="/images/start/v2rayn_rule_03_save.png" alt="v2rayN 导入防漏规则 3/3" width="1024" height="674" loading="lazy" decoding="async" />
         </div>
         <div class="inline-tip">
           <b>如果切完 <code>AI防漏</code> 连不上、底部日志报 <code>failed to open geoip.dat</code>：</b><br/>
@@ -502,7 +503,7 @@
     </section>
 
     <!-- iOS -->
-    <section class="card panel" id="panel-ios">
+    <section class="card panel" id="panel-ios" role="tabpanel" aria-labelledby="tab-ios">
       <div class="step">
         <div class="step-head"><span class="step-num">1</span><h2>把 Shadowrocket（小火箭）更到最新版</h2></div>
         <p>用外区 Apple ID 在 App Store 下载或更新 <strong>Shadowrocket</strong> 到最新版本。</p>
@@ -538,14 +539,14 @@
     </section>
 
     <!-- Android -->
-    <section class="card panel" id="panel-android">
+    <section class="card panel" id="panel-android" role="tabpanel" aria-labelledby="tab-android">
       <div class="step">
         <div class="step-head"><span class="step-num">1</span><h2>下载官方正版 v2rayNG</h2></div>
         <p>点下面按钮进官方页面 -> 展开底部 <code>Assets</code> -> 绝大多数安卓手机照红框下 <strong><code>v2rayNG_x.x.x_arm64-v8a.apk</code></strong> 安装（老机型装不上再选 <code>universal.apk</code>）。</p>
         <div class="dl-row">
           <a class="btn primary" href="https://github.com/2dust/v2rayNG/releases" target="_blank" rel="noopener">打开 v2rayNG 官方下载页 &rarr;</a>
         </div>
-        <img class="shot" src="/images/start/guide_dl_v2rayng.png" alt="v2rayNG 官方下载版本红框指引" loading="lazy" />
+        <img class="shot" src="/images/start/guide_dl_v2rayng.png" alt="v2rayNG 官方下载版本红框指引" width="1024" height="839" loading="lazy" decoding="async" />
       </div>
 
       <div class="step">
@@ -596,7 +597,7 @@
     <div>
       <a href="/">Home</a>·<a href="https://github.com/CatEacc" target="_blank" rel="noopener">GitHub</a>·<a href="https://t.me/CatCryptoMaster" target="_blank" rel="noopener">TG 频道</a>·<a href="https://t.me/loorigroup" target="_blank" rel="noopener">交流群</a>·<a href="https://t.me/yuanshenSHBot" target="_blank" rel="noopener">私信客服</a>·<a href="/residential.html">双 ISP 家宽</a>
     </div>
-    <div>Copyright &copy; 2026 CatEacc (猫e/acc) · 仅供 Linux 服务器调优与网络技术学习</div>
+    <div>Copyright &copy; 2026&ndash;2027 CatEacc (猫e/acc) · 仅供 Linux 服务器调优与网络技术学习</div>
   </footer>
 
   <script>
@@ -610,7 +611,11 @@
     };
     function selectTab(k){
       if (!panels[k]) k = 'win';
-      btns.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-tab') === k); });
+      btns.forEach(function(b){
+        var on = b.getAttribute('data-tab') === k;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
       Object.keys(panels).forEach(function(id){ panels[id].classList.toggle('active', id === k); });
     }
     btns.forEach(function(b){
@@ -663,6 +668,6 @@
     });
   })();
   </script>
-  <script src="/cat-fx.js?v=20270102b" defer></script>
+  <script src="/cat-fx.js?v=20270103a" defer></script>
 </body>
 </html>

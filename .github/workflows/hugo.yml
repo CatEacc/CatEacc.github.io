@@ -25,13 +25,18 @@ defaults:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      sitemap_urls: ${{ steps.hugo_build.outputs.sitemap_urls }}
     env:
       HUGO_VERSION: 0.140.2
+      HUGO_DEB_SHA256: fe765fa8ad9d43bc13e64ee27e0b45d55182b8cf298c5bca2e46cc0889e6826c
     steps:
       - name: Install Hugo CLI
         run: |
-          wget -O /tmp/hugo.deb "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          curl -fsSL --retry 3 -o /tmp/hugo.deb "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          echo "${HUGO_DEB_SHA256}  /tmp/hugo.deb" | sha256sum -c -
           sudo dpkg -i /tmp/hugo.deb
+          rm -f /tmp/hugo.deb
           hugo version
       - name: Checkout
         uses: actions/checkout@v4
@@ -48,7 +53,8 @@ jobs:
           else
             echo "Fallback to committed static/stats_card.svg"
           fi
-      - name: Build with Hugo
+      - name: Build with Hugo and run static regression gates
+        id: hugo_build
         env:
           HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
           HUGO_ENVIRONMENT: production
@@ -59,6 +65,51 @@ jobs:
           fi
           hugo --gc --minify --baseURL "${BASE_URL}/"
           test -s public/search-index.json
+          python3 - << 'PY'
+          import json, os, pathlib, re, urllib.parse
+
+          pub = pathlib.Path("./public")
+          idx = (pub / "index.html").read_text(encoding="utf-8")
+          assert "/covers/overpass.jpg" in idx, "Missing /covers/overpass.jpg on homepage"
+          assert "/covers/seaside-train.jpg" in idx, "Missing /covers/seaside-train.jpg on homepage"
+          assert (pub / "covers/overpass.jpg").is_file(), "Missing public/covers/overpass.jpg file"
+          assert (pub / "covers/seaside-train.jpg").is_file(), "Missing public/covers/seaside-train.jpg file"
+
+          notes = (pub / "notes/index.html").read_text(encoding="utf-8")
+          assert "var(--card)" not in notes and "var(--ink)" not in notes, "Undefined CSS vars in /notes/"
+
+          tags = (pub / "tags/index.html").read_text(encoding="utf-8")
+          assert "0 字" not in tags, "Found '0 字' on /tags/"
+
+          rss = (pub / "index.xml").read_text(encoding="utf-8")
+          assert "/projects/" not in rss and "/about/" not in rss, "Non-post page leaked into RSS /index.xml"
+
+          chk = (pub / "check.html").read_text(encoding="utf-8")
+          assert "isValidIpv6" in chk and "probeWebRTC" in chk, "Missing IPv6 WebRTC detection in check.html"
+
+          missing_imgs = []
+          script_re = re.compile(r"<script\b[^>]*>.*?</script>", re.I | re.S)
+          img_re = re.compile(r"<img\b[^>]*?\bsrc=(?:[\"'](/[^\"']+)[\"']|(/[^\s\"'>]+))", re.I)
+          for html_file in pub.rglob("*.html"):
+              body = script_re.sub("", html_file.read_text(encoding="utf-8", errors="ignore"))
+              for g1, g2 in img_re.findall(body):
+                  src = g1 or g2
+                  if src.startswith("//"):
+                      continue
+                  clean = urllib.parse.unquote(re.sub(r"[?#].*$", "", src)).lstrip("/")
+                  if not (pub / clean).is_file():
+                      missing_imgs.append(f"{html_file}: {src}")
+          assert not missing_imgs, "Broken local <img> paths:\n" + "\n".join(missing_imgs)
+
+          sm = (pub / "sitemap.xml").read_text(encoding="utf-8")
+          urls = sorted(set(re.findall(r"<loc>(https://cateacc\.github\.io/[^<]+)</loc>", sm)))
+          assert len(urls) >= 30, f"Unexpectedly few sitemap URLs: {len(urls)}"
+          gh_out = os.environ.get("GITHUB_OUTPUT")
+          if gh_out:
+              with open(gh_out, "a", encoding="utf-8") as fh:
+                  fh.write("sitemap_urls=" + json.dumps(urls) + "\n")
+          print(f"Static regression gates passed ({len(urls)} sitemap URLs, 0 broken local images).")
+          PY
       - name: Upload artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
@@ -77,13 +128,15 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
       - name: Notify Bing IndexNow
+        if: github.event_name != 'schedule'
         continue-on-error: true
+        env:
+          SITEMAP_URLS: ${{ needs.build.outputs.sitemap_urls }}
         run: |
-          TS="$(date +%s)" python3 - << 'PY'
-          import json, os, re, urllib.request
+          python3 - << 'PY'
+          import json, os, urllib.request
           key = "a6657323ace51ce057bb00522336af00"
-          sm = urllib.request.urlopen(f"https://cateacc.github.io/sitemap.xml?t={os.environ['TS']}", timeout=15).read().decode("utf-8", "ignore")
-          urls = sorted(set(re.findall(r"<loc>(https://cateacc\.github\.io/[^<]+)</loc>", sm)))
+          urls = json.loads(os.environ.get("SITEMAP_URLS") or "[]")
           if not urls:
               raise SystemExit(0)
           body = json.dumps({
@@ -99,5 +152,5 @@ jobs:
               method="POST",
           )
           with urllib.request.urlopen(req, timeout=15) as resp:
-              print(f"IndexNow submitted {len(urls)} URLs -> HTTP {resp.status}")
+              print(f"IndexNow submitted {len(urls)} URLs from ./public/sitemap.xml -> HTTP {resp.status}")
           PY
